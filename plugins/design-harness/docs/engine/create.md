@@ -221,7 +221,7 @@ Its section in the creation's `run.md`, saved as „5 — The homepage", holds w
 the message and the look the owner picked, with their words; the structure taken; each choice taken
 on recommendation with its runner-up; the preview link; the interactive element, or why there is
 none; each capability the owner left out and each visitor whose frustration they struck; what is to
-be published before the site goes live; what only the owner can give; the findings left open and the
+be published before the site goes live; the examples to replace; what only the owner can give; the findings left open and the
 detector's lines; and **the page queue** (`docs/site/structure.md` → „7 — The page queue"), each
 entry its page and its note.
 
@@ -259,6 +259,7 @@ When the last page is done, or, for a README or an app, step 4 has reported:
   the runner-up; what a visitor can use on it, or in a few words why there is nothing; or the
   README; or the app's screens, its look with the two not taken, the job as it can be tried press by
   press, and what runs on sample records, with the file where a backend is connected.
+- **Examples to replace**, where a page shows any, as the jobs returned them (`docs/site/core.md` → 7).
 - **What was discarded**, where something was: the pages by name, the legal ones called that, since a
   site that sells needs them again, and the command that brings the old one back.
 - **What only the owner can give**, under `create-site` and, as its job returned it, `create-app`:
@@ -361,9 +362,9 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
-- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another real thing to show, never more of an effect.
+- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
-  effect goes; a picture gives its place to another real thing, or goes, and its section stands as words
+  effect goes; a picture gives its place to another such thing, or goes, and its section stands as words
   (`docs/site/copy.md` → „The argument agent"). An interactive element is judged by its own check instead. The ground, the
   light and the texture the picked look leads with stay: they are quieted where a reader calls them
   `in the way`, and never taken out. A page stripped to plain text is not what this asks for.
@@ -400,7 +401,7 @@ line comes from the copy path.
 |---|---|
 | A motion, a fade, a seam, an opening hero | Its still, its plain form where `docs/site/graphics.md` gives it one, or a straight edge between the two sections |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | The same real thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea or a missed heading, none, and the section stands as words |
+| A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea or a missed heading, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
 | A section | Its heading, its sentence and, where it has one that has passed its reader, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |

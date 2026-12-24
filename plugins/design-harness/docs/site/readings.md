@@ -15,7 +15,7 @@ A blind reader judges what a visitor sees, because a reviewer who has read a bri
 fills in what a visitor cannot. Each is a separate call of `design-harness blind-read --question
 <name>`, which reads no CLAUDE.md and no file but its pictures: it has not seen the brief, the
 first screens, the spec, a component's header comment, the product facts, the page's words (but
-a real result's heading and lead, where a reading below names them) or another reader's answer.
+a product result's heading and lead, where a reading below names them) or another reader's answer.
 The agent that captured the pictures prepares them; the orchestrator runs the reading, but where
 a passage gives it to the directions agent.
 
@@ -28,7 +28,7 @@ a passage gives it to the directions agent.
 
 ## Every picture of the app is read blind
 
-One call per crop (`--question piece`): the piece cropped alone from the screenshot, a real result with its section's heading and lead. As if
+One call per crop (`--question piece`): the piece cropped alone from the screenshot, a result of the product with its section's heading and lead. As if
 looking for a few seconds, the reader writes in one sentence what it shows and why it helps the
 visitor, and whether the piece looks like a real app piece, a designed graphic of one (a
 pictured document or message included), or a card of text (`PRODUCT.md`'s pictures' rules).
@@ -90,7 +90,7 @@ the section asks it to read, the words in its pictures counted.
   as a brief" → „The arrangement");
 - the reader cannot say what the things in a picture are to each other, or only words told them (the
   words of an app's own screen aside): the cure is the same;
-- a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that the product made it (the row of customers
+- a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that it is what the product makes, or made (the row of customers
   named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;

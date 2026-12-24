@@ -496,9 +496,9 @@ What you are asked depends on what is set up:
   customers, you can paste them.
 - **What the site may show**, once: if Claude finds real things your product made, such as a
   finished document, or can make one with your product on this computer, it asks whether the
-  site's pictures may show them. The site never shows an invented
-  company's website or brand: a section with nothing real to show is words, or
-  stands on a photograph or drawing of your visitors' world.
+  site's pictures may show them. Where there are none, or too few, Claude makes finished-looking
+  examples to stand in their place, so the design never depends on what you have at hand. The report lists each example and recommends putting real ones in before
+  the site goes live. That is your decision.
 - **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
   asked which well-made apps you want yours to match, and which account Claude may sign in with.
 - **A new app**: what it is for and who uses it, only if nothing says so. The image keys are not
@@ -617,10 +617,10 @@ draws a section or you ask for it.
 
 | Element | What it is |
 |---|---|
-| Something to use | A section visitors can try, made from something real in your product, such as a report they can look through |
+| Something to use | A section visitors can try, made from what your product does or makes, such as a report they can look through |
 | A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work |
 | A painting with depth | A picture whose near parts move a little more than the far ones as the mouse moves |
-| Something to pull or scroll through | Real things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
+| Something to pull or scroll through | Things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
 | A soft fade | One section's background melting into the next one's |
 | A drawn pattern | A slow pattern behind the first screen, an edge where two sections dissolve into each other, or a first screen that opens into the next as you scroll |
 

@@ -21,7 +21,7 @@ where the project has a `ui` surface.
 
 A picture of the app is a designed piece built in the page's own code — CSS and SVG —
 with no image file but the composed captures (`docs/site/app-pictures.md`), the real
-things the product made, the photographs and the generated pictures of the app's output. Each piece is composed from
+things the product made and the examples, the photographs and the generated pictures of the app's output. Each piece is composed from
 the classes the stylesheet's role index names for pieces, and each is drawn from a
 written brief (`docs/site/graphics.md` → „Every picture of the app starts as a brief"),
 kept as its provenance comment (below). The stagings' classes — a photograph panel or
@@ -32,7 +32,7 @@ at on a scratch page at every width before it is placed (`docs/site/records.md` 
 
 ## Styles
 
-Every generated picture belongs to a **style**: a file `<style>.json` in the image styles
+Every generated picture but an example belongs to a **style**: a file `<style>.json` in the image styles
 (`surfaces.<s>.records.imageStyles`) — the style prompt, its rules, its palette, the default
 engine and aspect — with its reference images in `<style>/refs/` beside it. `design-harness
 image styles` lists them; `design-harness image generate <style> "<subject>"` makes a picture in
@@ -101,7 +101,7 @@ A comment above each piece's markup names the app screen it abstracts and what i
 against — the capture's shot, or the app's source strings, or, where nothing of the app is at
 hand, the product facts (`docs/site/graphics.md` → „Every picture of the app starts as a brief"
 → „The screen"); or, for a real thing the product made, its path or address, or the
-command that made it, and the facts' „May be shown" line where they hold one. Whenever that screen changes, every name, description and state in the piece is
+command that made it, and the facts' „May be shown" line where they hold one; or, for an example, that the run made it and its record. Whenever that screen changes, every name, description and state in the piece is
 checked again against a new capture or the strings: a piece never updates itself. Decoration and
 staging take no entry; a mark laid on any form that carries a state or a label the app does not
 draw (a wash across rows, a ring and a tag on one row) is named there. A generated picture's
@@ -664,4 +664,4 @@ its source render, its prompt, its licence, its lettering's check, a capture's s
 goes in a sources record (`SOURCES.md`) in a folder per kind of asset outside the served folder,
 where the site's „Design-run instructions" say those records live (else `sources/<kind>/` in the
 surface's root), never in a file beside the asset. A record per kind: the generated pictures and
-photographs, the captures, the real things the product made, the footage of video sections, an illustration's own kind.
+photographs, the captures, the real things the product made with the examples, the footage of video sections, an illustration's own kind.

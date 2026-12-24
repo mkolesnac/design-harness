@@ -107,7 +107,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **What stays true:** the page claims only what the facts name as a capability, and never a
     customer, a testimonial or a number the product does not have.
   - **Its pictures** show a real screen or result of the product wherever there is one that
-    may be shown (`docs/site/graphics.md` → „What is real in it").
+    may be shown, and else an example (`docs/site/graphics.md` → „What is real in it").
 - **Brand Commitments** — three words the visitor must come away believing; what the owner has
   fixed about the look itself, dated; and the subsections below.
 - **Perception checks** any composition passes — what the visitor must be able to see, never how a
@@ -189,15 +189,15 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   something shows a fact the page states.
 - **Pictures — what a picture may show and claim.** The rules bind truth, never style:
   - **One glance:** a picture is understood in one glance, without reading; the first screen is
-    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a picture of the product stands only where there is something real to show (or the owner asked for one drawn from the product facts, or the page has it already), never an invented company's
-    website, shop or brand and never the heading over again (`docs/site/graphics.md` → „What is real
+    won by its picture, a confident display line, a number or a quote, never by paragraphs, and a picture of the product shows the product in use or what it makes, real or an example the run makes, and
+    never the heading over again (`docs/site/graphics.md` → „What is real
     in it"; `docs/site/copy.md` → „The argument agent"). Every kind of picture is open, in any style.
   - **The forms** a picture of the app may take — a designed piece, a generated picture of the
     app's output, and, where the project has a `ui` surface, a composed capture
     (`docs/site/app-pictures.md`), beside a real thing the product made, shown as itself where the
-    product facts' „May be shown" line names it — and what the owner fixes about showing the app.
+    product facts' „May be shown" line names it, and an example where there is none — and what the owner fixes about showing the app.
   - **The standalone test:** a piece of the app makes sense on its own — cropped from the page
-    with the section's heading and lead covered (a real thing the product made is read with them), a stranger can still say in one sentence what it
+    with the section's heading and lead covered (a result of the product is read with them), a stranger can still say in one sentence what it
     shows and why it helps; the reading is written down by a reader who has seen neither its
     maker's brief nor, but for that heading and lead, the page's words, and one that names a thing but not why it helps fails
     (`docs/site/readings.md` → „Every picture of the app is read blind").
@@ -262,7 +262,10 @@ project's file, and tells every agent it hands the file to:
   the visitor's world — as: a photograph or an illustration;
 - in the pictures' rules, „Moving pictures as stills first" without the two loops, and „Footage
   shows the real thing" without the visitors' own world — as those lines above; and „The standalone
-  test" without the exception for a real thing the product made — as above.
+  test" without the exception for a real thing the product made — as above;
+- in the pictures' rules, „No invented company's website, shop or brand is ever shown", „only where
+  there is something real to show" and „a section with nothing real to show is words" — as „One
+  glance" above: what is missing is made as an example.
 
 A rule the owner wrote in their own words, or dated as theirs, stands as written.
 

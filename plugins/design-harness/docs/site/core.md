@@ -31,7 +31,7 @@ name a section of one, only that section is read, at the step they name.
 
 „The app" is the product the site sells (the product facts' title names it), and „a picture of
 the app" any picture of it on the site: a designed piece built in the page, a generated picture,
-a real thing the product made that may be shown (`docs/site/graphics.md` → „What is real in
+a real thing the product made that may be shown or an example (`docs/site/graphics.md` → „What is real in
 it"), or — only where the project has a `ui` surface — a composed capture of its screen
 (`docs/site/app-pictures.md`, which a run reads only then). „The judging viewport" is
 `surfaces.<s>.viewports.judging`, „the phone viewport" the phone-wide one of
@@ -448,9 +448,9 @@ before score it holds, beside the shared list:
   the product facts, or, where it states proof the company holds, on its slot of `PRODUCT.md` →
   „Trust is content", in that slot's words; a line that needs one marked there „Open — needs the
   owner" is left out, never filled with a stand-in, and listed as a question at the end of the
-  report. Material the argument needs and nobody has made yet — a customer's own words, a
-  recording of a task in the app, a real document or case walked through, a number worth stating
-  — is never stood in for either: it goes to the report's **content to make**; the page ships
+  report. Evidence the argument needs and nobody has yet — a customer's own words, a
+  real case walked through, a number worth stating
+  — is never stood in for either (what a picture lacks is made as an example: `docs/site/graphics.md` → „What is real in it"): it goes to the report's **content to make**; the page ships
   without it, keeping no section or place for it (`docs/site/records.md` → „Trust is content").
 - **The list of the page's sections beside the craft bar's**, after A's section verdicts.
 - **What was drawn:** each first screen and each redrawn picture, linked, with its readers'
@@ -472,7 +472,7 @@ built with the screen that carries it, with no question of its own.
 - **Interactive elements**, before the spec is written, once the first screens are done:
   `docs/site/interactive.md`, read whole here; a step before this one that names its „When it
   runs" reads its opening and that section, and nothing more of it. A fresh agent looks for
-  something the product really has that a buyer would lean in to read, and, only where there is
+  something the product has or makes that a buyer would lean in to read, and, only where there is
   such a thing, makes one section of the page something to use. „None" is an ordinary answer. A
   run that draws no first screen skips it, save for a note that asks for one or a catch-up that
   marks the one there to redraw.
@@ -501,7 +501,8 @@ built with the screen that carries it, with no question of its own.
     and its provenance comment go with it;
   - **each real thing the product made**: its crop, prepared with `design-harness prepare-web` into
     the served public folder, its `aria-label` saying what it is, and its source, its cut and the
-    facts' „May be shown" line in its kind's sources record;
+    facts' „May be shown" line in its kind's sources record; an example likewise, a file for each,
+    its prompt or its HTML in the record in place of that line, marked „example, made by the run";
   - **each video section** with the cuts its mock carries, copied as the footage tool made them
     and recorded in the footage's sources record, never prepared again or given a style
     (`docs/site/pictures.md` → „Video sections"); a field drawn in code has no asset and no
@@ -764,6 +765,9 @@ Beside the shared report:
   absent among them, a sample-proof flag to remove (1 → „The dev server"), and the footage a
   video section is waiting for where none of its sources was at hand (`docs/site/pictures.md` →
   „Video sections" → „Where the footage comes from").
+- **Examples to replace,** where a page shows any (`docs/site/graphics.md` → „What is real in it"):
+  each by what it shows, its page and section and its file, and one line recommending real ones in
+  their place before the site goes live, the owner's to take or leave.
 - **Facts the site does not show:** who runs the site, where the site inventory found it missing
   (2b, item 3), as `PRODUCT.md` → „Capabilities and Constraints" gives it, with where it would
   stand (the footer, or a page of its own): a line for the owner to have added through its one

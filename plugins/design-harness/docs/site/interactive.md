@@ -13,7 +13,7 @@ walked as a sequence (`docs/site/core.md` → 2 → „The interactive parts are
 neither is motion that plays by itself and answers nothing, or that a direction's or a composition's card, or the homepage's plan, named (`docs/site/graphics.md` → „Graphics built in the page, and their
 motion").
 
-**It is worth what is in it.** An element starts from something the product really has to show,
+**It is worth what is in it.** An element starts from something the product has or makes to show,
 never from an idea for an effect. Where the product has nothing a buyer would lean in to read,
 the page gets none, and that is an ordinary result; a weak one is the worst.
 
@@ -74,18 +74,17 @@ repository's README, docs, examples and saved output where they are of the produ
 
 It lists what the product REALLY has to show: its own screens and what it puts out (a report, a
 message, a file, a result), real inputs, the states of one thing over time, the many things it
-handles. A real thing the product made is material only where it may be shown (`docs/site/graphics.md` → „What is real in it"). It opens the files and the pictures, and notes of each what a buyer learns from it, how
-many real items it holds and how it looks.
+handles. A real thing the product made is material only where it may be shown, and an example of what is missing always is, as many as the element needs (`docs/site/graphics.md` → „What is real in it"). It opens the files and the pictures, and notes of each what a buyer learns from it, how
+many items it holds and how it looks.
 
-It keeps the one a buyer would lean in to read. That holds at least five real items, or two or
+It keeps the one a buyer would lean in to read. That holds at least five items, examples counted, or two or
 more states of one thing with plain differences, and each item tells the buyer something about
 what they would get. If nothing does, the answer is none, with the list as its reason. Where a
 note asks for one, neither the count nor the pull decides: only material that is not true, or
 none at all, makes the answer none.
 
-- **Never a metaphor, never a sample brand.** Nothing stands for something else. A picture that
-  has to be worked out is useless, and a made-up shop or a symbol inside it is worked out. (The
-  invented clients of a demo account are the app's own data, not a brand.)
+- **Never a metaphor.** Nothing stands for something else. A picture that
+  has to be worked out is useless, and a symbol inside it is worked out.
 - **True:** what it shows rests on the product facts and, where it shows the app, on the app's
   screen, each state, label and amount checked as a picture's brief is (`docs/site/graphics.md`
   → „Every picture of the app starts as a brief"). Sample data follows from what the product

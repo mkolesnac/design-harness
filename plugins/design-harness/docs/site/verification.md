@@ -77,9 +77,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   any other kind" there checks it. One that misses where the build made it is a miss of the fix
   rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text (a row's
-  neighbour cut by the window's edge aside); cropped alone (a real thing the product made, with its
+  neighbour cut by the window's edge aside); cropped alone (a result of the product, with its
   section's heading and lead), the piece still makes sense; a document drawn is its template's text
-  with the demo account's data, no placeholder, no row invented, and a real one stands unchanged.
+  with the demo account's data, no placeholder, no row invented, and a real one or an example stands unchanged.
   Composed captures at their band: `docs/site/app-pictures.md` → „The scale, measured".
 - **Generated pictures:** no lettering but the short words lying in the scene that the picture's
   sources record lists, each read letter by letter on the render (`docs/site/graphics.md` → „A
