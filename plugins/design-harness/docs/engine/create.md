@@ -364,10 +364,11 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
 - **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
-  effect goes; a picture gives its place to another such thing, or goes, and its section stands as words
-  (`docs/site/copy.md` → „The argument agent"). An interactive element is judged by its own check instead. The ground, the
-  light and the texture the picked look leads with stay: they are quieted where a reader calls them
-  `in the way`, and never taken out. A page stripped to plain text is not what this asks for.
+  effect goes; a picture gives its place to another such thing, or goes, and its section stands as
+  words (`docs/site/copy.md` → „The argument agent"). An interactive element is judged by its own
+  check instead. The ground, the light and the texture the picked look leads with, and a homepage's
+  only seam, stay: they are quieted where a reader calls them `in the way`, and never taken out. A
+  page stripped to plain text is not what this asks for.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 

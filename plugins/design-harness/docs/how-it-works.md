@@ -699,8 +699,8 @@ it attaches the picture to its message instead.
 - **Your README's text is sent to GitHub's own drawing service**, to see it as GitHub shows it.
   Nothing is added to your repository there.
 - **Paid pictures are limited.** Each generated picture is logged. A short clip costs one to two
-  dollars. One is made without your word only for a video section or a painting with depth, at
-  most two tries for each.
+  dollars. One is made without your word only for a video section or a first-screen picture whose
+  near parts move, at most two tries for each.
 - **Working files stay on your computer**, in a `.design-harness/` folder that git ignores.
 
 ### For those who work on the plugin
