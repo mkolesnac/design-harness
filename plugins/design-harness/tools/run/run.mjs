@@ -3,12 +3,12 @@
  * run — saves a creation's work as it goes, so a later session can go on with it, and merges
  * any run's branch.
  *
- *   design-harness run start --command create-site|create-readme
+ *   design-harness run start --command create-site|create-app|create-readme
  *       --scratch <the session's scratchpad>
  *       [--surface <s>] [--words "<the owner's words>" | --words-file <file>] [--replace <id>]
  *       starts a creation's record and makes its folder in the scratchpad, which it prints;
  *       --replace throws that run away first (as `discard`) and prints its answers
- *   design-harness run start --command setup|homepage|page|readme --part-of <id>
+ *   design-harness run start --command setup|homepage|page|app|readme --part-of <id>
  *       --scratch <the session's scratchpad> [--surface <s>] [--scope <page>] [--words … ] [--replace <id>]
  *       the same for one job of the creation <id>: it is listed only with that run's id, and
  *       goes when that run is finished or thrown away

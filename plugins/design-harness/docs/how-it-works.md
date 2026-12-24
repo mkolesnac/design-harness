@@ -9,21 +9,22 @@ way a careful design studio would:
 - your **app**: the screens your users work in;
 - your **README**: the page GitHub shows on your repository.
 
-It can **make** a site or a README from nothing. And it can **improve** a site, an app or a
-README you already have. You say in your own words what you want, for example "the invoice list
-is heavy" or "the pricing page doesn't convince". Claude photographs the page, has it reviewed,
-makes the change on a separate branch of your repository (a branch is git's word for a copy of
-the project that can change without touching yours), checks the result against the photographs
-from before, brings it into the branch you work on, and gives you a link to try it. If you don't
-like the result, you ask for a change or take it back.
+It can **make** a site, an app's screens or a README from nothing. And it can **improve** a site,
+an app or a README you already have. You say in your own words what you want, for example "the
+invoice list is heavy" or "the pricing page doesn't convince". Claude photographs the page, has
+it reviewed, makes the change on a separate branch of your repository (a branch is git's word for
+a copy of the project that can change without touching yours), checks the result against the
+photographs from before, brings it into the branch you work on, and gives you a link to try it.
+If you don't like the result, you ask for a change or take it back.
 
-## The six commands
+## The seven commands
 
 You type them in Claude Code, in your project. There are no others.
 
 | Command | What it does |
 |---|---|
 | `/design-harness:create-site` | Makes a new site, all its pages, from nothing |
+| `/design-harness:create-app` | Makes the main screens of a new app, from nothing |
 | `/design-harness:create-readme` | Writes a new README, from nothing |
 | `/design-harness:improve-site` | Makes the site you have better, and brings it up to date with your product |
 | `/design-harness:improve-app` | Makes the screens of your app better |
@@ -37,9 +38,9 @@ nothing. There are no options to learn.
 
 ```mermaid
 flowchart LR
-  q{"Do you have a site<br>or a README already?"}
-  q -- "no" --> c(["Type create-site<br>or create-readme"])
-  q -- "yes, and I want<br>to keep it" --> i(["Type improve-site<br>or improve-readme"])
+  q{"Do you have one<br>already?"}
+  q -- "no" --> c(["Type create-site,<br>create-app or<br>create-readme"])
+  q -- "yes, and I want<br>to keep it" --> i(["Type improve-site,<br>improve-app or<br>improve-readme"])
   q -- "yes, but I want<br>to start over" --> d(["Type create-site<br>or create-readme:<br>it asks before it<br>discards the old one"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class c,i,d you
@@ -49,17 +50,20 @@ flowchart LR
   of its sections all stay. It fixes what is wrong, fills in what is missing and takes out what
   is no longer true. It makes one version of each change and never asks you to pick between
   designs.
-- **Create starts from nothing.** It writes new text, draws new looks and lets you pick one. It
-  takes nothing over from an older site or README.
+- **Create starts from nothing.** It writes new text and draws a new look. For a site you pick
+  the look from three; for an app Claude picks it. It takes nothing over from an older site or
+  README.
 
-Three looks to choose from come only with a new site. If you have a site and want a different
+You choose from three looks only when you make a new site. If you have a site and want a different
 look, `/design-harness:create-site` makes a new site in place of the old one, and the old one is
 discarded with all its text. There is no command that keeps the text and changes only the look.
 If you ask `/design-harness:improve-site` for a new look, it says so in one line and changes
 nothing.
 
-An app has no create command. You build its screens with Claude as usual, and improve them
-afterwards.
+An app you have is never discarded, because its screens hold work that Claude could not make
+again. If you type `/design-harness:create-app` in a project with an app, Claude names
+`/design-harness:improve-app` and changes nothing. An app you have keeps its look: no command
+replaces it.
 
 ### Before you type a command
 
@@ -119,7 +123,7 @@ that is fixed. If you name a screen alone or judge it as a whole ("heavy", "conf
 problem found on it is fixed.
 
 The app keeps its look. A screen your app doesn't have is not made here: ask Claude for it as
-ordinary work, then improve it.
+ordinary work, then improve it. For an app with no screens at all, see "Making a new app".
 
 **An app with a second area.** Some apps give one kind of user a menu of their own, such as a
 team owner or an administrator. If yours does, setup notes it, and the review of the whole app
@@ -354,6 +358,49 @@ Claude saves each step and your answers as it goes. Type the same command again,
 - **Start fresh** throws away the unfinished work and its branch, and begins again.
 - **Something else** keeps the unfinished work for later and starts another creation.
 
+## Making a new app
+
+`/design-harness:create-app` makes the main screens of an app that doesn't exist yet. Say in a
+sentence or two what it is for and who uses it: `/design-harness:create-app an app where
+freelance translators write and send invoices`. If your project already says so, for example in
+its README, you can type nothing after the command.
+
+```mermaid
+flowchart TD
+  say(["You say what<br>the app is for"]) --> plan["Plans three to five screens<br>that a user's main job runs through"]
+  plan --> look["Works out a look<br>that suits the product"]
+  look --> main["Builds the main screen,<br>judges it and mends it"]
+  main --> rest["Builds the other screens<br>and checks them all"]
+  rest --> try(["You try the app<br>and ask for changes"])
+  classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
+  class say,try you
+```
+
+**What you get** is an app you can click through, on a computer and on a phone. It holds made-up
+records, such as invented clients and invoices, and every button does what it says to them. A
+change lasts until you load the page again. The report comes when the app is finished and in your
+branch. It starts with one link, the preview, where you can try it on your computer.
+
+**What it doesn't make** is everything behind the screens: the place where data is stored, user
+accounts, a sign-in, or anything that really sends or charges. The report names the one file
+where those are connected later. Building them is ordinary work with Claude.
+
+**The look is picked for you.** Claude writes down three, takes the one that suits your product
+and its users best, and tells you about the other two. The colours stay calm, so that your data
+comes first. One small decoration is drawn from what your product works with. An invoicing app
+for translators could show a row of short strokes, one for every hundred words counted. If you
+have a site made with this plugin, the app shares its colours and typefaces.
+
+**You are asked almost nothing.** The one question is what the app is for, and only if neither
+your words nor your project say it. When you say the work is done, Claude also asks which lessons
+to keep. Correct anything afterwards in the same chat. If you don't like the look, say what
+bothers you, and Claude gives the same screens another one.
+
+The app is built with the framework your project uses. (A framework is the set of ready-made
+parts an app is programmed with.) If your project has none, it is built with React and Vite, a
+widely used pair. An empty project must be a git repository with one commit. Claude works alone
+for about an hour, sometimes longer, and the work is saved as it goes, like a site's.
+
 ## Making a new README
 
 `/design-harness:create-readme` writes the README at your repository's root. In a repository
@@ -453,6 +500,8 @@ What you are asked depends on what is set up:
   stands on a photograph or drawing of your visitors' world.
 - **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
   asked which well-made apps you want yours to match, and which account Claude may sign in with.
+- **A new app**: what it is for and who uses it, only if nothing says so. The image keys are not
+  asked for, since its pictures are drawn in code.
 - **A README**: who opens it first and what they must be able to do afterwards, for you to
   confirm. You are asked how its pictures should look only when your site names no colour to
   borrow.
@@ -492,7 +541,7 @@ sites or apps yours is measured against. **"Design-run instructions"** are your 
 every run, such as which test account to use. A rule can be for the whole run or for one step of
 it.
 
-**Everyday work.** Most work on your site or app needs none of the six commands. You ask Claude
+**Everyday work.** Most work on your site or app needs none of the seven commands. You ask Claude
 as usual for a feature, a fix or a component. The section in `CLAUDE.md` tells Claude to read
 your notes first and to keep to the look. It also tells Claude which requests belong to an
 improve command: how something should look, read or work, and on a site any new page or new text
@@ -622,11 +671,12 @@ it attaches the picture to its message instead.
 |---|---|---|
 | At the start | Which site, app or area, if your words don't say | `create-site`, `improve-site`, `improve-app` |
 | At the start | Stop, or discard the one you have | `create-site`, `create-readme` |
-| At the start | Continue unfinished work, start fresh, or something else | `create-site`, `create-readme` |
-| At the start | Setup's questions, the first time | all but `lessons` |
+| At the start | Continue unfinished work, start fresh, or something else | the create commands |
+| At the start | Setup's questions, the first time | all but `lessons` and `create-app` |
+| At the start | What the app is for, if nothing says so | `create-app` |
 | Before drawing | The message and the look | `create-site` |
 | Before building | Which opening picture, or which account's screens may be shown | `create-readme` |
-| When your app is photographed | The sign-in | all but `lessons` |
+| When your app is photographed | The sign-in | all but `lessons` and `create-app` |
 | After the diagnosis | A fix that a rule of yours forbids | the improve commands |
 | In a catch-up | Whether to take down a page or a quote | `improve-site` |
 | Before counting | Whether a file of customers' words is read right | `improve-site` |

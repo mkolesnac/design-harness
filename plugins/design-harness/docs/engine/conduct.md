@@ -72,9 +72,9 @@ Scratchpad: <this session's scratchpad folder>
 ```
 
 The command typed is the first job, and an improve command's only one. The others are a creation's
-(`setup`, `homepage`, `page <page>`, `readme`), each asked for by the creation's deputy with `start`
-(below). One deputy works at a time: the one that asked for another waits for it, and works again
-only once that one is done.
+(`setup`, `homepage`, `page <page>`, `app`, `readme`), each asked for by the creation's deputy with
+`start` (below). One deputy works at a time: the one that asked for another waits for it, and works
+again only once that one is done.
 
 ## What a deputy returns
 

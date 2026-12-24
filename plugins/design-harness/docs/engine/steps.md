@@ -30,12 +30,12 @@ with the three rules that open its file. Judging rules live there and in the sur
 
 ## A creation's jobs
 
-A job of a creation (`homepage`, `page <page>`, `readme`) takes these steps too, and differs from an
-improve run only here and as `docs/engine/create.md` says. It asks nothing but the one question its
-creation gives it (the message and the look, for `homepage`; the top picture, for `readme`) and a
-sign-in the session lacks (2; a `page` job not even that): wherever else a step asks or leaves a
-choice open, it takes its recommended answer and says so in its report, with the runner-up. What
-only the owner can decide or give goes into its report's `FOR THE CALLER:` part
+A job of a creation (`homepage`, `page <page>`, `app`, `readme`) takes these steps too, and differs
+from an improve run only here and as `docs/engine/create.md` says. It asks nothing but the one
+question its creation gives it (the message and the look, for `homepage`; the top picture, for
+`readme`) and a sign-in the session lacks (2; a `page` or an `app` job not even that): wherever else
+a step asks or leaves a choice open, it takes its recommended answer and says so in its report, with
+the runner-up. What only the owner can decide or give goes into its report's `FOR THE CALLER:` part
 (`docs/engine/deputy.md`), one „what needs the owner" line each: the decision, the job's
 recommendation, and the rule or fact it turns on. It works in the creation's worktree, saves as it
 goes (`docs/engine/saved-run.md`), merges nothing and files no lessons: the creation does both.

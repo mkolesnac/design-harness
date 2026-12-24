@@ -1,10 +1,10 @@
 # design-harness
 
 A Claude Code plugin that makes and improves three things in a project: its marketing
-site, its app (the screens its users work in) and its README as GitHub shows it. You type
-one of six commands in Claude Code, with what you want in your own words. Claude makes the
-change on a separate branch, checks it against photographs of the page, merges it into the
-branch you work on and gives you a link to look at. It pushes nothing.
+site, its app (the screens its users work in) and its README as GitHub shows it. You
+type one of seven commands in Claude Code, with what you want in your own words. Claude
+makes the change on a separate branch, checks it against photographs of the page, merges
+it into the branch you work on and gives you a link to look at. It pushes nothing.
 
 The plugin brings the procedure (the steps every run takes), the tools for capturing,
 measuring and drawing behind one program called `design-harness`, and the commands. A
@@ -52,17 +52,18 @@ you want:
 /design-harness:improve-app the invoice list is heavy
 ```
 
-or, for a project with no site yet, or no README yet:
+or, for a project with no site, no app or no README yet:
 
 ```
 /design-harness:create-site
+/design-harness:create-app an app where freelance translators write and send invoices
 /design-harness:create-readme
 ```
 
-The first time a command is about your site, your app or your README, it sets that one up
-before it starts, then goes on with your request. `create-site` also sets up an app that is
-there, so the new site can show its screens. It works in an existing project or, with the
-two create commands, in an empty one. Setup:
+The first time a command is about your site, your app or your README, it sets that one
+up before it starts, then goes on with your request. `create-site` also sets up an app
+that is there, so the new site can show its screens. It works in an existing project or,
+with the three create commands, in an empty one. Setup:
 
 1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
    packages, `ffmpeg` through Homebrew), and stops only on what you must do yourself;
@@ -70,16 +71,19 @@ two create commands, in an empty one. Setup:
    `~/.config/design-harness/keys.env`, shared by every project on the machine
    (`OPENAI_API_KEY` for comps and renders, `FAL_KEY` for paintings, photographs and
    clips). Claude never reads that file and never asks for a key in the conversation.
-   Without the keys, runs draw those pictures in HTML or CSS;
+   Without the keys, runs draw those pictures in HTML or CSS. For a new app they are not
+   asked for, because its pictures are drawn in code;
 3. **finds the surfaces** (a surface is one thing design runs work on: your site, your app
    or your README): each folder with a web framework or design records. It asks
    only what it cannot tell from the code, for example whether `packages/app/` is the
    marketing site or the app, or the app's sign-in page when no route names one;
-4. **writes the records** of the surface you asked about. A marketing site's come from its
-   own pages and a few questions, a new one's from a short interview; `create-site` also
-   scaffolds an Astro site where there is none yet. An app's are drafted from its code (who
-   uses it, what it is for, its design system as built), and you confirm them.
-   A README's are drafted from the project;
+4. **writes the records** of the surface you asked about. A marketing site's come from
+   its own pages and a few questions, a new one's from a short interview; `create-site`
+   also scaffolds an Astro site where there is none yet. An app's are drafted from its
+   code (who uses it, what it is for, its design system as built), and you confirm them.
+   A new app's are drafted from what you typed, and `create-app` starts one with React
+   and Vite where the project has no framework of its own. A README's are drafted from
+   the project;
 5. **checks it all and commits what it wrote** on the branch you are on, because a design
    run works on a copy of the project made from a commit. It pushes nothing.
 
@@ -141,6 +145,7 @@ You type these in a Claude Code session in the project. There are no others:
 | Command | What it does |
 |---|---|
 | `/design-harness:create-site` | makes a new marketing site from nothing, every page, on one branch |
+| `/design-harness:create-app` | makes a new app's main screens, in a look of their own, working in the browser on sample records. It makes no backend. It leaves an app you have alone |
 | `/design-harness:create-readme` | writes a new README for the repository from nothing |
 | `/design-harness:improve-site` | typed alone: brings the site back in step with the product, then reviews the whole site and fixes what it finds. With words: does what they ask |
 | `/design-harness:improve-app` | typed alone: reviews the whole app and fixes what its screens share. With words: improves the screen they name or describe |
@@ -154,9 +159,11 @@ several sites or apps, name the one you mean.
 - **An improve command** keeps the look of what you have. It makes one version of each
   change and never asks you to pick between designs. It is not saved: if it is cut short,
   type it again.
-- **A create command** draws a new look, and for a site you pick it from three. If there is
-  a site or a README already, it asks whether to stop or to discard the old one, and says
-  what would be deleted. It saves its work as it goes: type it again to go on.
+- **A create command** draws a new look. For a site you pick it from three; for an app
+  Claude picks it. If there is a site or a README already, it asks whether to stop or to
+  discard the old one, and says what would be deleted. An app is never discarded:
+  `create-app` stops and names `improve-app`. It saves its work as it goes: type it
+  again to go on.
 
 Each run merges its work into your branch once it is finished and checked, just before it
 reports. The report says so and gives you a preview link. If the merge can't be made, for
@@ -208,7 +215,7 @@ These are gone, and nothing takes their place:
 - **Choosing a look for a site you have.** `settle` is gone, and an improve run no longer
   offers directions to pick from. It keeps the look the site has. For a new look, make a
   new site with `/design-harness:create-site`, which discards the old one.
-- **Designing an app screen that doesn't exist yet.** Ask Claude for the screen as ordinary
+- **Adding a screen to an app you have.** Ask Claude for the screen as ordinary
   work, then improve it with `/design-harness:improve-app`.
 
 **`create-site` and `create-readme` offer two answers where one exists already**: stop, or
@@ -217,8 +224,8 @@ over. A discard deletes every page and text, the legal pages included, and the n
 takes nothing from them. Git still has them, and the question lists what would go before you
 answer.
 
-An improve command that finds no site or no README names the create command and stops,
-where `improve` used to offer to make one.
+An improve command that finds no site, no app or no README names the create command and
+stops, where `improve` used to offer to make one.
 
 ### The records
 
@@ -234,7 +241,7 @@ where `improve` used to offer to make one.
 | `composite-edit` | nothing. (`composite-masked` stays. It is for clips, not for still pictures) |
 | `pw-walk` | nothing. A script of yours that clicked through a page with it can call `playwright-cli` itself |
 | `concept-seed --mode operate` and `--mode read` | nothing: it deals layouts for a site's pages only, with `--mode persuade` or `--mode experience` |
-| `run start --command improve`, `setup` or `sync` | nothing: only `create-site` and `create-readme` are saved to go on with. `setup`, `homepage`, `page` and `readme` are the jobs of one, started with `--part-of <id>` |
+| `run start --command improve`, `setup` or `sync` | nothing: only the create commands are saved to go on with. `setup`, `homepage`, `page`, `app` and `readme` are the jobs of one, started with `--part-of <id>` |
 | `run start --auto` | nothing |
 
 ### The docs
@@ -312,9 +319,9 @@ To follow `main` instead, leave the `"ref"` out.
 
 Your project's own commands, skills, agents and hooks may start the plugin's skills and
 call its commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a
-project may rely on" lists. That list covers the six commands, what a run gives
-back, the `design-harness` tools, the doc names, the settings file, the records and the steps a
-rule in your records can be filed under. Nothing on it is renamed, removed or given
+project may rely on" lists. That list covers the seven commands, what a run gives back,
+the `design-harness` tools, the doc names, the settings file, the records and the steps
+a rule in your records can be filed under. Nothing on it is renamed, removed or given
 another meaning within a major version (the first number of the tag), so moving to a
 newer tag with the same first number never breaks such a reference. A new major version
 comes with an "Upgrading from" section here that names each change. Anything not on the

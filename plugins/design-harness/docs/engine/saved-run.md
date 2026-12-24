@@ -1,10 +1,11 @@
 # The saved run — what outlives a session, and how a creation goes on
 
-Read by every creation (`/design-harness:create-site`, `/design-harness:create-readme`) and by each
-of its jobs. A creation is long, and the session it runs in can end anywhere: a limit reached, a
-window closed, an owner who answers tomorrow. `design-harness run` (`--help` prints its commands)
-keeps what it has, so the same command typed again goes on with it instead of starting over. An
-improve run, and a setup it starts, are not saved: they read none of this.
+Read by every creation (`/design-harness:create-site`, `/design-harness:create-app`,
+`/design-harness:create-readme`) and by each of its jobs. A creation is long, and the session it
+runs in can end anywhere: a limit reached, a window closed, an owner who answers tomorrow.
+`design-harness run` (`--help` prints its commands) keeps what it has, so the same command typed
+again goes on with it instead of starting over. An improve run, and a setup it starts, are not
+saved: they read none of this.
 
 What is kept (`docs/settings.md` → „The saved runs"): the request, the steps finished, the owner's
 answers, the run's folder and its worktree. What is not: the conversation, the agents, the servers,
@@ -12,7 +13,7 @@ and any answer that may hold a password or a key.
 
 ## An unfinished creation
 
-Before a creation starts anything, `design-harness run list --command <create-site |
+Before a creation starts anything, `design-harness run list --command <create-site | create-app |
 create-readme>` prints the unfinished creations of its command: the surface, the request, the steps
 finished, the owner's answers, and whether each is free, held by this session or still open in
 another window. With none, it goes on and says nothing of it. Where the owner asks in so many words
@@ -52,8 +53,8 @@ asked about and resumed as any other. One the owner stopped is resumed all the s
 
 ## A creation's jobs
 
-Each job (`setup`, `homepage`, `page <page>`, `readme`: `docs/engine/create.md` → „The jobs") is
-saved as a part of its creation, with `--part-of <the creation's id>`, and asks nothing about
+Each job (`setup`, `homepage`, `page <page>`, `app`, `readme`: `docs/engine/create.md` → „The jobs")
+is saved as a part of its creation, with `--part-of <the creation's id>`, and asks nothing about
 unfinished work. `run list` names it only beside that id (`run list --part-of <id>`): it is gone on
 with through the creation. Where the creation goes on, an unfinished job for the same thing is
 continued („Going on with a run", below), and any other is thrown away (`design-harness run discard
@@ -66,8 +67,8 @@ continued („Going on with a run", below), and any other is thrown away (`desig
 is captured. The words it was given are written to a file in the session's scratchpad, then:
 
 ```
-design-harness run start --command <create-site|create-readme> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>]
-design-harness run start --command <setup|homepage|page|readme> --part-of <the creation's id> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the page>]
+design-harness run start --command <create-site|create-app|create-readme> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>]
+design-harness run start --command <setup|homepage|page|app|readme> --part-of <the creation's id> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the page>]
 ```
 
 `save` and `finish` without an id act on the run this session took up last: a job, while it runs;

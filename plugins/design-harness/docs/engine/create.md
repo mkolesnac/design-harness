@@ -1,10 +1,12 @@
-# A creation — a new site, or a new README, made in one go
+# A creation — a new site, a new app or a new README, made in one go
 
-Read by `/design-harness:create-site` and `/design-harness:create-readme`, and by each job a
-creation starts. Each command makes the one thing its name says, from nothing to a branch merged
-into the owner's: a marketing site, or the repository's README. **It always works as in an empty
+Read by `/design-harness:create-site`, `/design-harness:create-app` and
+`/design-harness:create-readme`, and by each job a creation starts. Each command makes the one thing
+its name says, from nothing to a branch merged into the owner's: a marketing site, an app's look and
+main screens, or the repository's README. **It always works as in an empty
 repository**: new arguments, new looks, new layouts, nothing kept of one that was there. Where one
-is there, the owner is asked one thing, whether to discard it or to stop.
+is there, the owner is asked one thing, whether to discard it or to stop; an app that is there is
+left alone.
 
 A creation is long and outlives sessions, so it is saved as it goes (`docs/engine/saved-run.md`).
 Its own notes, `run.md` in its folder, hold what a later session or a later job needs: what is being
@@ -27,6 +29,7 @@ begins and ends.
 | `setup <file>` | the records and the settings, from the words in the file | `engine/create`, `engine/saved-run`, `engine/setup` |
 | `homepage` | the site's pages and their order, its message and its look, the homepage | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/structure`, `site/page`, `site/look` |
 | `page <page>` | one other page, in that look | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/page` |
+| `app` | the app's main screens and their look | `engine/create`, `engine/saved-run`, `engine/steps`, `ui/create` |
 | `readme` | the README, whole | `engine/create`, `engine/saved-run`, `engine/steps`, `readme/run`, `readme/core` |
 
 ## What a creation makes
@@ -34,6 +37,10 @@ begins and ends.
 - **`create-site`: a site**, where the project has none, or only the starter page a setup made: its
   `IDENTITY.md` names nothing under „Built so far", and its page folder holds that one page alone.
   Any other site exists.
+- **`create-app`: an app**, where the project has none, or only a framework's starter: the page its
+  own tool wrote, with no route added, no component of the project's and no records but those a
+  setup made. Any other app exists, a prototype or one without styles too. A site, a documentation
+  site and a backend are no app.
 - **`create-readme`: a README**, where the project root holds no README file
   (`defaults.readme.file`, its case ignored), or one that **holds nothing yet**: beside its title at
   most fifty words, and no other heading, code block, list, table or picture. Such a file is written
@@ -42,16 +49,21 @@ begins and ends.
 
 What the project lacks beside it is neither made nor asked about. Words that ask for something the
 command does not make get one line that names the command for it: `/design-harness:create-site`,
-`/design-harness:create-readme`, or for an app's screens `/design-harness:improve-app`, once the app
-is built. Where they ask for nothing else, the creation ends there, nothing saved. Every other word
-is about the product, and is setup's brief.
+`/design-harness:create-readme`, or for an app's screens `/design-harness:create-app`, or
+`/design-harness:improve-app` where the app exists. Where they ask for nothing else, the creation
+ends there, nothing saved. Every other word is about the product, and is setup's brief.
 
 ## Where one exists already
 
-**It is always asked, whatever the owner typed**, before anything is saved. Which site is meant,
-where the project has several, is the one their words name, else asked first („Which website?", one
-option per site, its folder in the description). Words that ask for another site beside the one there
-name no site to discard: it is made in a folder of its own.
+**An app is never discarded**: behind its screens stands work this plugin cannot make again.
+`create-app` where one exists ends with one line that names `/design-harness:improve-app` with the
+owner's words, nothing asked, saved or changed. Where the words plainly ask for another app beside
+it, that one is made, in a folder of its own.
+
+**Of a site and a README it is always asked, whatever the owner typed**, before anything is saved.
+Which site is meant, where the project has several, is the one their words name, else asked first
+(„Which website?", one option per site, its folder in the description). Words that ask for another
+site beside the one there name no site to discard: it is made in a folder of its own.
 
 `design-harness discard site <its folder> --dry-run --json`, or `design-harness discard readme
 --dry-run --json`, says what would go and what would stay, and whether it can:
@@ -97,16 +109,19 @@ the site, nothing saved.
    would write. A folder the settings do not name is a site that exists where its pages sell the
    product to visitors, whatever `kind` the detection gives it; where the pages do not settle it,
    the `kind` question of `docs/settings.md` → „Writing the settings" is asked, and it is one only
-   on „A marketing site". One that exists is asked about now („Where one exists already"). A README
-   that holds nothing yet and is not committed as it stands ends the creation with the line that it
-   is to be committed first.
-4. **Start saving**: `design-harness run start --command <create-site | create-readme> --scratch
-   <the session's scratchpad> --words-file <the owner's words, written to a file>`. `run.md` opens
-   with `## The request`, then `## 0 — The start`: what is made and why, the answer about the one
-   that existed, its folder, and what was settled about a folder. Saved as „0 — The start". One line
-   tells the owner what will be made and in what order, how long it takes where it is a site
-   (below), and that the work can be stopped at any time and gone on with by typing the command
-   again.
+   on „A marketing site". One that exists is asked about now („Where one exists already"). For
+   `create-app` nothing is asked here: a folder with screens is an app that exists, unless its pages
+   sell the product or only document it, whatever `kind` the settings give it. A README that holds
+   nothing yet, or a framework's starter of the owner's (one that a cut-short setup made is used as
+   it is), and is not committed as it stands ends the creation with the line that it is to be
+   committed first.
+4. **Start saving**: `design-harness run start --command <create-site | create-app | create-readme>
+   --scratch <the session's scratchpad> --words-file <the owner's words, written to a file>`.
+   `run.md` opens with `## The request`, then `## 0 — The start`: what is made and why, the answer
+   about the one that existed, its folder, and what was settled about a folder. Saved as „0 — The
+   start". One line tells the owner what will be made and in what order, how long it takes where it
+   is a site (below; an app's is said after setup), and that the work can be stopped at any time and
+   gone on with by typing the command again.
 
 **A word that stops it** („leave the rest for now"), given at any step, a job's too
 (`docs/engine/deputy.md` → „The rest"), stops the work where it is and deletes nothing. Every agent
@@ -126,7 +141,9 @@ other page comes after it by itself, and that they can leave meanwhile, since th
 **once setup has reported**, that nothing is asked for about an hour; **once the message and the
 look are picked**, by the homepage's job, that it takes two to three hours from here with nothing to
 answer. Where the project has an app that signs in and the session lacks its account, the first two
-add that the job may ask for it. A README's creation says none of this.
+add that the job may ask for it. An app's creation says, once setup has what the app is for,
+that Claude works alone from here, for about an hour, sometimes longer, and that they can leave
+meanwhile. A README's says none of this.
 
 ## 1 — What was there is discarded
 
@@ -176,14 +193,17 @@ surfaces set up, the open lines of setup's report and what the owner corrected.
 ## 3 — The worktree
 
 Entered here, from the commit setup made, unless step 1 entered it: `docs/engine/steps.md` → 1 →
-„Isolation", items 1–5, the worktree named as the command, `create-site` or `create-readme`, with
+„Isolation", items 1–5, the worktree named as the command (`create-site`), with
 `-2` after it where that name is taken. `design-harness config show` run inside it gives the record
 paths used from here on. Every job works in it, and its branch is the one merged at 7. Saved as „3 —
 The worktree".
 
-## 4 — The README
+## 4 — The README, or the app
 
-`create-readme` alone: the `readme` job (`docs/readme/run.md` → „The scope" → „Writing it whole"),
+`create-app`: the `app` job (`docs/ui/create.md`), asked nothing. Then step 7. Saved as „4 — The app",
+its section holding what the job returned.
+
+`create-readme`: the `readme` job (`docs/readme/run.md` → „The scope" → „Writing it whole"),
 asking only for the top picture, where its procedure does, and the sign-in a screenshot needs. Then
 step 7. Saved as „4 — The README", its section naming the commits, the preview link, what the report
 says to publish first and what needs the owner.
@@ -226,24 +246,26 @@ page's address or leads to a page that is gone, commits, and the creation saves 
 
 ## 7 — Report
 
-When the last page is done, or, for a README, step 4 has reported:
+When the last page is done, or, for a README or an app, step 4 has reported:
 
 - **Exactly one link first**: the preview in the creation's worktree, serving every page built („Your
   new site: …"), checked first and started again where it does not answer, with its port, how to
   stop it, when it stops by itself and the command that starts it again (`docs/engine/steps.md` → 7
   → „The branch and the preview link"); `create-readme` links the README as `docs/readme/core.md` →
-  7 does.
+  7 does, `create-app` the screen the app starts on.
 - **What to publish before it goes live**, right under the link: each capability a page or the README
   states that the published version lacks, and the hosting settings step 2 names.
 - **What was made**, page by page: what it argues in one line; each choice made without asking, with
   the runner-up; what a visitor can use on it, or in a few words why there is nothing; or the
-  README.
+  README; or the app's screens, its look with the two not taken, the job as it can be tried press by
+  press, and what runs on sample records, with the file where a backend is connected.
 - **What was discarded**, where something was: the pages by name, the legal ones called that, since a
   site that sells needs them again, and the command that brings the old one back.
-- **What only the owner can give**, under `create-site`: in plain words, the facts, proof and material
-  nobody but them has, each page left unbuilt with its reason, and of what the checks found only
-  what „What the report carries" (below) lists. Under `create-readme`, **what needs the owner**: the
-  job's lines, every finding left open and the detector's lines.
+- **What only the owner can give**, under `create-site` and, as its job returned it, `create-app`:
+  in plain words, the facts, proof and material nobody but them has, each page left unbuilt with its
+  reason, and of what the checks found only what „What the report carries" (below) lists. Under
+  `create-readme`, **what needs the owner**: the job's lines, every finding left open and the
+  detector's lines.
 - **The merge**, made before the report is shown (`docs/engine/steps.md` → 7 → „The merge", from the
   creation's worktree): „Merged `<the creation's branch>` into `<the owner's branch>`", or why it did
   not go through, with the branch's name. Every commit after the report is merged the same way. Then
@@ -256,7 +278,11 @@ Saved as „7 — Report": from then on it is no longer offered as unfinished.
 What the owner asks for after the report is made on the branch as `docs/engine/steps.md` → 6 → „A
 correction the owner makes" says, in one version. A word that turns the whole site or its look down
 is answered with one line: `/design-harness:create-site` typed again discards this one and starts
-over. When the owner says the work is done:
+over. One that judges an app's look as a whole and names no fix („too cold", „I don't like it")
+turns it down, and it is made again, in place of that passage's one changed version, each time they
+say so: a fresh look agent gets their words and the look they turned down, and its look is built
+over the same screens (`docs/ui/create.md` → „3 — The look", „5 — Build", 6, 7), from the plan the
+job left in the creation's folder. When the owner says the work is done:
 
 1. **The lessons**: `/design-harness:lessons`, once, with no surface named, so those on another
    surface the creation touched are filed too (`docs/engine/steps.md` → 8).
@@ -423,10 +449,10 @@ and places, its detector lines and what it fixed go under `FOR THE CALLER:`, fro
   `--port auto` as written. It leaves the server running.
 - **Its links.** A link to a page of the queue not built yet stands, listed as waiting for its page
   (`docs/site/core.md` → 6 → „The site's every link is followed").
-- **What it asks**: the setup's questions (what may be shown among them: 2), the homepage's one call, the README's top picture, and a
-  sign-in the session lacks (a `page` job not even that). Everything else is taken as recommended
-  and named in its report, with the runner-up; a fix a binding rule blocks is narrowed and named in
-  the creation's `run.md` alone.
+- **What it asks**: the setup's questions (what may be shown among them: 2), the homepage's one
+  call, the README's top picture, and a sign-in the session lacks (a `page` or an `app` job not even
+  that). Everything else is taken as recommended and named in its report, with the runner-up; a fix
+  a binding rule blocks is narrowed and named in the creation's `run.md` alone.
 - **Its end.** It reports as its procedure says, without the lessons line and, in a creation of a
   site, without what its checks found („What the report carries"), closes its record at once
   (`design-harness run finish`), and gives under `FOR THE CALLER:` (`docs/engine/deputy.md`, item 6)

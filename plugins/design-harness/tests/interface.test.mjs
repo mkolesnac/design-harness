@@ -83,7 +83,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test("gives each skill's arguments as its argument-hint", () => {
     const pairs = [...bullets['The skills'].matchAll(/`\/design-harness:([a-z-]+)` `([^`\n]+)`/g)];
-    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-readme', 'create-site', 'improve-app', 'improve-readme', 'improve-site', 'lessons']);
+    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-app', 'create-readme', 'create-site', 'improve-app', 'improve-readme', 'improve-site', 'lessons']);
     for (const [, skill, args] of pairs) {
       const hint = /^argument-hint: "(.*)"$/m.exec(read(`skills/${skill}/SKILL.md`))?.[1];
       expect(args, skill).toBe(hint);

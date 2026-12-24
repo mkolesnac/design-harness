@@ -3,17 +3,16 @@
 ## Changing the procedure
 
 The procedure is the skills a run starts in (`skills/improve-site/`, `improve-app/`,
-`improve-readme/`, `create-site/`, `create-readme/`, `lessons/`), the engine's docs
+`improve-readme/`, `create-site/`, `create-app/`, `create-readme/`, `lessons/`), the engine's docs
 (`docs/engine/*.md`: `improve.md` and `create.md` for the two kinds of command, `steps.md` for the
 steps both take), the site's (`docs/site/*.md`), the app's (`docs/ui/*.md`), the README's
 (`docs/readme/*.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
-`docs/ui/setup.md` and `docs/readme/setup.md`) and what it
-writes (`setup/templates/`, `setup/scaffold/`); a consuming project adds
-its records (`PRODUCT.md` with its „Design-run instructions", `IDENTITY.md`, `DESIGN.md`
-and the rest of the layout, `docs/settings.md` → „The records"), and `design-harness
-setup` writes its settings file. Text of
-this kind swings between two corners: rules written against a dull set of directions
-produce a loud one, and rules written against a loud set produce a dull one. So:
+`docs/ui/setup.md` and `docs/readme/setup.md`) and what it writes (`setup/templates/`,
+`setup/scaffold/`); a consuming project adds its records (`PRODUCT.md` with its „Design-run
+instructions", `IDENTITY.md`, `DESIGN.md` and the rest of the layout, `docs/settings.md` → „The
+records"), and `design-harness setup` writes its settings file. Text of this kind swings between two
+corners: rules written against a dull set of directions produce a loud one, and rules written
+against a loud set produce a dull one. So:
 
 - **A reaction to one run is recorded as pictures in the project's gallery, never as a
   plugin rule.** A sheet the owner rejects and supplies or names goes into that

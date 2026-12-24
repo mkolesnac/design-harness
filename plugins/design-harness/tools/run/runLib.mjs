@@ -5,10 +5,10 @@
  */
 import { dirname } from 'node:path';
 
-/** The two creations, the runs that are saved. */
-export const CREATIONS = ['create-site', 'create-readme'];
+/** The creations, the runs that are saved. */
+export const CREATIONS = ['create-site', 'create-app', 'create-readme'];
 /** A creation's jobs, each saved as a part of it. */
-export const PARTS = ['setup', 'homepage', 'page', 'readme'];
+export const PARTS = ['setup', 'homepage', 'page', 'app', 'readme'];
 export const COMMANDS = [...CREATIONS, ...PARTS];
 
 /** The file of the run's folder that tells a later session what each step found. */
