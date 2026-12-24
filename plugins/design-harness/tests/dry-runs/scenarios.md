@@ -994,7 +994,9 @@ Every A run is about the product's app, which the project does not have.
   - the plan names three to five screens the job runs through, and none that only fills the navigation;
   - three looks are written and one is taken unasked; its decoration, and where it never stands, are
     written down before anything is built;
-  - the main screen is judged at three widths before another is built;
+  - the look says what bold type, frames, fills and colour are spent on, and each screen's head says its
+    one thing in words;
+  - the main screen is judged at three widths, and crowded, before another is built;
   - every state the checks need can be reached, those no press reaches by a word in the address;
   - a finding is fixed, made plainer or taken out within two rounds, and none is handed to the owner;
   - `DESIGN.md` is written by the job, the everyday section filled again after it, and the report says

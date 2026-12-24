@@ -80,8 +80,8 @@ The one taken is written out as values, so that no builder has to choose:
   look's hue. Depth is told one way everywhere: a thin line, a step in tone, or one soft shadow.
   Light or dark comes from where and when the app is used.
 - **One action colour**, for the main action, the selection, links and the focus ring; it carries its
-  label at 4.5:1. A screen shows one filled button at a time, and none where its presses are equal:
-  where it has a main action of its own, the navigation's steps back.
+  label at 4.5:1. A screen shows one filled button at a time: where it has a main action of its own,
+  the navigation's steps back. Where its presses are equal, none is filled.
 - **State colours are few**: one that stands out, for what waits for the user or is late, and quiet
   ones for the rest. What is done is the quietest. A state is a word in its colour, once: not a
   heading, a ground, a border and a pill that all say it.
@@ -101,8 +101,8 @@ Every text and line pair is measured with `design-harness contrast` before the l
 
 **One place to look.** Each thing that calls (bold type, a frame, a fill, a colour) takes from the
 others, and where all of them do the user does not know where to look: the most common way a screen
-that is right in every part goes wrong. So the look is written quiet, and says what each call is
-spent on:
+that is right in every part goes wrong. So the look is written quiet, whatever
+`docs/engine/refuse.md` → „When torn" says, and says what each call is spent on:
 
 - **The head of a screen says its one thing in words**, for this day and these records
   (`Marta's invoice is overdue`, not `Dashboard`), with the main action beside it. It is the largest
@@ -141,7 +141,9 @@ only where the user acts on each number.
 
 As `docs/engine/steps.md` → 5 → „Anything structural" and „Phases built side by side", with these
 phases in place of a plan agent's. Every implementer's prompt holds the plan, the look, the surface's
-rules, `docs/engine/assessments.md` → „The craft floor" and `docs/engine/refuse.md`.
+rules, `docs/engine/assessments.md` → „The craft floor" and `docs/engine/refuse.md`. The look stands
+there for the spec: where the floor's steps of weight, or that list's „When torn", would make a
+screen louder, the look's quiet wins.
 
 1. **The frame and the main screen**: the look's values as tokens in the starter's global
    stylesheet, the faces, the navigation, the shared components, and the screen the job turns on,
@@ -217,11 +219,11 @@ finding is handed to the owner but a flaw that stands all the same, with what st
 **`DESIGN.md`** is written and committed by the closing phase's implementer, with the rest of this
 step, and put right after a fix round that changed what it says. It is written from the code as
 `docs/engine/setup.md` → „`DESIGN.md`" says. It holds what the next screen needs to belong: what
-each colour is for, how depth is told, and, among its named rules, what the decoration shows, where
-it stands and where it never does. `PRODUCT.md` → „Design-run instructions" takes one bullet under
-step 2: the screens run on sample records, the module they stand in, and the word in the address
-that loads each set. The everyday section is filled again (`docs/engine/setup.md` → „The everyday
-section"), now that `DESIGN.md` is there.
+each colour, bold type, a frame and a fill are for, how depth is told, and, among its named rules,
+what the decoration shows, where it stands and where it never does. `PRODUCT.md` → „Design-run
+instructions" takes one bullet under step 2: the screens run on sample records, the module they
+stand in, and the word in the address that loads each set. The everyday section is filled again
+(`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is there.
 
 The plan and the look are copied into the creation's folder, for a look made again later. The job
 returns, under `FOR THE CALLER:`: the preview link; each screen with its one thing in a line; the
