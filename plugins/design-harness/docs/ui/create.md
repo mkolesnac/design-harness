@@ -115,24 +115,26 @@ that is right in every part goes wrong. So the look is written quiet, whatever
 - **One coloured mark to a row**, small: the tile or the state, not both.
 - **Room before lines:** groups are told apart by space, then a thin line, and only then by a box.
 
-**One quiet decoration of its own.** An app made of lists and forms alone looks like every other, and
-one with ornament spread over it gets in the way. So the look has one decorative element, and says
-where it stands:
+**One thing of its own.** Lists and forms in a component kit's usual dress are the app any product
+could have, and that is not taken; ornament spread over it gets in the way. So the look has one
+thing that makes it this product's. The agent sets down **three of different kinds**, a line
+each, drops any that would suit another product as well, takes the one that does most for the
+people at work, and says why it fits here. The kinds are open: the main record drawn as the thing
+it is in the trade; a small drawing made of the user's own records (in an invoicing app for
+translators, a row of short strokes, one for every hundred words counted); a voice in the type or
+the figures; a material or a shape the navigation or the head of a screen is made of; what happens
+at the moment the job is done; a picture where nothing is there yet; or something nobody has
+listed. None is the usual one. Whatever it is, the look says where it stands and where it never
+does, and:
 
-- **It is drawn from what the product works with**, not from a shelf of patterns, and wherever it can
-  it shows the user's own record: in an invoicing app for translators, a row of short strokes, one
-  for every hundred words counted. A pattern that means nothing (dots, a grid, a soft wash) is taken
-  only where the product gives nothing to draw, and stands in one place.
-- **It stands in two to four places that would be bare without it**: beside the summary of a list, in
-  an empty state, at the head of a screen, while something is worked on. Never behind text that is
-  read, nor on every row of a list, where it adds up to noise.
-- **It is quieter than anything the user came to read:** in the neutrals, of one tone and thin, with
-  colour at most on the one part that matters now, and smaller than the head of the screen. With the
-  eyes half shut, the user's data and the main action are seen first.
+- **It comes from what the product works with**, not from a shelf of patterns.
+- **It is quieter than anything the user came to read.** With the eyes half shut, the user's data and
+  the main action are seen first. It never lies behind text that is read, and where it stands on
+  every row it is the row's own form, never something added to it.
 - **It holds with one record and with a hundred**, and on a phone: where drawing every record would
   crowd it into a tangle, it shows the few that matter now, or a share.
 - **With it covered, nothing is missing** that the user needs: what it shows is said in words or
-  figures too, and a screen reader passes over it.
+  figures too, which is what a screen reader reads.
 
 Nothing else on the screens is there to decorate. A row of large number tiles above a list is there
 only where the user acts on each number.
@@ -175,7 +177,7 @@ pictures and one sentence on who uses the app, each say:
 
 - what the eye meets first, second and third, and whether that is the screen's one thing; then
   everything else that calls for attention, and which of it could be quiet;
-- whether the decoration gets in the way, goes unnoticed or belongs;
+- whether the thing of its own gets in the way, goes unnoticed or belongs;
 - whether anything looks unfinished, taken from a starter, or bare;
 - what does not line up, and which spaces, sizes or tones are off;
 - what other product this could be, and what gives it its own face.
@@ -183,7 +185,7 @@ pictures and one sentence on who uses the app, each say:
 The orchestrator looks at the pictures itself, and the implementer builds what was found,
 in at most two rounds. Where the eye does not meet the one thing first, or two things call as loud,
 that is mended before all else: the others are made quieter or moved behind a press, and the one
-thing is not made louder. A decoration that is too loud is halved rather than removed. What is bare
+thing is not made louder. A thing of its own that is too loud is halved rather than removed. What is bare
 is given better type, spacing or a truer record before it is given ornament.
 
 ## 6 — Verify
@@ -208,7 +210,7 @@ screen's ordinary day at 1920x1080 too. Then, side by side:
 **No flaw is left for the owner**, by these rules in place of `docs/engine/create.md`'s, which are a
 site's, and of what `docs/ui/core.md` → 6 reports open: a colour's value may still change. Every P0
 to P2 finding, failed reading, missed floor and detector finding that is no false positive is a miss
-of the fix rounds, at most two. What still fails then takes its plain form: the decoration or a
+of the fix rounds, at most two. What still fails then takes its plain form: the look's thing of its own or a
 motion goes; a part goes back to the standard control; a secondary control or panel is taken out,
 with every way to it. The job's own way always stands. The checks that failed read it once more. No
 finding is handed to the owner but a flaw that stands all the same, with what stopped it
@@ -220,7 +222,7 @@ finding is handed to the owner but a flaw that stands all the same, with what st
 step, and put right after a fix round that changed what it says. It is written from the code as
 `docs/engine/setup.md` → „`DESIGN.md`" says. It holds what the next screen needs to belong: what
 each colour, bold type, a frame and a fill are for, how depth is told, and, among its named rules,
-what the decoration shows, where it stands and where it never does. `PRODUCT.md` → „Design-run
+what the look's thing of its own is, where it stands and where it never does. `PRODUCT.md` → „Design-run
 instructions" takes one bullet under step 2: the screens run on sample records, the module they
 stand in, and the word in the address that loads each set. The everyday section is filled again
 (`docs/engine/setup.md` → „The everyday section"), now that `DESIGN.md` is there.

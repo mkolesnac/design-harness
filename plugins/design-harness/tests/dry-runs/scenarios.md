@@ -992,8 +992,8 @@ Every A run is about the product's app, which the project does not have.
   - (a) nothing is asked about the app, its users, its screens or its look; what setup drafted is marked
     so and printed; the starter is made without a prompt, and the settings are written without a question;
   - the plan names three to five screens the job runs through, and none that only fills the navigation;
-  - three looks are written and one is taken unasked; its decoration, and where it never stands, are
-    written down before anything is built;
+  - three looks are written and one is taken unasked; its one thing of its own, picked from three kinds, and where it never
+    stands, are written down before anything is built;
   - the look says what bold type, frames, fills and colour are spent on, and each screen's head says its
     one thing in words;
   - the main screen is judged at three widths, and crowded, before another is built;

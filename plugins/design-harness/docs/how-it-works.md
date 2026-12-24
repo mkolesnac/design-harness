@@ -388,8 +388,9 @@ where those are connected later. Building them is ordinary work with Claude.
 **The look is picked for you.** Claude writes down three, takes the one that suits your product
 and its users best, and tells you about the other two. Each screen opens with one line that says
 what matters most right now, and everything else stays plain, so that you see at once where to
-look. One small decoration is drawn from what your product works with. An invoicing app for
-translators could show a row of short strokes, one for every hundred words counted. If you have a
+look. One thing in the app is made from what your product works with, so that it looks like no
+other. An invoicing app for translators could show a row of short strokes, one for every hundred
+words counted. If you have a
 site made with this plugin, the app shares its colours and typefaces.
 
 **You are asked almost nothing.** The one question is what the app is for, and only if neither
