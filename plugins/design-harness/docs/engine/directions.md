@@ -27,7 +27,8 @@ each carries the task, its favourite first. A die then picks which of its first 
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
 what it prints: the dealt place in its own ordered list, and the
 „Directions" and „Drawing" of `docs/site/persuade.md` as SURFACE RULES, which bind every candidate
-and every drawing of it. The deal brings no new palette, type, material or unfamiliar control.
+and every drawing of it. The deal brings no new palette, type or material, nor a control its
+visitors would have to learn.
 
 **Every candidate is viable and true before the deal.** A candidate that would show a figure the
 product does not store, a claim it cannot make or data the site lacks is replaced before the deal,

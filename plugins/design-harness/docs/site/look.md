@@ -317,10 +317,11 @@ Each of a round's three directions (3 → „B. The language") is a complete des
 own, and none is another direction with one part swapped. The directions differ where a design is
 decided — in composition and in what leads the page: two whose hero, or whose feature section,
 shares a layout and a lead and differs in face and colour are one direction, and the second is
-rewritten before anything is rendered. No kind of lead is asked for, and none is ruled out but
-scenery footage for a product that is software, whose footage is its app at work or its visitors'
-own world („what it leads with", below): the product, a photograph, footage, an illustration, a
-gradient under the type, a field the page draws in code and type alone all work.
+rewritten before anything is rendered. No kind of lead is asked for, and none is ruled out: the
+product, a photograph, footage, an illustration, a gradient under the type, a field the page draws
+in code, a part the visitor moves and type alone all work, and so does a lead nothing here names.
+Nor is a layout, a colour, an effect or a motion ruled out for its kind: what this procedure says
+of one is how it is made well and what it must add.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees before
 reading a word: the ground (light or dark, warm or cool), the palette and its temperature, the
@@ -377,6 +378,8 @@ that amount and nothing else: a direction reaches it by the means its own idea c
 never written to take a kind, a lead or an arrangement because the sites use it. One direction of
 the three at most stands at the bar's quiet end, less colour, where its own idea is a quiet one;
 it is never quieter than the bar's quietest site, and its card says that it is the quiet one.
+Colour that stands in a direction's pictures is its colour: a white page with black type round
+large pictures full of colour is as strong as they are, and not the quiet one for its plain ground.
 Quiet is an amount of colour, never of finish: the gallery reading holds it to the same floor as
 the other two (3 → „Then the pairs are read against the calibration gallery"). Where a second
 direction would stand there, it is rewritten before anything is rendered, save in the two cases
@@ -427,32 +430,33 @@ A direction is written one sentence per part, and the parts hold together as one
   audience, and carried by every atmosphere and photograph it generates and by the grounds its
   card names, so the page reads as one material. A named texture ships as a picture
   (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"), never as a filter
-  laid over the built page; drawn in code, it lives only in the hero's field (the dots or dither
-  of a field drawn in code under the type, `docs/site/graphics.md` → „A field drawn in code") and
-  in a seam between two grounds, and any other ground the card names carries it as a picture. It
+  laid over the built page; drawn in code, it lives in a field (its dots or dither,
+  `docs/site/graphics.md` → „A field drawn in code") and in a seam between two grounds, and any
+  other ground the card names carries it as a picture. It
   is the texture of the direction's atmosphere and of its photographs' style, and a piece's own
   surface and motion's filters are no part of it: a picture of the product, or of what the product
   makes, keeps its words and states sharp („A direction's pictures show the thing itself"), so a
-  grain may lie over a generated one, never over a capture, and a soft focus over none. It lives
-  in the pictures, so it earns nothing on the „Refuse" list: a blur or a glass on the built page
-  is a component's, named on the card with its own why (`docs/site/core.md` → 3 → „The „Refuse"
-  list on this site");
+  grain may lie over a generated one, never over a capture, and a soft focus over none (what a
+  motion does to a piece on its way is the motion's: `docs/site/graphics.md` → „Motion of any other
+  kind"). It lives in the pictures, so it earns nothing on the „Refuse" list: a blur or a glass on
+  the built page is a component's, named on the card with its own why (`docs/site/core.md` → 3 →
+  „The „Refuse" list on this site");
 - **its composition and spacing** — the grid, the measure, the space between and inside sections,
   and where a large element breaks the column. The hero's layout is the direction's own choice for
   its content and design — a centred stack, the words beside the picture, or another — read as
   `PRODUCT.md`'s perception checks say a hero reads, where they say. Whatever the layout, every
   screen stands on one measure, centred (`docs/site/verification.md` → „Wide windows"): a window
   wider than the judging one adds only ground at each side. A ground, a band, a field, a colour
-  block or a picture bled to the edges may run to the window's edges; what stands on it keeps to
-  the measure, so a split drawn at half the window, or words pinned to the window's edge, does not
-  come apart on a large monitor. The hero is one composed block: its words and its picture stand
-  on one ground (the field, the footage or the canvas behind both, or one panel under both), never
-  on a scrim or a panel under the words alone that fades out before a picture set beside them and
-  leaves the field showing between the two;
+  block, a picture or a row bled to the edges may run to the window's edges; what is read on it
+  keeps to the measure, so a split drawn at half the window, or words pinned to the window's edge,
+  does not come apart on a large monitor. The hero is one composed block: its words and its picture
+  stand on one ground (the field, the footage or the canvas behind both, or one panel under both),
+  never on a scrim or a panel under the words alone that fades out before a picture set beside them
+  and leaves the field showing between the two;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window, where the product has a real place, thing or people and footage of it can be had; for a
   product that is software, its app at work, the owner's recording of the app or an app reel
-  recorded from its `ui` surface, or its visitors' own world at their work, a stock or a generated loop with the app, where it may be shown, on the same ground, never scenery, `docs/site/pictures.md` → „Video
+  recorded from its `ui` surface, or its visitors' own world at their work, a stock or a generated loop with the app, where it may be shown, on the same ground, `docs/site/pictures.md` → „Video
   sections", „App reels"), an illustration, a gradient or atmosphere under the type, a field the
   page draws in code under the type (a gradient set in characters, dots or a dither, or light from
   a shader, that drifts), or type alone — and how that returns down the page; where seeing the app
@@ -472,24 +476,21 @@ A direction is written one sentence per part, and the parts hold together as one
 - **its components** — the few panels, cards, buttons, labels and lists every section is built
   from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what as a
-  section comes into view, what as the page scrolls (a seam's shape, a hero led by a field that
-  opens into the next section, and a hero's depth picture shifting slightly as it scrolls away,
-  and nothing else the scroll drives: `docs/site/graphics.md` → „Graphics built in the page, and
-  their motion"), and what answers the pointer or a press, each with what it adds. **Nothing moves
-  by default:** the page scrolls plainly and its sections meet at straight edges. A part is named
-  only where it adds to the story the page or its section tells (the product at work, a result
-  arriving, what changed, a hero field's marks opening onto what the product makes of them), to
-  the use of the page, or to the screen's composition (a seam that carries the hero's material
-  down the page); the mood it sets is no reason on its own, nor that the craft bar's sites move. A
-  field's slow drift and a depth picture's loop, pointer's answer and slight shift as it scrolls
-  away are their lead's own life and come with it, its reason the card's for the lead. **Each
-  grows out of the scene:** it moves or opens what the picture already holds (a field's own marks,
-  a scene's own motion), never a panel or a shape laid over a picture to have something move.
+  section comes into view, what as the page scrolls, and what answers the pointer, a press or a
+  drag, each with what it adds. Any form is open: `docs/site/graphics.md` → „Graphics built in the
+  page, and their motion" says how each is made, with „Motion of any other kind" for one it does
+  not describe. **Nothing moves by default:** the page scrolls plainly and its sections meet at
+  straight edges. A part is named only where it adds to the story the page or its section tells
+  (the product at work, a result arriving, what changed, a hero field's marks opening onto what the
+  product makes of them), to the use of the page, or to the screen's composition (a seam that
+  carries the hero's material down the page); the mood it sets is no reason on its own, nor that
+  the craft bar's sites move. A field's slow drift and a depth picture's loop, pointer's answer and
+  slight shift as it scrolls away are their lead's own life and come with it, its reason the card's
+  for the lead. **Each grows out of the scene:** it moves or opens what the picture already holds
+  (a field's own marks, a scene's own motion), never a panel or a shape laid over a picture to have
+  something move.
   **The removal test:** each part is weighed against the page without it; where the page would
-  tell the same, read as easily and hold together as well, the part is left out. The pointer's
-  answer named here is one a resting pointer shows, never a part that follows the pointer or
-  answers a drag, save the depth picture of a hero led by a painting, an illustration or a
-  photograph of the visitor's world (`docs/site/pictures.md` → „Depth pictures"). A part named
+  tell the same, read as easily and hold together as well, the part is left out. A part named
   here that answers the visitor is built with the direction, not later as an interactive element.
   A direction that stays still needs no reason, and is never rewritten to move („The craft bar
   sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with

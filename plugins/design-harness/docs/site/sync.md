@@ -320,8 +320,8 @@ a change made untrue is named in the report.
   on one sheet (`design-harness option-sheet`); a fresh agent names what the change left broken: a
   gap, an orphaned card, a heading over nothing, a line that wraps badly. An interactive element
   the catch-up changed is used once more with `design-harness interaction-check`, its states and
-  selectors written from the component, with `--pause <its pause control's>` where it plays; what
-  the change broke is a miss.
+  selectors written from the component, with `--pause <its pause control's>` where it plays and
+  `--moves` where its use moves the thing itself; what the change broke is a miss.
 - **A page taken down** answers with its redirect.
 - **The links**: `design-harness link-check` over every page, as `docs/site/core.md` → 6 → „The
   site's every link is followed" runs it. A link inside the site that the catch-up broke is a

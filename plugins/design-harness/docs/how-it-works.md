@@ -569,6 +569,7 @@ draws a section or you ask for it.
 | Something to use | A section visitors can try, made from something real in your product, such as a report they can look through |
 | A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work |
 | A painting with depth | A picture whose near parts move a little more than the far ones as the mouse moves |
+| Something to pull or scroll through | Real things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
 | A drawn pattern | A slow pattern behind the first screen, an edge where two sections dissolve into each other, or a first screen that opens into the next as you scroll |
 
 Everything that plays by itself can be paused. Visitors who asked their computer for less motion

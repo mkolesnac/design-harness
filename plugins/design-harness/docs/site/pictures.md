@@ -149,13 +149,12 @@ leads a hero on a first screen the run draws (`docs/site/graphics.md` → „A g
 the page") is drawn with depth: the page draws it in a `<canvas>`, each part shifted by how near
 it is, so that as the pointer crosses the hero its near parts move more than its far ones, as a
 view does when the head moves; and it plays its scene's own motion, a loop the run makes. It is
-the lead itself seen in depth, not an effect laid over the page, which is why it alone may
-follow the pointer. A picture of the app, or of what the product makes, is never one: its words
-and states stay sharp and still (`docs/site/look.md` → 3a → „A direction's pictures show the
-thing itself"). Nor is a picture further down the page, which stays a still or a clip in its
-frame (above, „Clips") save where a hero that opens into the next section carries it into its
-place there (`docs/site/graphics.md` → „A hero that opens into the next section"), nor the
-hero's picture in a run that draws no first screen, which keeps it as it stands. Both its map
+the lead itself seen in depth, not an effect laid over the page. A picture of the app, or of what
+the product makes, is not one: its words would swim. A picture further down the page is a still
+or a clip in its frame (above, „Clips") unless its card names it a depth picture and what the
+depth adds there, or a hero that opens into the next section carries it into its place
+(`docs/site/graphics.md` → „A hero that opens into the next section"); the hero's picture in a
+run that draws no first screen stays as it stands. Both its map
 and its loop need `imageKeys.FAL_KEY`: without it the hero carries its picture as a still
 (`docs/site/graphics.md` → „Without image generation"), and the report says what the key would
 add.
@@ -194,8 +193,7 @@ add.
   asking. It is looked at beside the picture; where the tool prints its ✗ and the map reads
   near and far wrongly (the sky near, a figure far), the hero carries its picture with no
   depth (the loop as a video section's ground, else the still), and the report says so.
-- **The pointer's answer** is the one answer of a direction that follows the pointer
-  (`docs/site/look.md` → 3a → „where it moves, and what answers the visitor"): the nearest part
+- **The pointer's answer:** the nearest part
   shifts about 1.4% of the picture's width across the pointer's whole range (20 px at 1440 where
   the picture spans the hero's width), the farthest hardly at all; it follows the hand with a
   soft lag, settling within about 0.7 s, and comes back to the centre when the pointer leaves
@@ -391,12 +389,9 @@ function drawWithDepth(gl, section, canvas, picture, video) {
 ## Video sections
 
 A video section is a section whose ground is a muted loop of footage, its words laid over it or
-beside it: a hero, or a band further down the page. It and a hero's depth picture (above, „Depth
-pictures") are the moving pictures on a site that may fill the window's full width, beside what
-is drawn in code across it (a hero's field and its opening into the next section, a seam between
-two grounds: `docs/site/graphics.md` → „Graphics built in the page, and their motion"); a clip
-stays in its picture's frame and an interactive element in its frame in the page's column
-(`docs/site/interactive.md`).
+beside it: a hero, or a band further down the page. A clip stays in its picture's frame; what
+else may move across the window: `docs/site/graphics.md` → „Graphics built in the page, and
+their motion".
 
 - **When a run proposes one.** Where the product has a real place, thing or people a
   visitor would want to see moving — where it is made, grown, served or used, the
@@ -413,8 +408,9 @@ stays in its picture's frame and an interactive element in its frame in the page
   their tools, the people at that work, as a photograph of the visitor's world may show it
   (`docs/site/look.md` → 3a, „A direction's pictures show the thing itself"), from a stock
   or a generated loop (below, 2 and 3). A run proposes a video section for it on the same
-  terms as for any product, and never a scenery loop: a landscape, a sky or a street says
-  nothing of the visitors' work. A screen whose ground is the visitors' world still shows
+  terms as for any product. Scenery (a landscape, a sky, a street) says nothing of the visitors'
+  work by itself, so a card that takes it for software names what the scene tells this audience.
+  A screen whose ground is the visitors' world still shows
   the app on it, as a panel or a piece of the app on that ground, where seeing the app is
   the proof (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and
   never stands for the product.
@@ -467,7 +463,7 @@ stays in its picture's frame and an interactive element in its frame in the page
   the third. Where a section's card asks for the app at work and neither can be had (no
   `ui` surface, no saved sign-in, the app not running), the section takes no video ground:
   its picture is what `docs/site/graphics.md` → „What is real in it" allows, or the section stands as words, and „Content to make" names the
-  recording to make (the task, at the app's own window size), never scenery to film.
+  recording to make (the task, at the app's own window size).
 - **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
   [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to twenty
   seconds from a stretch with no cut in it, calm enough under the section's words, closed into a

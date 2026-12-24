@@ -131,8 +131,12 @@ of another shape; each is then made, checked and named as the first is.
 
 Limits, which the check measures where it can:
 
-- **One frame, inside the page's column,** never the window's full width. Nothing leaves the
-  frame, and nothing grows over a neighbour.
+- **One frame, inside the page's column.** Nothing leaves the frame, and nothing grows over a
+  neighbour. Where the form is one whose use moves the thing itself (a row pulled along, a viewer
+  turned), the frame may run the window's full width and off both edges, and a use changes as much
+  of it as the form does: it is made and checked as `docs/site/graphics.md` → „Motion of any other
+  kind" says, with `interaction-check --moves`, and the two limits on how much a use changes and
+  how far it slides (below) are not for it.
 - **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
   picture before anyone touches it and shows that it answers, and so does every moment of its
   loop, where it plays. It needs no instruction.
@@ -242,7 +246,7 @@ In this order, the maker resumed at most once for the words and once for the res
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame
    <its frame's> --states <its states.json> --out
    <scratchpad>/interactive/<page>-<section>-check`, with `--pause <its pause control's>` where
-   it plays. Exit 3 is a miss. Where its steps are drawn in a canvas, it also films one step and
+   it plays and `--moves` where its use moves the thing itself. Exit 3 is a miss. Where its steps are drawn in a canvas, it also films one step and
    times it, as „4. How it behaves" says.
 3. **The glance.** The element on its item chosen at rest (the check's picture without script,
    `noscript-0-rest.png`, or a capture with `--reduced-motion`), cropped by the capture agent to
@@ -275,7 +279,7 @@ In this order, the maker resumed at most once for the words and once for the res
   component's header comment opening on the words „Interactive element", then the material's
   source as a picture's provenance is (`docs/site/pictures.md` → „Provenance"), and returns a
   `states.json` and the section's and the frame's selectors, with its pause control's where it
-  plays, all the built page's.
+  plays, all the built page's, and whether it is checked with `--moves`.
 - **Step 6.** Wherever step 6 sets the built page against a section's screen or a piece's mock,
   the element's mock stands for both. The capture agent runs `interaction-check` on the built
   page with what the implementer returned, and where its steps are drawn in a canvas, films one
