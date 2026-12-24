@@ -263,9 +263,8 @@ project's file, and tells every agent it hands the file to:
 - in the pictures' rules, „Moving pictures as stills first" without the two loops, and „Footage
   shows the real thing" without the visitors' own world — as those lines above; and „The standalone
   test" without the exception for a real thing the product made — as above;
-- in the pictures' rules, „No invented company's website, shop or brand is ever shown", „only where
-  there is something real to show" and „a section with nothing real to show is words" — as „One
-  glance" above: what is missing is made as an example.
+- there too, „No invented company's website", „only where there is something real to show" and
+  „nothing real to show is words" — as: what is missing is made as an example.
 
 A rule the owner wrote in their own words, or dated as theirs, stands as written.
 
