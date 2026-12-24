@@ -18,8 +18,9 @@ week's run.
 `/land` would ask, this command says what to do instead: the notes of every rules check that
 `/commit` and `/land` run here, and their own follow-ups, join step 5's judging (those found
 after step 5 are dropped), and nothing is offered; the follow-ups step 5's agent keeps are
-made; no trial is made (a fix that alters what a run draws lands untried, named
-in the pull request); and where a step would stop for the owner (a red test the walk did
+made; no trial is made (a fix that alters what a run draws lands untried, named in the pull request);
+a design rule that still fails „The design-rule test" after its two mends is put back as it was
+before the fix, and named in the pull request; and where a step would stop for the owner (a red test the walk did
 not cause, a conflict whose right merge is not clear), stop, push the branch, open its pull
 request without auto-merge, and say in its description what stopped and what was walked.
 
