@@ -77,8 +77,9 @@ picture, in the scratchpad:
 
   A real thing is shown as it is: cropped to the part that carries the claim, on the section's
   ground, its words and figures unchanged. It shows no person's or customer's name or data that
-  the line does not name: the crop leaves them out, or another thing is taken. Where the line says
-  no, is open or found none, 2 and 3 are passed over.
+  the line does not name, and no invented company or blank bars it may hold: the crop leaves them
+  out, or another thing is taken. Where the line says no, is open or found none, 2 and 3 are passed
+  over.
 - **The arrangement**, which says as much as the content does: things put into one frame tell a
   visitor nothing until the way they stand shows what they are to each other. It is decided with
   the content, before anything is drawn, and the brief writes:
@@ -306,7 +307,8 @@ repo before step 5.
   the judging and the phone viewport with `design-harness mock-shots`. The section is read blind
   there, whole (`docs/site/readings.md` → „Every section is read blind, whole"); a photograph it
   fails for is made once more from the settled words of its section and the room they need,
-  never re-rendered from itself, and one that fails again is not used. A photograph gets no
+  never re-rendered from itself, and of another thing where its idea is stock or it misses
+  the heading, and one that fails again is not used. A photograph gets no
   words check, which is for pictures of the app.
 
 ## A picture redrawn in an improve run
@@ -378,17 +380,19 @@ anything that must move is drawn in code rather than as a generated image
 page states (`PRODUCT.md` → Voice: a picture that claims something shows a fact) in real content
 („How much a screen asks the visitor to read", above), never as labels and arrows between empty
 shapes, and is true in its words: the visitor's own material and questions, or a data source the
-product really reads, named in text. A field drawn in code and a seam between two grounds (below)
-are atmosphere, and so is a motion its card names for the screen's composition alone: they show
-no fact and claim none.
+product really reads, named in text. A field drawn in code, a fade and a seam
+between two grounds (below) are atmosphere, and so is a motion its card names for the screen's
+composition alone: they show no fact and claim none.
 
-**No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture
-and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and
+**No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth
+picture and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and
 not the list of what a page may do: a card may name any other („Motion of any other kind",
 below), a part the visitor drags or that follows the pointer included. Such a part, named by a
-direction's or a composition's card, is built with its screen. One that answers the visitor —
+direction's or a composition's card, or by the homepage's plan (`docs/site/look.md` → 3 → „The
+homepage is planned whole"; for a part the plan alone names, „its card" below is the plan), is built
+with its screen. One that answers the visitor —
 the pointer moving over it, a press, a drag —, is no ordinary control, no tool worked through to
-a result, and was named by no card is an interactive element, made once the screens are done
+a result, and was named by neither is an interactive element, made once the screens are done
 (`docs/site/interactive.md`). A hero moves over its whole area in one way at a time: a field and
 a depth picture, say, never lie over each other.
 
@@ -420,11 +424,36 @@ leads is read as one led by an atmosphere is.
 - **How it is judged:** from its own frames, by the atmosphere its direction names and that it
   drifts without a seam or a jump, beside no craft-bar piece.
 
+### A fade between two grounds
+
+Where two neighbouring sections stand on grounds that differ, a direction's or a composition's card, or the
+homepage's plan (`docs/site/look.md` → 3 → „The homepage is planned whole"), may let the one melt
+into the other: a smooth gradient in CSS, with no marks, no motion and nothing to film.
+
+- **It is deep:** between half and a whole judging viewport's height, in the padding of the two
+  sections, so the visitor sees the light change and never a band across the page. Nothing to read
+  and no picture stands in it, save one the next section brings in on its far end.
+- **Its colours stay clean.** It runs from the one ground to the other straight, or through one
+  strong colour of the palette between them, interpolated in OKLCH or with stops set by eye, so no
+  grey or muddy tone is passed and no step shows. A window in the middle of it still keeps
+  `design-harness glare`'s half.
+- **It has no outline of its own:** it lies even across the window, or bows softly as light does,
+  never torn, wavy or clouded, and it carries no texture but the look's own grain: a blend with an
+  edge drawn into it reads as dirt.
+- **It is held to no floor of its own:** the two grounds are measured against each other where each
+  stands clear of it.
+- **A page keeps to one kind,** fades or seams, the kind its picked look already has where it has one, with plain edges beside either, and no window shows
+  two of them; none stands where a hero opens into the next section.
+- **It is looked at** in three captures, at its start, its middle and its end, at the judging and
+  the phone width. It misses where one shows a step, a muddy tone, an outline or a line of text in
+  it; it is then set right once, then becomes an edge. On the built page it is a miss of the fix
+  rounds.
+
 ### A seam between two grounds
 
 Where two neighbouring sections stand on grounds that differ in lightness (a dark one meeting a
-light one), a direction may join them with a seam drawn in code instead of a straight edge,
-where its card names what the seam adds (`docs/site/look.md` → 3a → „its grounds", „where it
+light one), a direction, or the homepage's plan, may join them with a seam drawn in code instead of a
+straight edge, where the card or the plan names what the seam adds (`docs/site/look.md` → 3a → „its grounds", „where it
 moves"): a band where the one ground dissolves into the other, drawn as a mosaic in the two
 grounds' own colours alone.
 
@@ -455,8 +484,7 @@ grounds' own colours alone.
   while it eases to a new scroll position or after a resize, and only while it is in view. Under
   reduced motion it is drawn once, at the middle of its range, and never again: its final frame
   for the spec and the films.
-- **Where it may stand:** only where two grounds meet, never inside one section, one at each
-  such meeting but the one a hero that opens into the next section already joins, all of one
+- **Where it may stand:** only where two grounds meet, never inside one section, at most one at each such meeting and none at the one a hero that opens into the next section already joins, all of one
   material, the hero field's where the hero has one. No window shows two seams at once: a
   section met by a seam at both ends is a judging viewport's height taller than the parts of the
   two bands that lie inside it, and a shorter one stands on one of its neighbours' grounds

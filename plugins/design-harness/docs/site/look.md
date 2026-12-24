@@ -49,10 +49,10 @@ those files under the same numbers.
     then writes the prompts and renders, so no prompt holds a line the round may still change. It
     returns the three cards, each pair's renders, what the readings below found, each direction it
     wrote again or replaced, and what is still wrong in a render. It is resumed to build the
-    picked pair in code, and then to draw C's first screens and their redraws, while its last
+    picked pair in code, then to plan the homepage whole and draw C's first screens and their redraws, while its last
     completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
-    its first prompt, the picked card, the pair's folder, the owner's words at the pick and the
-    passages it was given for the pair, and is the one resumed from then on.
+    its first prompt, the picked card, the pair's folder, the
+    homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It
     names what to read: this file, `docs/engine/directions.md` → „Drawing a direction" and „The comp
     check", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the graphics' passages
@@ -281,15 +281,47 @@ those files under the same numbers.
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
     giving their words. It adds no rule to this procedure.
 
+- **The homepage is planned whole before its sections are drawn.** The pair settles the look on two
+  screens and says nothing of the rest of the page, which, drawn section by section, comes out as
+  one ground and one layout repeated. So once the look and the argument are picked and that
+  argument's round is done, the directions agent writes three plans of the whole page into
+  `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its ground, what
+  carries it and how large that stands, how it gives way to the next section, and what of it moves
+  or answers the visitor, with what that adds. All three keep the look (its type, palette, material
+  and components) and the pair's two screens as picked; they differ in where the page turns and in
+  how it is staged.
+  - **The page changes on its way down.** A visitor who scrolls past without reading a word sees
+    where one thing ends and the next begins, and is met by something new. The look's own ground, its card's words on it included, is where the
+    page starts, not all it may stand on: a dark look may turn light and a light one dark,
+    or either to a deep or a muted tone of its palette (3a → „Loud colour is spent, never spread"),
+    where the argument turns (from the problem to what
+    ends it, from what it does to what it leaves the visitor), and neighbours differ in how they are
+    staged as well. A ground is never swapped by turns for its own sake. A page that keeps one
+    ground from the hero to the close is a plan only where its row says what holding it tells this
+    visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
+  - **Each meeting of two grounds is chosen**: an edge, a fade or a seam
+    (`docs/site/graphics.md` → „A fade between two grounds", „A seam between two grounds").
+  - **What the visitor can do** is looked for in every section whose real material holds more than a
+    still shows; a part named here is built with its screen, as one a card names is (3a → „where it
+    moves"), and has passed the removal test.
+  - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
+    page those visitors would take for another kind of product's is no plan.
+  - **The one taken** is the one that carries the argument best to a visitor who only scrolls, never
+    the plainest for being safest. The return names it, and in a line each what the other two did.
+    The whole page as drawn is then set, as one thumbnail, beside its plan: a turn, a fade or a part
+    the plan names and the page lacks is put in before the readers read it.
 - **The homepage's first screens** (`docs/site/page.md` → 3 → „C") are drawn next, one per
-  section, by the directions agent, once the look and the argument are picked and that argument's
-  round is done. Their mock is extended from the coded pair, whose CSS is the look. As soon as
-  they are drawn, before the picture and section readers read them, it sets the hero's and the
-  feature section's beside the pair's renders, names what each render dared that the screen did
+  section, by the same agent, from the plan, in one page from top to bottom, a section with a fade
+  or a seam taller than its screen by that padding. Their mock is extended from the coded pair,
+  whose CSS is the look. As soon as they are drawn, before the picture and section readers read
+  them, it sets the hero's and the feature section's beside the pair's renders, names what each render dared that the screen did
   not and closes it once, save what the render shows wrong („Built, it differs", above), which is
   no target. Every later redraw of those two screens keeps the render's scale, staging and
   strongest move, less what the render shows wrong, and moves only what its reader's or check's
-  words name. It also draws the head of one other page of the structure in the look.
+  words name; a picture the section reader rejects for a stock idea or a missed heading
+  (`docs/site/readings.md` → „A section fails") gives way to another, or one of the app is drawn again from its brief, in the same scale and staging; where the
+  staging itself is what fails, it is drawn as `docs/engine/create.md` → „1 — Before the build"
+  says, and the look stays. It also draws the head of one other page of the structure in the look.
 
 ## 3a — A design language per direction
 
@@ -395,13 +427,13 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart; every ground
   clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); where two neighbouring
-  sections stand on grounds that differ in lightness, whether they meet at a straight edge, as
-  they do unless the card names what a seam adds („where it moves": it carries the hero's material
-  on down the page, or runs two sections the page's story tells as one into each other), or at a
-  seam drawn in code, a short mosaic in the two grounds' own colours that the scroll reshapes,
-  made of a material the page already shows (`docs/site/graphics.md` → „A seam between two
-  grounds"); where a ground is loud, which block, band or field it is, and which quiet ground
-  carries the running text („Loud colour is spent, never spread");
+  sections stand on grounds that differ in lightness, how they meet: at an edge; in a fade, the one
+  ground melting into the other (`docs/site/graphics.md` → „A fade between two grounds"); or at a
+  seam drawn in code, a short mosaic in the two grounds' own colours that the scroll reshapes, made
+  of a material the page already shows, where the card names what it adds („where it moves": it
+  carries the hero's material on down the page, or runs two sections the page's story tells as one
+  into each other; there, „A seam between two grounds"); where a ground is loud, which block, band
+  or field it is, and which quiet ground carries the running text („Loud colour is spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this
@@ -459,9 +491,8 @@ A direction is written one sentence per part, and the parts hold together as one
   section comes into view, what as the page scrolls, and what answers the pointer, a press or a
   drag, each with what it adds. Any form is open: `docs/site/graphics.md` → „Graphics built in the
   page, and their motion" says how each is made, with „Motion of any other kind" for one it does
-  not describe. **Nothing moves by default:** the page scrolls plainly and its sections meet at
-  straight edges. A part is named only where it adds to the story the page or its section tells
-  (the product at work, a result arriving, what changed, a hero field's marks opening onto what the
+  not describe. **Nothing moves by default:** the page scrolls plainly. A part is named
+  only where it adds to the story the page or its section tells (the product at work, a result arriving, what changed, a hero field's marks opening onto what the
   product makes of them), to the use of the page, or to the screen's composition (a seam that
   carries the hero's material down the page); the mood it sets is no reason on its own, nor that
   the craft bar's sites move. A field's slow drift and a depth picture's loop, pointer's answer and

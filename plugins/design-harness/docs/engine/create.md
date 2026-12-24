@@ -300,7 +300,8 @@ slip of language, a link of the site's that leads nowhere. These are none:
 redraw that check gives is done is not passed on marked:
 
 - where the fault is in its words (its heading and lead ask for too much reading, its point is in
-  the lead and not in the heading, it proves something no heading says), the argument agent and the
+  the lead and not in the heading, it proves something no heading says, its heading says something
+  else than a picture with an idea of its own shows), the argument agent and the
   writer change those lines on the copy path, or give the proof a section of its own where „How much
   is said" has room for one and leave it out where it has none (`docs/site/page.md` → 3 → „The
   promise first, said plainly"), and the screen is drawn again in them. In the hero the lead
@@ -371,9 +372,9 @@ line comes from the copy path.
 
 | What has the flaw | Its plain form |
 |---|---|
-| A motion, a seam, an opening hero | Its still, its plain form where `docs/site/graphics.md` gives it one, or a straight edge between the two sections |
+| A motion, a fade, a seam, an opening hero | Its still, its plain form where `docs/site/graphics.md` gives it one, or a straight edge between the two sections |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | The same real thing, cropped large on a quiet ground; where that fails, none, and the section stands as words |
+| A picture | The same real thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea or a missed heading, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
 | A section | Its heading, its sentence and, where it has one that has passed its reader, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |

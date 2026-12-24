@@ -10,8 +10,7 @@ the pointer moving over it, a press, a drag, a choice. A page's ordinary control
 link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in; nor is a tool
 the visitor works through to a result of their own (a question flow, an estimate), which is
 walked as a sequence (`docs/site/core.md` → 2 → „The interactive parts are sequences") — and
-neither is motion that plays by itself and answers nothing, or that a direction's or a
-composition's card named (`docs/site/graphics.md` → „Graphics built in the page, and their
+neither is motion that plays by itself and answers nothing, or that a direction's or a composition's card, or the homepage's plan, named (`docs/site/graphics.md` → „Graphics built in the page, and their
 motion").
 
 **It is worth what is in it.** An element starts from something the product really has to show,

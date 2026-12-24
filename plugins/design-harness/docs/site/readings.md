@@ -45,7 +45,7 @@ a real app piece. This reading judges whether a piece is understood and is the r
 how much it holds.
 
 An interactive element's readings are information (`docs/site/interactive.md` → „On the page").
-A picture of the visitor's world, a field drawn in code and a seam between two grounds are no
+A picture of the visitor's world, a field drawn in code, a fade and a seam between two grounds are no
 pictures of the app and get none.
 
 ## Every section is read blind, whole
@@ -56,9 +56,9 @@ each section is also read as one, whatever the spec or a header comment says its
 should be: a layout described in a record is no evidence that it reads.
 
 **The crop:** the section alone at the judging width (on a page with a part the scroll drives,
-with `--reduced-motion`), from its heading to its last element, its words, pictures, captions
-and links together, at the size a visitor reads it (`design-harness mock-shots --element` on the
-section selector the stylesheet's role index names; on a mock, the mock's own section element,
+with `--reduced-motion`), from its heading to its last element, any fade into its neighbour left
+out (cut with `design-harness crop`), its words, pictures, captions and links together, at the size a visitor reads it
+(`design-harness mock-shots --element` on the section selector the stylesheet's role index names; on a mock, the mock's own section element,
 named in its file), whole rather than as a strip of the full-page capture or a judging-viewport
 screen.
 
@@ -69,7 +69,9 @@ skims takes it, from the heading and what carries it alone; then the order its e
 each element it stopped on; in one sentence what the section tells the visitor; each separate
 thing the section claims or proves, and for each whether the heading or the lead says it; for
 each block of the section — a picture, a caption, a link with its text — what it belongs to: the
-heading and lead, or another block; which words it takes to describe which picture; and how much
+heading and lead, or another block; which words it takes to
+describe which picture; whether the picture that carries the
+section, its labels covered, holds an idea of this product's own or a stock one, and whether the main thing the heading promises is shown in it; and how much
 the section asks it to read, the words in its pictures counted.
 
 **A section fails** when
@@ -92,16 +94,30 @@ the section asks it to read, the words in its pictures counted.
   named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
-- a picture in it looks to the reader like a placeholder, a ready-made template or something made
-  by AI, and the reader names what in it does;
+- a picture in it looks to the reader like a placeholder, a ready-made template or
+  something made by AI, and the reader names what in it does;
+- the idea of the picture that carries it is `stock`, or the main thing its heading promises is
+  `missing` from it or `something else` stands there;
 - it asks for a lot of reading, the words in its pictures counted (`docs/site/graphics.md` →
   „How much a screen asks the visitor to read").
 
-A detail inside a picture of the app the reader cannot explain is the picture reader's, and a
-photograph used as atmosphere — a ground under a piece, a tile of mood — or a picture of the
-visitor's own world is the look's; neither
-is a block standing apart, and the reader's words on them are information. The eye's
-path is evidence for these, not a test of its own: a path that turns from text to picture and
+A detail inside a picture of the app the reader cannot explain is the picture reader's, and what
+stands as atmosphere — a photograph, a painting, a gradient, a field or footage under a hero's or a
+section's words or under a piece, a tile of mood — is the look's: it is no block standing apart, it
+promises nothing, and the reader's words on it are information. A picture of the visitor's own world
+set beside the words, to be looked at for itself, is read as any other: it is no block standing
+apart, though it shows nothing of the product, and it fails where its idea is stock or it
+misses the heading.
+
+**A picture with a stock idea, or one that misses its heading, is not mended**, dimmed, cropped or
+cleared of words: the redraw takes another picture, of another thing, or none, the section then
+standing as words on no such picture (`docs/site/copy.md` → „The argument agent"). A picture of the
+app is drawn again from its brief so that it shows what the reader missed, and gives way likewise
+where it fails again. Where the picture has an idea of its own and it is the heading that says
+something else, the heading is changed to what the section shows, on the copy path, and the picture
+stays.
+
+The eye's path is evidence for these, not a test of its own: a path that turns from text to picture and
 back is how a two-column section is read. How plain or how bold a composition is stays the direction's:
 the reading judges whether each block connects, the section is understood and its words are few
 enough to be read, not how few things it holds.

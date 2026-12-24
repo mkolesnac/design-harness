@@ -319,7 +319,8 @@ pick.
 
 **What Claude decides without asking.** It decides which pages the site has, each other page's
 text and layout, and every picture. Each other page is written and drawn once, then checked and
-mended, without versions to choose from. The report says what it chose for each page and what else
+mended, without versions to choose from. The homepage is planned as a whole once you have picked its
+look: where it turns light or dark, how one section leads into the next and what visitors can try. The report says what it chose for each page and what else
 it thought of, so you can ask for that instead. If you want to decide the pages
 yourself, name them in the words after the command.
 
@@ -570,6 +571,7 @@ draws a section or you ask for it.
 | A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work |
 | A painting with depth | A picture whose near parts move a little more than the far ones as the mouse moves |
 | Something to pull or scroll through | Real things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
+| A soft fade | One section's background melting into the next one's |
 | A drawn pattern | A slow pattern behind the first screen, an edge where two sections dissolve into each other, or a first screen that opens into the next as you scroll |
 
 Everything that plays by itself can be paused. Visitors who asked their computer for less motion

@@ -532,14 +532,15 @@ the card.
   them, when a new one is taken and how it is printed is as „The picked argument's round" (above)
   says. A runner-up swapped in afterwards is read once more beside its lead.
 - **The stages.** Each is settled before the next is drawn: the homepage's structure, its
-  argument, its look on two screens, its first screens; any other page's argument, then its
+  argument, its look on two screens, its plan, its first screens; any other page's argument, then its
   composition, inside the site's look.
 
   **C. The page's first screens** (`docs/site/core.md` → 3 → „C. The page's first screens"), one
   per section, in the picked argument. **Every section is built in the one look** — its type,
   palette, shape and depth — and a section may bring a module of its own kind (a number, a quote,
-  a timeline, an accordion) drawn in it. What the homepage's are drawn from: `docs/site/look.md` →
-  3 → „The homepage's first screens".
+  a timeline, an accordion) drawn in it. How the homepage is planned whole, and what its screens are
+  drawn from: `docs/site/look.md` → 3 → „The homepage is planned whole before its sections are
+  drawn", „The homepage's first screens".
 
   **On any other page, C deals one composition of the whole page, comps it, and draws it.** The
   directions agent starts once the taken argument's round is done and runs `design-harness
