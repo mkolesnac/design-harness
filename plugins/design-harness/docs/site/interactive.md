@@ -106,15 +106,15 @@ form that hides the shape is wrong, however tidy it is.
 | parts that go into something | what comes from where | the thing itself, its parts lit with their source |
 | a few items, each needing its own line | what exactly each one says, in a line | a list whose chosen row shows its detail; tabs over one panel |
 
-The last row is the safe one, and the commonest mistake: taken for material of another shape, it
+The last row is the plain form, and the commonest mistake: taken for material of another shape, it
 turns a thousand things into five rows. The table is no closed list. Before it decides, the maker
-sketches **three forms of different kinds** at real size with the real material, one of them on no
-row of the table, drops any that would suit another product as well, and keeps the one that makes
-the buyer grasp its sentence with the words covered. It then reads the craft bar's slices for how
-well-made sites draw such a thing: line, size, dimness, label, spacing. A mark in a field is one
-server, one file, one order, drawn as such, never a dot standing for an idea. The drawing may be
-handsome — depth, an angle, fine lines, light on the one thing in use — and it is still the
-product's things under the product's names.
+sketches it and **three other forms of different kinds** at real size with the real material, one of
+them on no row of the table, drops any of the three that would suit another product as well, and
+keeps the one that makes the buyer grasp its sentence with the words covered. It then reads the
+craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A
+mark in a field is one server, one file, one order, drawn as such, never a dot standing for an idea.
+The drawing may be handsome — depth, an angle, fine lines, light on the one thing in use — and it is
+still the product's things under the product's names.
 
 ### 3. The place
 
@@ -226,7 +226,7 @@ it? Does it hold beside the craft bar's, where there are any? What is the one we
 That is mended. If after that the maker would not put it on its own product's page, it says so,
 and the still stays.
 
-**It returns** the material it listed and the one it kept, the shape in its one sentence, the three
+**It returns** the material it listed and the one it kept, the shape in its one sentence, the
 sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
 selectors**, and its pause control's where it plays, whether it is checked with `--moves`, the copy
 file with the evaluator's answer, the lead it cut under „3. The place", word for word, where it cut

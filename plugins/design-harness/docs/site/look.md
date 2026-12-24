@@ -427,10 +427,9 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart; every ground clears
   1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section gives way to the
-  next (`docs/site/graphics.md` → „Where two sections meet"): at an edge, or in a seam, its kind
-  chosen as „How a form is chosen" there says, and why; where a ground is loud, which block, band or
-  field it is, and which quiet ground carries the running text („Loud colour is spent, never
-  spread");
+  next (`docs/site/graphics.md` → „Where two sections meet"): at an edge or in a seam, chosen as
+  „How a form is chosen" there says, and why; where a ground is loud, which block, band or field it
+  is, and which quiet ground carries the running text („Loud colour is spent, never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this
@@ -500,7 +499,7 @@ A direction is written one sentence per part, and the parts hold together as one
   **The removal test:** each part is weighed against the page without it; where the page would
   tell the same, read as easily and hold together as well, the part is left out. A part named
   here that answers the visitor is built with the direction, not later as an interactive element.
-  A direction that stays still needs no reason, and is never rewritten to move („The craft bar
+  A direction that stays still is never rewritten to move („The craft bar
   sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with
   footage is drawn as its poster frame on the pairs, and the coded pair plays the owner's footage
   where there is some, an app reel, a stock clip or a generated loop where `docs/site/pictures.md`

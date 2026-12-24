@@ -497,8 +497,7 @@ seam keeps to its kind.
   and is named in the report), and once more with `--reduced-motion`, where it keeps one shape in
   every frame. Its pictures are judged by what its card or plan says it adds, beside no craft-bar
   piece. One that breaks a line of this list, or is blank where it should stand, is built once more
-  in a mock, then becomes its plain form, a deep gradient between the two grounds (through a palette
-  colour where they are one); on the built page it is a miss of the fix rounds.
+  in a mock, then becomes a straight edge; on the built page it is a miss of the fix rounds.
 
 **Where it is a gradient:** half a judging viewport's height or more, in the two sections' padding,
 in CSS. It runs from the one ground to the other straight or through one strong colour of the
