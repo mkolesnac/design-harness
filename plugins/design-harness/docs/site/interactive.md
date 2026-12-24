@@ -205,11 +205,11 @@ The material is cut down until every word earns its place: the few items a buyer
 plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the part that
 matters, large enough to read; no text under 14 px, none faked as bars. **Where the material has an
 outcome — a fault and its repair, a before and an after — the outcome is shown, not only told.** Its
-type, colours, lines and corners are the page's look, not a widget's: a panel in neutral greys that
-would sit in any site is the safe one, and is not taken. Its new words go through the copy checks as
-a designed piece's do (`docs/site/copy.md` → „The words inside a designed piece are copy"): the
-maker writes their file, the words of every state in it and those only a screen reader says, and
-runs the evaluator before its last round.
+type, colours, lines and corners are the page's look, not a widget's: a panel in neutral greys is
+right only where the page's look is that. Its new words go through the copy checks as a designed
+piece's do (`docs/site/copy.md` → „The words inside a designed piece are copy"): the maker writes
+their file, the words of every state in it and those only a screen reader says, and runs the
+evaluator before its last round.
 
 ### 6. Made, and looked at hard
 

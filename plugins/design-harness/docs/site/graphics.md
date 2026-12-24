@@ -419,16 +419,18 @@ a depth picture, say, never lie over each other.
 ### How a form is chosen
 
 Left to itself a run draws what most generated sites have: flat blocks of colour one under another,
-a picture beside the words, tabs over a panel. A passage that asks for a form names that safe one,
-and it is not taken for being safe. So for each place such a passage names (how sections meet, a
-hero's picture, how a hero opens, where it does, an interactive element), whoever writes the card,
-the plan or the brief sets down **three forms of different kinds**, a line each, or a small sketch
-in code where a line cannot tell, each grown out of this product, its visitors or what the page
-already shows. One that would suit any other product as well is dropped. Of the rest the one that
-does most for this page is taken, a quiet one as readily as a loud one, and the line beside it says
-why it fits here and what the others were. Where none is left, three more are set down. The forms a
-passage lists are examples, none of them the usual one, and one on no list is as good; where it
-tells how to build a form, that holds only once the form is chosen.
+a picture beside the words, tabs over a panel. These plain forms are not wrong, and often the right
+ones; the fault is to take one because nothing else was looked at. So for each place a passage
+sends here (how sections meet, a hero's picture, whether a hero opens, an interactive element),
+whoever writes the card, the plan or the brief first sets down **three other forms of different
+kinds**, a line each, or a small sketch in code where a line cannot tell, each grown out of this
+product, its visitors or what the page already shows. One that would suit any other product as well
+is dropped. The rest are weighed beside the plain form, and the one that fits this page's idea and
+its visitors best is taken: the plain one where another would be there for its own sake, another
+where it says or does more here. The line beside it says why, the plain one's too, and what the
+others were. No page needs an unusual form, and no run aims at a number of them. The forms a passage
+lists are examples, none of them the usual one, and one on no list is as good; where it tells how
+to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 
@@ -460,18 +462,16 @@ leads is read as one led by an atmosphere is.
 
 ### Where two sections meet
 
-A page whose sections are flat blocks of colour, each cut off at a straight edge, is the safe one,
-and no homepage a run draws is left so: at one meeting at least, where it helps the page most, one
-section flows into the next. A meeting of that kind is called a seam here. For that one the choice
-is which, never whether; the rest may stay plain edges, and a further seam is named only where it
-adds something.
+Two sections may meet at a straight edge, or the one may flow into the next: a meeting of that kind
+is called a seam here. Neither is the rule. Which a page takes, and where, is chosen („How a form is
+chosen", above), and it may have several seams, one or none.
 
-**The form is open** („How a form is chosen", above). One ground may melt into the other as light
-does; a picture, a texture or a pattern of the one may run on into the other and thin out there; a
-blur may clear; an edge may be cut in a shape the page already uses and answer the scroll; a thing
-may stand across both; marks may dissolve; or something nobody has listed. It may be soft, clouded,
-wavy, torn or textured. The seams of a page belong to one family, made of what the look already
-shows, and a page in a look that has a seam keeps to its kind.
+**A seam's form is open.** One ground may melt into the other as light does; a picture, a texture or
+a pattern of the one may run on into the other and thin out there; a blur may clear; an edge may be
+cut in a shape the page already uses and answer the scroll; a thing may stand across both; marks may
+dissolve; or something nobody has listed. It may be soft, clouded, wavy, torn or textured. The seams
+of a page belong to one family, made of what the look already shows, and a page in a look that has a
+seam keeps to its kind.
 
 **Whatever its form:**
 
@@ -515,16 +515,16 @@ one at a time; within a pixel of the scroll position it snaps there and stops dr
 
 ### A hero that opens into the next section
 
-A hero that scrolls off as one block, the next section following it, is the safe ending. Whatever
-leads a hero (a picture, footage, the product, type, a field drawn in code) may instead open, as
-the page scrolls, into the section after it, in a form chosen as „How a form is chosen" (above)
-says: the scroll goes into a place or a screen the scene holds; a thing in the hero grows into the
-next section's picture; the headline parts, or its letters become windows; a field's marks leave a
-gap; or something nobody has listed. It is taken where the card names in „where it moves" what the
-opening tells (`docs/site/look.md` → 3a), and grows out of what the hero already holds, never a
-shape or a panel laid over it for the purpose. A page has one at most, on its hero alone, and the
-picture it carries is the next section's own, never one made for the opening. What follows holds
-for every form; „the field" is whatever leads the hero.
+Most heroes scroll off as one block, and may. Whatever leads a hero (a picture, footage, the
+product, type, a field drawn in code) may instead open, as the page scrolls, into the section after
+it, in a form chosen as „How a form is chosen" (above) says: the scroll goes into a place or a
+screen the scene holds; a thing in the hero grows into the next section's picture; the headline
+parts, or its letters become windows; a field's marks leave a gap; or something nobody has listed.
+It is taken where the card names in „where it moves" what the opening tells (`docs/site/look.md` →
+3a), and grows out of what the hero already holds, never a shape or a panel laid over it for the
+purpose. A page has one at most, on its hero alone, and the picture it carries is the next section's
+own, never one made for the opening. What follows holds for every form; „the field" is whatever
+leads the hero.
 
 - **At rest** the hero fills the window (its stage the window's full height) and what leads it
   stands whole, the next section's picture seen in the opening, where one shows at rest, clear of

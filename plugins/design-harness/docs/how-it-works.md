@@ -385,12 +385,11 @@ branch. It starts with one link, the preview, where you can try it on your compu
 accounts, a sign-in, or anything that really sends or charges. The report names the one file
 where those are connected later. Building them is ordinary work with Claude.
 
-**The look is picked for you.** Claude writes down three, takes the one that suits your product
-and its users best, and tells you about the other two. Each screen opens with one line that says
-what matters most right now, and everything else stays plain, so that you see at once where to
-look. One thing in the app is made from what your product works with, so that it looks like no
-other. An invoicing app for translators could show a row of short strokes, one for every hundred
-words counted. If you have a
+**The look is picked for you.** Claude writes down three, takes the one that suits your product and
+its users best, and tells you about the other two. Each screen opens with one line that says what
+matters most right now, and everything else stays plain, so that you see at once where to look.
+Where it helps, one thing in the app is made from what your product works with. An invoicing app for
+translators could show a row of short strokes, one for every hundred words counted. If you have a
 site made with this plugin, the app shares its colours and typefaces.
 
 **You are asked almost nothing.** The one question is what the app is for, and only if neither
@@ -613,9 +612,9 @@ months a report tells you it is too old.
 ### What a page can hold
 
 Claude uses the things below only where they help the page's point, and a page may stand completely
-still. One is always there: on a new homepage, at least one section flows into the next. When a new
-site is made, Claude decides on them itself. An improve run adds one only where it draws a section
-or you ask for it.
+still. For each place it first thinks of several unusual forms beside the plain one, and takes
+whichever suits your product. When a new site is made, Claude decides on them itself. An improve run
+adds one only where it draws a section or you ask for it.
 
 | Element | What it is |
 |---|---|

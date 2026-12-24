@@ -58,8 +58,7 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   words or `PRODUCT.md` pin, or the identity's fixed core holds, is not this bullet's miss;
   running text on it is.
 - **Where two sections meet:** each seam is checked as `docs/site/graphics.md` → „Where two sections
-  meet" says, from its three captures or its film, and a homepage the run drew was planned with one
-  at least.
+  meet" says, from its three captures or its film.
 - **Parts the scroll drives or the visitor moves:** a hero that opens into the next section, its
   stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold of between
   `1.50` and `3.00 screens` and no `(STALLS)` (a `(not judged: …)` in its place is no miss, and is
