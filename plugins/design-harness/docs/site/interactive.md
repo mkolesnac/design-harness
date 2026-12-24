@@ -274,7 +274,8 @@ In this order, the maker resumed at most once for the words and once for the res
 
 - **The spec.** An element that stays is its section's target in place of the still: named with
   its mock, its `states.json`, its selectors and the still it replaces, and the lead it cut,
-  where it cut one. Its check is an acceptance criterion. A motion of the picture it replaces
+  where it cut one, and whether it is checked with `--moves`. Its check is an acceptance
+  criterion. A motion of the picture it replaces
   leaves the spec's list of motions.
 - **The build.** The implementer builds it as the mock has it, in the site's own code, its
   component's header comment opening on the words „Interactive element", then the material's

@@ -598,7 +598,8 @@ Motion built this way is built in the page, not deferred as a paid clip is (`doc
 → 4 → „What the run decides itself" → „A generated moving picture is built as its still"). The
 agent that builds a motion in a mock films it and returns it in one line: what moves, what starts
 it (the page's load, its coming into view, the page's scroll, the pointer resting on a part, or the
-press) and what it tells the visitor. Every one is filmed and judged from its frames beside the
+press) and what it tells the visitor or, for a seam or a motion for the composition alone, what
+its card says it adds. Every one is filmed and judged from its frames beside the
 craft bar's moving pieces, save a field, judged by the atmosphere its direction names, a seam and a
 motion its card names for the screen's composition alone, by what its card says it adds, and a
 depth picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
