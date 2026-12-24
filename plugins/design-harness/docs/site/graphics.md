@@ -385,16 +385,15 @@ material and questions, or a data source the product really reads, named in text
 in code and a seam between two grounds (below) are atmosphere: they show no fact and claim none, and are not put beside the
 craft bar's pictures.
 
-A direction's or a composition's card names no part that follows the pointer or answers a drag:
-the pointer's answer it names is one a resting pointer shows, save a hero's depth picture. A
-part that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary
-control, no tool worked through to a result, and was named by no card is none of this: it is an
-interactive element, made once the screens are done (`docs/site/interactive.md`).
-
-What covers a whole hero in motion is a field or a depth picture (`docs/site/pictures.md` →
-„Depth pictures"), never both; a seam, a hero's opening into the next section and a video
-section (`docs/site/pictures.md` → „Video sections") are the only others that may span the
-window (`docs/engine/fixes.md` → „Animate" bounds the rest to small regions).
+**No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture
+and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and
+not the list of what a page may do: a card may name any other („Motion of any other kind",
+below), a part the visitor drags or that follows the pointer included. Such a part, named by a
+direction's or a composition's card, is built with its screen. One that answers the visitor —
+the pointer moving over it, a press, a drag —, is no ordinary control, no tool worked through to
+a result, and was named by no card is an interactive element, made once the screens are done
+(`docs/site/interactive.md`). A hero moves over its whole area in one way at a time: a field and
+a depth picture, say, never lie over each other.
 
 ### A field drawn in code
 
@@ -412,8 +411,9 @@ leads is read as one led by an atmosphere is.
   frame the scroll moves it, never left to the next of its own frames. The hero's ground under
   the `<canvas>` is set in CSS, so a field that never draws leaves the words on that ground.
 - **How it moves:** slowly, with no seam or jump, leaving a calm stretch under the words. It
-  answers no pointer. Under reduced motion it draws one whole frame once, after the fonts have
-  loaded, and never again: that frame is its final frame for the spec and the films.
+  answers the pointer only where its card names what that adds. Under reduced motion it draws one
+  whole frame once, after the fonts have loaded, and never again: that frame is its final frame for
+  the spec and the films.
 - **The text on it** is measured on a second filmstrip of the field, taken as it is filmed
   (below) with the words hidden through `--css` (`docs/site/verification.md` → „Grounds and
   text, measured": `design-harness lightest-pixel … --stats` under each line of text, and
@@ -539,6 +539,50 @@ product makes, never one made for the opening.
   built still: the field and the two sections as reduced motion shows them; on the built page it
   is a miss of the fix rounds.
 
+### Motion of any other kind
+
+A card may name a form no passage describes, the hero's included: a row of real things the
+visitor pulls along, a picture that bends, blurs or turns as it moves, a thing that stays in the
+window while the page's scroll changes what it shows, a part that follows the pointer, a field
+further down the page, a depth picture outside the hero, or one nobody has listed. These are
+examples of how far a card may go, never forms to reach for: one taken because it stands here,
+or because the craft bar's sites have it, has not been chosen. Its card says what it adds, and it
+passes the removal test, as every motion does (`docs/site/look.md` → 3a → „where it moves");
+from then on it is judged by how it works, never for the kind of thing it is.
+
+- **It is whole before it moves.** Its first frame is a finished picture, and so is what stands
+  without its script and under reduced motion: a row is a row that scrolls sideways by itself, a
+  part the scroll changes shows its most telling state and is not held, a bend is flat.
+- **What the visitor is looking at is sharp.** A bend, a blur or a distortion lies on what is
+  arriving, leaving or standing at the side; the thing in the lead comes to rest plain, its words
+  readable, though it shows the product.
+- **A part the visitor moves** follows the hand at once along its own axis and, let go, settles on
+  a whole item within about 0.6 s; a swipe across that axis scrolls the page. The arrow keys and
+  buttons with names take the same steps. At rest it shows that it can be moved: a neighbour cut by
+  the edge, the pointer's shape, the buttons. One that also plays by itself starts, steps, stops
+  and is paused as an interactive element is (`docs/site/interactive.md` → „4. How it behaves").
+- **A part the scroll changes** leaves the scroll to the visitor: no script or package takes it
+  over or smooths it. It goes through two to four states, each read at a glance; where the page
+  holds it for them, between three quarters of a screen and one screen of scroll for each. The
+  change from one state to the next is spread over 300 px of scroll or more, so no wheel notch
+  carries a visitor through it, and what is drawn eases toward the scroll position as a seam's
+  does; between two changes the state stands whole and still, and the last one does before the hold
+  ends. No frame of the hold is empty.
+- **It may run the window's full width,** off both edges too. What is read in it keeps its size on
+  a wider window, which shows more of a row and nothing larger, and the words beside it keep the
+  page's measure.
+- **It stays smooth.** It is moved by transforms, or drawn in a `<canvas>` at the device's pixel
+  ratio capped at 2, with no new package, and draws only while it moves and is in view.
+- **On a phone** a finger does what the hand does, or it stands in its plain form.
+- **It is checked** beside being filmed (below). One the visitor moves: `design-harness
+  interaction-check --moves`, its states file holding a drag and a button's press, each with its
+  keyboard way, must print no miss. One the scroll changes: `design-harness mock-shots
+  --scroll-frames 12` at each of the surface's viewports prints a hold of between 0.75 and 1.00
+  screens for each of its states, or none where the page does not hold it, `still at rest` and no
+  `(STALLS)` (a `(not judged: …)` line is no miss and is named in the report), and with
+  `--reduced-motion` `held for 0 px`. A miss is mended once in the mock, then the part is built in
+  its plain form, as it stands without its script; on the built page it is a miss of the fix rounds.
+
 ### How a motion is filmed
 
 Motion built this way is built in the page, not deferred as a paid clip is
@@ -559,6 +603,8 @@ picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
 - **One the pointer starts by resting on a part** is shot at rest and after a `hover` step on
   it, by the same command, and judged from the two shots and its CSS, its transition under
   `prefers-reduced-motion` none.
+- **One the visitor moves** (a drag, a part that follows the pointer) is judged from the pictures
+  `interaction-check` takes at rest and after each of its states („Motion of any other kind", above).
 - **One the page's scroll drives** with `--scroll-frames`, as its section above gives.
 
 Each is filmed once more by the same command with `--reduced-motion`, into `<dir>/film-reduced`,

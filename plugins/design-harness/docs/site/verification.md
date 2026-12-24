@@ -26,12 +26,12 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   --surface <s> --base <url> --pages <the pages> --hold --viewports <the viewports of
   surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one centred measure
   that a wider window only sets more ground beside (`docs/site/records.md` → „One measure"). A
-  ground, a band, a field, a colour block or a picture bled to the edges stands outside it. A
-  page marked `✗` where the build changed what it names is a miss of the fix rounds
-  (`docs/engine/steps.md` → 6, item 4), the elements it names put on the measure, a fix of how
-  the page is laid out and not a change to its look; one already `✗` before the build is
-  reported. With `surfaces.<s>.viewports.wide` empty the check is skipped, and the report says
-  so.
+  ground, a band, a field, a colour block or a picture bled to the edges stands outside it, and a
+  row wider than the window shows more of itself, its things their size. A page marked `✗` where
+  the build changed what it names is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4),
+  the elements it names put on the measure, a fix of how the page is laid out and not a change to
+  its look; one already `✗` before the build is reported. With `surfaces.<s>.viewports.wide` empty
+  the check is skipped, and the report says so.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen through
   `design-harness vision <png>...` (in lightness alone, and as the two red–green deficiencies see
   them): what leads, the button and each state a piece shows (a selected tab, a status, a chart's
@@ -57,7 +57,7 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   text ✗`, are reported with the line the tool printed, as above. A loud ground the owner's
   words or `PRODUCT.md` pin, or the identity's fixed core holds, is not this bullet's miss;
   running text on it is.
-- **Parts the scroll drives:** each seam between two grounds filmed with `design-harness
+- **Parts the scroll drives or the visitor moves:** each seam between two grounds filmed with `design-harness
   mock-shots --scroll-frames 6` prints `still at rest` and no `(STALLS)` (a `(not judged: …)` in
   its place is no miss, and is named in the report), with and without `--reduced-motion`, and
   its frames leave every line of text and every picture whole, its band, where it stands whole
@@ -71,8 +71,9 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   its words whole, its opening widening by similar steps from frame to frame and never across
   the hero's words, the picture readable in the opening in every frame, its next section whole
   in every frame taken between 0.85 of the hold and its end (there, „A hero that opens into the
-  next section"). One that misses where the build made it is a miss of the fix rounds
-  (`docs/engine/steps.md` → 6, item 4).
+  next section"); any other part the scroll changes, and a part the visitor moves, as „Motion of
+  any other kind" there checks it. One that misses where the build made it is a miss of the fix
+  rounds (`docs/engine/steps.md` → 6, item 4).
 - **Pictures of the app:** labels readable at every width, no ellipsis or clipped text; cropped alone (a real thing the product made, with its section's heading and lead), the piece still makes sense; every picture of the app on the page — new, redrawn,
   reframed or untouched — has its place beside the craft-bar sites' product pictures read and
   reported, and one the build touched that ranks more than three places lower than before the

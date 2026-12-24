@@ -168,11 +168,11 @@ out — is built only where the run is a creation, whose structure is taken unas
   a width, a branch neither the first nor the last option opens — is named not walked with the
   walker's reason, in the capture list and the report, and is not judged.
 - **Scroll through a page before a full-page capture** — a picture that animates into view shows
-  its rewound start until it has been in view. A page with a part the scroll drives (a seam
-  between two grounds, a hero that opens into the next section) is captured whole with
-  `--reduced-motion` beside the capture's other options, where each such part is drawn once and
-  holds nothing; how it moves is judged from its film (`docs/site/graphics.md` → „Graphics built
-  in the page, and their motion").
+  its rewound start until it has been in view. A page with a part the scroll drives (a seam between
+  two grounds, a hero that opens into the next section, a part whose state it changes) is captured
+  whole with `--reduced-motion` beside the capture's other options, where each such part is drawn
+  once and holds nothing; how it moves is judged from its film (`docs/site/graphics.md` → „Graphics
+  built in the page, and their motion").
 
 ## 2b — The site inventory
 

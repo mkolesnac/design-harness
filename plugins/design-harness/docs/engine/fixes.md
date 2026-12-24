@@ -475,20 +475,15 @@ surface has earned. Motion that only decorates is left out.
 - **Build:** CSS transitions and keyframes for state and bounded sequences; the Web
   Animations API (or the project's motion library where it runs on CSS or the Web Animations
   API) for interruption and sequencing; view transitions where continuity is the point;
-  scroll-driven motion only where the scroll relationship means something, with a fallback
-  (on a site, only what `docs/site/graphics.md` → „Graphics built in the page, and their
-  motion" names: a seam between two grounds, and a hero that opens into the next section,
-  held for one and a half to two screens of scroll, both drawing what eases toward the
-  scroll position; and the slight shift of a hero's depth picture as it scrolls away,
-  `docs/site/pictures.md` → „Depth pictures"), the page always scrolling at the visitor's
-  own pace, never taken over by a script or a smooth-scrolling package; no new dependency
-  for what the stack can do. Content is visible in its default state, so a failed script
-  hides nothing; layout properties are not animated casually (transforms instead); expensive
-  effects bounded to small regions (on a site, a hero's field drawn in code with its opening
-  into the next section, or its depth picture, and a seam between two grounds excepted:
-  `docs/site/graphics.md` → „Graphics built in the page, and their motion"; and a video
-  section's loop, `docs/site/pictures.md` → „Video sections"); `will-change` only during a
-  known animation; measured, not assumed fast.
+  scroll-driven motion only where the scroll relationship means something, with a fallback (on a
+  site, made as `docs/site/graphics.md` → „Graphics built in the page, and their motion" says of
+  its form), the page always scrolling at the visitor's own pace, never taken over by a script or a
+  smooth-scrolling package; no new dependency for what the stack can do. Content is visible in its
+  default state, so a failed script hides nothing; layout properties are not animated casually
+  (transforms instead); expensive effects bounded to small regions (on a site, a form that a card
+  names may span the window where it stays smooth when filmed: `docs/site/graphics.md` → „Graphics
+  built in the page, and their motion"); `will-change` only during a known animation; measured, not
+  assumed fast.
 - **Control:** autoplay and sound follow the user's settings; a loop that is not essential
   stops when it is off screen or hidden. **Under reduced motion nothing animates:** every
   motion shows its end state at once, the state it tells still shown
