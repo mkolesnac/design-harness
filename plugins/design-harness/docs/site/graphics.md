@@ -599,9 +599,9 @@ Motion built this way is built in the page, not deferred as a paid clip is (`doc
 agent that builds a motion in a mock films it and returns it in one line: what moves, what starts
 it (the page's load, its coming into view, the page's scroll, the pointer resting on a part, or the
 press) and what it tells the visitor. Every one is filmed and judged from its frames beside the
-craft bar's moving pieces, save a field, judged by the atmosphere its direction names, a seam, by
-what its card says it adds, and a depth picture, by its own checks (`docs/site/pictures.md` →
-„Depth pictures").
+craft bar's moving pieces, save a field, judged by the atmosphere its direction names, a seam and a
+motion its card names for the screen's composition alone, by what its card says it adds, and a
+depth picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
 
 - **One that plays as the page loads or comes into view** is captured as a filmstrip
   (`design-harness mock-shots <dir> --surface <s> --base <url> --pages / --element <selector>
@@ -617,14 +617,13 @@ what its card says it adds, and a depth picture, by its own checks (`docs/site/p
   from `--sweep`'s.
 - **One the page's scroll drives** with `--scroll-frames`, as its section above gives.
 
-Each, but one judged by `interaction-check`, which makes its own pass with less motion, is filmed
-once more by the same command with `--reduced-motion`, into `<dir>/film-reduced`, where it must
-stand still and whole, read as its final frame: `mock-shots` says of each piece „stands still" or
-„MOVES" (with `--scroll-frames`, „still at rest" or „MOVES at rest"), and `app-shots` counts in its
-`films` line the animations the press started, none where it stands still. On a scratchpad mock
-`<url>` is the URL `design-harness static-server <the mock's folder>` prints, started in the
-background by the agent that films and stopped before it returns; on the built page it is this
-tree's dev server's.
+Each, but one the visitor moves, whose check has its own look with less motion, is filmed once more
+by the same command with `--reduced-motion`, into `<dir>/film-reduced`, where it must stand still
+and whole, read as its final frame: `mock-shots` says of each piece „stands still" or „MOVES" (with
+`--scroll-frames`, „still at rest" or „MOVES at rest"), and `app-shots` counts in its `films` line
+the animations the press started, none where it stands still. On a scratchpad mock `<url>` is the
+URL `design-harness static-server <the mock's folder>` prints, started in the background by the
+agent that films and stopped before it returns; on the built page it is this tree's dev server's.
 
 In a mock, a motion whose frames do not show what its line says it tells, or whose reduced-motion
 film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped, or built as its

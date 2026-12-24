@@ -227,12 +227,13 @@ it? Does it hold beside the craft bar's, where there are any? What is the one we
 That is mended. If after that the maker would not put it on its own product's page, it says so,
 and the still stays.
 
-**It returns** the material it listed and the one it kept, the shape in its one sentence, the
-two sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
-selectors**, and its pause control's where it plays, the copy file with the evaluator's answer,
-the lead it cut under „3. The place", word for word, where it cut one, what the check printed,
-and the weakest thing left, with no praise; or none, with its reason. Beyond a note that asks
-for one, it is not told that the owner likes such elements, or of a site that has them.
+**It returns** the material it listed and the one it kept, the shape in its one sentence, the two
+sketches and why one won, the mock with `states.json`, **the section's and the frame's CSS
+selectors**, and its pause control's where it plays, whether it is checked with `--moves`, the copy
+file with the evaluator's answer, the lead it cut under „3. The place", word for word, where it cut
+one, what the check printed, and the weakest thing left, with no praise; or none, with its reason.
+Beyond a note that asks for one, it is not told that the owner likes such elements, or of a site
+that has them.
 
 ## The check
 

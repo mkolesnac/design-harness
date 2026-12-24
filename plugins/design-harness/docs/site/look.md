@@ -227,17 +227,17 @@ those files under the same numbers.
     designed piece are copy").
     - **Its motion** is built here, whole: what its card's „where it moves" names moving and
       answering the visitor. Where the hero opens into the next section, that section's first
-      screen stands behind it, its heading, lead and the picture the opening carries. A hero led
-      by a painting, an illustration or a photograph of the visitor's world is built as a depth
+      screen stands behind it, its heading, lead and the picture the opening carries. A hero led by
+      a painting, an illustration or a photograph of the visitor's world is built as a depth
       picture (`docs/site/pictures.md` → „Depth pictures"). Footage is placed as
       `docs/site/pictures.md` → „Video sections" says, that passage, „App reels" and „Photographs"
       → „A stock photograph" given to the agent for it: the owner's footage, else, for software
       where the footage is its app at work, an app reel recorded and composed there, else a stock
       clip, else a loop generated there, cut with `design-harness footage`, else its still. Every
       motion is filmed and judged as `docs/site/graphics.md` → „Graphics built in the page, and
-      their motion" says, a field by the atmosphere its direction names, a seam between two
-      grounds by what its card says it adds; one that fails is rebuilt once, then dropped and
-      named so on the pair's sheet.
+      their motion" says, a field by the atmosphere its direction names, a seam between two grounds
+      by what its card says it adds; one that fails is rebuilt once, then dropped, or built plain
+      where its section there says so, and named so on the pair's sheet.
     - **The defect check**, before anything is filmed (below).
     - **Its type is measured** at the judging width and at the owner's (the first of
       `surfaces.<s>.viewports.owner`; the judging width alone where that list is empty) as the
