@@ -51,7 +51,7 @@ export const DEFAULTS = {
   url: 'http://localhost:{port}',
   /** The viewports, by kind of surface. `judging` is one of `default`. */
   viewports: {
-    site: { default: ['1366x768', '390x844'], judging: '1366x768', wide: ['1920x1080'], owner: [] },
+    site: { default: ['1366x768', '390x844'], judging: '1366x768', wide: ['1920x1080', '3840x2160'], owner: [] },
     ui: { default: ['1440x900', '390x844'], judging: '1440x900', wide: [], owner: [] },
     readme: { default: ['1280x800', '390x844'], judging: '1280x800', wide: [], owner: [] },
   },

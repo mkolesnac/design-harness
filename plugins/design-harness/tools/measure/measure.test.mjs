@@ -414,23 +414,29 @@ describe('--census: every size, face, colour and spacing value a page uses', () 
   });
 });
 
-describe('--hold: the composition on a wider window', () => {
-  const read = (vw, items) => ({ vw, items: items.map(([p, x0, x1, extra = {}]) => ({ p, k: 'box', l: `div#${p}`, x0, x1, ...extra })) });
+describe('--hold: how a page takes a wider window', () => {
+  /** One read: items as [place, x0, x1, extra], each in a band of its own unless `y0`, `y1` say otherwise. */
+  const read = (vw, items) => ({ vw, items: items.map(([p, x0, x1, extra = {}], i) => ({ p, k: 'box', l: `div#${p}`, x0, x1, y0: i * 100, y1: i * 100 + 80, ...extra })) });
+  const band = { y0: 0, y1: 80 };
+  const kinds = (r) => r.marks.map((m) => `${m.kind} ${m.p}`);
 
-  test('parses, and stands alone as something to measure', () => {
+  test('parses, stands alone as something to measure, and needs a viewport with a wider window', () => {
     const o = parseArgs(['--base', 'http://x:1', '--pages', '/', '--viewports', '1920x1080', '--hold']);
     expect(o.error).toBeUndefined();
     expect(o.hold).toBe(true);
     expect(parseArgs(['--base', 'http://x:1', '--pages', '/']).error).toMatch(/--hold/);
+    expect(parseArgs(['--base', 'http://x:1', '--pages', '/', '--viewports', '3840x2160', '--hold']).error).toMatch(/narrower than 3840/);
   });
 
-  test('the wider window is 640 px wider, its height in proportion', () => {
-    expect(holdWider({ width: 1920, height: 1080 })).toEqual({ width: 2560, height: 1440 });
+  test('a viewport is compared with a large monitor and a 4K one, those wider than it', () => {
+    expect(holdWider({ width: 1920, height: 1080 })).toEqual([{ width: 2560, height: 1440 }, { width: 3840, height: 2160 }]);
+    expect(holdWider({ width: 2560, height: 1440 })).toEqual([{ width: 3840, height: 2160 }]);
+    expect(holdWider({ width: 3840, height: 2160 })).toEqual([]);
   });
 
-  test('one hold job per viewport × page; no measure job where --hold is all that is asked', () => {
-    const jobs = buildJobs({ base: 'http://x:1', pages: ['/'], viewports: ['1920x1080'], sweep: null, hold: true, measure: false });
-    expect(jobs).toEqual([{ kind: 'hold', key: '/@1920', url: 'http://x:1/', width: 1920, height: 1080, wideWidth: 2560, wideHeight: 1440 }]);
+  test('one hold job per viewport × page that has a wider window; no measure job where --hold is all that is asked', () => {
+    const jobs = buildJobs({ base: 'http://x:1', pages: ['/'], viewports: ['1920x1080', '3840x2160'], sweep: null, hold: true, measure: false });
+    expect(jobs).toEqual([{ kind: 'hold', key: '/@1920', url: 'http://x:1/', width: 1920, height: 1080, wider: [{ width: 2560, height: 1440 }, { width: 3840, height: 2160 }] }]);
     expect(buildJobs({ base: 'http://x:1', pages: ['/'], viewports: ['1920x1080'], sweep: null, hold: true }).map((j) => j.kind)).toEqual(['measure', 'hold']);
   });
 
@@ -445,39 +451,111 @@ describe('--hold: the composition on a wider window', () => {
     expect(buildRunCode({ ...opts, overflow: true, hold: true })).toContain('"kind":"measure"');
   });
 
-  test('content on a centred measure holds: same width, moved by half the width added', () => {
-    const r = holdReport({ narrow: read(1920, [['1', 360, 1560], ['1.1', 400, 900]]), wide: read(2560, [['1', 680, 1880], ['1.1', 720, 1220]]) });
-    expect(r.holds).toBe(true);
-    expect(r.spans).toEqual([{ x0: 360, x1: 1560, left: 360, right: 360 }, { x0: 680, x1: 1880, left: 680, right: 680 }]);
+  test('a page that stays its size, centred, holds', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 360, 1560], ['1.1', 400, 900]]), wide: read(3840, [['1', 1320, 2520], ['1.1', 1360, 1860]]) });
+    expect(r).toMatchObject({ way: 'centred', holds: true, others: 0 });
+    expect(r.spans).toEqual([{ x0: 360, x1: 1560, left: 360, right: 360 }, { x0: 1320, x1: 2520, left: 1320, right: 1320 }]);
   });
 
-  test('things in a row wider than the window keep their width alone', () => {
-    const row = { row: true };
-    const narrow = read(1366, [['1', 200, 1166], ['2.1', -293, 347, row], ['2.2', 363, 1003, row]]);
-    const holds = holdReport({ narrow, wide: read(2006, [['1', 520, 1486], ['2.1', 27, 667, row], ['2.2', 683, 1323, row]]) });
-    expect(holds.holds).toBe(true);
-    expect(holds.spans[1]).toEqual({ x0: 520, x1: 1486, left: 520, right: 520 });
-    expect(holdReport({ narrow, wide: read(2006, [['1', 520, 1486], ['2.1', -400, 540, row], ['2.2', 556, 1496, row]]) }).drifts.map((d) => d.p)).toEqual(['2.2']);
+  test('a page that grows with its window holds, close to its edges as it may stand', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 33, 760], ['2', 33, 1887], ['3', 1200, 1887]]), wide: read(3840, [['1', 66, 1520], ['2', 66, 3774], ['3', 2400, 3774]]) });
+    expect(r).toMatchObject({ way: 'grows', holds: true, others: 0 });
+    expect(r.times).toBeCloseTo(2, 2);
   });
 
-  test('a block that stretches with the window drifts, and only the outermost is listed', () => {
+  test('one that grows to a point and is centred from there holds', () => {
+    const r = holdReport({ narrow: read(1920, [['1', 60, 960], ['2', 60, 1860]]), wide: read(3840, [['1', 570, 1920], ['2', 570, 3270]]) });
+    expect(r).toMatchObject({ way: 'grows', holds: true });
+    expect(r.times).toBeCloseTo(1.5, 2);
+  });
+
+  test('columns that widen to the window hold while they fill it', () => {
     const r = holdReport({
-      narrow: read(1920, [['2', 20, 1900], ['2.1', 40, 400], ['2.2', 1500, 1880]]),
-      wide: read(2560, [['2', 20, 2540], ['2.1', 40, 400], ['2.2', 2140, 2520]]),
+      narrow: read(1920, [['1.1', 40, 640, band], ['1.2', 660, 1260, band], ['1.3', 1280, 1880, band]]),
+      wide: read(3840, [['1.1', 40, 1280, band], ['1.2', 1300, 2540, band], ['1.3', 2560, 3800, band]]),
     });
-    expect(r.holds).toBe(false);
-    expect(r.drifts).toHaveLength(3);
-    expect(r.listed.map((d) => d.p)).toEqual(['2']);
-    expect(r.listed[0]).toMatchObject({ widens: 640, moves: 0, off: -320 });
+    expect(r).toMatchObject({ way: 'widens', holds: true });
   });
 
-  test('a column pinned to one side of the window drifts though its width holds', () => {
-    const r = holdReport({ narrow: read(1920, [['1', 33, 450]]), wide: read(2560, [['1', 33, 450]]) });
+  test('a card that stretches while what is in it keeps its size leaves a gap', () => {
+    const r = holdReport({
+      narrow: read(1920, [['2', 20, 1900, band], ['2.1', 40, 900, band], ['2.2', 1300, 1880, band]]),
+      wide: read(3840, [['2', 20, 3820, band], ['2.1', 40, 900, band], ['2.2', 3220, 3800, band]]),
+    });
+    expect(kinds(r)).toEqual(['gap 2.1']);
+    expect(r.marks[0]).toMatchObject({ next: 'div#2.2', size: 2320 });
     expect(r.holds).toBe(false);
-    expect(r.listed[0]).toMatchObject({ widens: 0, off: -320 });
   });
 
-  test('grounds at the edges at both widths are counted, not held; moving elements are left out', () => {
+  test('something lying across an empty stretch fills it', () => {
+    const items = (a, b, c) => [['1', ...a, band], ['2', ...b, band], ['3', ...c, band]];
+    const r = holdReport({ narrow: read(1920, items([40, 500], [400, 1500], [1400, 1880])), wide: read(3840, items([40, 500], [400, 3400], [3360, 3800])) });
+    expect(kinds(r)).toEqual([]);
+  });
+
+  test('words pinned to one side with nothing beside them are marked; beside a picture that runs off the page they are not', () => {
+    const alone = holdReport({ narrow: read(1920, [['1', 33, 750]]), wide: read(3840, [['1', 33, 750]]) });
+    expect(kinds(alone)).toEqual(['side 1']);
+    expect(alone.marks[0]).toMatchObject({ from: [33, 1170], to: [33, 3090] });
+    const beside = holdReport({ narrow: read(1920, [['1', 33, 750, band], ['2', 800, 1920, band]]), wide: read(3840, [['1', 33, 750, band], ['2', 800, 3840, band]]) });
+    expect(kinds(beside)).toEqual([]);
+  });
+
+  test('two columns pinned together to one side are marked once, by the first', () => {
+    const cols = [['1', 40, 900, band], ['2', 980, 1880, band]];
+    const r = holdReport({ narrow: read(1920, cols), wide: read(3840, cols) });
+    expect(kinds(r)).toEqual(['side 1']);
+    expect(r.marks[0]).toMatchObject({ alone: false, from: [40, 40], to: [40, 1960] });
+  });
+
+  test('a staggered wall that takes in more cards is not marked, nor what is in a card', () => {
+    const text = { k: 'text' };
+    const r = holdReport({
+      narrow: read(1920, [['1', 60, 900, { y0: 0, y1: 300 }], ['2', 960, 1860, { y0: 120, y1: 420 }], ['2.1', 980, 1200, { ...text, y0: 330, y1: 350 }]]),
+      wide: read(3840, [['1', 60, 1260, { y0: 0, y1: 300 }], ['2', 1320, 2520, { y0: 210, y1: 510 }], ['2.1', 1340, 1560, { ...text, y0: 440, y1: 460 }], ['3', 2580, 3780, { y0: 0, y1: 300 }]]),
+    });
+    expect(kinds(r)).toEqual([]);
+  });
+
+  test("a gap is not read across to what moves, nor to the page's own navigation", () => {
+    for (const extra of [{ moving: true }, { frame: true }]) {
+      const r = holdReport({ narrow: read(1920, [['1', 730, 1190, band], ['2', 1300, 1800, { ...band, ...extra }]]), wide: read(3840, [['1', 1690, 2150, band], ['2', 3300, 3800, { ...band, ...extra }]]) });
+      expect(kinds(r)).toEqual([]);
+    }
+  });
+
+  test("the page's own header may stand at both ends", () => {
+    const f = { ...band, frame: true };
+    const r = holdReport({ narrow: read(1920, [['1', 40, 160, f], ['2', 1700, 1880, f]]), wide: read(3840, [['1', 40, 160, f], ['2', 3620, 3800, f]]) });
+    expect(r.holds).toBe(true);
+  });
+
+  test('a long line is marked, and a ground that stops short of the edge it reached', () => {
+    const r = holdReport({
+      narrow: read(1920, [['1', 0, 1920], ['2', 360, 1560, { k: 'text', c: 80 }]]),
+      wide: read(3840, [['1', 640, 3200], ['2', 640, 3200, { k: 'text', c: 170 }]]),
+    });
+    expect(kinds(r)).toEqual(['line 2', 'short 1']);
+    const oneEdge = holdReport({ narrow: read(1920, [['1', 0, 1920]]), wide: read(3840, [['1', 0, 2560]]) });
+    expect(kinds(oneEdge)).toContain('short 1');
+  });
+
+  test('running text that grew too large with the window is marked, a lead that was always large and a display quote are not', () => {
+    const at = (f) => ({ k: 'text', c: 60, f });
+    const r = holdReport({ narrow: read(1920, [['1', 60, 900, at(25)], ['2', 60, 900, at(32)], ['3', 60, 900, at(18)], ['4', 60, 900, at(58)]]), wide: read(3840, [['1', 120, 1800, at(50)], ['2', 120, 1800, at(32)], ['3', 120, 1800, at(24)], ['4', 120, 1800, at(77)]]) });
+    expect(kinds(r)).toEqual(['zoomed 1']);
+  });
+
+  test('things in a row wider than the window may show more of it, or grow with the page', () => {
+    const row = { row: true, ...band };
+    const r = holdReport({
+      narrow: read(1920, [['1', 200, 1720], ['2.1', -293, 347, row], ['2.2', 363, 1003, row]]),
+      wide: read(3840, [['1', 1160, 2680], ['2.1', 27, 667, row], ['2.2', 683, 1323, row]]),
+    });
+    expect(r).toMatchObject({ way: 'centred', holds: true, others: 0 });
+  });
+
+  test('what is at the edges at both widths is counted; what moves is left out', () => {
     const r = holdReport({
       narrow: read(1920, [['1', 0, 1920], ['2', 960, 1920], ['3', 500, 600, { moving: true }]]),
       wide: read(2560, [['1', 0, 2560], ['2', 1280, 2560], ['3', 100, 200, { moving: true }]]),
@@ -486,31 +564,29 @@ describe('--hold: the composition on a wider window', () => {
     expect(r.spans).toEqual([null, null]);
   });
 
-  test('an element that reaches an edge at one width only drifts', () => {
-    const r = holdReport({ narrow: read(1920, [['1', 24, 1896]]), wide: read(2560, [['1', 0, 2560]]) });
-    expect(r.holds).toBe(false);
-    expect(r.listed[0].edge).toBe('wide');
+  test('lists at most HOLD_LIST of a kind, the outermost and the largest first', () => {
+    const items = Array.from({ length: HOLD_LIST + 2 }, (_, i) => [String(i + 1), 40, 200 + i * 10]);
+    const r = holdReport({ narrow: read(1920, items), wide: read(3840, [...items, ['1.1', 40, 100]]) });
+    expect(r.marked).toBe(HOLD_LIST + 2);
+    expect(r.marks).toHaveLength(HOLD_LIST);
+    expect(r.marks[0].p).toBe('1');
   });
 
-  test('lists at most HOLD_LIST, the largest first', () => {
-    const n = [];
-    const w = [];
-    for (let i = 1; i <= HOLD_LIST + 2; i += 1) {
-      n.push([String(i), 100, 200]);
-      w.push([String(i), 100 + i * 10, 200 + i * 10]);
-    }
-    const r = holdReport({ narrow: read(1920, n), wide: read(2560, w) });
-    expect(r.drifts).toHaveLength(HOLD_LIST + 2);
-    expect(r.listed).toHaveLength(HOLD_LIST);
-    expect(r.listed[0].p).toBe('1');
-  });
-
-  test('prints the verdict, the content at both widths, and what drifts', () => {
-    const job = { narrow: read(1920, [['1', 20, 1900]]), wide: read(2560, [['1', 20, 2540]]) };
+  test('prints a verdict per wider window, the marks, and what goes another way', () => {
+    const job = {
+      narrow: read(1920, [['1', 360, 1560], ['2', 400, 900], ['3', 33, 750]]),
+      wider: [read(2560, [['1', 680, 1880], ['2', 720, 1220], ['3', 353, 1070]]), read(3840, [['1', 1320, 2520], ['2', 1360, 1860], ['3', 33, 750]])],
+    };
     const lines = formatHold('/@1920', job);
-    expect(lines[0]).toBe('hold / · 1920 → 2560 px · ✗ 1 element(s) stretch or drift');
-    expect(lines[1]).toBe('  content · x 20–1900 (1880 px, margins 20 | 20) → x 20–2540 (2520 px, margins 20 | 20)');
-    expect(lines[3]).toBe('  drifts · div#1 · x 20–1900 → 20–2540 · widens 640 px, moves 0 px (centred: 320)');
+    expect(lines[0]).toBe('hold / · 1920 → 2560 px · stays its size, centred · holds ✓');
+    expect(lines[1]).toBe('  content · x 33–1560 (1527 px, margins 33 | 360) → x 353–1880 (1527 px, margins 353 | 680)');
+    expect(lines.slice(3)).toEqual([
+      'hold / · 1920 → 3840 px · stays its size, centred · ✗ 1 mark(s)',
+      '  content · x 33–1560 (1527 px, margins 33 | 360) → x 33–2520 (2487 px, margins 33 | 1320)',
+      "  at the window's edges at both widths · 0 · moving, left out · 0",
+      '  ✗ to one side · div#3 · nothing beside it, margins 33 | 1170 → 33 | 3090',
+      '  1 of 3 go another way: div#3 x 33–750 → 33–750',
+    ]);
     expect(formatHold('/@1920', { error: 'boom' })).toEqual(['hold /@1920 · read failed: boom']);
     expect(formatResults({ measure: {}, sweep: {}, hold: { '/@1920': job } }, { pages: ['/'], sweep: null })).toContain('hold / · 1920 → 2560 px');
   });

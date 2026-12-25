@@ -1,11 +1,9 @@
 # Checking a visual change on the site
 
-Every visual change to the site is screenshot before it lands (`docs/site/records.md` →
-„Screenshot every visual change before landing"); a site run's step 6 does it with its
-readers and measures (`docs/site/core.md` → 6). This file says what to read in the
-picture and how to take it. Paths written `docs/…` are under the plugin root; values —
-the viewports, the dev server, the language, the framework — are the settings' and the
-plugin's defaults, resolved with `design-harness config show --surface <s>`.
+Every visual change to the site is screenshot before it lands (`docs/site/records.md` → „Screenshot
+every visual change before landing"); a site run's step 6 does it with its readers and measures
+(`docs/site/core.md` → 6). Paths written `docs/…` are under the plugin root; values are what
+`design-harness config show --surface <s>` prints.
 
 ## What to read in the picture
 
@@ -22,16 +20,19 @@ plugin's defaults, resolved with `design-harness config show --surface <s>`.
   dev server" names; every ground and every text at its floor, measured (below, „Grounds and
   text, measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness measure
   --overflow --sweep 320-1920:8`).
-- **Wide windows:** every page holds its composition on a wide window: `design-harness measure
-  --surface <s> --base <url> --pages <the pages> --hold --viewports <the viewports of
-  surfaces.<s>.viewports.wide>` prints `holds ✓` for each, the content on one centred measure
-  that a wider window only sets more ground beside (`docs/site/records.md` → „One measure"). A
-  ground, a band, a field, a colour block or a picture bled to the edges stands outside it, and a
-  row wider than the window shows more of itself, its things their size. A page marked `✗` where
-  the build changed what it names is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4),
-  the elements it names put on the measure, a fix of how the page is laid out and not a change to
-  its look; one already `✗` before the build is reported. With `surfaces.<s>.viewports.wide` empty
-  the check is skipped, and the report says so.
+- **Wide windows:** a page takes a wide window as its look says (`DESIGN.md` → „One measure"; its
+  card, while it is made) and stays one composition there. `design-harness measure --surface <s>
+  --base <url> --pages <the pages> --hold --overflow --viewports <the viewports of
+  surfaces.<s>.viewports.wide>` says which way each page takes up to 3840 px and marks what goes
+  wrong by accident: a gap between two things that takes more of the window than it did, a thing
+  left alone at one side, a line too long to read, running text grown past 28 px, a ground that
+  stops short of the edge. Its captures at the widest of those viewports, and as wide in a window a
+  third less tall, are looked at: the first screen is whole, what belongs together
+  still reads as one, and the eye lands on one thing, the judging viewport's, no section with more
+  to read, nothing that looks zoomed in. A mark the look means, and the captures bear out, stands.
+  Any other, sideways scroll, or a page that goes another way than its look is a miss of the fix
+  rounds where the build brought it (`docs/engine/steps.md` → 6, item 4), mended by the look's own
+  way; one there before is reported.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen through
   `design-harness vision <png>...` (in lightness alone, and as the two red–green deficiencies see
   them): what leads, the button and each state a piece shows (a selected tab, a status, a chart's
@@ -100,10 +101,9 @@ them:
   ground ratios, and how it stacks on a phone, measured with `design-harness measure`
   at the judging viewport, at each of `surfaces.<s>.viewports.owner` and at the phone
   viewport.
-- **One frame on every page:** the faces at their roles (`DESIGN.md`'s typography); the
-  same canvas, header and footer on the page measure; the header's logo and button on
-  the same edges as every block below, at the judging width, the owner's widths and the
-  wide widths (`docs/site/records.md` → „One measure").
+- **One frame on every page:** the faces at their roles (`DESIGN.md`'s typography); the same canvas;
+  the header, its logo and button, the footer and every block on the edges „One measure" gives them
+  (`docs/site/records.md`), at the judging, the owner's and the wide widths.
 - **The pieces:** nothing under the floor `DESIGN.md` sets for a piece's words but the
   words inside a generated picture, which scale with it; each cropped alone still says
   what it shows, and each holds up beside the pieces it shares the page with, one
@@ -145,16 +145,13 @@ exposed, by the text's place or colour, or by a ground of its own.
 
 ## How to take the screenshots
 
-- **Take every screenshot with the dispatcher's capture tools**, called with `--surface
-  <s>` (`docs/engine/steps.md` → 2 → „The browser"): `design-harness mock-shots` at the
-  judging viewport before judging layout, at the wide viewports
-  (`surfaces.<s>.viewports.wide`) for any surface that does not fill its container, at
-  the owner's width (`surfaces.<s>.viewports.owner`) for any stage that grows with the
-  window, and at the phone viewport for wrapping; `design-harness site-walks` for an
-  interactive part. A look none of them takes is made in a named `playwright-cli`
-  session of your own, `resize`d to the judging viewport first. When a head changes,
-  measure its title block against its object column at the judging and the wide width
-  with `design-harness measure --surface <s>`.
+- **Take every screenshot with the dispatcher's capture tools**, called with `--surface <s>`
+  (`docs/engine/steps.md` → 2 → „The browser"): `design-harness mock-shots` at the judging viewport
+  before judging layout, at the wide viewports (`surfaces.<s>.viewports.wide`), at the owner's width
+  (`surfaces.<s>.viewports.owner`) for any stage that grows with the window, and at the phone
+  viewport for wrapping; `design-harness site-walks` for an interactive part. A look none of them
+  takes is made in a named `playwright-cli` session of your own, `resize`d to the judging viewport
+  first.
 - **Judge every page in the state the site is designed for** — the dev server as
   `docs/site/core.md` → 1 → „The dev server" says: the proof the company holds, with a
   flag that shows sample proof off, or its samples judged as absent.

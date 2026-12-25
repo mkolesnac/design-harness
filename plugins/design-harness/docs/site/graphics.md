@@ -191,23 +191,25 @@ once more and its screen to the section reader once more (`docs/site/readings.md
 
 ## How much a screen asks the visitor to read
 
-Every first screen is checked for it before it goes on: one idea per section, a short lead, space
-around it, and a picture, a number or a confident display line carrying the section rather than
-paragraphs (`PRODUCT.md`'s perception checks and its pictures' rules: type wins the first screen as
-a picture does). A prompt asks for no more copy than that; a viewport that reads as a wall of text
-is redone, its words cut, never set smaller.
+Every first screen is checked for it: one idea per section, a short lead, space around it, and a
+picture, a number or a confident display line carrying the section rather than paragraphs
+(`PRODUCT.md`'s perception checks). A prompt asks for no more copy than that; a viewport that reads
+as a wall of text is redone, its words cut, never set smaller.
 
 **One place to look, at most one thing to use.** The eye lands on one thing and goes on in one
-order; all else is smaller, quieter or gone. The words and the main button are one group. Equals
-(plans, a gallery, a form's fields) are one thing, their buttons with them. What the visitor uses is
-used where it is seen, begun by one obvious act, no field, button or note for it set apart. A screen
+order; all else is smaller, quieter or gone, its picture's figures and blocks too. Size, weight,
+hard contrast and a filled width each call, louder in a wide window: one thing and its ground get
+them, and the eye has somewhere to rest. The words and the main button are one group. Equals (plans,
+a gallery, a form's fields) are one thing, their buttons with them. What the visitor uses is used
+where it is seen, begun by one obvious act, no field, button or note for it set apart. A screen
 where two things ask to be first, or one thing's controls lie scattered, is laid out again.
 
 **The words in a picture count as the screen's own:** a picture made of sentences is a wall of text
-in a frame. At reading size its picture holds only the few words that carry the point (a name, a
-number, a verdict, one line), about fifteen at most, which its brief names; an app's rows, names and
-figures, seen as a screen and not read line by line, are not counted, while sentences and lists of
-phrases are.
+in a frame. At reading size it holds only the few words that carry the point (a name, a number, a
+verdict, one line), about fifteen at most, which its brief names; one app screen's rows, names and
+figures, smaller than the lead, are not counted, while sentences and lists of phrases are, and so is
+all that is lettered on things shown many times over (small pages, below, aside): a wall of full
+cards is noise.
 
 **Everything a picture shows is finished content.** Each line, card, field and picture in it holds
 what it would hold in use. Nothing stands in for content that is not there: no grey bars for lines
@@ -619,9 +621,8 @@ moves"); from then on it is judged by how it works, never for the kind of thing 
   carries a visitor through it, and what is drawn eases toward the scroll position as a seam's
   does; between two changes the state stands whole and still, and the last one does before the hold
   ends. No frame of the hold is empty.
-- **It may run the window's full width,** off both edges too. What is read in it keeps its size on
-  a wider window, which shows more of a row and nothing larger, and the words beside it keep the
-  page's measure.
+- **It may run the window's full width,** off both edges too. A wider window may show more of a row,
+  or the row grows where the page does, and the words beside it keep the page's measure.
 - **It stays smooth.** It is moved by transforms, or drawn in a `<canvas>` at the device's pixel
   ratio capped at 2, with no new package, and draws only while it moves and is in view.
 - **On a phone** a finger does what the hand does and the buttons stay, though what bends or turns

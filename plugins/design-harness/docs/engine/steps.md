@@ -335,7 +335,7 @@ called for:
   rows then, so one states file covers a flow's several moments; `--session <name> --keep-open`
   leaves the session open for a flow that has to be probed step by step);
 - an element's box, gap or computed style, whether a page scrolls sideways at any width (`--overflow
-  --sweep 320-1920:8`), and whether it holds its composition on a window 640 px wider (`--hold`):
+  --sweep 320-1920:8`), and how it takes wider windows, up to 3840 px (`--hold`):
   `design-harness measure` (a folder of mocks passed as its first argument, as to `mock-shots`;
   `--lines` for where each line of a heading's text sits);
 - a region of a capture (one section, the page from the hero down to a given section):
@@ -379,11 +379,10 @@ session nor the saved run's notes say (a site's pictures of the product: `docs/s
 
 The rules:
 
-- **Viewports**, from `surfaces.<s>.viewports`: `judging` always. The `wide` viewports for anything
-  that does not fill its container. The phone viewport of `default` (a phone-wide one; where
-  `default` holds none, say so) for any surface used on a phone. The `owner` viewports — the widths
-  the owner reviews on — for a stage that grows with the window. An empty list is skipped, and the
-  capture list says so.
+- **Viewports**, from `surfaces.<s>.viewports`: `judging` and `wide` always. The phone viewport of
+  `default` (a phone-wide one; where `default` holds none, say so) for any surface used on a phone.
+  The `owner` viewports — the widths the owner reviews on — for a stage that grows with the window.
+  An empty list is skipped, and the capture list says so.
 - **The everyday state first** — what a user sees on most days, with no rare task or alert showing.
   A note about how a surface looks or feels is judged on that state; a state seen a few times a year
   is not what makes it heavy.

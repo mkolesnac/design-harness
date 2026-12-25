@@ -48,21 +48,25 @@
  *              (each list optional; sizes in px at the viewport measured).
  *              The census then lists each value off its list: a colour within
  *              a rounding of a token is that token, at any alpha.
- *   --hold     whether each page holds its composition on a wider window: the
- *              page is loaded at each viewport and at one 640 px wider (1920 →
- *              2560, a large monitor), with less motion asked for, and every
- *              element that shows something (a picture, a control, a fill, a
- *              border or a shadow, a text's glyphs) and stands clear of the
- *              window's edges must keep its width and move right by half the
- *              width added: the wider window adds only ground at each side.
- *              Prints the content's extent and margins at both widths, `holds ✓`
- *              or `✗` with the outermost elements that widen, move off the
- *              centred line, or reach an edge at one width only. Elements at
- *              the window's edges at both widths (a ground, a band, a picture
- *              bled off the page) are counted, not held; one whose box moves
- *              between two reads 250 ms apart is left out as moving. Things in
- *              a row wider than the window (three or more side by side) keep their
- *              width alone: the wider window shows more of them, none larger.
+ *   --hold     how each page takes a wide window, and what goes wrong there: the
+ *              page is loaded at each viewport and in the windows wider than it
+ *              of 2560x1440 and 3840x2160 (a large monitor, a 4K one at its full
+ *              width), with less motion asked for. For each window it prints the
+ *              way most of the page goes (it stays its size, centred; it grows,
+ *              all by one factor; or it widens, each part by its
+ *              own measure), the content's extent and
+ *              margins, what goes another way, and `holds ✓` or `✗` with:
+ *              a `gap` between two things side by side that takes a larger share
+ *              of the window than before (25 % of it or more); a thing left `to
+ *              one side`, with whatever stands beside it; a `long line` of running text
+ *              (over 90 characters); running text that grew past 28 px, so the
+ *              page looks `zoomed in`; a ground or a picture that `stops short` of
+ *              the edge it reached before. No way is a fault, and a mark may be
+ *              meant: the picture and the page's design say. The page's own
+ *              header, footer and navigation are not read for gaps and sides,
+ *              nor things in a row wider than the window (three or more side by
+ *              side); one whose box moves between two reads 250 ms apart is left
+ *              out as moving.
  *   --css      CSS rules added to every page after it loads, before anything is
  *              measured (repeatable; `--css-file PATH` for a stylesheet).
  *   --help     print the usage line and exit.

@@ -312,7 +312,8 @@ flowchart TD
 - **The look.** The second picture shows three designs of the same two screens. The three differ
   at a glance, in background, colours, type and pictures. One of them is always built around
   something that happens on the page or that visitors do there, unless you or your notes rule
-  movement out. The pictures are stills, and each option says what will move, or why nothing does.
+  movement out. The pictures are stills, and each option says what will move, or why nothing does,
+  and what the page does on a wide monitor.
   Where a look's idea only comes across when you use it or see it move, you also get a link to a
   simple working version of that screen, to try before you choose.
 
@@ -647,8 +648,11 @@ Before a site's page is handed over, Claude also checks:
 - **Speed**, as a phone on a slow connection loads the page. This needs a `build` script in your
   project. Without one the report says that speed wasn't measured, which doesn't mean anything
   is wrong.
-- **Wide windows, contrast and colour-blind eyes.** Text, links and buttons that stand on a picture
-  or a film are checked in windows of several sizes, because the picture shifts behind them.
+- **Wide windows, contrast and colour-blind eyes.** Each look says what the page does in a wide
+  window: it can stay in the middle, grow with the window or spread to its edges. The page is looked
+  at up to the full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there.
+  Text, links and buttons that stand on a picture or a film are checked in windows of several sizes,
+  because the picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
   picture of a shared link. A page made from nothing gets all three, the picture only where your
   site says what its public address is.
