@@ -24,10 +24,10 @@ picture, in the scratchpad:
   idea; they do not set it. What the piece stands on stays its section's.
 - **The form**, in one line with its reason, picked for this piece (`PRODUCT.md`'s pictures'
   rules): a generated picture where the piece is a physical thing with few words lying in its
-  scene; a designed piece in HTML where it carries a lot of text, shows a screen of the app or
-  states words the site holds in one place, laid on a generated render where the object's
+  scene; a designed piece in HTML where it carries a lot of text, shows a screen of the app (an
+  example's: below) or states words the site holds in one place, laid on a generated render where the object's
   material is its appeal; and, where the project has a `ui` surface, a composed capture where
-  the real screen says it best. A real thing or an example („What is real in it", below, 2 to 4) is shown as
+  the real screen says it best. A real thing or an example („What is real in it", below) is shown as
   itself: a crop of its file or of a capture of it, never redrawn. A thing made of text whose
   small lines show is the generated form only where its render letters them clean; garbled, they are
   set in HTML, on a generated render where the material is its appeal. A look at a glance whose appeal is rendered material — paper,
@@ -48,40 +48,41 @@ picture, in the scratchpad:
      surface;
   2. a thing the product made that the product facts' „May be shown" line names, or that the
      project's own files hold where the facts have no such line;
-  3. a thing the run makes with the product, where that line names „what the product makes in a
-     run": the product used as a customer would use it, for the product's own company or an invented
-     one, on this computer, with no payment, no
-     sign-up and nothing sent to anyone, by the agent that writes the brief, before it, into the
-     scratchpad; for a product that makes what the run itself is making,
-     the run's own work, as it really came out;
-  4. an **example**, made by the run, wherever 1 to 3 hold nothing that carries the claim, or less than
+  3. an **example**, made by the run, wherever 1 and 2 hold nothing that carries the claim, or less than
      the arrangement shows („The design never waits for material", below).
 
   **The design never waits for material.** What a page shows, how much of it and in what arrangement
-  is decided by what convinces its visitor, as if the owner had handed over everything the product
-  could show. Material that is missing, too little or not to be shown changes no section, layout or
+  is decided by what convinces its visitor, as if everything the product could show were at hand.
+  What is missing changes no section, layout or
   movement, only what fills it: what is real first, examples in every place left (footage: `docs/site/pictures.md`). Only the owner's own words against made-up examples rule them out; the section then
   stands as words. An example is:
-  - **finished, and true to the product facts:** what the picture would hold if the material were at
-    hand, of the quality the facts claim, showing nothing they do not give the product; whoever it
-    is for is invented, under a name no known company or person carries; several differ as
-    real ones would, and none looks like the page round it;
-  - **made** in the form that suits it („The form", above), only the part shown;
+  - **finished, and true to the product facts:** of the quality they claim, showing nothing they do
+    not give the product; whoever it is for is invented, under a name no known company or person
+    carries; several differ as real ones would, and none looks like the page round it;
+  - **a picture, never the thing itself**: the screen, page or document as one finished image from the
+    picture maker (below, „A generated picture of the app"), only as much of it as shows; a second
+    state of it is made from the first (`--ref`). No site, app or screen is built for it, in code or
+    with the product. Only words a visitor can read where it stands are listed, checked and must come out
+    clean, whatever this file says of a text's form, small lines or extra words. Where they do not, or there is no picture maker, the part shown, and no more, is drawn in HTML;
   - **never called what it is not**: no line says a customer has it, counts it, dates it, gives a
     result or a quote it brought, or links to it as live. The page's own facts, customers, quotes
     and numbers are no material: none is ever made up;
   - **ready to be replaced**: a file or a component of its own, so a real one takes its place in the
     same layout, „example, made by the run" in its record, and a line of the report
-    (`docs/site/core.md` → 7 → „Examples to replace"). Going live with it is the owner's to decide;
-    nothing waits for that, and being an example is no reason for a later run to take it out.
+    (`docs/site/core.md` → 7 → „Examples to replace"). Nothing waits for that, and no later run takes
+    it out for being an example.
 
-  Every other rule on a real thing the product made holds for an example of one, save the „May be
-  shown" line's and that its words are checked as a designed piece's are. A piece 3 made for an
-  invented customer is named, recorded and reported as an example is.
+  The other rules on a real thing the product made hold for an example of one, but its words are
+  checked as a designed piece's are.
 
-  **What it is must be plain:** a visitor can take a website, a shop or an advertisement in a picture
-  for the page's own subject, so the section's heading or lead says once that this is what the
-  product makes, or, of a real one, made, and for whom where the „May be shown" line names them.
+  **Whose it is must be seen.** A thing the product made for another business is taken for the page's
+  own subject, and no heading, lead or label mends that. So, the page's words round it covered, a
+  stranger can tell what this company does, not only what the business in the picture does. An invoice alone can say invoicing; a florist's page alone says flowers, until the picture
+  holds the product's part in it: what it started from, the change happening to it, the body of work
+  it stands in, in the same section, or another way found for this product. What fails this is not drawn. The heading or
+  the lead still says once that the product makes it, or, of a real one, made it, and for whom where
+  the „May be shown" line names them. Where sections show such things one at a time, the brief
+  says why one business is followed down the page or a new one taken.
 
   **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
   or what came out of it. A scene that acts the heading out, and a bubble, a badge, a note or a label
@@ -91,13 +92,12 @@ picture, in the scratchpad:
   A real thing is shown as it is: cropped to the part that carries the claim, on the section's
   ground, its words and figures unchanged. It shows no person's or customer's name or data that
   the line does not name, and no blank bars it may hold: the crop leaves them
-  out, or another thing is taken. Where the line says no, is open or found none, 2 and 3 are passed
-  over and 4 takes their place.
+  out, or another thing is taken.
 - **The arrangement**, which says as much as the content does: things put into one frame tell a
   visitor nothing until the way they stand shows what they are to each other. It is decided with
   the content, before anything is drawn, and the brief writes:
-  1. **what must be seen without a word**: what these things are to one another and to the visitor,
-     and what the visitor does with them, in one sentence;
+  1. **what must be seen without a word**: what these things are to one another, to this product and
+     to the visitor, in one sentence;
   2. **three arrangements of different kinds**, never one in three spacings, each with what a visitor
      would take it for with every word on the screen covered. One is how those who show such things
      for a living show them. Size, order, overlap, cropping, depth, movement and the controls a
@@ -121,13 +121,12 @@ picture, in the scratchpad:
   the app's strings for it, read from the app's code. Where the project has a `ui` surface, the
   brief also carries a capture of it and whether its words pass the plain-words rule, which
   decides whether a capture can be the picture's form (`docs/site/app-pictures.md` → „The
-  brief's screen"). Where nothing of the app is at hand — the project has no `ui` surface, so
-  the app's code is not in the repository and no screen of it can be captured, and nothing the
-  product itself made or shows (a screen, a document, a page it built) may be shown and carries the claim (above) — the
+  brief's screen"). Where nothing of the app is at hand — no `ui` surface, so no code to read and no screen to
+  capture, and nothing the product made or shows that may be shown and carries the claim (above) — the
   screen, its states and its records are those the product facts describe, named in the visitor's
   words rather than as the app's labels; a label or a state the facts do not name is not drawn.
   The brief then says „checked against the product facts, not the app", and the report lists each
-  such piece for the owner to check against the app. Where something the product made or shows may be shown and carries the claim, and there is no `ui` surface, it is what the brief is drawn from and checked against, whether or not the product is open yet.
+  such piece for the owner to check against the app. Where there is such a thing and no `ui` surface, the brief is drawn from it and checked against it, whether or not the product is open yet.
 
   **While the product is not open yet** (`docs/site/records.md` → „`PRODUCT.md`" → „A product
   not open yet") **and nothing of it is at hand**, there is no app to check against, and the
@@ -179,9 +178,8 @@ picture, in the scratchpad:
 
 **No two pictures of a page show the same thing.** The agent that draws a page's screens reads
 its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
-screens' crops, once every reader's redraws are done, since a redraw that answers one reader can
-carry a piece onto another's content (a hero redrawn to show the folder the next section shows).
-A picture that draws another's records or the same thing, the hero's included, is redrawn with
+screens' crops, once every reader's redraws are done.
+A picture that draws another's records (another part of one business followed on aside) or the same thing, the hero's included, is redrawn with
 another thing or another part of it, or goes, its section standing as words; on a page the run
 builds whole the section is cut where the other already carries that proof, its lines leaving with it
 (in an improve run the finding goes to the report). A piece redrawn here goes to the picture reader
