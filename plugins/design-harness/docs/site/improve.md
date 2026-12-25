@@ -123,12 +123,12 @@ named for the content to make, never given a place; the doors each sampled page 
 of commitment.
 
 **3 — Assessment A judges the pages as one set**, besides its own return: with the logo covered,
-would a visitor take the site for an established company's or for one of the many look-alike
-products in its category? A table, one row per sampled page: what the eye lands on first, the
-ground, the picture and whether it reads in one glance, whether the page would stop a visitor and
-make them want to look further, and the door it ends on; an interactive surface gets a second row,
-judged for its job. Differences between pages that should be one system (two buttons, two heads, a
-colour with two jobs) are findings of the set.
+would a visitor take the site for an established company's or for something unfinished or
+ready-made? A table, one row per sampled page: what the eye lands on first, the ground, the picture
+and whether it reads in one glance, whether the page would stop a visitor and make them want to look
+further, and the door it ends on; an interactive surface gets a second row, judged for its job.
+Differences between pages that should be one system (two buttons, two heads, a colour with two jobs)
+are findings of the set.
 
 **3 — The argument and copy agent works across the sample**: the homepage's argument, and every
 heading, lead and caption on the sampled pages as one table (page, lines in rendered order,

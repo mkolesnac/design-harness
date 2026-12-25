@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * craft-bar — draws a new site's reference sites from the plugin's list, and keeps the store of
- * what site design runs capture of the craft-bar sites, shared by every run and every worktree,
- * so a run captures only what is missing or old.
+ * craft-bar — prints the plugin's list of reference sites, and keeps the store of what site
+ * design runs capture of the craft-bar sites, shared by every run and every worktree, so a run
+ * captures only what is missing or old.
  *
  * Usage:
- *   design-harness craft-bar pick [--tone quiet|bold] [--not <site,…>]
+ *   design-harness craft-bar list
  *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home[,crops,type] [--max-age 30] [--refresh <site,…>] [--surface NAME]
  *   design-harness craft-bar save <scratchpad>/craft-bar [--surface NAME]
  *   design-harness craft-bar status [--need …] [--max-age 30] [--surface NAME]
  *   design-harness craft-bar path
  *
- * `pick` draws by lot, from the plugin's own list (`defaults.craftBar.collection`), one quiet
- * and one bold site, or the one of `--tone`, none of them a site `--not` names, and prints each
- * as the bullet `PRODUCT.md` → „The craft bar" takes. It needs no settings file and writes nothing.
+ * `list` prints the plugin's own list (`defaults.craftBar.collection`), a site per line: what
+ * it sells, how strong its colour is and how far its look goes. A new site's setup takes two that
+ * suit the product. It needs no settings file and writes nothing.
  *
  * The sites are the surface's `PRODUCT.md` → „The craft bar" (the one list of them, one
  * URL per bullet; `config show` prints them as
@@ -56,8 +56,7 @@
  * Beside a site of the plugin's list that shows a dialog no refusal closes, `snapshot` prints
  * the `--css` its capture takes.
  *
- * Exit codes: 0 done · 1 bad arguments, no or an invalid settings file, no sites, or none left to draw · 3
- * snapshot found something to take.
+ * Exit codes: 0 done · 1 bad arguments, no or an invalid settings file, no sites · 3 snapshot found something to take.
  *
  * The pure half is `craftBarLib.mjs`, tested by `craft-bar.test.mjs`.
  */
@@ -81,10 +80,10 @@ import {
   MANIFEST,
   cropFloor,
   describeParts,
-  drawSites,
   filesToSave,
   filesToSnapshot,
   freshness,
+  listLines,
   localDay,
   missingParts,
   captureDay,
@@ -94,7 +93,6 @@ import {
   prunableFolders,
   parseCraftBarArgs,
   partsOf,
-  siteBullet,
 } from './craftBarLib.mjs';
 
 /** The store: `<main tree>/.design-harness/craft-bar/`. */
@@ -312,21 +310,16 @@ function status(opts, sites, store, today, floorOf) {
   return 0;
 }
 
-function pick(opts, today) {
-  const drawn = drawSites(DEFAULTS.craftBar.collection, opts);
-  for (const d of drawn) console.log(siteBullet(d, today));
-  if (drawn.length === opts.tones.length) return 0;
-  console.error("craft-bar: the plugin's list has no site left to draw but those --not names");
-  return 1;
-}
-
 async function main() {
   const { surface, rest: argv } = takeSurfaceOption(process.argv.slice(2));
-  if (argv[0] === 'pick') {
+  if (argv[0] === 'list') {
     const opts = parseCraftBarArgs(argv);
-    if (!opts.error) return pick(opts, localDay(new Date()));
-    console.error(`craft-bar: ${opts.error}`);
-    return 1;
+    if (opts.error) {
+      console.error(`craft-bar: ${opts.error}`);
+      return 1;
+    }
+    console.log(listLines(DEFAULTS.craftBar.collection).join('\n'));
+    return 0;
   }
   if (argv[0] === 'path') {
     const opts = parseCraftBarArgs(argv);

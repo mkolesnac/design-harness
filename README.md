@@ -125,8 +125,8 @@ Two sections of `PRODUCT.md` are yours to extend:
 
 - **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
   with your reason where you have one (`- https://example.com/ — why`). Setup takes the sites
-  you name, or draws two from the plugin's own list of ten very well-made ones and names them in
-  its report, and records each without a reason.
+  you name, or takes two that suit the product from the plugin's own list of very well-made ones, names them
+  in its report, and records why each suits.
 - **"Design-run instructions"**: the project's own rules that every run of the surface
   follows. A bullet binds the whole run; a rule under a heading naming a step
   (`### 3 — Diagnose`) binds that step. It names the project's other files a run must

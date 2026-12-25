@@ -649,11 +649,11 @@ Assessment A:
   reads as an established company's, and whether, held beside the craft bar, it looks as
   finished as those sites, naming exactly what makes it less so (the ground, the object, the
   type, the spacing, the amount of text, how the pieces are staged). It says too, those sites set
-  aside, which of its screens, words and pictures read together, would fit any product with the name
-  changed, looks like a template or looks unfinished: a miss, however well the page holds beside
-  them. A part whose job is the same on every site (a form, a price table, a legal text, the footer)
-  is judged for its finish and its place in the look, never for being plain. The argument is settled:
-  what it would change in it, it lists apart, marking nothing.
+  aside, which of its screens looks unfinished or ready-made, is hard to use, or, words and pictures
+  read together, says nothing of this product: a miss, however well the page holds beside them. An
+  arrangement visitors know from other sites is none, nor is a finished part alike on every site
+  (a form, a price table, the footer). The argument is settled: what it would change in it, it lists
+  apart, marking nothing.
 - **Where the run drew first screens or comps, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed

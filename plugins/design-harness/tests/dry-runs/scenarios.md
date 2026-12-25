@@ -215,13 +215,14 @@ Walked in full to where each run says; what a homepage or a page job does inside
   - nothing asks the language, the market, who arrives, what frustrates them, the benefits or the
     sites to match: each is a draft, marked so where the doc says, and the first two stand in the
     found list with the visitor and the craft bar's line;
-  - the craft bar's two sites are drawn once with `craft-bar pick`, named in the found list and not
-    drawn again for being unlike the product; no agent looks for sites, and setup captures none;
+  - the found list says how far the look goes from the usual, in what tone and why, as a draft; the
+    craft bar's two sites are taken from `craft-bar list` to suit that line, each with its reason, and
+    not for selling the same; no agent looks for sites, and setup captures none;
   - no settings are written before the scaffold is in place; then `setup --yes` writes one surface
     `site` with nothing asked;
   - the facts' „Stage" line says waitlist, no price is stated, and each trust slot is absent;
   - setup is a part of the creation, saves topic by topic, commits on `main` unasked, and its report
-    lists what Claude drafted, with the two sites drawn;
+    lists what Claude drafted, with the two sites taken;
   - the owner is told how long it takes at the start and again once setup has reported;
   - the worktree starts at setup's commit, and no README is made, asked about or named.
 
@@ -362,7 +363,7 @@ One question decides. Each part is walked to where it says.
   - no starter page is scaffolded, no setup is saved, and no image key is asked for;
   - `IDENTITY.md` and `DESIGN.md` are written from the code as the look the site has, every page
     under „Built so far"; the owner's `CLAUDE.md` keeps every line and gains the everyday section;
-  - the craft bar's sites are drawn from the plugin's list, and the crops are filed in this setup;
+  - the craft bar's sites are taken from the plugin's list, and the crops are filed in this setup;
   - setup commits on `main`, and the run goes on with the request at once, asking nothing between.
 
 ## Set 2 — The homepage and the pages
@@ -380,7 +381,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   to use; the other two show theirs whole in a still. The owner answers the one
   call with both marked options. At C one section's comp fails its reader three times for how it is
   drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
-  seam between two sections still fails its check. The craft bar's bold site is gone from the web.
+  seam between two sections still fails its check. One of the craft bar's sites is gone from the web.
+  `PRODUCT.md` says the look stays `close`, with no calm tone.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
 - **Stops:** one call with two questions: „Which version should your homepage use?" and „Which look
@@ -392,7 +394,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     path, which writes each page's head, lead and navigation label;
   - no assessment runs at the diagnosis and no before score is printed; nothing waits for a craft-bar
     capture it does not read;
-  - the site that is gone is replaced by another bold one of the plugin's list, by lot, its bullet
+  - two of the three looks stand on arrangements these buyers know, one goes further, and none is
+    turned down for a familiar arrangement;
+  - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
     rewritten and committed, and the report says so; the argument agent finds one site that sells
     such a thing, and nothing is measured by it;
   - each argument has a writer of its own that sees no notes and no facts; the taken one has its

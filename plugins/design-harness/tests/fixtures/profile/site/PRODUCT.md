@@ -25,6 +25,8 @@ Wordbill does for them is cut. The estimate lives on its own page and in the nav
 
 Invoicing built for per-word billing, sold to freelance translators who bill agencies.
 The way into the product, and the header's main door: the estimate, then a trial.
+How far the look goes from the usual: close, plain and friendly. A translator comes to see whether
+it saves the evening's invoicing, on a page they can use at sight.
 
 ## Operating Context
 

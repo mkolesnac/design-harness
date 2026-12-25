@@ -329,12 +329,12 @@ Then the report, short, in this order:
 - **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a
   run loses; the image keys, set or not (step 2). For a README, where `doctor`'s `gh` line is
   degraded, that README runs need the GitHub CLI signed in (`gh auth login`, the owner's).
-- **The craft bar:** where the sites were drawn from the plugin's list (`docs/site/setup.md` → S1 →
-  topic 6), each site's address as a link, and one line saying that they set how finished the site
-  must be and never how it looks, and that the owner may name others, or none, in their next message;
-  one replaced since is named with why. Then, per site, the crops
-  filed in `references/` (or why none) and the crops against the floor; in a creation's setup, the
-  sites, and that the homepage's build cuts their pictures.
+- **The craft bar:** where the sites are from the plugin's list (`docs/site/setup.md` → S1 →
+  topic 6), each site's address as a link and why it suits, and one line saying that they set how
+  finished the site must be and never how it looks, and that the owner may name others, or none, in
+  their next message; one replaced since is named with why. Then, per site, the crops filed in
+  `references/` (or why none) and the crops against the floor; in a creation's setup, the sites, and
+  that the homepage's build cuts their pictures.
 - **The checks:** `config show`'s warnings, as above; a scaffold's build result.
 - **Open — needs the owner:** every Open line, each with the record it stands in. The runs
   treat each as an open slot, never filled with a stand-in.

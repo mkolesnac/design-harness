@@ -44,6 +44,8 @@ export const MANIFEST = 'craft-bar.json';
 
 /** How strong the colour of a site of the plugin's collection is. */
 export const TONES = ['quiet', 'bold'];
+/** How far its look goes: close to what visitors know, or a look of its own. */
+export const REACHES = ['close', 'own'];
 
 const CAPTURE_RE = /^(\d{4}-\d{2}-\d{2})(?:\.(\d+))?$/;
 const PART_RE = /^(home|sections|crops|section-crops|type|page:[a-z][a-z0-9-]*)$/;
@@ -236,29 +238,18 @@ export function filesToSave({ snapshotFiles, copied, inStore, sameInStore }) {
   };
 }
 
-/**
- * The sites `pick` draws from the plugin's collection (`defaults.craftBar.collection`):
- * one of each tone asked for, quiet first, by lot among those not in `not`. A tone with
- * none left gives none.
- */
-export function drawSites(collection, { tones = TONES, not = [], random = Math.random } = {}) {
-  return tones.flatMap((tone) => {
-    const left = collection.filter((c) => c.tone === tone && !not.includes(c.site));
-    return left.length ? [left[Math.floor(random() * left.length)]] : [];
-  });
-}
-
-/** A drawn site as the bullet `PRODUCT.md` → „The craft bar" takes. */
-export function siteBullet({ site, tone }, today) {
-  return `- https://${site}/ (the ${tone} one of the plugin's list, ${today})`;
+/** The plugin's collection (`defaults.craftBar.collection`) as `list` prints it, a site per line. */
+export function listLines(collection) {
+  const width = Math.max(...collection.map((c) => c.site.length)) + 2;
+  return collection.map((c) => `${c.site.padEnd(width)}${c.sells} · ${c.tone} · ${c.reach}`);
 }
 
 /** Parse the command line; `maxAge` is the default age (`defaults.craftBar.maxAgeDays`). */
 export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) {
   const [command, ...rest] = argv;
-  const opts = { command, dir: null, need: [], maxAge, refresh: [], tones: TONES, not: [] };
-  if (!['pick', 'status', 'snapshot', 'save', 'path'].includes(command ?? '')) {
-    return { error: 'the first argument is pick, status, snapshot, save or path' };
+  const opts = { command, dir: null, need: [], maxAge, refresh: [] };
+  if (!['list', 'status', 'snapshot', 'save', 'path'].includes(command ?? '')) {
+    return { error: 'the first argument is list, status, snapshot, save or path' };
   }
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
@@ -276,15 +267,6 @@ export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) 
       const v = rest[++i];
       if (!v) return { error: '--refresh takes a comma-separated list of sites' };
       opts.refresh = v.split(',').map((x) => x.trim()).filter(Boolean);
-    } else if (a === '--tone' && command === 'pick') {
-      const v = rest[++i];
-      if (!TONES.includes(v)) return { error: '--tone takes quiet or bold' };
-      opts.tones = [v];
-    } else if (a === '--not' && command === 'pick') {
-      const v = rest[++i];
-      if (!v) return { error: '--not takes a comma-separated list of sites' };
-      // An address as „The craft bar" writes it names the same site as its host.
-      opts.not = v.split(',').map((x) => x.trim().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').toLowerCase()).filter(Boolean);
     } else if (a.startsWith('--')) {
       return { error: `unknown option ${a}` };
     } else if ((command === 'snapshot' || command === 'save') && !opts.dir) {

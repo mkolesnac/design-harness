@@ -37,7 +37,7 @@ The one list every other record points to, copied whole into each direction's br
 - **The identity's fixed core** — `IDENTITY.md` → „Fixed and open"; nothing until the
   site's look is built.
 
-Everything else about the look is a direction's to choose.
+Else the look is a direction's to choose, as far and in the tone „Positioning", below, says.
 
 ## Users
 
@@ -71,6 +71,7 @@ owner's word, and the voice digest may overturn it.
 ## Positioning
 
 - **What the product is sold as:** {{positioning.soldAs}}
+- **How far the look goes from the usual:** {{positioning.reach}}
 - **Today's homepage argument:** {{positioning.today}}
 - **What holds for every argument:** it promises the one finished thing the visitor comes for,
   answers what bothers them today after it, rests on the benefits of the product facts, and promises nothing their „What the product never
@@ -248,7 +249,7 @@ The rules bind truth, never style.
 ## The craft bar
 
 The sites whose craft this one is held to, one per bullet, each with who picked it and
-when, or that it was drawn from the plugin's list, and the owner's reason where the owner gave one.
+when, or that it is from the plugin's list and why it suits, and the owner's reason where the owner gave one.
 The one list of them: `design-harness craft-bar` captures these and no others.
 
 {{craftBar}}
