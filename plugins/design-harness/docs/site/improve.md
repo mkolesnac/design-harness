@@ -215,7 +215,7 @@ A section, a line or a picture goes where it is untrue (the catch-up's work on a
 where it repeats a proof another section carries better, where it is about neither the product nor
 the trust in the company behind it (`PRODUCT.md` → Product Purpose → the one-subject rule), or
 where the note asks. A section takes its navigation entry, its links and its header comment's line
-with it, and the sections round the gap keep the site's rhythm of grounds. What the page's
+with it, and the sections round the gap are still told apart. What the page's
 argument rests on goes only where it is untrue. The report names each with the reason.
 
 ## A picture, redrawn once

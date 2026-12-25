@@ -469,9 +469,9 @@ leads is read as one led by an atmosphere is.
 
 ### Where two sections meet
 
-Two sections may meet at a straight edge, or the one may flow into the next: a meeting of that kind
-is called a seam here. Neither is the rule. Which a page takes, and where, is chosen („How a form is
-chosen", above), and it may have several seams, one or none.
+Two sections may meet at a straight edge between two grounds, on one ground parted by space, type or
+a line, or in a seam: the one flows into the next. Which a page takes, and where, is chosen („How a
+form is chosen", above), with any number of seams.
 
 **A seam's form is open.** One ground may melt into the other as light does; a picture, a texture or
 a pattern of the one may run on into the other and thin out there; a blur may clear; an edge may be
