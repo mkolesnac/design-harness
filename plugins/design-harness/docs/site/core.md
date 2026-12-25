@@ -674,9 +674,11 @@ Assessment A:
   named `playwright-cli` session of its own. At both viewports the loop plays (a video section its
   own cut) and the poster shows before it; with less motion asked for the still stands and the loop
   neither plays nor loads; the pause button is reached by the keyboard, stops the loop, and what is
-  joined to it, and starts them again, and its label changes; the words over a video section, and
-  what is drawn over it to be read, hold their floor on each of the eight frames the footage tool
-  wrote per cut. Any of these that fails is a miss.
+  joined to it, and starts them again, and its label changes; the words over a video section, the
+  header's links and buttons where it stands on one, and what is drawn over it to be read, hold
+  their floor on each of the eight frames the footage tool wrote per cut, in the windows and
+  captures `docs/site/verification.md` → „Grounds and text, measured" names. Any of these that fails
+  is a miss.
 - **Each generated picture the build placed or prepared again has its lettering read again** (one it
   left as it was is read too, against the list in its sources record, a mismatch reported as an open
   finding) from a crop of the piece in a 2× after-capture at the judging viewport and in the phone
@@ -700,22 +702,21 @@ Assessment A:
 - **Every composed capture's scale**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
 - **Every built page is seen in lightness and colour vision, its loud colour measured, and its
-  colour pairs measured** (`docs/site/verification.md` → „What to read in the picture" →
-  „Lightness and colour vision", „Strong colours", „Loud colour"). The capture agent runs
-  `design-harness vision <png>...` on each after capture at the judging viewport and sets each
-  beside its views on one sheet (`design-harness option-sheet`, one per capture);
-  `design-harness glare` on the same captures, a full-page one read screen by screen
-  (`--screen`, the judging viewport's height in the capture's pixels); and `design-harness
-  contrast` on every colour pair the build added or set on a new ground, read from the build's
-  diff of the stylesheet — each custom property resolved to its value — and of the changed
-  markup, a colour there that is no one solid hex (a translucent value, a gradient, a photograph
-  under words) read off the after capture at its lightest point with `design-harness
-  lightest-pixel --surface <s>`, each pair labelled (`label=#hex`) with what it is and where —
-  text, a thin line, or a field that meets another, with its section, a text of more than two
-  lines labelled as running text. Assessment A gets the sheets and the lines beside its prompt
-  and returns each miss those bullets name, with the view or the line that shows it. On a page made
-  whole a miss is fixed; elsewhere it is fixed where the run itself drew the thing, and reported where
-  it stood before.
+  colour pairs measured** (`docs/site/verification.md` → „What to read in the picture" → „Lightness
+  and colour vision", „Strong colours", „Loud colour"). The capture agent runs `design-harness
+  vision <png>...` on each after capture at the judging viewport and sets each beside its views on
+  one sheet (`design-harness option-sheet`, one per capture); `design-harness glare` on the same
+  captures, a full-page one read screen by screen (`--screen`, the judging viewport's height in the
+  capture's pixels); and `design-harness contrast` on every colour pair the build added or set on a
+  new ground, read from the build's diff of the stylesheet — each custom property resolved to its
+  value — and of the changed markup, a colour there that is no one solid hex (a translucent value, a
+  gradient, a photograph under words or under the header) read where the text contrasts least with
+  it, in the windows and captures `docs/site/verification.md` → „Grounds and text, measured" names,
+  each pair labelled (`label=#hex`) with what it is and where — text, a thin line, or a field that
+  meets another, with its section, a text of more than two lines labelled as running text.
+  Assessment A gets the sheets and the lines beside its prompt and returns each miss those bullets
+  name, with the view or the line that shows it. On a page made whole a miss is fixed; elsewhere it
+  is fixed where the run itself drew the thing, and reported where it stood before.
 - **Every built page is held on a wide window** (`docs/site/verification.md` → „Wide windows"):
   `design-harness measure --surface <s> --base <url> --pages <the after captures' pages> --hold
   --viewports <the viewports of surfaces.<s>.viewports.wide>`. A page marked `✗` is a miss where

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { contrast, gridRatios, hexLuminance, luminance, parseArgs, regionStats } from './lightestPixelLib.mjs';
+import { contrast, gridRatios, hexLuminance, leastContrast, luminance, parseArgs, regionStats } from './lightestPixelLib.mjs';
 
 /** A w×h RGB buffer filled by `fill(x, y)` → [r, g, b]. */
 function image(w, h, fill) {
@@ -38,6 +38,22 @@ describe('regionStats', () => {
     expect(s.lightestAny).toMatchObject({ x: 2, y: 2 });
     expect(s.peakTinted).toBeNull();
     expect(s.meanTinted).toBeNull();
+  });
+});
+
+describe('leastContrast', () => {
+  // A sheet's light half beside a dark one, with one grey column between.
+  const { data, info } = image(5, 2, (x) => (x < 2 ? [245, 240, 232] : x === 2 ? [128, 128, 128] : [40, 24, 24]));
+  const rect = { x: 0, y: 0, w: 5, h: 2 };
+
+  test('is the lightest pixel under white text and the darkest under black', () => {
+    expect(leastContrast(data, info, rect, hexLuminance('#ffffff'), 1)).toMatchObject({ x: 0, r: 245 });
+    expect(leastContrast(data, info, rect, hexLuminance('#000000'), 1)).toMatchObject({ x: 3, r: 40 });
+  });
+
+  test('is neither under a middle colour, and null for a region outside the image', () => {
+    expect(leastContrast(data, info, rect, hexLuminance('#7f7f7f'), 1)).toMatchObject({ x: 2, r: 128 });
+    expect(leastContrast(data, info, { x: 9, y: 9, w: 2, h: 2 }, 0, 1)).toBeNull();
   });
 });
 

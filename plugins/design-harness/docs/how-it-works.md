@@ -647,7 +647,8 @@ Before a site's page is handed over, Claude also checks:
 - **Speed**, as a phone on a slow connection loads the page. This needs a `build` script in your
   project. Without one the report says that speed wasn't measured, which doesn't mean anything
   is wrong.
-- **Wide windows, contrast and colour-blind eyes.**
+- **Wide windows, contrast and colour-blind eyes.** Text, links and buttons that stand on a picture
+  or a film are checked in windows of several sizes, because the picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
   picture of a shared link. A page made from nothing gets all three, the picture only where your
   site says what its public address is.

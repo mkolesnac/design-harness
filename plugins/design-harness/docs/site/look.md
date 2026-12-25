@@ -256,9 +256,11 @@ those files under the same numbers.
     --viewports <the wide viewport> --hold`. It then puts right:
     - each face the census says is not loaded or not served, served from the page's folder or its
       font service;
-    - text below the contrast floors (`design-harness contrast` on each text colour the census
-      shows against the fill it sits on; the detector's contrast reads name the pairs), deepened
-      as 3a → „Measured before it is built" says;
+    - text below the contrast floors (`design-harness contrast` on each text colour the census shows
+      against the fill it sits on, or against the picture under it, the header's links and buttons
+      too, at the judging and the wide viewport and in the shorter window of each, as
+      `docs/site/verification.md` → „Grounds and text, measured" says; the detector's contrast reads
+      name the pairs of flat fills), deepened as 3a → „Measured before it is built" says;
     - a page that scrolls sideways, and anything the screen holds that the judging viewport cuts
       off, save the things of a row its card runs past the window's edges;
     - loud colour past 3a → „Loud colour is spent, never spread": the ground under running text
@@ -469,9 +471,10 @@ A direction is written one sentence per part, and the parts hold together as one
   this site"). A painting, an illustration or a photograph of the visitor's world that leads the
   hero takes a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
 - **its header** — the one frame every page shares, arranged from the direction's own idea of the
-  page: what the bar is (its surface on the canvas and how it meets the hero), which doors it holds
-  and where, the main door among them, the way into the product (`PRODUCT.md` → Positioning), and
-  how it changes once the page scrolls;
+  page: what the bar is (its surface on the canvas and how it meets the hero, each link and button
+  read on whatever the hero brings under it), which doors it holds and where, the main door among
+  them, the way into the product (`PRODUCT.md` → Positioning), and how it changes once the page
+  scrolls;
 - **its components** — the few panels, cards, buttons, labels and lists every section is built
   from;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what as a section

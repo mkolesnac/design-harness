@@ -466,12 +466,12 @@ leads is read as one led by an atmosphere is.
   answers the pointer only where its card names what that adds. Under reduced motion it draws one
   whole frame once, after the fonts have loaded, and never again: that frame is its final frame for
   the spec and the films.
-- **The text on it** is measured on a second filmstrip of the field, taken as it is filmed
-  (below) with the words hidden through `--css` (`docs/site/verification.md` → „Grounds and
-  text, measured": `design-harness lightest-pixel … --stats` under each line of text, and
-  `design-harness contrast` against the colour there that contrasts least with that text, the
-  frame where it contrasts least being the reading), and the field is calmed there where the
-  text fails.
+- **The text on it, the header's too,** is measured on a second filmstrip of the field, taken as it
+  is filmed (below) with the words hidden through `--css` (`docs/site/verification.md` → „Grounds
+  and text, measured", in the windows it names: `design-harness lightest-pixel … --stats` under each
+  line of text, and `design-harness contrast` against the colour there that contrasts least with
+  that text, the frame where it contrasts least being the reading), and a failure is mended as that
+  passage says, or by calming the field there.
 - **How it is judged:** from its own frames, by the atmosphere its direction names and that it
   drifts without a seam or a jump, beside no craft-bar piece.
 

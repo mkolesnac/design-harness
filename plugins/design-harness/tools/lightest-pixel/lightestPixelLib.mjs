@@ -69,6 +69,30 @@ export function regionStats(data, info, rect, step = 2) {
 }
 
 /**
+ * The pixel of `rect`, of any kind, whose contrast against `refLum` is the
+ * lowest: where a text of that colour reads worst, the lightest pixel under
+ * white text, the darkest under black, the one between under a middle colour.
+ * Sampled as `regionStats` samples; null when the region holds no pixel.
+ */
+export function leastContrast(data, info, rect, refLum, step = 2) {
+  const { width, height, channels } = info;
+  const s = Math.max(1, Math.floor(step));
+  let worst = null;
+  let lowest = Infinity;
+  for (let y = Math.max(0, rect.y); y < Math.min(rect.y + rect.h, height); y += s) {
+    for (let x = Math.max(0, rect.x); x < Math.min(rect.x + rect.w, width); x += s) {
+      const i = (y * width + x) * channels;
+      const L = luminance(data[i], data[i + 1], data[i + 2]);
+      const ratio = contrast(L, refLum);
+      if (ratio >= lowest) continue;
+      lowest = ratio;
+      worst = { r: data[i], g: data[i + 1], b: data[i + 2], x, y, L };
+    }
+  }
+  return worst;
+}
+
+/**
  * The region cut into `n` × `n` cells; each cell's mean colour (every sampled
  * pixel, tinted or not) and its contrast against `refLum` — so a gradient's
  * falloff and where it reaches 1.00 read as numbers. Rows top to bottom.

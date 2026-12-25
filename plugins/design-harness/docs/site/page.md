@@ -778,14 +778,15 @@ into its component. These are the plan, so no plan agent runs; the phases are `d
 **A builder draws a section to match its comp**, its real copy in it and its pictures made from
 their briefs, footage as `docs/site/pictures.md` → „Video sections" says. Beside what every
 implementer reads (`docs/site/core.md` → 5) it reads `docs/site/graphics.md` and
-`docs/engine/directions.md` → „Drawing a direction" → „Code or picture". Before it returns it captures its
-sections on the dev server at the judging and the phone viewport, names what each comp dared that
-the section does not and closes it (`docs/engine/directions.md` → „The comp check"), and measures:
-every ground at 1.3 : 1 against its parent, small text at 4.5 : 1, no loud colour past
-`docs/site/look.md` → 3a → „Loud colour is spent, never spread" (`design-harness glare`, `contrast`),
-nothing inside a piece under 14 px but what `docs/site/graphics.md` → „How much a screen asks the
-visitor to read" exempts, no sideways scroll at the phone width. It mends what it finds and runs no
-reader but a render's lettering check.
+`docs/engine/directions.md` → „Drawing a direction" → „Code or picture". Before it returns it
+captures its sections on the dev server at the judging and the phone viewport, names what each comp
+dared that the section does not and closes it (`docs/engine/directions.md` → „The comp check"), and
+measures: every ground at 1.3 : 1 against its parent, small text at 4.5 : 1 (on a picture as
+`docs/site/verification.md` → „Grounds and text, measured" says), no loud colour past
+`docs/site/look.md` → 3a → „Loud colour is spent, never spread" (`design-harness glare`,
+`contrast`), nothing inside a piece under 14 px but what `docs/site/graphics.md` → „How much a
+screen asks the visitor to read" exempts, no sideways scroll at the phone width. It mends what it
+finds and runs no reader but a render's lettering check.
 
 **The implementer.** On the homepage the picked look — its card and its coded pair's CSS, taken into
 the site's stylesheet — with the plan and the comps is the design record: `DESIGN.md` and
