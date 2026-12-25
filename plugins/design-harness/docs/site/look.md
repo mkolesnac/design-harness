@@ -9,16 +9,15 @@ those files under the same numbers.
 
 ## Where a site run stops
 
-- **The language sheet** (3 → „B. The language"): „Which look should your site have?", asked in
-  one call with the page's message (`docs/site/page.md` → „Where a site run stops"), the
-  directions drawn in the argument the run took. One option per direction, the one the run reads
-  as strongest first and marked „(Recommended)", never one a reading still places below the floor,
-  while another is not so (a pair redrawn for the owner's change, or two combined, is never passed
-  over for a reading). There is no look of today to keep. The question's text says that the
-  pictures are still, that each option's description names what will move, that a look with a
-  working screen is best tried at its link in the message, and that all other motion is built once
-  a look is picked. Picking a direction as it stands ends this stop, and it is the
-  site's look from then on.
+- **The language sheet** (3 → „B. The language"): „Which look should your site have?", asked in one
+  call with the page's message (`docs/site/page.md` → „Where a site run stops"), the directions
+  drawn in the argument the run took. One option per direction, the one the run reads as strongest
+  first and marked „(Recommended)", never one a reading still places below the floor, while another
+  is not so (a pair redrawn for the owner's change, or two combined, is never passed over for a
+  reading). The question's text says that the pictures are still, that each option's description
+  names what will move, that a look with a working screen, where one has one, is best tried at its
+  link in the message, and that all other motion is built once a look is picked. Picking a direction
+  as it stands ends this stop, and it is the site's look from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A direction
   picked with a change, or two combined, comes back as its pair redrawn to their words, at a
@@ -54,15 +53,15 @@ those files under the same numbers.
     completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
     its first prompt, the picked card, the pair's folder, the
     homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
-  - **The directions agent's brief holds what is settled, and no taste of the run's own.** It
-    names what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch"
-    and „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the graphics' passages
-    for this stage (`docs/site/graphics.md`), the site's records, the calibration gallery as
-    `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has it read,
-    less its `references/`, the craft bar's ambition (3a; until the look is picked, never the craft
-    bar's captures or crops), where they stand for `references/`, the paths of the craft-bar
-    snapshot's crops, passed to `blind-read` and never opened, the snapshot's folder, opened only
-    once the look is picked, and, where the project has a `ui` surface, its server's URL
+  - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
+    what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch" and
+    „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the
+    graphics' passages for this stage (`docs/site/graphics.md`), the site's records, the calibration
+    gallery as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has
+    it read, less its `references/`, the craft bar's ambition (3a; until the look is picked, never
+    the craft bar's captures or crops), where they stand for `references/`, the paths of the
+    craft-bar snapshot's crops, passed to `blind-read` and never opened, the snapshot's folder,
+    opened only once the look is picked, and, where the project has a `ui` surface, its server's URL
     (`docs/site/app-pictures.md` → „Its server"). It gives what the run has settled:
     - the taken argument, the two screens' copy, and what each screen's picture claims (while the
       argument's round runs, as its file stands);
@@ -70,16 +69,17 @@ those files under the same numbers.
       (`docs/site/structure.md`);
     - the owner's words about the look, and what they said of the site as a whole.
 
-    With them go the rules every agent prompt carries, what to return, the detector's
-    `--rules-off` list, the judging and the wide viewport, and each fact another passage has this
-    agent told, such as a component's rulings, as history (`docs/engine/steps.md` → 3 →
-    „Assessment A"), a capability the owner left out (`docs/site/page.md` → 3 → „Nothing is left
-    out without asking"), or that the site has no recorded look. A fact the agent needs is never
-    held back; what stays out is the run's own view of how the looks should come out: no look to
-    avoid, no idea, scene or comparison to look for in the copy, and no reason the site has to
-    stand out, such as that it must not look ordinary, generated or like others of its kind. Such
-    a line pushes all three directions the same way, unseen by the owner. The plugin's passages are
-    read where they stand, as `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds no words of its own to them.
+    With them go the rules every agent prompt carries, what to return, the detector's `--rules-off`
+    list, the judging and the wide viewport, and each fact another passage has this agent told, such
+    as a component's rulings, as history (`docs/engine/steps.md` → 3 → „Assessment A"), a capability
+    the owner left out (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the
+    site has no recorded look. A fact the agent needs is never held back; what stays out is the
+    run's own view of how the looks should come out: no look to avoid, no idea, scene or comparison
+    to look for in the copy, and no reason the site has to stand out, such as that it must not look
+    ordinary, generated or like others of its kind. Such a line pushes all three directions the same
+    way, unseen by the owner. The plugin's passages are read where they stand, as
+    `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds no
+    words of its own to them.
   - **Each prompt carries** what the product is in one paragraph (the product facts → „In one
     paragraph"), the two screens' copy, on the hero the header's items, the direction's language
     as 3a writes it, and the brief of each screen's picture, where it has one (`docs/site/page.md`
@@ -94,15 +94,14 @@ those files under the same numbers.
     never goes to an image generator.
   - **Each render is opened and held to these rules** by the directions agent:
     - 3a → „A direction's pictures show the thing itself": an image model stages a thing its prompt did not;
-    - 3a → „Three sites at a glance", the three heroes set side by side: an image model drifts
-      towards one ground and one palette, and a hero that reads as another direction's page is
-      made again with its ground, palette and texture named in its prompt;
+    - 3a → „Three sites at a glance", the three heroes set side by side: a hero that reads as
+      another direction's page is made again with its ground, palette and texture named in its
+      prompt;
     - 3a → „Loud colour is spent, never spread", with `design-harness glare` on every render and
-      running text by eye: an image model spreads a strong colour over the whole screen, and a
-      render whose loud colour is marked ✗, or whose running text stands on a loud ground, is made
-      again with its quiet ground and where its loud colour stands named in its prompt (a loud
-      ground the owner's words or `PRODUCT.md` → „What binds every design direction" pin stays,
-      its running text moved onto a quiet panel);
+      running text by eye: a render whose loud colour is marked ✗, or whose running text stands on a
+      loud ground, is made again with its quiet ground and where its loud colour stands named in its
+      prompt (a loud ground the owner's words or `PRODUCT.md` → „What binds every design direction"
+      pin stays, its running text moved onto a quiet panel);
     - its picture's brief (`docs/site/graphics.md` → „Every picture of the app starts as a
       brief"): an image model letters rows, findings and labels of its own in place of the
       records. A word the model garbled is not read for its spelling. A picture that shows the
@@ -119,7 +118,7 @@ those files under the same numbers.
     A render that breaks a rule where the owner's words did not ask for it is made once more, its
     prompt put right. No screen is rendered more than twice in one language for a broken rule, one
     whose app came out as a small card included; a render one of the readings below asks for is
-    counted apart, so that a wrong word in a picture never costs a look its redraw. One that still
+    counted apart. One that still
     breaks a rule goes on the sheet with what the built page will show in its place leading its
     caption („Built, it differs: …"), which the directions agent returns beside the render, and
     the option's description in the question says it too, in plain words, so the owner picks
@@ -127,27 +126,31 @@ those files under the same numbers.
     is picked, it is put right when the pair is built in code, and what the render shows wrong is
     from then on neither the reference a picture is made from (`--ref`) nor the target a screen is
     checked against, unless the owner's words ask to keep it.
-  - **A working screen** is made for each of a direction's two screens whose idea a still leaves
-    out (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
-    agent, from its render (without the picture maker, its HTML sketch), as „Then the pair is built
-    in code" (below) says, with the defect check. Where the render is made again, it is mended to
-    match. One whose motion still fails is not linked: the render's caption says that its motion did
-    not work yet, and another direction is recommended while one passes. The run uses each before it
-    recommends one, and has them served for the owner until the stop ends, each link in the message
-    before the question with what to try there in a line. A picked direction's is that screen of its
-    coded pair.
-  - **Then each render is read for how much it asks the visitor to read**, before the reading
-    below, since a screen may be handsome and still be a page of text. The directions agent runs
-    `design-harness blind-read --question section --out-dir <scratchpad>/reading "a=<a render>"
-    "b=<a render>" …`, one label per render, the labels' key in `<scratchpad>/reading-key.md`. A
-    screen the reader says asks for a lot, or whose first three seconds give it nothing of the
-    screen's point, gets a new staging of its picture for the same claim, with fewer words at
-    reading size, and is rendered again in the same language, once; the settled copy is never cut
-    for it, and a screen that asks for a lot only for its heading and lead is neither rendered
-    again nor below the floor: the reader's words go with the return, and so do its answers on what
-    the picture shows of the heading and what it looks like, which redraw nothing here. It is then
-    read again, in the next numbered folder, its key numbered with it. One that still asks for a
-    lot is below the floor (next).
+  - **A working screen** is made for each of a direction's two screens whose idea a still leaves out
+    (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
+    agent, from its render (without the picture maker, its HTML sketch): the HTML and CSS „Then the
+    pair is built in code" (below) asks for, that one motion, judged by what its card says it adds
+    and beside no craft-bar piece, and the defect check, and none of that passage's other steps. It
+    returns each with what to try there in a line. Where the render is made again, it is mended to
+    match. One whose motion still fails is not linked: the render is read and shown, its caption
+    saying that its motion did not work yet, and another direction is recommended while one passes.
+    The run uses each before it recommends one, each link in the message before the question with
+    its line. They stand in one folder, served until the stop ends (`docs/engine/deputy.md` → „A
+    server"): `design-harness static-server <the folder> --port <a free port>`, waited for with
+    `curl -sI --retry 20 --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A
+    picked direction's is where that screen of its coded pair starts, finished as that passage says.
+  - **Then each render is read for how much it asks the visitor to read**, before the reading below.
+    The directions agent runs `design-harness blind-read --question section --out-dir
+    <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render (a working screen's
+    two shots in its render's place), the labels' key in `<scratchpad>/reading-key.md`. A screen the
+    reader says asks for a lot, or whose first three seconds give it nothing of the screen's point,
+    gets a new staging of its picture for the same claim, with fewer words at reading size, and is
+    rendered again in the same language, once; the settled copy is never cut for it, and a screen
+    that asks for a lot only for its heading and lead is neither rendered again nor below the floor:
+    the reader's words go with the return, and so do its answers on what the picture shows of the
+    heading and what it looks like, which redraw nothing here. It is then read again, in the next
+    numbered folder, its key numbered with it. One that still asks for a lot is below the floor
+    (next).
   - **Then the pairs are read against the calibration gallery** by the reader
     `docs/site/readings.md` → „Judged against the calibration gallery, not counted" gives,
     which the directions agent starts the same way: each direction's hero and feature render
@@ -284,7 +287,7 @@ those files under the same numbers.
     or flat, `too-loud/` for loud or busy, else a folder named as `docs/engine/steps.md` → 8 →
     „Where each learning goes" names one), each region the words are about cut with
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
-    giving their words. It adds no rule to this procedure.
+    giving their words.
 
 - **The homepage is planned whole before its sections are drawn.** The pair settles the look on two
   screens and says nothing of the rest of the page, which, drawn section by section, comes out as
@@ -368,8 +371,7 @@ the thing's own, never the page's ground or palette.
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The craft bar"
 says how finished and how committed a direction must be; what it looks like is its own. No
 direction is modelled on a craft-bar site, and none takes one site's look with its content
-swapped: its palette, its faces, its lead and the move it is known by (a ribbon of gradient, a
-near-black canvas with one bright accent, type set huge on a pale ground) together. A direction
+swapped: its palette, its faces, its lead and the move it is known by together. A direction
 may share any one of these with a site, as any well-made site shares something with others; it is
 the set taken together that makes a copy. So while the directions are written and rendered, until
 the language is set at the sheet (a direction picked as it stands, or the stop's last answer, once
@@ -541,11 +543,6 @@ picture can break, in their own words — the product's mark aside, since a comp
 placeholder. Within those, a direction is judged only by how well its page sells to the audience
 (`PRODUCT.md` → Users) — a gradient, a large visualization or purposeful motion is modern design,
 and an art piece fails that test, not a rule.
-
-- **How strong the reference sites' colour is, how much depth they carry and how finished their
-  pictures are** reach the directions in the craft bar's ambition alone, as amounts, never as one
-  site's colours, nor as a kind to take; how much a direction moves is no amount the sites set
-  (its card's „where it moves"), and their motion is read only for how well it moves.
 
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits on is

@@ -572,10 +572,9 @@ the card.
   visitor and what that adds, where anything does (`docs/site/graphics.md` → „Graphics built in the
   page, and their motion": no form is ruled out) and how much each picture holds — in the site's
   look, or as a new treatment with its one job (`docs/site/core.md` → 3 → „The identity's open
-  layer"). An arrangement drawn without what carries its finish reads unfinished — three numbers on
-  a grainy art picture drawn as one number on a bare gradient, product windows framed in a
-  photograph drawn as cards centred alike on a plain panel — and pictures in different sections
-  standing alike on alike grounds read as one repeated module, whatever their content.
+  layer"). An arrangement drawn without what carries its finish reads unfinished, and pictures in
+  different sections standing alike on alike grounds read as one repeated module, whatever their
+  content.
 
   **It starts blank.** Its card carries the argument's proofs, ranking and lines with their
   notes, the owner's words where they are about the page as a whole, what the site's structure has
@@ -602,12 +601,14 @@ the card.
 
   **The two comps are judged before the rest is drawn.** The orchestrator opens them together and
   asks of them what the page is for: does the hero say at a glance what the page is about, and do
-  both look as finished as the homepage does. A section whose point a still leaves out is judged on
-  its working sketch, which the directions agent makes (`docs/engine/directions.md` → „A working
-  sketch"), whether or not it is one of the two. Where one does not, the card is mended with the
-  reason in words and its comps are made once more; where they fail again on a fact it can name (the
+  both look as finished as the homepage does. Where one does not, the card is mended with the reason
+  in words and its comps are made once more; where they fail again on a fact it can name (the
   structure hides the argument's first proof, say), the run deals again (`docs/engine/directions.md`
-  → „The deal"), once. The report names the composition by its structure in a few words.
+  → „The deal"), once. The report names the composition by its structure in a few words. A section
+  whose point a still leaves out, one of the two or not, is judged on its working sketch too, for
+  what it says and never for its finish (`docs/engine/directions.md` → „A working sketch"): the
+  directions agent makes it once its comp is there, or from the card where it gets none, and the
+  page's builder gets it with the comps.
 
   **Its other sections are comped before any is drawn.** Before any is
   rendered, every section of the composition whose heading or lead the argument does not hold goes
