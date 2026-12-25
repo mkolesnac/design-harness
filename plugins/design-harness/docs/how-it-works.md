@@ -520,8 +520,8 @@ visitors are, what bothers them today and what your product gives them, and mark
 by Claude". Correct these as soon as you can, in your next message, since the pages are built on
 them.
 
-For a site, Claude also picks three well-made sites to measure yours against, shows them to you,
-and lets you name others. They set how finished your site must be. They are never copied.
+For a site, Claude also picks three well-made sites to measure yours against, names them when setup
+is done, and lets you name others. They set how finished your site must be. They are never copied.
 
 ## What it keeps in your project
 

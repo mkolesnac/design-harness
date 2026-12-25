@@ -180,11 +180,6 @@ every part below is skipped, and step 4 says so.
   opens one slice of each site to see that none covers the page, taking a covered site again
   once, then writes `home/done.md`. A site still covered is read from its uncovered slices and
   its cut-out pictures, and step 4 names it.
-- **Its section list** (`sections.md`): per section, what carries it (a picture, a number, a
-  table, a list, a grid of cards, tabs, a timeline, a comparison, a quote, type alone), its
-  parts in order and where its colour comes from (a material, an image, a gradient, a field
-  drawn in code, a flat fill), with how much of the page is the calm canvas and the page's
-  height at the judging width.
 - **Its product pictures and designed graphics** (`crops/<nn>.png`): every one the slices show,
   cropped whole with `design-harness crop`. A graphic its slice shows caught in motion (half
   drawn, partly lit, between two states) is also filmed: its selector, one that matches it
@@ -208,32 +203,32 @@ every part below is skipped, and step 4 says so.
   heading, section heading to card title) as ratios — the proportion a page's hierarchy rests
   on, which a thumbnail hides. The numbers inform; they never set the page's scale, which is its
   own.
-- **Its page of a kind** (`pages/<kind>/`): `docs/site/page.md` → 2b, item 7.
 
-**What a page takes from them** is how much — how strong the sites' colour is, how much depth
-they carry, how finished their pictures are —, in the run's own words, and never one site's
-section list as its own. What a direction may take: `docs/site/look.md` → 3a → „The craft bar
-sets how much, never what". What a composition may take: `docs/site/page.md` → 3 → „C".
+**What a page takes from them** is how much — how strong the sites' colour is, how much depth they
+carry, how finished their pictures are —, in the run's own words, and never which sections a page
+has or their order. How they convince such a buyer is the argument agent's to read (`docs/site/page.md`
+→ 3 → „What convinces a buyer of such a thing"). What a direction may take: `docs/site/look.md` → 3a
+→ „The craft bar sets how much, never what". What a composition may take: `docs/site/page.md` → 3 →
+„C".
 
 ## The craft bar's ambition
 
-For the homepage job alone, which renders directions: the directions agent opens no capture or
-crop of the craft bar's sites until the language is set, and learns from this file how far to go
-and nothing of what any site looks like. Once the type tables and the crops, with their
-filmstrips, are in, the capture agent writes `<scratchpad>/craft-bar-ambition.md`, the bar read
-as a whole. It names no site, no colour value, no typeface and no move one site is known by, and
-says, counted across the sites: what their heroes lead with (the product, a photograph, an
-illustration, a gradient, a field drawn in code, type alone); how strong their colour is, where
-it stands (none, an accent, fields, in the pictures) and what it comes from (a material, an
-image, a gradient, a field drawn in code, a flat fill); whether their grounds are light or dark
-and how their sections are told apart; their depth; how many sections carry a picture of the
-product, and how many a number, a quote or type alone, and how finished those pictures are; how
-those pictures stand (how large beside their section, framed, tilted or bare, and on what
-ground); what moves and what it tells; and the range of their headline, section-heading and body
-sizes and of the steps between them, from the type tables. Last, the bar's quietest site read as
-a whole, named by no site and in amounts alone, never what they come from, what moves or how:
-how strong its colour is, how much depth it carries and how finished its pictures are — the
-floor of a round's quiet one and, under a note that asks for less, of every direction
+For the homepage job alone, which renders directions: the directions agent opens no capture or crop
+of the craft bar's sites until the language is set, and learns from this file how far to go and
+nothing of what any site looks like. Once the type tables and the crops, with their filmstrips, are
+in, the capture agent writes `<scratchpad>/craft-bar-ambition.md`, the bar read as a whole from
+those and the homepages' slices. It names no site, no colour value, no typeface and no move one site
+is known by, and says, counted across the sites: what their heroes lead with (the product, a
+photograph, an illustration, a gradient, a field drawn in code, type alone); how strong their colour
+is, where it stands (none, an accent, fields, in the pictures) and what it comes from (a material,
+an image, a gradient, a field drawn in code, a flat fill); whether their grounds are light or dark
+and how their sections are told apart; their depth; how much of their pages is pictures, and how
+finished those are; how those pictures stand (how large beside their section, framed, tilted or
+bare, and on what ground); what moves and what it tells; and the range of their headline,
+section-heading and body sizes and of the steps between them, from the type tables. Last, the bar's
+quietest site read as a whole, named by no site and in amounts alone, never what they come from,
+what moves or how: how strong its colour is, how much depth it carries and how finished its pictures
+are — the floor of a round's quiet one and, under a note that asks for less, of every direction
 (`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). Every count of kinds
 measures how much the sites carry: the directions agent reads it for how much, never for what to
 take, and what moves on the sites for how well it moves, never for how much a direction must.
@@ -242,18 +237,16 @@ take, and what moves on the sites for how well it moves, never for how much a di
 
 The captures are kept between runs, since the sites change far more slowly than runs come:
 `design-harness craft-bar` keeps one capture per site per day, under the main tree's
-`.design-harness/craft-bar/`, for every worktree. The store keeps captures, lists, crops and
-tables, and no run's reading of them.
+`.design-harness/craft-bar/`, for every worktree. The store keeps captures, crops and tables, and no
+run's reading of them.
 
 - **Start with** `design-harness craft-bar snapshot <scratchpad>/craft-bar --need <parts>`, the
-  parts this run reads: `home` and `sections` on every run that reviews or draws a page;
-  `crops` where it renders directions, or where the gallery's `README.md` says the craft bar's
-  pictures are not cut yet, or where it builds a motion judged beside the craft bar's moving
-  pieces (`docs/site/graphics.md` → „How a motion is filmed"); `type` where it renders
-  directions or first screens or builds; `page:<kind>` where `docs/site/page.md` → 2b, item 7
-  takes it. That copies each site's capture under `defaults.craftBar.maxAgeDays` days old into
-  a folder per site and prints what each still lacks, exiting 3 while anything is (a list to
-  take, not a failure).
+  parts this run reads: `home` on every run that reviews or draws a page; `crops` where it renders
+  directions, or where the gallery's `README.md` says the craft bar's pictures are not cut yet, or
+  where it builds a motion judged beside the craft bar's moving pieces (`docs/site/graphics.md` →
+  „How a motion is filmed"); `type` where it renders directions or first screens or builds. That
+  copies each site's capture under `defaults.craftBar.maxAgeDays` days old into a folder per site
+  and prints what each still lacks, exiting 3 while anything is (a list to take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any
   consent `--css` the printed notes give, reused), then run `design-harness craft-bar save` on
   the same folder, which writes what was taken back to the store.

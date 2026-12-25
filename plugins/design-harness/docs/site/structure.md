@@ -10,20 +10,13 @@ the list of pages still to build. It joins the steps of those files under the sa
 Joins step 3. **The structure is never asked**: a new site has no public address to lose and no
 visitor used to its pages, so a wrong page set costs a later change, not a visitor.
 
-- **What it reads of the craft bar.** The capture agent, at step 2, reads each craft-bar site's
-  page set from the header and footer of its homepage in the run's craft-bar snapshot
-  (`docs/site/core.md` → 2b, item 7): how many pages the site splits its product across, and
-  whether its homepage carries the product or sends the visitor elsewhere for it. It returns them
-  first, before the rest of the craft bar's reading, since the structure waits for nothing else.
-  With „The craft bar" empty there are none, and the structure rests on the records alone.
-- **The structure agent** starts once those page sets are back, isolated, seeing none of the other
-  agents' output. Prompt: `PRODUCT.md` (Users, Product Purpose with the one-subject rule,
+- **The structure agent** starts with step 3 and waits for no capture, isolated, seeing none of the
+  other agents' output. Prompt: `PRODUCT.md` (Users, Product Purpose with the one-subject rule,
   Positioning, „Trust is content" and „Capabilities and Constraints" → „Who runs the site"), the
-  product facts (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor
-  has today and believes), the craft-bar sites' page sets, `docs/site/page.md` → 3 → „What convinces
-  a buyer of such a thing" (it opens no site for it), `docs/engine/methods.md` → „The way
-  around" (its navigation patterns, taxonomy, labels and wayfinding), and what the owner said
-  about the site's pages, where they said anything.
+  product facts (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor has
+  today and believes), `docs/site/page.md` → 3 → „What convinces a buyer of such a thing" (it opens
+  no site for it), `docs/engine/methods.md` → „The way around" (its navigation patterns, taxonomy,
+  labels and wayfinding), and what the owner said about the site's pages, where they said anything.
 - **What it asks of every page** it would give the site: would a visitor arrive at it on their own
   — from a search, an e-mail, a shared link, or a navigation label naming a question they have (a
   named topic, a free tool and a reference entry are searched for; a page listing other pages is

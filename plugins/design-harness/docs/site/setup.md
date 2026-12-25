@@ -305,9 +305,9 @@ question waits with them, in the call after.
      on after it. The found list's line says so: „sites to match for finish: Claude is picking three
      well-made ones now. To use your own instead, type their addresses, or „none"". Corrected there,
      the owner's sites are the craft bar and the agent is not waited for. Left as it stands, the
-     craft bar is the first three sites of the agent's kept order (all of them where fewer passed),
-     each marked „(picked by Claude, `<today>`)", written at S5; the owner may name others after the
-     setup's report. Where no site passed, the craft bar is empty, and the report says so.
+     craft bar is the sites the agent returns, each marked „(picked by Claude, `<today>`)", written
+     at S5; the owner may name others after the setup's report. Where no site passed, the craft bar
+     is empty, and the report says so.
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
    (`docs/site/records.md` → „`PRODUCT.md`": proof from peers, a public record of expertise,
    accountability in writing, a human path) are found, not asked: each is read in the brief, the
@@ -393,7 +393,7 @@ Every open question is a line `Open — needs the owner: <what is missing, in a 
 ## The craft-bar candidates
 
 One `general-purpose` agent, started at topic 6 where the owner names no site, finds and
-captures the sites the craft bar is picked from.
+captures the craft bar: three sites, looked for as three, never more to choose from.
 Give it, written out in its prompt: the product's name (or that it has none yet), the owner's
 description (topic 1, else the brief's closest statement), its visitor (topic 3), the site's
 language and market (topic 2); the folder `<scratchpad>/craft-bar-candidates` (absolute); the
@@ -401,32 +401,24 @@ viewport `defaults.viewports.site.judging`; the absolute path of the dispatcher,
 root>/bin/design-harness` (`design-harness help`'s last line), to use only if `design-harness` is
 not found; the absolute path of `docs/site/readings.md`; and these steps:
 
-1. Search the web for about ten candidate sites, each a public homepage that needs no
-   sign-in: half in the product's own field or its visitors' world (a product its
-   visitors already use, a rival, a neighbour, and, where anyone does by hand, for a living, what the
-   product does, at least two of them), half product sites of any field known for being well made. A site is its host,
-   with no `www.` (`example.com`).
+1. Search the web for three sites, each a public homepage that needs no sign-in: the best made you
+   find of two who sell the result the product gives (a rival; and, where people do by hand, for a
+   living, what the product does, one of them), and one product site of any field known for being
+   well made. Where too few sell such a result, a product its visitors already use stands in. A site
+   is its host, with no `www.` (`example.com`).
 2. Capture each homepage as `docs/site/readings.md` → „The craft bar, looked at" → „The homepage"
    says, at the viewport above, into `<folder>/<site>/home`, with `--signed-out` and no `--surface`
    (there may be no settings yet, and a `ui` surface they hold must load no sign-in for another
-   site), then its `home/done.md` (one line: the date and the viewport). A site that cannot be
-   captured is dropped.
-3. Open each site's first two slices (Read). A site that is broken, covered or half-loaded is
-   dropped. Of the rest, keep the six that look most finished, or all of them where fewer pass: a
-   confident first screen, type with a clear scale, pictures finished rather than stock or template.
-   Three are from the product's own field or its visitors' world where three pass, one of them
-   someone who does the work by hand where one passes, the rest from any field. Order them by how
-   finished they look, the most finished first; but the first three, the craft bar, hold the most
-   finished one who does the work by hand, else of the product's own field, and the most finished
-   from any other, where one passed.
-4. Make the option sheets, at most three sites to a sheet, in the order kept; with none kept, no
-   sheet. Each sheet: `design-harness option-sheet --numbered --out <folder>/sheet-<n>.png --title
-   "Sheet <n>: well-made sites found for yours" --option "<site>" "<its s01 slice>::First screen"
-   "<its s02 slice>::Scrolled" …`, one `--option` per site, the slices by absolute path.
-5. Report: first, each sheet as one markdown link line, whose label the session gives
-   `design-harness show`, `[Sheet <n>: <site>, <site>, <site>](<the sheet's absolute path, in one
-   piece>)`, nothing opened, or that no site passed; then the sites kept, in their order, each with
-   a line on what makes it look finished; then the sites dropped, each with a line on why. 
+   site), then its `home/done.md` (one line: the date and the viewport). Open its first two slices
+   (Read).
+3. Replace a site only where it cannot be captured, is broken, covered or half-loaded, or looks
+   poor: type with no clear scale, stock or template pictures, or first screens that would fit any
+   product with the name changed. A quiet page, or one without pictures, is not poor for that.
+   Remove its folder, search for another of its kind, and capture that. After three replacements in
+   all, a place still empty stays empty.
+4. Write `<folder>/sites.md`, a line per site kept: its address, which of the kinds it is, and what
+   on it was made for that product and makes it look finished; or the one line that no site passed.
+   Report the same, then a line on why for each site replaced.
 
 ## S2 — The records
 
@@ -623,12 +615,11 @@ An existing site's settings name it from the start, a new one's are written afte
 
 **First the sites themselves**, where the candidates' agent picks them (topic 6): wait for its
 return, in its done file where the conductor started it. A setup gone on with in another session
-takes the order from the names over the sheets' columns, where the agent left sheets and no return,
-and starts it again where it left neither. Then put its first three into `PRODUCT.md` in place of
-`{{craftBar}}` as S2 says, grep the file for `{{`, and move their folders, whole, from
-`<scratchpad>/craft-bar-candidates` into `<scratchpad>/craft-bar`, where the surface's judging
-viewport (`surfaces.<s>.viewports.judging`) is the one they were taken at: the snapshot below then
-finds their homepages taken. The rest are filed nowhere.
+reads the agent's `sites.md` instead, and starts the agent again where there is none. Then put its
+sites into `PRODUCT.md` in place of `{{craftBar}}` as S2 says, grep the file for `{{`, and move
+their folders, whole, from `<scratchpad>/craft-bar-candidates` into `<scratchpad>/craft-bar`, where
+the surface's judging viewport (`surfaces.<s>.viewports.judging`) is the one they were taken at: the
+snapshot below then finds their homepages taken.
 
 With no site in `PRODUCT.md` → „The craft bar", skip the rest: `references/` stays empty,
 `{{references}}` is „None: no craft-bar site was found or named yet.", and the report says

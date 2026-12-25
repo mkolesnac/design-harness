@@ -372,7 +372,7 @@ records".
     `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
     where it has one. Read by `design-harness craft-bar` (what it snapshots and saves) and by
     every step that looks at the craft bar. **Absent or empty:** the run looks at no craft
-    bar, its lists, crops and type tables are skipped, which step 4 says.
+    bar, its captures, crops and type tables are skipped, which step 4 says.
   - **„Design-run instructions"** — the project's own rules every design run of the
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
     bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
@@ -808,10 +808,10 @@ list here and the plugin disagree.
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `depth`, `composite-masked`, `nbsp-diff`, `sync-check`, `run`, `discard`,
   `wait-files`.
-- **Kept, and used by no run of the plugin any more**, for a project that calls them, until
-  the next major release: the command `blind-set`, the questions `rank`, `section-rank`,
-  `likeness` and `headline` of `blind-read` with the paragraph `## headline` of `reader.md`,
-  the part `section-crops` of `craft-bar`, and the gallery's `anchors/`.
+- **Kept, and used by no run of the plugin any more**, for a project that calls them, until the next
+  major release: the command `blind-set`, the questions `rank`, `section-rank`, `likeness` and
+  `headline` of `blind-read` with the paragraph `## headline` of `reader.md`, the parts `sections`,
+  `section-crops` and `page:<kind>` of `craft-bar`, and the gallery's `anchors/`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
   `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`,
