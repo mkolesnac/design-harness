@@ -6,17 +6,17 @@
  * Loud is `contrastLib.mjs`'s `isLoud`: strong colour (OKLCH chroma 0.13 or
  * more) at a lightness that glows (0.40 or more) — a vivid blue, an orange, a
  * lime at full strength — and not a deep dark of a hue nor a pale or muted tint.
- * A screen that is mostly loud leaves the eye nowhere to rest
- * (`docs/site/look.md` → 3a → „Loud colour is spent, never spread").
+ * A screen that is mostly loud can leave the eye nowhere to rest
+ * (`docs/site/look.md` → 3a → „Loud colour never tires the eye").
  *
  * It exists because a screen that glares passes every contrast floor: white
  * text on a vivid blue clears 4.5 : 1, and only the share of the screen the
- * blue covers says what tires the eye.
+ * blue covers says that it may tire the eye.
  */
 import { isLoud } from '../contrast/contrastLib.mjs';
 import { oklch } from '../vision/visionLib.mjs';
 
-/** More than this share of the screen in loud colour leaves the eye nowhere to rest. */
+/** More than this share of the screen in loud colour is worth a second look: does the eye find rest on it? */
 export const LOUD_SHARE_LIMIT = 0.5;
 /** A loud hue is listed from this share of the screen up. */
 export const HUE_MIN_SHARE = 0.01;
@@ -88,7 +88,7 @@ const pct = (x) => `${Math.round(x * 100)}%`;
 export function formatGlare(reading) {
   const hues = reading.hues.length ? reading.hues.map((h) => `${h.name} ${pct(h.share)}`).join(', ') : 'none';
   return [
-    `  loud colour: ${pct(reading.loudShare)} of the screen ${reading.glaring ? '✗ (more than half: nowhere for the eye to rest)' : '✓'}`,
+    `  loud colour: ${pct(reading.loudShare)} of the screen ${reading.glaring ? 'look again (more than half: what rests the eye?)' : '✓'}`,
     `  loud hues: ${hues}`,
   ];
 }

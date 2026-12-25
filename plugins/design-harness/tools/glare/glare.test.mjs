@@ -78,7 +78,7 @@ describe('hueName', () => {
 describe('formatGlare', () => {
   test('prints the share with its mark, and the hues', () => {
     const lines = formatGlare({ loudShare: 0.8, hues: [{ name: 'blue', share: 0.78 }, { name: 'lime', share: 0.02 }], glaring: true });
-    expect(lines).toEqual(['  loud colour: 80% of the screen ✗ (more than half: nowhere for the eye to rest)', '  loud hues: blue 78%, lime 2%']);
+    expect(lines).toEqual(['  loud colour: 80% of the screen look again (more than half: what rests the eye?)', '  loud hues: blue 78%, lime 2%']);
     expect(formatGlare({ loudShare: 0.3, hues: [], glaring: false })).toEqual(['  loud colour: 30% of the screen ✓', '  loud hues: none']);
   });
 });

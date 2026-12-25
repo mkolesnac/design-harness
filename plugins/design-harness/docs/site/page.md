@@ -318,15 +318,16 @@ the same screens.
       they are down the page. Every line has one job: they want to try the product.
     - **How much is said.** Below the first screen a section, or each part of one that sets two or three points side by side,
       is its heading and one sentence; the first two may take two. No section says more than the one
-      above it, and the last ones may be a heading alone, as may one that simply shows (below),
-      which this count passes over. It has no other line, but for what this leaves out of the count:
-      the close's commands, a price, a link, a guarantee or testimonial in its own words with who
-      said it, and the questions and answers the site's structure brings. The close is a heading and
-      at most one sentence, whatever stands above it. Between the hero and the close a page holds at
-      most six sections, the problem's and what the material marks „expected" among them; only what
-      the site's structure has the homepage carry, what the owner's words ask for, or a quote that
-      backs no section's point (above, „Proof from peers always has a place") may add one. A reason
-      that finds no place is left out: the visitor who wants more finds it after they have started.
+      above it, save one its brief names to win attention back by what it shows, which may
+      take two; the last ones may be a heading alone, as may one that simply shows (below), which this count passes
+      over. It has no other line, but for what this leaves out of the count: the close's commands, a
+      price, a link, a guarantee or testimonial in its own words with who said it, and the questions
+      and answers the site's structure brings. The close is a heading and at most one sentence,
+      whatever stands above it. Between the hero and the close a page holds at most six sections,
+      the problem's and what the material marks „expected" among them; only what the site's
+      structure has the homepage carry, what the owner's words ask for, or a quote that backs no
+      section's point (above, „Proof from peers always has a place") may add one. A reason that
+      finds no place is left out: the visitor who wants more finds it after they have started.
     - **How a line is said.** A sentence holds one idea in at most fourteen words, its subject
       first, in words a twelve-year-old uses, with nothing hung on after a comma or a full stop to
       add, limit or contrast. Said aloud to a friend it sounds like speech; it is plain and not
@@ -556,11 +557,11 @@ the same screens.
   proofs are grouped into sections and in what order, what carries each, its density, whether its
   ground holds or turns, and why, how large its product stands and how it is
   staged. A grouping keeps to „How much is said" (above). A section it creates or merges, whose
-  heading or lead the argument does not hold, and one its order leaves saying more than the one
-  above it, go through the copy path (the argument agent's note, the writer, the checks) before the
-  screen is drawn. **The craft bar lends ambition, not a skeleton:** the card reads from its
-  captures what each site leads with, how strong its colour is, its materials, how its product
-  stands and how finished its pictures are, and takes no site's section list as its own.
+  heading or lead the argument does not hold, and one its order leaves saying more than that allows,
+  go through the copy path (the argument agent's note, the writer, the checks) before the screen is
+  drawn. **The craft bar lends ambition, not a skeleton:** the card reads from its captures what
+  each site leads with, how strong its colour is, its materials, how its product stands and how
+  finished its pictures are, and takes no site's section list as its own.
 
   **What carries each section's finish is on the card.** For each section the card names its ground
   (the plain ground, a photograph, footage — a video section, only where `docs/site/pictures.md` →
@@ -782,11 +783,11 @@ implementer reads (`docs/site/core.md` → 5) it reads `docs/site/graphics.md` a
 captures its sections on the dev server at the judging and the phone viewport, names what each comp
 dared that the section does not and closes it (`docs/engine/directions.md` → „The comp check"), and
 measures: every ground at 1.3 : 1 against its parent, small text at 4.5 : 1 (on a picture as
-`docs/site/verification.md` → „Grounds and text, measured" says), no loud colour past
-`docs/site/look.md` → 3a → „Loud colour is spent, never spread" (`design-harness glare`,
-`contrast`), nothing inside a piece under 14 px but what `docs/site/graphics.md` → „How much a
-screen asks the visitor to read" exempts, no sideways scroll at the phone width. It mends what it
-finds and runs no reader but a render's lettering check.
+`docs/site/verification.md` → „Grounds and text, measured" says), no loud colour that tires
+(`docs/site/look.md` → 3a → „Loud colour never tires the eye": `design-harness glare`, `contrast`),
+nothing inside a piece under 14 px but what `docs/site/graphics.md` → „How much a screen asks the
+visitor to read" exempts, no sideways scroll at the phone width. It mends what it finds and runs no
+reader but a render's lettering check.
 
 **The implementer.** On the homepage the picked look — its card and its coded pair's CSS, taken into
 the site's stylesheet — with the plan and the comps is the design record: `DESIGN.md` and

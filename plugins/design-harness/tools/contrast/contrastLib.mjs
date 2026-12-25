@@ -63,7 +63,7 @@ export const STRONG_CHROMA = 0.1;
  * that glows (a vivid blue, an orange, a lime at full strength), not a deep dark
  * of a hue nor a pale or muted tint. Running text — more than two lines: a
  * lead, a list, a card's body — never sits on a loud ground, whatever its
- * ratio (`docs/site/look.md` → 3a → „Loud colour is spent, never spread");
+ * ratio (`docs/site/look.md` → 3a → „Loud colour never tires the eye");
  * `glare` measures how much of a screen is loud.
  */
 export const LOUD_CHROMA = 0.13;

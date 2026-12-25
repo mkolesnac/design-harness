@@ -5,7 +5,7 @@
  * render, a sketch's or a live page's screenshot, a capture at the judging
  * viewport) and prints, under its path:
  *
- *   loud colour: 80% of the screen ✗ (more than half: nowhere for the eye to rest)
+ *   loud colour: 80% of the screen look again (more than half: what rests the eye?)
  *   loud hues: blue 79%, lime 1%
  *
  * Usage:
@@ -14,9 +14,9 @@
  * Loud is strong colour that glows: OKLCH chroma 0.13 or more at lightness 0.40
  * or more (`contrast`'s `running text ✗` mark reads a ground by the same line):
  * a vivid blue, an orange, a lime at full strength, never a deep dark of a hue
- * nor a pale or muted tint. A screen is over its line where loud colour covers
- * more than half of it. What the lines bind is `docs/site/look.md` → 3a →
- * „Loud colour is spent, never spread". `--json` prints the readings as one
+ * nor a pale or muted tint. A screen is marked `look again` where loud colour
+ * covers more than half of it: no fault, but worth opening. What decides is `docs/site/look.md` → 3a →
+ * „Loud colour never tires the eye". `--json` prints the readings as one
  * JSON array instead.
  *
  * `--screen <px>`: the picture is a full-page capture, read one screen at a
@@ -27,7 +27,7 @@
  *
  * Each screen is read at 640 px wide, transparency flattened on white.
  *
- * Exit codes: 0 printed (a ✗ is a reading, not a failure) · 1 bad arguments ·
+ * Exit codes: 0 printed (`look again` is a reading, not a failure) · 1 bad arguments ·
  * 2 a picture could not be read.
  *
  * sharp comes from the plugin's own dependencies (`lib/deps.mjs`). The pure

@@ -18,6 +18,8 @@ import {
   MOTION_NEGATIVE_PROMPT,
   MOTION_RULE,
   MOTION_RULE_NATURAL_PACE,
+  MOTION_RULE_SCENE,
+  SCENE_NEGATIVE_PROMPT,
   NO_TEXT_RULE,
   VIDEO_MODELS,
   buildMotionPrompt,
@@ -370,11 +372,16 @@ describe('animate', () => {
     expect(natural).toContain(MOTION_RULE_NATURAL_PACE)
     expect(natural).not.toContain('second look')
     expect(natural).toContain('locked off')
+    const scene = buildMotionPrompt('The camera moves slowly along the desk', style, false, false, true)
+    expect(scene).toContain(MOTION_RULE_SCENE)
+    expect(scene).not.toContain('locked off')
   })
 
   test('options default to one looping 5 s kling clip and validate per model', () => {
-    expect(resolveAnimateOptions({})).toEqual({ model: 'kling', duration: 5, n: 1, loop: true, whiten: false, naturalPace: false })
+    expect(resolveAnimateOptions({})).toEqual({ model: 'kling', duration: 5, n: 1, loop: true, whiten: false, naturalPace: false, scene: false })
     expect(resolveAnimateOptions({ 'natural-pace': true }).naturalPace).toBe(true)
+    expect(resolveAnimateOptions({ scene: true }).scene).toBe(true)
+    expect(() => resolveAnimateOptions({ scene: true, 'natural-pace': true })).toThrow(/exclude each other/)
     expect(resolveAnimateOptions({ 'no-loop': true, whiten: true }).loop).toBe(false)
     for (const model of ['kling', 'kling-pro']) {
       expect(resolveAnimateOptions({ model, duration: '3' }).duration).toBe(3)
@@ -454,6 +461,9 @@ describe('animate', () => {
     expect(warnings.join(' ')).toMatch(/not a subtle animation.*jump, not a drift.*loop will visibly jump/)
     const natural = judgeMotion({ movingArea: 0.5, peakFrameArea: 0.3, biggestStep: 0.01, seam: 0 }, { loop: true, naturalPace: true })
     expect(natural).toEqual([expect.stringMatching(/Check the sheet for a camera move/)])
+    expect(judgeMotion({ movingArea: 1, peakFrameArea: 1, biggestStep: 0.1, seam: 0 }, { loop: false, scene: true })).toEqual([])
+    const asked = { model: 'kling', duration: 5, n: 1, loop: false, scene: true }
+    expect(buildVideoRequests({ motion: 'A hand turns the page', style: {}, options: asked, imageDataUri: 'data:,' })[0].body.negative_prompt).toBe(SCENE_NEGATIVE_PROMPT)
     expect(judgeMotion({ movingArea: 0.001, peakFrameArea: 0.001, biggestStep: 0, seam: 0.3 }, { loop: false })).toEqual([
       expect.stringMatching(/will not see it/),
     ])

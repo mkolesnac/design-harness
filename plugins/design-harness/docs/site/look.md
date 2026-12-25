@@ -93,26 +93,27 @@ those files under the same numbers.
     direction described from a kept arrangement returns that arrangement. A third-party capture
     never goes to an image generator.
   - **Each render is opened and held to these rules** by the directions agent:
-    - 3a → „A direction's pictures show the thing itself": an image model stages a thing its prompt did not;
+    - 3a → „A direction's pictures are understood at once": an image model stages a thing its prompt
+      did not;
     - `docs/site/graphics.md` → „One place to look";
     - 3a → „Three sites at a glance", the three heroes set side by side: a hero that reads as
       another direction's page is made again with its ground, palette and texture named in its
       prompt;
-    - 3a → „Loud colour is spent, never spread", with `design-harness glare` on every render and
-      running text by eye: a render whose loud colour is marked ✗, or whose running text stands on a
-      loud ground, is made again with its quiet ground and where its loud colour stands named in its
-      prompt (a loud ground the owner's words or `PRODUCT.md` → „What binds every design direction"
-      pin stays, its running text moved onto a quiet panel);
+    - 3a → „Loud colour never tires the eye", with `design-harness glare` on every render and
+      running text by eye: a render that tires, or whose running text stands on a loud ground, is
+      made again with what rests the eye and the quiet ground of its text named in its prompt (a
+      loud ground the owner's words or `PRODUCT.md` → „What binds every design direction" pin stays,
+      its running text moved onto a quiet panel);
     - its picture's brief (`docs/site/graphics.md` → „Every picture of the app starts as a
       brief"): an image model letters rows, findings and labels of its own in place of the
       records. A word the model garbled is not read for its spelling. A picture that shows the
       product doing what it does not is a broken rule like the others.
 
-    What 3a → „A direction's pictures show the thing itself" leaves the direction's own — how
-    large the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour
-    or the gradient it stands on — is never a fault under that passage, though the prompt asked
-    for another, unless the owner's words asked for that other — save the app drawn as a small
-    card, which is rendered again: a render that dares one its prompt did not name has drawn the
+    What 3a → „A direction's pictures are understood at once" leaves the direction's own — how large
+    the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or the
+    gradient it stands on — is never a fault under that passage, though the prompt asked for
+    another, unless the owner's words asked for that other — save the app drawn as a small card,
+    which is rendered again: a render that dares one its prompt did not name has drawn the
     direction's look, the owner picks it as drawn, and the coded pair, the first screens and the
     build keep it.
 
@@ -150,8 +151,9 @@ those files under the same numbers.
     rendered again in the same language, once; the settled copy is never cut for it, and a screen
     that asks for a lot only for its heading and lead is neither rendered again nor below the floor:
     the reader's words go with the return, and so do its answers on what the picture shows of the
-    heading and what it looks like, which redraw nothing here. It is then read again, in the next
-    numbered folder, its key numbered with it. One that still asks for a lot is below the floor
+    heading and what it looks like, which redraw nothing here, but a thing in an unusual staging the
+    reader cannot make sense of: it is rendered again, shown plainly. It is then read again, in the
+    next numbered folder, its key numbered with it. One that still asks for a lot is below the floor
     (next).
   - **Then the pairs are read against the calibration gallery** by the reader
     `docs/site/readings.md` → „Judged against the calibration gallery, not counted" gives,
@@ -169,10 +171,10 @@ those files under the same numbers.
     - **It is written again once**, with less to read where that was the fault, with more finish
       where it is called unfinished, else with more of whichever of its colour, its depth or its
       finish its card holds least of beside the craft bar's ambition, by its own means, its colour
-      spent as 3a → „Loud colour is spent, never spread" says, still a visual world of its own
-      beside the other two (3a → „Three sites at a glance"), and never towards the gallery picture
-      the reader names closest; and both its screens are rendered again. The renders made again
-      are read once more, alone, for reading and against the same gallery, in folders numbered on.
+      as 3a → „Loud colour never tires the eye" says, still a visual world of its own beside
+      the other two (3a → „Three sites at a glance"), and never towards the gallery picture the
+      reader names closest; and both its screens are rendered again. The renders made again are read
+      once more, alone, for reading and against the same gallery, in folders numbered on.
     - **A direction still below the floor is replaced, not shown:** the directions agent writes a
       new one from another idea of how this page sells to this audience, still a visual world of
       its own beside the other two, and not the failed one with a part changed; its card and both
@@ -181,8 +183,9 @@ those files under the same numbers.
       replacement that fails in its turn counted. Past that, a direction below the floor goes on
       the sheet with the reader's words in its caption.
     - **What it does not redraw.** One placed right or too loud, and not called unfinished, goes
-      on the sheet as drawn. Where the owner's words ask for less („too loud", „busy"), or „The
-      craft bar" is empty, a pair placed too quiet is not below the floor.
+      on the sheet as drawn; one too loud that `glare` marks too is opened, and made once more,
+      calmer, only where it tires. Where the owner's words ask for less („too loud", „busy"), or
+      „The craft bar" is empty, a pair placed too quiet is not below the floor.
   - **What holds for both readings.** A reading that fails, or a gallery with nothing in it,
     redraws nothing, and the sheet says so. A new round's pairs are read like the first three. A
     pair redrawn for the owner's change, or two combined, is read too, but neither written again
@@ -264,11 +267,11 @@ those files under the same numbers.
       name the pairs of flat fills), deepened as 3a → „Measured before it is built" says;
     - a page that scrolls sideways, and anything the screen holds that the judging viewport cuts
       off, save the things of a row its card runs past the window's edges;
-    - loud colour past 3a → „Loud colour is spent, never spread": the ground under running text
-      taken to a quiet step of its own hue, deeper or paler, or a quiet panel set under it (the
-      one element the check adds), and a loud fill drawn back to at most half the screen, to the
-      block, band or field its render gives it. A loud ground the owner's words or `PRODUCT.md`
-      pin stays, its running text set on a quiet panel;
+    - loud colour that fails 3a → „Loud colour never tires the eye": the ground under running text
+      taken to a quiet step of its own hue, deeper or paler, or a quiet panel set under it (the one
+      element the check adds), and a loud fill that tires, where its render did not, brought back to
+      what rested the eye there. A loud ground the owner's words or `PRODUCT.md` pin stays, its
+      running text set on a quiet panel;
     - a screen that takes a wide window another way than its card says, or carries a mark of
       `--hold`'s the card does not mean (`docs/site/verification.md` → „Wide windows"), mended by
       the card's own way, the judging viewport's screen left as it was;
@@ -307,9 +310,9 @@ those files under the same numbers.
     the look's card says, at least one plan takes each, save where the owner's words, `PRODUCT.md`
     or a pair on two grounds settle it. Each plan says in a line why its choice suits this visitor;
     a reason any product could give is none. A ground turns where the page's subject does (as from
-    the problem to what ends it), never by turns for its own sake: between light and dark, or to a
-    deep or muted tone of the palette (3a → „Loud colour is spent, never spread"). A plan on one
-    ground names what here carries it: its type, scale, pictures or space.
+    the problem to what ends it), never by turns for its own sake: between light and dark, or to
+    another tone of the palette (3a → „Loud colour never tires the eye"). A plan on one ground
+    names what here carries it: its type, scale, pictures or space.
   - **What the visitor can do** is looked for in every section whose material, examples counted,
     holds more than a still shows; a part named here passes the removal test.
   - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
@@ -406,18 +409,19 @@ stand at the quiet end, none quieter than that site, and none is the round's qui
 craft bar" empty there is no ambition: the floor is the one visual world above, and none is the
 quiet one. No direction is read as quiet for standing still.
 
-**Loud colour is spent, never spread.** Loud colour is strong colour that glows, a vivid blue, an
+**Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a
-deep dark of a hue nor a pale or muted tint. So that the eye can rest, on each of a direction's
-screens at the judging viewport, loud colour covers at most half: one block, band or field, or
-accents (a button, a highlight), the colour of its pictures counted too; the rest stands on a quiet
-ground, a tinted neutral, a deep dark, or a pale or muted tone of any hue. Running text — more than
-two lines: a lead, a list, a card's body — sits on a quiet ground; a loud one carries a headline, a
-short label or a button. `design-harness glare` measures a screen's share (✗ over half), and
-`design-harness contrast` marks a loud ground `running text ✗`. This rule says where colour goes,
-never how much a direction carries: a bold direction stays bold. A loud ground the owner's words or
-`PRODUCT.md` → „What binds every design direction" pin is carried as pinned, its running text set on
-a quiet panel.
+deep dark of a hue nor a pale or muted tint. It may be an accent, a band or the whole screen. It
+fails where it tires: the eye finds no rest and a visitor wants to look away, as from one flat vivid
+colour, edge to edge, under small type. What rests the eye on a screen full of it is the direction's
+to find: light and dark within it, depth, a picture, large type, a calm part. Running text — more
+than two lines: a lead, a list, a card's body — sits on a quiet ground, a tinted neutral, a deep
+dark, or a pale or muted tone of any hue; a loud one carries a headline, a short label or a button,
+and `design-harness contrast` marks it `running text ✗`. `design-harness glare` measures a screen's
+share, pictures counted. Its `look again` (over half) is no fault: the screen is opened at full
+size, and the return says what rests the eye there, or it is calmed. A loud ground the owner's words
+or `PRODUCT.md` → „What binds every design direction" pin is carried as pinned, its running text set
+on a quiet panel.
 
 A direction is written one sentence per part, and the parts hold together as one system:
 
@@ -429,9 +433,9 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart; every ground clears
   1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section gives way to the
-  next, and why (`docs/site/graphics.md` → „Where two sections meet"); where a ground is loud, which
-  block, band or field it is, and which quiet ground carries the running text („Loud colour is spent,
-  never spread");
+  next, and why (`docs/site/graphics.md` → „Where two sections meet"); where a ground is loud, what
+  rests the eye on it, and which quiet ground carries the running text („Loud colour never tires the
+  eye");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this
@@ -443,7 +447,7 @@ A direction is written one sentence per part, and the parts hold together as one
   other ground the card names carries it as a picture. It
   is the texture of the direction's atmosphere and of its photographs' style, and a piece's own
   surface and motion's filters are no part of it: a picture of the product, or of what the product
-  makes, keeps its words and states sharp („A direction's pictures show the thing itself"), so a
+  makes, keeps its words and states sharp („A direction's pictures are understood at once"), so a
   grain may lie over a generated one, never over a capture, and a soft focus over none (what a
   motion does to a piece on its way is the motion's: `docs/site/graphics.md` → „Motion of any other
   kind"). It lives in the pictures, so it earns nothing on the „Refuse" list: a blur or a glass on
@@ -503,19 +507,18 @@ A direction is written one sentence per part, and the parts hold together as one
   that gives its reason is rewritten to move. Proved in code (3 → „B. The language"); a direction
   that leads with footage is drawn as its poster frame on the pairs, and the coded pair plays it.
 
-**A direction's pictures show the thing itself.** Where one shows the product, or what the product
-makes, the thing is there as the person who uses it would see it: a page as a page, an invoice as
-an invoice. It is not set out in a place it never stands in (a gallery wall, a shop window, a
-stage), not remade in another material (a page cast in glass or carved in wood), and nothing
-beside it stands for an idea of the copy (a lens for a review, an empty chair for a second
-opinion). A visitor gives a picture a few seconds, and one that has to be worked out says nothing
-of the product in them. It is drawn finished, as the craft bar's ambition says its sites' pictures
-are: a page, a report or a screen the product makes is a designed one, with its colours, its type
-and its pictures, never grey boxes, a wireframe or a blur standing in for it. The rest stays
-the direction's own: how large the thing is, its crop, a tilt, an overlap, a shadow, a glow or a
-reflection, the colour or the gradient it stands on. A thing that is physical may lie where such a
-thing lies, and a photograph or an illustration of the visitor's own world is as open a lead as
-any.
+**A direction's pictures are understood at once.** Where one shows the product, or what the product
+makes, a stranger sees in a few seconds what the thing is and what it has to do with this product.
+That is the test, not how ordinary the setting is: it may stand as its user sees it, in a place or a
+material it never has, or beside something that stands for an idea. An unusual staging tells
+something of the product that the plain thing does not, which the card says. It fails where the
+staging is seen before the product, or a visitor has to work out what the thing is or why it is
+there. It is drawn finished, as the craft bar's ambition says its sites' pictures are: a page, a
+report or a screen the product makes is a designed one, with its colours, its type and its pictures,
+never grey boxes, a wireframe or a blur standing in for it. The rest stays the direction's own: how
+large the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or
+the gradient it stands on. A thing that is physical may lie where such a thing lies, and a
+photograph or an illustration of the visitor's own world is as open a lead as any.
 
 **The design never waits for material.** A direction leads with whatever serves it best, whether or
 not the owner has it at hand: something real that may be shown goes to the image model as a
@@ -538,7 +541,7 @@ and an art piece fails that test, not a rule.
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits on is
   darkened or given an edge, and a colour that carries small text only below 4.5 : 1 gets a deeper
   step for it, and a ground `contrast` marks `running text ✗` carries no running text („Loud
-  colour is spent, never spread").
+  colour never tires the eye").
 - **Recorded when the homepage is built:** the build writes the look into `IDENTITY.md` as the
   site's: the faces, the canvas and the action colour as its fixed core, the rest of the palette
   with each colour's job and measured ratios, the shape and depth, the grounds, the texture, the
