@@ -420,8 +420,15 @@ composition's card, a picture's brief or the homepage's plan (`docs/site/look.md
 homepage is planned whole"; „its card" below is whichever names it), is built with its screen. One
 that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary control, no
 tool worked through to a result, and was named by none is an interactive element, made once the
-screens are done (`docs/site/interactive.md`). A hero moves over its whole area in one way at a
-time: a field and a depth picture never lie over each other.
+screens are done (`docs/site/interactive.md`).
+
+**Forms may be joined:** a film with a drawing that grows over it, type standing inside a depth
+picture, a thing of the product's set in a field. They are joined where together they tell, or make
+of the screen, what none does alone, and the card says what is lost without each. One leads; the
+others answer it, matched to it or set against it on purpose, so the eye follows one thing at a
+time. What marks a place in the picture stays on it at every window size and in each cut of a film.
+One control pauses all that plays by itself, and under reduced motion all stand whole on the still.
+Each keeps its own form's rules; the whole is filmed once more, as the part on top is.
 
 ### How a form is chosen
 
@@ -431,13 +438,14 @@ is to take one because nothing else was looked at. So for each place a passage s
 section shows things, how sections meet, a hero's picture, whether a hero opens, what leads a look,
 an interactive element), whoever writes the card, the plan or the brief first sets down **three
 other forms of different kinds**, a line each, or a small sketch in code where a line cannot tell,
-each grown out of this product, its visitors or what the page already shows. One that would suit any
-other product as well is dropped. The rest are weighed beside the plain form, and the one that fits
-this page's idea and its visitors best is taken: the plain one where another would be there for its
-own sake, another where it says or does more here. The line beside it says why, the plain one's too,
-and what the others were. No page needs an unusual form, and no run aims at a number of them. The
-forms a passage lists are examples, none of them the usual one, and one on no list is as good; where
-it tells how to build a form, that holds only once the form is chosen.
+each grown out of this product, its visitors or what the page already shows; for a look's lead or a
+hero's picture, one of them joins two forms. One that would suit any other product as well is
+dropped. The rest are weighed beside the plain form, and the one that fits this page's idea and its
+visitors best is taken: the plain one where another would be there for its own sake, another where
+it says or does more here. The line beside it says why, the plain one's too, and what the others
+were; „not used here yet" is none. No page needs an unusual form, and no run aims at a number of
+them. The forms a passage lists are examples, none of them the usual one, and one on no list is as
+good; where it tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 

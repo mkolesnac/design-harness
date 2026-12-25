@@ -261,12 +261,13 @@ under these exact headings, each left out where the surface has nothing to say:
   context") is told with the component it governs.
 - **Motion** has no section of its own: it is told with the look in the Overview, or with
   the component it belongs to.
-- **Named rules** (`**The <name> Rule.** …`, one to three a section where they help) and
-  **Do's and Don'ts** say how today's look does a thing, from what the built system does
-  consistently or a standing decision the owner made in their own words; never a reaction of
-  the owner's in one run, and never a limit drawn from one screen (`docs/engine/steps.md` →
-  5). Each Do or Don't opens with „Do" or „Don't", with an exact value only where one is
-  established; a one-sentence test beats a paragraph of principle.
+- **Named rules** (`**The <name> Rule.** …`, one to three a section where they help) and **Do's and
+  Don'ts** say how today's look does a thing, from what the built system does consistently or a
+  standing decision the owner made in their own words; never a reaction of the owner's in one run,
+  and never a limit drawn from one screen (`docs/engine/steps.md` → 5), nor, on a site, a form ruled
+  out because no page has used it („nothing moves by itself", „sections meet at straight edges").
+  Each Do or Don't opens with „Do" or „Don't", with an exact value only where one is established; a
+  one-sentence test beats a paragraph of principle.
 
 **Style.** Descriptive before technical, the exact value in parentheses („gently rounded
 corners (8px)"); where and why before what; hard words only for real invariants. It names

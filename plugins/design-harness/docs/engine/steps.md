@@ -540,11 +540,12 @@ before score (`docs/engine/assessments.md` → „The score" → „Its record")
 fix of a finding the run would build needs something a binding rule rules out — a standing rule of
 the surface's `PRODUCT.md`, the fixed core of its `IDENTITY.md` (where the surface keeps one), a
 dated owner decision, or a rule `DESIGN.md` or the surface's design-system skill states as a rule
-rather than as a description of today's build — the run asks the owner right after the synthesis,
-before anything is drawn for it: the finding with the picture that shows it, the rule by name, the
-fix it blocks, and the narrower fix it allows. The options are the narrower fix, „Allow the fix here
-— this run only" (built as a named deviation; no record changes) and „Leave it", the run's
-recommendation first and marked „(Recommended)"; where the rule is an honesty or legal rule
+rather than as a description of today's build (on a site, never what its pages have only not done:
+`docs/site/core.md` → 3 → „The identity's open layer") — the run asks the owner right after the
+synthesis, before anything is drawn for it: the finding with the picture that shows it, the rule by
+name, the fix it blocks, and the narrower fix it allows. The options are the narrower fix, „Allow
+the fix here — this run only" (built as a named deviation; no record changes) and „Leave it", the
+run's recommendation first and marked „(Recommended)"; where the rule is an honesty or legal rule
 (`PRODUCT.md`'s truth rules for pictures and claims), only the narrower fix and „Leave it" are
 offered. At most three such questions per run, in A's order; the rest are reported open with A's
 words, as is a blocked finding outside what the note asks. A finding narrowed or left is reported

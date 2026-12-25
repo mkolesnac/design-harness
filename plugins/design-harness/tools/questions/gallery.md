@@ -10,6 +10,6 @@ Answer in English, for each candidate by its file name:
 1. **Where it sits** — too quiet, right or too loud beside the gallery, and one line on why.
 2. **Closest picture** — the gallery picture it is closest to in how much it carries, by folder and file name.
 3. **Who made it** — what kind of company made it, in a few words of your own.
-4. **Finished or not** — a finished, modern product site, or a wireframe, a generated template, a dashboard, or something nostalgic or analogue? One word and one line on why.
+4. **Finished or not** — a finished product site, or a wireframe, a generated template or a dashboard? One word and one line on why. A nostalgic, analogue or unusual look can be finished: its style is no answer to this.
 
 Answer only from the pictures. Do not search for or open any other file.

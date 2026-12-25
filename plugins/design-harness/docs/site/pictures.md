@@ -162,31 +162,31 @@ its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs n
 (`docs/site/graphics.md` → „Without image generation"), and the report says what the key would add.
 
 - **Its loop** is made in the run, the owner's word not asked: one of the two generated moving
-  pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving
-  picture is built as its still" leaves to the run (the other a video section's generated loop,
-  below, „Video sections"), at about US$1.12 a clip. `design-harness image animate <style>
-  <still.png> "<what moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10
-  --out <the run's folder>/<name>.loop`, in the picture's style, or a scratch style written from
-  its brief where it has none (above, „Styles"); the brief's `approved` names where the still
-  was taken (the look the owner picked, or the screen the run drew). The tool keeps the camera
-  still and adds nothing, and the loop ends on its still; `--natural-pace` lets what moves keep
-  its own pace, where a clip in a picture's frame moves only enough to be noticed on a second
-  look. „`<what moves>`" names only what moves in that scene by itself: water flowing, mist or
-  cloud drifting, smoke rising, leaves stirring, a light flickering, a moored boat rocking on
-  the water. Nothing crosses the picture or appears in it; nothing moves that looks right only
-  where a model gets its physics right (a figure walking or rowing, a bird in flight, a vehicle
-  on its way); and the loop tells no story and shows no symbol (a light travelling from one
-  place to another, a thing carried across), which a visitor reads as motion for its own sake.
-  The loop is judged from the frame sheet `animate` writes: the picture's style kept, nothing
-  melting, morphing or added, the calm stretch under the words still calm. One that fails is
-  made once more, within `defaults.images.clipCap`; a second failure leaves the hero drawn with
-  depth on its still alone, and the report says so, with nothing taken back to the owner. The
-  loop is then cut whole with `design-harness footage <the run's folder>/<name>.loop/01.mp4
-  <outBase> --fade 0` (the second clip's `02.mp4` where the first failed), a wide and a tall cut
-  under their budgets, like a video section's (below, „Video sections" → „Prepared with"), and
-  the words over it are measured on its frames (below, „Words over the loop are measured on
-  every frame"). It is made once for each picture, where the picture is first built in code (the
-  coded pair, else its first screen, else the built page), and carried from there.
+  pictures `docs/engine/steps.md` → 4 → „What the run decides itself" → „A generated moving picture
+  is built as its still" leaves to the run (the other a video section's generated loop, below,
+  „Video sections"), at about US$1.12 a clip. `design-harness image animate <style> <still.png>
+  "<what moves>" --brief <brief.json> --natural-pace --model kling-pro --duration 10 --out <the
+  run's folder>/<name>.loop`, in the picture's style, or a scratch style written from its brief
+  where it has none (above, „Styles"); the brief's `approved` names where the still was taken (the
+  look the owner picked, or the screen the run drew). The tool keeps the camera still and adds
+  nothing, and the loop ends on its still; `--natural-pace` lets what moves keep its own pace, where
+  a clip in a picture's frame moves only enough to be noticed on a second look. „`<what moves>`"
+  names only what moves in that scene by itself: water flowing, mist or cloud drifting, smoke
+  rising, leaves stirring, a light flickering, a moored boat rocking on the water. Nothing crosses
+  the picture or appears in it; nothing moves that looks right only where a model gets its physics
+  right (a figure walking or rowing, a bird in flight, a vehicle on its way); and the loop tells no
+  story and shows no symbol (a light travelling from one place to another, a thing carried across),
+  which a visitor reads as motion for its own sake. The loop is judged from the frame sheet
+  `animate` writes: the picture's style kept, nothing melting, morphing or added, the calm stretch
+  under the words still calm. One that fails is made once more, within `defaults.images.clipCap`; a
+  second failure leaves the hero drawn with depth on its still alone, and the report says so, with
+  nothing taken back to the owner. The loop is then cut whole with `design-harness footage <the
+  run's folder>/<name>.loop/01.mp4 <outBase> --fade 0` (the second clip's `02.mp4` where the first
+  failed), a wide and a tall cut under their budgets, like a video section's (below, „Video
+  sections" → „Prepared with"), and the words over it are measured on its frames (below, „Words over
+  the loop are measured on every frame"). It is made once for each picture, where the picture is
+  first built in code (a working sketch that plays it, else the coded pair, else its first screen,
+  else the built page), and carried from there.
 - **Its depth map** is made from what the canvas draws: the wide cut's poster
   (`<outBase>.wide.poster.webp`), whose frame the loop's wide cut keeps pixel for pixel, or,
   with no loop, the still prepared with `design-harness prepare-web`. `design-harness depth
@@ -390,32 +390,30 @@ function drawWithDepth(gl, section, canvas, picture, video) {
 
 ## Video sections
 
-A video section is a section whose ground is a muted loop of footage, its words laid over it or
-beside it: a hero, or a band further down the page. A clip stays in its picture's frame; what
-else may move across the window: `docs/site/graphics.md` → „Graphics built in the page, and
-their motion".
+A video section is a section whose ground is a muted loop of footage, its words, and what its card
+joins to it, laid over it or beside it: a hero, or a band further down the page. A clip stays in its
+picture's frame; what else may move across the window: `docs/site/graphics.md` → „Graphics built in
+the page, and their motion".
 
-- **When a run proposes one.** Where the product has a real place, thing or people a
-  visitor would want to see moving — where it is made, grown, served or used, the
-  thing itself in use, the people who do the work — and footage of it is at hand or can
-  honestly be had (below). A direction may lead with it as with a photograph
-  (`docs/site/look.md` → 3a, „what it leads with"), and a composition's card may give a
-  section it as its ground (`docs/site/page.md` → 3 → „C", „What carries each section's
-  finish is on the card"); no stop asks for it, and it is judged with the rest of the
-  direction or the composition. A product that is software has two subjects worth seeing
-  move. One is the app at work, its literal footage: the owner's own recording of the app,
-  else an app reel recorded from its `ui` surface (below, „App reels"), each where
-  `PRODUCT.md`'s pictures' rules let the app be shown so. The other is its visitors' own
-  world: the place where they do the work the product serves, their desk, their counter,
-  their tools, the people at that work, as a photograph of the visitor's world may show it
-  (`docs/site/look.md` → 3a, „A direction's pictures show the thing itself"), from a stock
-  or a generated loop (below, 2 and 3). A run proposes a video section for it on the same
-  terms as for any product. Scenery (a landscape, a sky, a street) says nothing of the visitors'
-  work by itself, so a card that takes it for software names what the scene tells this audience.
-  A screen whose ground is the visitors' world still shows
-  the app on it, as a panel or a piece of the app on that ground, where seeing the app is
-  the proof (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and
-  never stands for the product.
+- **When a run proposes one.** Where the product has a real place, thing or people a visitor would
+  want to see moving — where it is made, grown, served or used, the thing itself in use, the people
+  who do the work — and footage of it is at hand or can honestly be had (below). A direction may
+  lead with it as with a photograph (`docs/site/look.md` → 3a, „what it leads with"), and a
+  composition's card may give a section it as its ground (`docs/site/page.md` → 3 → „C", „What
+  carries each section's finish is on the card"); no stop asks for it, and it is judged with the
+  rest of the direction or the composition. A product that is software has two subjects worth seeing
+  move. One is the app at work, its literal footage: the owner's own recording of the app, else an
+  app reel recorded from its `ui` surface (below, „App reels"), each where `PRODUCT.md`'s pictures'
+  rules let the app be shown so. The other is its visitors' own world: the place where they do the
+  work the product serves, their desk, their counter, their tools, the people at that work, as a
+  photograph of the visitor's world may show it (`docs/site/look.md` → 3a, „A direction's pictures
+  show the thing itself"), from a stock or a generated loop (below, 2 and 3). A run proposes a video
+  section for it on the same terms as for any product. Scenery (a landscape, a sky, a street) says
+  nothing of the visitors' work by itself, so a card that takes it for software names what the scene
+  tells this audience. A screen whose ground is the visitors' world still shows the app on it, as a
+  panel or a piece of the app on or beside that ground, where seeing the app is the proof
+  (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and never stands for the
+  product.
 - **Where the footage comes from, in this order.**
   1. **The owner's own** — a file the run's note names, one in the repository (the served
      folder, the sources record of the site's footage), or one the site's „Design-run
@@ -425,10 +423,10 @@ their motion".
      its visitors' world or the scenery its card names — under the stock photograph's rule (below,
      „Photographs" → „A stock photograph"): one that earned its place on a rendered screenshot,
      fetched under its licence, its source, author and licence recorded, credited where the licence
-     asks. It is found and fetched so, and cut with the footage tool, when the coded pair or the
-     first screen that carries it is built, its poster standing in that screen. A video section is
-     proposed only on a screen the run draws, so a section the run does not draw keeps the ground
-     it has: what it stands on is layout.
+     asks. It is found and fetched so, and cut with the footage tool, when the working sketch that
+     plays it, the coded pair or the first screen that carries it is built, its poster standing in
+     that screen. A video section is proposed only on a screen the run draws, so a section the run
+     does not draw keeps the ground it has: what it stands on is layout.
   3. **A generated loop of a general scene**, or, for software, of its visitors' world or the
      scenery its card names — its still made first, as a photograph in the site's photograph style
      (below, „Photographs"), and its loop made in the run, the owner's word not asked, as a depth
@@ -465,27 +463,26 @@ their motion".
   `ui` surface, no saved sign-in, the app not running), the section takes no video ground:
   its picture is what `docs/site/graphics.md` → „What is real in it" allows, or the section stands as words, and „Content to make" names the
   recording to make (the task, at the app's own window size).
-- **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>]
-  [--fade <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to twenty
-  seconds from a stretch with no cut in it, calm enough under the section's words, closed into a
-  loop with no jump (for footage that does not loop by itself, a stock clip, the owner's or a
-  generated clip, `--find-loop --length 9` takes the stretch whose end blends into its start
-  most cleanly, a loop of eight to twenty seconds once the one-second fade is laid over it), as
-  a wide cut for a desktop window and a tall cut for a phone held upright, each a silent WebM
-  and MP4 under its budget (`defaults.video.wideKB`, `defaults.video.tallKB`), each with its
-  first frame as its poster and reduced-motion still. The run judges each cut by the frame sheet
-  and the numbers the tool prints; a warning is answered with another stretch or a smaller cut,
-  never passed over, and the tool's exit 2 (a file over its budget) with a shorter `--length` or
-  a smaller cut (after `--find-loop`, its found `--start` with a shorter `--length`, no less
-  than nine seconds, and no `--find-loop`; where the stretch found is nine already, a smaller
-  cut). `<outBase>` lies in the run's folder in the scratchpad, where the cut is made when the
-  coded pair or the first screen that carries it is built, and where the frame sheet, the frames
-  and the tool's JSON stay for step 6 (`docs/site/core.md` → 6); the build copies each cut's
-  WebM, MP4 and poster into the served folder with `cp`, both paths written out
-  (`docs/engine/steps.md` → „Who does what"), and nothing else of it. The source, the stretch,
-  the command and, for stock, the licence go into the sources record of the site's footage, a
-  record of its own kind (below, „Records beside, never in, the served folder"). The source
-  itself is not committed.
+- **Prepared with `design-harness footage <source> <outBase> [--start <s>] [--length <s>] [--fade
+  <s>] [--find-loop] [--focus x,y] [--tall-focus x,y]`**: a loop of eight to twenty seconds from a
+  stretch with no cut in it, calm enough under the section's words, closed into a loop with no jump
+  (for footage that does not loop by itself, a stock clip, the owner's or a generated clip,
+  `--find-loop --length 9` takes the stretch whose end blends into its start most cleanly, a loop of
+  eight to twenty seconds once the one-second fade is laid over it), as a wide cut for a desktop
+  window and a tall cut for a phone held upright, each a silent WebM and MP4 under its budget
+  (`defaults.video.wideKB`, `defaults.video.tallKB`), each with its first frame as its poster and
+  reduced-motion still. The run judges each cut by the frame sheet and the numbers the tool prints;
+  a warning is answered with another stretch or a smaller cut, never passed over, and the tool's
+  exit 2 (a file over its budget) with a shorter `--length` or a smaller cut (after `--find-loop`,
+  its found `--start` with a shorter `--length`, no less than nine seconds, and no `--find-loop`;
+  where the stretch found is nine already, a smaller cut). `<outBase>` lies in the run's folder in
+  the scratchpad, where the cut is made when the working sketch that plays it, the coded pair or the
+  first screen that carries it is built, and where the frame sheet, the frames and the tool's JSON
+  stay for step 6 (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into
+  the served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does what"),
+  and nothing else of it. The source, the stretch, the command and, for stock, the licence go into
+  the sources record of the site's footage, a record of its own kind (below, „Records beside, never
+  in, the served folder"). The source itself is not committed.
 - **Placed with no autoplay attribute**, so a visitor who asked for less motion, or to save
   data, downloads no more than its posters:
 
@@ -543,22 +540,23 @@ their motion".
   }
   ```
 
-  The script is the site's own, inline or its framework's island, written in its
-  language. It plays the loop only while the section is in view and only for a visitor
-  who has not asked for less motion or to save data; one who asked sees the still (in its
-  tall cut on a phone held upright). Without the script the poster stands.
-- **The pause button is always there** while the loop plays, since it moves for longer
-  than five seconds beside the page's words (WCAG 2.2.2): a real `<button>` in a corner
-  the words leave free, its words „pause" and „play" in `surfaces.<s>.language`, at least
-  44 px square, reached by the keyboard with a visible focus, and holding the text floor
-  against the lightest pixel under it.
-- **Words over the loop are measured on every frame**, not on the poster alone: they hold
-  their floor at the lightest pixel under them on each of the eight whole frames the tool
-  writes per cut, as `docs/site/verification.md` → „Grounds and text, measured" says; a
-  frame that breaks it is answered with a darker stretch, a fixed exposure in the
-  stylesheet as for a photograph (below), or a scrim under the words.
-- **The loop is decoration:** `aria-hidden`, no sound, no caption, and the section's words
-  carry its meaning.
+  The script is the site's own, inline or its framework's island, written in its language. It plays
+  the loop only while the section is in view and only for a visitor who has not asked for less
+  motion or to save data; one who asked sees the still (in its tall cut on a phone held upright).
+  Without the script the poster stands. What is joined to the loop starts and stops with it, by the
+  button and out of view.
+- **The pause button is always there** while the loop plays, since it moves for longer than five
+  seconds beside the page's words (WCAG 2.2.2): a real `<button>` in a corner the words leave free,
+  its words „pause" and „play" in `surfaces.<s>.language`, at least 44 px square, reached by the
+  keyboard with a visible focus, and holding the text floor on what is under it.
+- **Words over the loop are measured on every frame**, as is what is drawn over it to be read, not
+  on the poster alone: they hold their floor at the pixel under them they contrast least with (the
+  lightest, under white) on each of the eight whole frames the tool writes per cut, as
+  `docs/site/verification.md` → „Grounds and text, measured" says; a frame that breaks it is
+  answered with a calmer stretch, a fixed exposure in the stylesheet as for a photograph (below), or
+  a scrim under them.
+- **The loop is decoration:** `aria-hidden`, no sound, no caption, and the section's words carry its
+  meaning, and what a thing joined to it tells.
 - **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"): its still
   under reduced motion is its poster, the loop's first frame, not a final frame, and it is
   checked on the built page as `docs/site/core.md` → 6 → „A video section, or a clip, is

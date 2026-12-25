@@ -66,14 +66,16 @@ idea is judged on a working sketch too.
 - **Which ideas.** The card says of each screen it names in a line what a still leaves out. A sketch
   is made only where that is the point itself, so that without it the screen would tell something
   else. What only enlivens the still gets none; the test is what it tells, never its kind: a loop or
-  an answer to the pointer may be either. Footage stands as its poster frame. Many a page has no
-  sketch, and no screen is given movement to have one; one look of a round is led by movement and
-  has one (`docs/site/look.md` → 3a).
+  an answer to the pointer may be either. Footage stands as its poster frame, but where what happens
+  in it, alone or with a thing joined to it, is the idea. Many a page has no sketch, and no screen
+  is given movement to have one; one look of a round is led by movement and has one
+  (`docs/site/look.md` → 3a).
 - **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
-  judging viewport, made from its comp, which draws its most telling state: its real words, that one
-  motion whole, and nothing else that moves. It has no phone width and no polish. It is there to be
-  judged, never a mock the page is rebuilt from (a picked look's goes into its coded pair); the
-  screen's builder gets it beside the comp and may reuse its code.
+  judging viewport, made from its comp, which draws its most telling state: its real words, that
+  idea's motion whole, each part of it where it joins several, and nothing else that moves. It has
+  no phone width and no polish. It is there to be judged, never a mock the page is rebuilt from (a
+  picked look's goes into its coded pair); the screen's builder gets it beside the comp and may
+  reuse its code.
 - **How it is judged.** It first passes its motion's own check (`docs/site/graphics.md` → „Graphics
   built in the page, and their motion") at the judging viewport alone, mended once. The owner and
   the run use it. A blind reader, who sees pictures alone, is given two shots of it as two labels,

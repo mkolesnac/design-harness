@@ -466,8 +466,8 @@ surface has earned. Motion that only decorates is left out.
   light or shadow for focus and depth; masks and clips for reveals; colour, gradient, texture,
   distortion or a shader where the look and the runtime support it (transform and opacity are the
   reliable base, not the whole palette); the smallest change that makes cause and result clear for
-  feedback. One strong idea, not stacked techniques. A list may stagger in as a list, its total
-  delay capped; scrolled sections are not lists.
+  feedback. One strong idea, whatever techniques it joins. A list may stagger in as a list, its
+  total delay capped; scrolled sections are not lists.
 - **Timing:** 100–150ms for feedback, 150–300ms for a state change, 300–500ms for a layout,
   overlay or view change, 500–800ms only for an authored focal entrance. Exits faster than
   entrances; a natural deceleration such as `cubic-bezier(0.16, 1, 0.3, 1)`, never bounce or

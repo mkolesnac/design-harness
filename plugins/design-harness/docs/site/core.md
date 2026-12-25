@@ -388,19 +388,20 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   A reading of a picture nobody can prepare, or whose call fails twice, is named as not taken.
   On a page built whole, what follows a failed comp is `docs/site/page.md` → 3 → „C", and a failed
   section or piece of the built page `docs/engine/create.md` → „No flaw is left for the owner".
-- **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): the fixed core binds every
-  page of the site and every improve run, with what `PRODUCT.md` → „What binds every design
-  direction" fixes. Above it everything is open: the rest of the palette, the type's weights and
-  scale, shape and depth, which sections exist and in which order, what carries each, the page's
-  length, how the header, the heads and the close are arranged, the stagings and the pictures;
-  the atmosphere, stagings, graphics and picture style it records are examples. A page built
-  whole may use them or bring new ones, named on its card as new and read blind like everything
-  else; an improve run changes what its findings name. A new colour, ground or depth a page
-  brings for its own sections is a new treatment with one job, and a new colour keeps its one
-  job on every page that carries it; a value every page shares — a type step, the pieces'
-  shadow, a corner — changes on its shared token, so every page takes it and the site keeps one
-  identity; what decorates a designed piece takes `IDENTITY.md`'s palette. The homepage job,
-  which opens the look, writes the core with its build (`docs/site/look.md`).
+- **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): the fixed core binds every page
+  of the site and every improve run, with what `PRODUCT.md` → „What binds every design direction"
+  fixes. Above it everything is open: the rest of the palette, the type's weights and scale, shape
+  and depth, which sections exist and in which order, what carries each, the page's length, how the
+  header, the heads and the close are arranged, the stagings and the pictures, what moves and how
+  sections meet, whatever `DESIGN.md` says today's pages never do, the owner's own decisions aside;
+  the atmosphere, stagings, graphics and picture style it records are examples. A page built whole
+  may use them or bring new ones, named on its card as new and read blind like everything else; an
+  improve run changes what its findings name. A new colour, ground or depth a page brings for its
+  own sections is a new treatment with one job, and a new colour keeps its one job on every page
+  that carries it; a value every page shares — a type step, the pieces' shadow, a corner — changes
+  on its shared token, so every page takes it and the site keeps one identity; what decorates a
+  designed piece takes `IDENTITY.md`'s palette. The homepage job, which opens the look, writes the
+  core with its build (`docs/site/look.md`).
 - **Passages a project overrides.** A project's „Design-run instructions" may override named
   passages of the plugin's direction and principle docs (`docs/engine/directions.md`,
   `docs/site/persuade.md`) and items of the „Refuse" list (`docs/engine/refuse.md`) its brief
@@ -666,16 +667,16 @@ Assessment A:
   (`docs/site/interactive.md` → „On the page").
 - **A video section, or a clip, is checked on the built page** (`docs/site/pictures.md` → „Video
   sections", „Clips") with `design-harness app-shots --surface <s> --signed-out --base <url>
-  --states <file> --viewports <the judging viewport>,<the phone viewport>`: two `shot` steps on
-  the section a `{ "wait": 1500 }` apart (the loop plays where they differ), the same states run
-  again with `--reduced-motion`, and steps that reach the pause button by the keyboard and press
-  it twice, a `report` step after each for its label; whether the loop loaded under less motion
-  is read in a named `playwright-cli` session of its own. At both viewports the loop plays (a
-  video section its own cut) and the poster shows before it; with less motion asked for the
-  still stands and the loop neither plays nor loads; the pause button is reached by the
-  keyboard, stops the loop and starts it again, and its label changes; the words over a video
-  section hold their floor on each of the eight frames the footage tool wrote per cut. Any of
-  these that fails is a miss.
+  --states <file> --viewports <the judging viewport>,<the phone viewport>`: two `shot` steps on the
+  section a `{ "wait": 1500 }` apart (the loop plays where they differ), the same states run again
+  with `--reduced-motion`, and steps that reach the pause button by the keyboard and press it twice,
+  a `report` step after each for its label; whether the loop loaded under less motion is read in a
+  named `playwright-cli` session of its own. At both viewports the loop plays (a video section its
+  own cut) and the poster shows before it; with less motion asked for the still stands and the loop
+  neither plays nor loads; the pause button is reached by the keyboard, stops the loop, and what is
+  joined to it, and starts them again, and its label changes; the words over a video section, and
+  what is drawn over it to be read, hold their floor on each of the eight frames the footage tool
+  wrote per cut. Any of these that fails is a miss.
 - **Each generated picture the build placed or prepared again has its lettering read again** (one it
   left as it was is read too, against the list in its sources record, a mismatch reported as an open
   finding) from a crop of the piece in a 2× after-capture at the judging viewport and in the phone

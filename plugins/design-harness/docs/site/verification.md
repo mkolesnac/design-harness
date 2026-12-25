@@ -113,21 +113,21 @@ them:
 
 ## Grounds and text, measured
 
-Every ground — a panel, a band, a field, a photograph — holds its floor against what it sits on
-at its lightest point, and every text its floor at the lightest pixel under it (the floors are
-`PRODUCT.md`'s perception checks, its accessibility floor for small text): measured, never
-judged by eye, with `design-harness lightest-pixel --surface <s> <png> <x> <y> <w> <h> [refHex]
---stats --grid N` on the ground's region — the objects on it hidden through `design-harness
-mock-shots --css`, a panel's rounded corners left out of the region — and `design-harness
-contrast` on the colour pairs. A photograph's exposure (`docs/site/pictures.md` → „Photographs")
-is checked so on the built page, and the white text laid over it at the lightest pixel under
-that text. Words laid over a video section's loop are measured so on the built page, once for
-each of the eight whole frames `design-harness footage` wrote for each cut
-(`<outBase>.<cut>.frames/`): the section captured with its loop hidden and that frame shown as
-its still (`design-harness mock-shots --css`, the still's image pointed at the frame, which is
-copied beside the poster for the capture and deleted after it), so the stylesheet's exposure and
-any scrim lie over it as a visitor sees them; the lightest of the eight is the reading
-(`docs/site/pictures.md` → „Video sections").
+Every ground — a panel, a band, a field, a photograph — holds its floor against what it sits on at
+its lightest point, and every text its floor at the pixel under it that it contrasts least with (the
+lightest, under white; the floors are `PRODUCT.md`'s perception checks, its accessibility floor for
+small text): measured, never judged by eye, with `design-harness lightest-pixel --surface <s> <png>
+<x> <y> <w> <h> [refHex] --stats --grid N` on the ground's region — the objects on it hidden through
+`design-harness mock-shots --css`, a panel's rounded corners left out of the region — and
+`design-harness contrast` on the colour pairs. A photograph's exposure (`docs/site/pictures.md` →
+„Photographs") is checked so on the built page, and the white text laid over it at the lightest
+pixel under that text. Words laid over a video section's loop, and what is drawn over it to be read,
+are measured so on the built page, once for each of the eight whole frames `design-harness footage`
+wrote for each cut (`<outBase>.<cut>.frames/`): the section captured with its loop hidden and that
+frame shown as its still (`design-harness mock-shots --css`, the still's image pointed at the frame,
+which is copied beside the poster for the capture and deleted after it), so the stylesheet's
+exposure and any scrim lie over it as a visitor sees them; the one of the eight they contrast least
+with is the reading (`docs/site/pictures.md` → „Video sections").
 
 ## How to take the screenshots
 

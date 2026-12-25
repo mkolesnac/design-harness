@@ -221,8 +221,9 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **Footage shows the real thing:** a video section's loop is the owner's own footage of the
     product's place, things or people, or, for software, the app itself at work, recorded from it
     (the owner's recording or an app reel) where „The forms" let the app be shown so; a stock or a
-    generated loop shows a general scene, or a software product's visitors' own world with the app, where it may be shown, on the same ground, is never presented as theirs or a customer's, and never stands for
-    software.
+    generated loop shows a general scene, or a software product's visitors' own world with the app,
+    where it may be shown, on or beside it, is never presented as theirs or a customer's, and never
+    stands for software.
 - **Evidence on Hand** — what proof exists today, and what is absent (real testimonials, counts),
   so no run invents it.
 - **Product Principles** — the few the site is built on.
@@ -282,14 +283,14 @@ earlier version wrote, a first line `look: …` and each `composition: …` are 
   - **Fixed** — what every page uses as it stands, dated, with the owner's words where they
     narrowed or widened it (a logo, the faces, an action colour, the canvas, a capture rule).
   - **Open** — today's values and examples, not a closed list: the rest of the palette, the type's
-    weights and scale, shape and depth, the atmosphere, the grounds, the app's stagings, the
-    graphic language and the picture style. A page may use them as they are or bring new ones; a
-    new treatment is named in the run's report with its one job and read blind like everything
-    else (`docs/site/core.md` → 3 → „The identity's open layer"), and once the owner keeps it, it
-    is added as one more example. The site keeps one identity: a new colour keeps its one job on
-    every page that carries it, and a value every page shares changes on its shared token. How
-    much of the open layer a page carries is set by the calibration gallery's pictures, not by
-    counts.
+    weights and scale, shape and depth, the atmosphere, the grounds, what moves and how sections
+    meet, the app's stagings, the graphic language and the picture style. A page may use them as
+    they are or bring new ones; a new treatment is named in the run's report with its one job and
+    read blind like everything else (`docs/site/core.md` → 3 → „The identity's open layer"), and
+    once the owner keeps it, it is added as one more example. The site keeps one identity: a new
+    colour keeps its one job on every page that carries it, and a value every page shares changes on
+    its shared token. How much of the open layer a page carries is set by the calibration gallery's
+    pictures, not by counts.
   - **What it does not set** — the arrangement, crops and words any page shows the identity in.
 - **Built so far** — which pages are built in the look, one line per page (pages that share one
   body template share one), each saying whether it carries the look whole or on its frame and head
@@ -319,9 +320,9 @@ the rule is rewritten from it. Every site's `DESIGN.md` records these, whatever 
   whatever moves reads correctly as its final frame (an interactive element on its item chosen at
   rest, a video section or a clip as its poster), and nothing waits to be scrolled to before it
   shows.
-- **Text measured at the lightest point.** Every text is measured against the ground it stands on
-  at the ground's lightest point, and every ground against what it sits on, by number
-  (`docs/site/verification.md` → „Grounds and text, measured").
+- **Text measured where it reads worst.** Every text is measured against the ground it stands on at
+  the point it contrasts least with, and every ground at its lightest against what it sits on, by
+  number (`docs/site/verification.md` → „Grounds and text, measured").
 
 ## The code's rules
 
