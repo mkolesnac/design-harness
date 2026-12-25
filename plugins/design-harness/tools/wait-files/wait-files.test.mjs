@@ -10,13 +10,13 @@ import { DEFAULT_TIMEOUT, MAX_TIMEOUT, fileStatus, parseWaitArgs, statusLines } 
 afterAll(cleanup);
 
 describe('parseWaitArgs', () => {
-  test('takes files, and a timeout that defaults to four minutes', () => {
+  test('takes files, and a timeout that defaults to under three minutes', () => {
     expect(parseWaitArgs(['/s/done/a', '/s/done/b'])).toEqual({ timeout: DEFAULT_TIMEOUT, files: ['/s/done/a', '/s/done/b'] });
     expect(parseWaitArgs(['--timeout', '30', '/s/done/a'])).toEqual({ timeout: 30, files: ['/s/done/a'] });
   });
 
   test('keeps the wait under the five minutes a prompt cache lives', () => {
-    expect(MAX_TIMEOUT).toBeLessThan(300);
+    expect(MAX_TIMEOUT).toBeLessThan(180);
     expect(parseWaitArgs(['--timeout', String(MAX_TIMEOUT + 1), 'a']).error).toMatch(/1 to/);
     expect(parseWaitArgs(['--timeout', '0', 'a']).error).toMatch(/1 to/);
   });

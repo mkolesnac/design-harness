@@ -1,8 +1,8 @@
 // Pure half of `design-harness wait-files` (`wait-files.mjs`), tested by `wait-files.test.mjs`.
 
-/** The default wait, and the longest: under the five minutes an agent's prompt cache lives. */
-export const DEFAULT_TIMEOUT = 240;
-export const MAX_TIMEOUT = 270;
+/** The default wait, and the longest: under the 180 seconds after which Claude Code moves a call to the background (the agent then ends its turn, and its cache dies while it waits). */
+export const DEFAULT_TIMEOUT = 170;
+export const MAX_TIMEOUT = 175;
 
 /**
  * The arguments: `[--timeout SECONDS] FILE …`. Returns `{ timeout, files }` or `{ error }`.
