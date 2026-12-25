@@ -129,6 +129,20 @@ which is copied beside the poster for the capture and deleted after it), so the 
 exposure and any scrim lie over it as a visitor sees them; the one of the eight they contrast least
 with is the reading (`docs/site/pictures.md` → „Video sections").
 
+**On a picture, a film or a field drawn in code, everything read or pressed is measured, whichever
+part of the page it belongs to:** the section's words, and the header's name, links and buttons
+where the header stands on it, at the top and, where the header stays as the page scrolls, over each
+section it crosses, down its whole height under each link. The capture hides their words
+(`color:transparent`, so a button keeps its fill; a logo or an icon `visibility:hidden`) and is the
+first screen, a `--slices` one, or an `--element` one with `--keep-fixed`, else it drops a fixed
+header; `--stats` with the words' colour as `refHex` prints the pixel they contrast least with. A
+picture that fills its box is cropped anew at every window size, so a bright thing beside a link in
+one window lies under it in another: they are measured at every viewport of the surface, the owner's
+and the wide ones too, and at each again in a window 150 px less tall, as a browser with its bars
+open leaves (in an `--out` of its own: captures are named by width alone). One that fails is mended
+so that it holds in any window, not in the one measured: by how the picture is composed, anchored or
+exposed, by the text's place or colour, or by a ground of its own.
+
 ## How to take the screenshots
 
 - **Take every screenshot with the dispatcher's capture tools**, called with `--surface

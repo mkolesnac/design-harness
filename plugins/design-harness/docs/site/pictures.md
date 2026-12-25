@@ -549,12 +549,12 @@ the page, and their motion".
   seconds beside the page's words (WCAG 2.2.2): a real `<button>` in a corner the words leave free,
   its words „pause" and „play" in `surfaces.<s>.language`, at least 44 px square, reached by the
   keyboard with a visible focus, and holding the text floor on what is under it.
-- **Words over the loop are measured on every frame**, as is what is drawn over it to be read, not
-  on the poster alone: they hold their floor at the pixel under them they contrast least with (the
-  lightest, under white) on each of the eight whole frames the tool writes per cut, as
-  `docs/site/verification.md` → „Grounds and text, measured" says; a frame that breaks it is
-  answered with a calmer stretch, a fixed exposure in the stylesheet as for a photograph (below), or
-  a scrim under them.
+- **Words over the loop are measured on every frame**, as are the header's links and buttons where
+  it stands on the loop, and what is drawn over it to be read, not on the poster alone: they hold
+  their floor at the pixel under them they contrast least with (the lightest, under white) on each
+  of the eight whole frames the tool writes per cut, as `docs/site/verification.md` → „Grounds and
+  text, measured" says; a frame that breaks it is mended as that passage says, or with a calmer
+  stretch.
 - **The loop is decoration:** `aria-hidden`, no sound, no caption, and the section's words carry its
   meaning, and what a thing joined to it tells.
 - **It is no motion of the spec's list** (`docs/site/core.md` → 5 → „The spec"): its still
@@ -631,12 +631,11 @@ shows it.
   pictured is presented as a customer, and none is captioned or named.
 - **Neighbours differ:** two neighbouring blocks or cards show different photographs, or
   one photograph in different crops.
-- **The exposure is part of the picture.** A photograph that stands as a ground is set at
-  a fixed exposure in the stylesheet's rule for its panel, so its lightest point holds
-  the ground's floor against what it sits on (`PRODUCT.md`'s perception checks), and the
-  words laid over it hold their floor at the lightest pixel under them. A new or
-  re-cropped one is checked on the built page as `docs/site/verification.md` → „Grounds
-  and text, measured" says.
+- **The exposure is part of the picture.** A photograph that stands as a ground is set at a fixed
+  exposure in the stylesheet's rule for its panel, so its lightest point holds the ground's floor
+  against what it sits on (`PRODUCT.md`'s perception checks), and what is read on it, the header
+  too, holds its floor where it contrasts least. A new or re-cropped one is checked on the built
+  page as `docs/site/verification.md` → „Grounds and text, measured" says.
 
 **A generated picture of the app's output** — a document on paper, a message on a phone, made as
 `docs/site/graphics.md` → „A generated picture of the app" says — is a cutout prepared from its
