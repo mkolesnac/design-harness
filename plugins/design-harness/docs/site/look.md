@@ -130,17 +130,17 @@ those files under the same numbers.
   - **A working screen** is made for each of a direction's two screens whose idea a still leaves out
     (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
     agent, from its render (without the picture maker, its HTML sketch): the HTML and CSS „Then the
-    pair is built in code" (below) asks for, that one motion, judged by what its card says it adds
-    and beside no craft-bar piece, and the defect check, and none of that passage's other steps. It
-    returns each with what to try there in a line. Where the render is made again, it is mended to
-    match. One whose motion still fails is replaced as 3a says, or not linked: the render is read
-    and shown, its caption saying that motion did not work, and another direction is recommended
-    while one passes. The run uses each before it recommends one, each link in the message before
-    the question with its line. They stand in one folder, served until the stop ends
-    (`docs/engine/deputy.md` → „A server"): `design-harness static-server <the folder> --port <a
-    free port>`, waited for with `curl -sI --retry 20 --retry-delay 1 --retry-connrefused
-    http://localhost:<port>/<a page>`. A picked direction's is where that screen of its coded pair
-    starts, finished as that passage says.
+    pair is built in code" (below) asks for, that idea's motion whole, any footage in it had as „Its
+    motion" there says, judged by what its card says it adds and beside no craft-bar piece, and the
+    defect check, and none of that passage's other steps. It returns each with what to try there in
+    a line. Where the render is made again, it is mended to match. One whose motion still fails is
+    replaced as 3a says, or not linked: the render is read and shown, its caption saying that motion
+    did not work, and another direction is recommended while one passes. The run uses each before it
+    recommends one, each link in the message before the question with its line. They stand in one
+    folder, served until the stop ends (`docs/engine/deputy.md` → „A server"): `design-harness
+    static-server <the folder> --port <a free port>`, waited for with `curl -sI --retry 20
+    --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A picked direction's is
+    where that screen of its coded pair starts, finished as that passage says.
   - **Then each render is read for how much it asks the visitor to read**, before the reading below.
     The directions agent runs `design-harness blind-read --question section --out-dir
     <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render (a working screen's
@@ -161,11 +161,11 @@ those files under the same numbers.
     --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's pictures>"`, the
     gallery's pictures as that passage lists them, `references/` (or the snapshot's crops that
     stand for it) included, passed by their paths and never opened.
-    - **Below the floor** (3a → „The craft bar sets how much, never what") is a direction either
-      of whose renders the reader places too quiet, or calls unfinished (a wireframe, a generated
-      template, a dashboard, or something nostalgic or analogue, this last not where the owner's
-      words or the site's records ask for a look of print or of the past), or that still asks for
-      a lot of reading, the round's quiet one like the others.
+    - **Below the floor** (3a → „The craft bar sets how much, never what") is a direction either of
+      whose renders the reader places too quiet, or calls unfinished (a wireframe, a generated
+      template or a dashboard; „nostalgic" and „analogue" name a style, no fault but where the
+      owner's words, or the gallery picture the reader names closest, turn it down), or that still
+      asks for a lot of reading, the round's quiet one like the others.
     - **It is written again once**, with less to read where that was the fault, with more finish
       where it is called unfinished, else with more of whichever of its colour, its depth or its
       finish its card holds least of beside the craft bar's ambition, by its own means, its colour
@@ -203,20 +203,19 @@ those files under the same numbers.
     card says, or why it stays still. The one marked recommended is the run's own read of the
     strongest after the readings, not the directions agent's pick before anything was drawn, its
     reason in that option's description.
-  - **Then the pair is built in code**, by the directions agent, resumed with the owner's words.
-    But for a working screen, nothing moves before the pick. HTML and CSS in
-    the scratchpad, every file it loads linked by a path relative to its page, in the direction's
-    real faces and colours (each colour its sketches' check deepened at that deeper step), any
-    picture of the app made from the same brief in its form, with data an account of the app could
-    hold in it (the demo account the owner named for the captures, where the project has a `ui`
-    surface). **It translates the renders and never recomposes them**: the builder holds its
-    screenshots beside them as `docs/engine/directions.md` → „The comp check" says, closes what a
-    render dared that the page did not where it can, puts right what the directions agent returned
-    as still wrong, and returns the rest. The hero's words and its picture stand on one ground (3a
-    → „its composition and spacing"): a field drawn in code runs under both, calmed where the
-    words need it or set under one panel that holds both. A piece's words pass the copy checks
-    before it is filmed or its picture rendered (`docs/site/copy.md` → „The words inside a
-    designed piece are copy").
+  - **Then the pair is built in code**, by the directions agent, resumed with the owner's words. But
+    for a working screen, nothing moves before the pick. HTML and CSS in the scratchpad, every file
+    it loads linked by a path relative to its page, in the direction's real faces and colours (each
+    colour its sketches' check deepened at that deeper step), any picture of the app made from the
+    same brief in its form, with data an account of the app could hold in it (the demo account the
+    owner named for the captures, where the project has a `ui` surface). **It translates the renders
+    and never recomposes them**: the builder holds its screenshots beside them as
+    `docs/engine/directions.md` → „The comp check" says, closes what a render dared that the page
+    did not where it can, puts right what the directions agent returned as still wrong, and returns
+    the rest. The hero's words and its picture hold together (3a → „its composition and spacing"): a
+    field that runs under both is calmed where the words need it, or set under one panel that holds
+    both. A piece's words pass the copy checks before it is filmed or its picture rendered
+    (`docs/site/copy.md` → „The words inside a designed piece are copy").
     - **Its motion** is built here, whole: what its card's „where it moves" names moving and
       answering the visitor. Where the hero opens into the next section, that section's first
       screen stands behind it, its heading, lead and the picture the opening carries. A hero led by
@@ -453,19 +452,13 @@ A direction is written one sentence per part, and the parts hold together as one
   and where a large element breaks the column. The hero's layout is the direction's own choice for
   its content and design — a centred stack, the words beside the picture, or another — read as
   `PRODUCT.md`'s perception checks say a hero reads, where they say. Whatever the layout, every
-  screen stands on one measure, centred (`docs/site/verification.md` → „Wide windows"): a window
-  wider than the judging one adds only ground at each side. A ground, a band, a field, a colour
-  block, a picture or a row bled to the edges may run to the window's edges; what is read on it
-  keeps to the measure, but for the things of a row, which keep their size. The hero is one composed
-  block: its words and its picture stand on one ground (the field, the footage or the canvas behind
-  both, or one panel under both), never on a scrim or a panel under the words alone that fades out
-  before a picture set beside them and leaves the field showing between the two;
+  screen stands on one measure, centred, and what is bled to the window's edges may leave it, but
+  for what is read on it (`docs/site/verification.md` → „Wide windows"). The hero is one composed
+  whole, its words and its picture on one ground, or on several whose meeting is itself designed (a
+  light and a dark half, one running into the other), never on a scrim or a panel under the words
+  alone that fades out before a picture set beside them and leaves field showing between;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
-  window, where the product has a real place, thing or people and footage of it can be had; for a
-  product that is software, its app at work, the owner's recording of the app or an app reel
-  recorded from its `ui` surface, or its visitors' own world at their work, or scenery whose card
-  names what it tells this audience, a stock or a generated loop with the app, where it may be
-  shown, on the same ground, `docs/site/pictures.md` → „Video sections", „App reels"), an
+  window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
   type (a gradient set in characters, dots or a dither, or light from a shader, that drifts), or
   type alone — and how that returns down the page; where seeing the app is the proof, how the app is
@@ -493,16 +486,14 @@ A direction is written one sentence per part, and the parts hold together as one
   screen's composition (a seam that carries the hero's material down the page); the mood it sets is
   no reason on its own, nor that the craft bar's sites move. A field's slow drift and a depth
   picture's loop, pointer's answer and slight shift as it scrolls away are their lead's own life and
-  come with it, its reason the card's for the lead. **Each grows out of the scene:** it moves or
-  opens what the picture already holds (a field's own marks, a scene's own motion), never a panel or
-  a shape laid over a picture to have something move. **The removal test:** each part is weighed
-  against the page without it; where the page would tell the same, read as easily and hold together
-  as well, the part is left out. A part named here that answers the visitor is built with the
-  direction, not later as an interactive element. But for the one led by movement, no direction that
-  gives its reason is rewritten to move. Proved in code (3 → „B. The language"); a direction that
-  leads with footage is drawn as its poster frame on the pairs, and the coded pair plays the owner's
-  footage where there is some, an app reel, a stock clip or a generated loop where
-  `docs/site/pictures.md` → „Video sections" takes one, its still where there is none.
+  come with it, its reason the card's for the lead. **Each belongs to the scene:** it moves or opens
+  what the screen holds, or joins to it what makes the two tell, or compose, what neither does
+  alone, never a thing put there only to have something move. **The removal test:** each part is
+  weighed against the page without it; where the page would tell the same, read as easily and hold
+  together as well, the part is left out. A part named here that answers the visitor is built with
+  the direction, not later as an interactive element. But for the one led by movement, no direction
+  that gives its reason is rewritten to move. Proved in code (3 → „B. The language"); a direction
+  that leads with footage is drawn as its poster frame on the pairs, and the coded pair plays it.
 
 **A direction's pictures show the thing itself.** Where one shows the product, or what the product
 makes, the thing is there as the person who uses it would see it: a page as a page, an invoice as
