@@ -32,13 +32,14 @@ those files under the same numbers.
 
 - **B. The language, on two screens.** Three design directions, each a complete language (3a),
   rendered as the same two screens at full size: the hero and one feature section, the one of the
-  argument whose picture shows its point without being read (never one whose picture is made of text while another section's is not; where none has a picture,
-  the first section after the problem), each one screen at the judging viewport (`design-harness
-  generate-image --size 1536x864 --quality high`, into the scratchpad). All three carry the same
-  copy in the site's language (`surfaces.<s>.language`) — the hero and that section of the
-  argument the run took (`docs/site/page.md` → 3 → „Taken before it is picked, an argument is
-  mended alone") — so among the three the language is the one thing that differs. The pairs stand
-  beside nothing: the starter page is no design, and the sheet has no „Today" column.
+  argument whose picture shows its point without being read (never one whose picture is made of text
+  while another section's is not; where none has a picture, the first not about the problem), each
+  one screen at the judging viewport (`design-harness generate-image --size 1536x864 --quality
+  high`, into the scratchpad). All three carry the same copy in the site's language
+  (`surfaces.<s>.language`) — the hero and that section of the argument the run took
+  (`docs/site/page.md` → 3 → „Taken before it is picked, an argument is mended alone") — so among
+  the three the language is the one thing that differs. The pairs stand beside nothing: the starter
+  page is no design, and the sheet has no „Today" column.
   - **The directions agent** starts once the craft bar's ambition is written (where the craft bar
     has sites) and the run has taken an argument, beside that argument's round
     (`docs/site/page.md` → 3 → „The picked argument's round"; a deputy starts it in two steps:
@@ -289,15 +290,14 @@ those files under the same numbers.
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
     giving their words.
 
-- **The homepage is planned whole before its sections are drawn.** The pair settles the look on two
-  screens and says nothing of the rest of the page, which, drawn section by section, comes out as
-  one ground and one layout repeated. So once the look and the argument are picked and that
-  argument's round is done, the directions agent writes three plans of the whole page into
-  `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its ground, what
-  carries it, what is seen in that before a word is read, how large it stands, how it gives way to the next section, and what of it moves
-  or answers the visitor, with what that adds. All three keep the look (its type, palette, material
-  and components) and the pair's two screens as picked; they differ in where the page turns and in
-  how it is staged.
+- **The homepage is planned whole before its sections are drawn.** Drawn section by section, the
+  rest of the page comes out as one ground and one layout repeated. So once the look and the
+  argument are picked and that argument's round is done, the directions agent writes three plans of
+  the whole page into `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's
+  order: its ground, what carries it, what is seen in that before a word is read, how large it
+  stands, how it gives way to the next section, and what of it moves or answers the visitor, with
+  what that adds. All three keep the look (its type, palette, material and components) and the
+  pair's two screens as picked; they differ in where the page turns and in how it is staged.
   - **The page changes on its way down.** A visitor who scrolls past without reading a word sees
     where one thing ends and the next begins, and is met by something new. The look's own ground, its card's words on it included, is where the
     page starts, not all it may stand on: a dark look may turn light and a light one dark,

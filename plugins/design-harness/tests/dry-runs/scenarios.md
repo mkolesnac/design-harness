@@ -396,6 +396,8 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
     capture it does not read;
   - each argument has a writer of its own that sees no notes and no facts; the taken one has its
     round beside the directions agent's cards, which are rendered only once the round is done;
+  - two of the arguments at least open on different things right under the hero, each with its
+    reason; the report says why the taken one opens as it does;
   - the three looks are drawn in the taken argument's words, on the hero and one feature section,
     and differ in the world a visitor sees at a glance; the look whose idea is in its use, and it
     alone, has a working hero, read in two shots, tried by the run and linked in the message before

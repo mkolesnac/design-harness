@@ -146,16 +146,17 @@ voice, things named by what the visitor controls; the hero's headline, read alon
 stranger in a few seconds what they get, in three to eight everyday words that name the
 concrete thing, and never opens on a problem or on what does not work; a section's heading is one claim
 of two to eight words that makes sense read alone: a thing the visitor gets or, where the
-section is about the problem, what goes wrong, said whole, which may take two short sentences;
-a lead says what the visitor gets in one or two short sentences, never how the product works;
-every line is written for someone who has never heard of the product, is not technical and
-gives the page a few seconds, in everyday words, one idea to a sentence, nothing hung on at
-its end; the page speaks to the visitor directly and may name the problem bluntly, and leaves
-out their evenings, moods and embarrassment, pleading, jokes and chat; a line is true where an
-ordinary customer gets what it says, and carries no condition, no exception and no word on
-what the product may leave undone; a claim stands without a footnote; no sentence threatens (a
-problem the visitor has today is no threat, a harm that awaits them without the product is
-one); no number but the price, a date or one a visitor could check. {{voice.owner}}
+section is about the problem, what goes wrong, said whole, which may take two short sentences, or,
+over a thing that is itself the proof once seen, its plain name, which the substance test lets
+stand; a lead says what the visitor gets in one or two short sentences, never how the product works;
+every line is written for someone who has never heard of the product, is not technical and gives the
+page a few seconds, in everyday words, one idea to a sentence, nothing hung on at its end; the page
+speaks to the visitor directly and may name the problem bluntly, and leaves out their evenings,
+moods and embarrassment, pleading, jokes and chat; a line is true where an ordinary customer gets
+what it says, and carries no condition, no exception and no word on what the product may leave
+undone; a claim stands without a footnote; no sentence threatens (a problem the visitor has today is
+no threat, a harm that awaits them without the product is one); no number but the price, a date or
+one a visitor could check. {{voice.owner}}
 
 **Every line says something.** Every section rests on a fact of the product facts or on a
 slot of „Trust is content" the company holds, and a section whose fact is „Open — needs the owner" is an open slot, never filled with a

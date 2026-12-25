@@ -371,11 +371,12 @@ order: each part that still has a flaw is built in its plain form; the surface's
 the page is captured again; the checks that failed read it once more, and, where anything on the
 page changed since the first reading, two fresh visitor readers go through it whole; what still has
 a flaw then, or gets one from those two, is taken out, with no gap and no anchor or link left to it,
-its point left out with it, but for a section whose picture alone fails, which stands as words; and
-the surface's checks are run a last time. Where what those two find is what the product does or the
-next step, nothing is taken out: the hero's headline gives way to its runner-up (below), or the
-button is put right, as this last change. The shared link's picture (`docs/site/core.md` → 6 → „What
-stands for each page outside the site is checked") is taken after this.
+its point left out with it, but for a section whose picture alone fails, which stands as words (one
+that simply shows goes); and the surface's checks are run a last time. Where what those two find is
+what the product does or the next step, nothing is taken out: the hero's headline gives way to its
+runner-up (below), or the button is put right, as this last change. The shared link's picture
+(`docs/site/core.md` → 6 → „What stands for each page outside the site is checked") is taken after
+this.
 
 **What always stands**, on the comps and on the page: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor
@@ -396,7 +397,7 @@ line comes from the copy path.
 |---|---|
 | A motion, a seam, an opening hero | Its plain form where `docs/site/graphics.md` gives it one (a seam's is a straight edge), else its still |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea, a missed heading or another business taken for this one, none, and the section stands as words |
+| A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea, a missed heading or another business taken for this one, none, and the section stands as words, one that simply shows then headed by its gain |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
 | A section | Its heading, its sentence and, where it has one no reader failed, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |

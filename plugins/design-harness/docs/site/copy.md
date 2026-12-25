@@ -10,13 +10,11 @@ hold as well. `<s>` is the run's surface; the page's language is `surfaces.<s>.l
 
 ## The argument agent
 
-It works isolated and sees neither assessment's output, because no layout makes a weak argument
-convincing and an agent that writes the argument and then judges the design against it anchors
-one judgement on the other. It is given `PRODUCT.md`, the product facts
-(`surfaces.<s>.records.facts`), the site inventory, the captures with what each shows, and the
-page's strings in rendered order (`design-harness page-text`). It judges no layout, type or
-colour. Before anything else it fills the language's copy examples where they are missing
-(below, „A language without examples").
+It works isolated and sees neither assessment's output, so that no judgement anchors another. It is
+given `PRODUCT.md`, the product facts (`surfaces.<s>.records.facts`), the site inventory, the
+captures with what each shows, and the page's strings in rendered order (`design-harness
+page-text`). It judges no layout, type or colour. Before anything else it fills the language's copy
+examples where they are missing (below, „A language without examples").
 
 - **The argument.** It starts from the argument the page makes today: the question each visitor
   source arrives with, the one belief the page leaves, the proofs that create it in the order
@@ -144,21 +142,20 @@ said plainly" whole, the native examples and the owner's own voice where `PRODUC
 holds it, and nothing else: no notes, product facts, material or docs, and of the surface's own
 rules only those about wording, with no file they name. It is told which of the brief's
 arguments is its own, and that the others are being written by others from the same brief: its
-page stays on its own angle and the reason it leads with, so that a visitor who read them all
-would call them different reasons to want the product. Once the pages are back, the orchestrator
+page stays on its own angle and the reason it leads with. Once the pages are back, the orchestrator
 sets their headlines and first headings side by side: where two say the same thing, the one the
-argument agent ranked lower, or listed later where it ranked neither, is told which words are
-taken when its lines are next written; its line keeps the finished thing it names and says its
-own reason for it. What reaches it in a later round comes through the brief too.
+argument agent ranked lower, or listed later where it ranked neither, is told which words are taken
+when its lines are next written; its line keeps the finished thing it names and says its own reason
+for it. What reaches it in a later round comes through the brief too.
 
 **The page's file.** Each argument's page is written into `<scratchpad>/copy/<argument>.md` (the
 argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
 --help` gives: every line a visitor would read, its runners-up under it, and nothing of the
-pictures, which the writer is not told of. The orchestrator then adds a `Picture` line to each
-section whose proof has a picture as its carrier, holding the note's sentence on what a visitor
-sees in it, copied as given, in the language the run speaks with the owner. Every later change
-is put there by the orchestrator, and what is drawn and built takes its lines from there. It is
-not the evaluator's copy file, which has a form of its own.
+pictures, which the writer is not told of, but for what a section that simply shows holds. The
+orchestrator then adds a `Picture` line to each section whose proof has a picture as its carrier,
+holding the note's sentence on what a visitor sees in it, copied as given, in the language the run
+speaks with the owner. Every later change is put there by the orchestrator, and what is drawn and
+built takes its lines from there.
 
 **What the owner's words change.** A wording the owner dictates is used as given: it goes
 through the checks and the evaluator for marks in the report only, and none rewrites it. The
@@ -179,18 +176,17 @@ still true of the page.
 
 ## The copy evaluator
 
-The writer and the agents that judge it read each line beside the page, the notes and the run,
-and a reader in that position passes a sentence carried over from another language word for
-word, and one whose turns a language model reaches for (a contrast nobody asked for, a run of
-three for its rhythm, a stock word of generated copy) as readily as it wrote them. So the final
-text goes through `design-harness evaluate-copy --surface <s>` (`--lang` names another language
-than the surface's) **once, when every other check and its fix round are done**, since a line
-another check still changes would be read for nothing. The writer runs it (where a review of a
-page started none, the argument agent, and a writer is started only for what it marks) on the
-lines that would ship — each heading, lead and caption the step names — and on a heading's next
-runner-up only where the one above it FAILs. It sends each sentence on its own to a blind
-Claude call that sees only the brief and the sentence's section: one run, and two more only for
-a sentence that first run flags, so a majority decides every flag.
+The writer and the agents that judge it know the notes, and pass a sentence carried over from
+another language word for word, or one with a language model's turns (a contrast nobody asked for, a
+run of three for its rhythm, a stock word of generated copy), as readily as it was written. So the
+final text goes through `design-harness evaluate-copy --surface <s>` (`--lang` names another
+language than the surface's) **once, when every other check and its fix round are done**, since a
+line another check still changes would be read for nothing. The writer runs it (where a review of a
+page started none, the argument agent, and a writer is started only for what it marks) on the lines
+that would ship — each heading, lead and caption the step names — and on a heading's next runner-up
+only where the one above it FAILs. It sends each sentence on its own to a blind Claude call that
+sees only the brief and the sentence's section: one run, and two more only for a sentence that first
+run flags, so a majority decides every flag.
 
 **Its files.** One copy file per page, each line in a section of its own with the lines rendered
 beside it and its note (of an argument written new, the brief's reason or trouble it says) as
@@ -228,13 +224,14 @@ It is calibrated for a language by its native examples: a native line there shou
 
 What each section tells a visitor, read by one fresh agent per page (of several arguments, one
 per argument, since a reader of one version knows the product when it opens the next). It has
-seen neither the product facts, the argument, the notes, the app nor the pictures. It gets only
-the page's words in rendered order, and it is told only what the site's visitor does and which
-tools they know, taken from the section reader's paragraph of `surfaces.<s>.records.reader` (its
-`## section`; with no such record, one sentence written from `PRODUCT.md` → Users) with what
-they need, lack or are bothered by left out: a reader told the trouble understands a line that
-names it badly, and a visitor is told nothing. Whether a sentence is natural in the language is
-the evaluator's call, since this reader shares the writer's ear.
+seen neither the product facts, the argument, the notes, the app nor the pictures. It gets only the
+page's words in rendered order, with, under the heading of a section that simply shows
+(`docs/site/page.md` → 3 → „A section may simply show"), its `Picture` sentence in brackets, the two
+read as one, and it is told only what the site's visitor does and which tools they know, taken from
+the section reader's paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such
+record, one sentence written from `PRODUCT.md` → Users) with what they need, lack or are bothered by
+left out: a reader told the trouble understands a line that names it badly. Whether a sentence is
+natural in the language is the evaluator's call.
 
 It gets them as files, and is told to open them in this order, to write down its answers to one
 before it opens the next, and not to change them afterwards:
@@ -279,20 +276,18 @@ In an improve run it reads every heading and lead of the page, kept and changed 
 - **Each argument read whole, for whether it persuades** (an argument written new only). Its third
   file holds the site's visitor's paragraph (`surfaces.<s>.records.reader`, its `## understand`;
   with no such record, one written from `PRODUCT.md` → Users and, for what they do today, the
-  product facts' „What the visitor has today, and what they believe", naming no product), since
-  a visitor who has no way of doing the job today has nothing to weigh the page against and says
-  yes to any clear one; and the page's door, in the words of `PRODUCT.md` → Users → „The outcome
-  a design is ranked by". As that visitor it reads the argument's lines again in order, headline
-  to close, and answers two questions of the whole: the one thing it would remember, and whether
-  it would take the door or carry on with what it does today — yes, quoting the line that moved
-  it, or no, saying what holds it back, in a sentence. A yes that quotes no line of the argument
-  is a no, its reason that no line moved it. A no goes to the argument agent before the
-  argument's fix round: it answers the reason once, in that argument's notes (a proof added or
-  moved, a section that answers it in the place of the weakest, a claim the facts back more
-  plainly), keeping the argument's angle, the hook it takes and the belief it leaves, and what
-  it changes goes to the writer, through the brief, with every other mark. Whether it would take
-  the door, and what held it back, rank nothing: how a model reading as a visitor answers is not
-  evidence.
+  product facts' „What the visitor has today, and what they believe", naming no product), since a
+  visitor with nothing to weigh the page against says yes to any clear one; and the page's door, in
+  the words of `PRODUCT.md` → Users → „The outcome a design is ranked by". As that visitor it reads
+  the argument's lines again in order, headline to close, and answers two questions of the whole:
+  the one thing it would remember, and whether it would take the door or carry on with what it does
+  today — yes, quoting the line that moved it, or no, saying what holds it back, in a sentence. A
+  yes that quotes no line of the argument is a no, its reason that no line moved it. A no goes to
+  the argument agent before the argument's fix round: it answers the reason once, in that argument's
+  notes (a proof added or moved, a section that answers it in the place of the weakest, a claim the
+  facts back more plainly), keeping the argument's angle, the hook it takes and the belief it
+  leaves, and what it changes goes to the writer, through the brief, with every other mark. Neither
+  answer ranks an argument.
 
 ## The words inside a designed piece are copy
 

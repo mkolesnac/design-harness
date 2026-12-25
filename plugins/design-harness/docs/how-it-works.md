@@ -305,9 +305,10 @@ flowchart TD
 
 - **The message.** The first picture shows three or four versions of the homepage's whole text
   side by side, as grey sketches. Each promises the main thing your product gives, from a
-  different side. Where a section has a picture, a line says what it will show. Under each version
-  stands what the *test readers* said about it. They are other Claudes who read it as a visitor
-  would, knowing nothing of the work.
+  different side, and at least two start differently: one may open with the problem your visitors
+  have, another may go straight to what they would get. Where a section has a picture, a line says
+  what it will show. Under each version stands what the *test readers* said about it. They are other
+  Claudes who read it as a visitor would, knowing nothing of the work.
 - **The look.** The second picture shows three designs of the same two screens. The three differ
   at a glance, in background, colours, type and pictures. They are stills, and each option says
   what will move. Where a look's idea only comes across when you use it or see it move, you also

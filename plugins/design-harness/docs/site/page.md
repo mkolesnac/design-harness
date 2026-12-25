@@ -62,18 +62,16 @@ the same screens.
   knowing what is wrong), the orchestrator drafts that line as `docs/site/facts.md` → „A visitor
   with no frustration" drafts it; where the facts give no line of today's way either, from
   `PRODUCT.md` → Users and that visitor's persona card; and where these say nothing of it, or no
-  visitor is known, none: the arguments then answer, in their first section, what the facts'
-  benefits put an end to. So too for a visitor whose frustration the owner struck at this
-  creation's message question: none is drafted in its place. The drafts go into
-  `<scratchpad>/frustrations.md`, one per visitor, each marked „(drafted by Claude, `<date>`)". The
-  hooks agent and the argument agent are given them beside the facts and read them as lines of the
-  facts. Nothing stops for them: step 4 prints them, and the build writes them into the facts (5,
-  below).
+  visitor is known, none: the arguments then answer what the facts' benefits put an end to. So too
+  for a visitor whose frustration the owner struck at this creation's message question: none is
+  drafted in its place. The drafts go into `<scratchpad>/frustrations.md`, one per visitor, each
+  marked „(drafted by Claude, `<date>`)". The hooks agent and the argument agent are given them
+  beside the facts and read them as lines of the facts. Nothing stops for them: step 4 prints them,
+  and the build writes them into the facts (5, below).
 - **The material — what a customer has once the product has done its work.** An argument written
-  from a few bare capabilities retells them, whatever its angle, and one written from a guide's
-  account of how the product works tells a visitor the way and never why they would want it. So
-  once the site inventory is back, and before the hooks agent and the argument agent start, a
-  fresh **material agent** reads the product's own words in full:
+  from bare capabilities retells them, and one written from a guide tells how the product works and
+  never why a visitor would want it. So once the site inventory is back, and before the hooks agent
+  and the argument agent start, a fresh **material agent** reads the product's own words in full:
   - **Where they are:** the words written for whoever uses the product: its README, its guide and
     its help pages, never what is written for those who build it (specifications, internal
     procedures, changelogs, comments in the code), whose exceptions and steps end up on the page.
@@ -156,20 +154,19 @@ the same screens.
     the hero of every argument, under the lead.
   - **Proof from peers always has a place.** Where the first slot of „Trust is content" holds a
     named quote or customers named, every new argument for the homepage carries it, and so does
-    one for another page where a quote speaks of what that page is about. It is what a visitor
-    believes before anything the company says of itself, so it is never left out for want of room.
-    The argument agent picks **one quote**, the one in which the customer says what they now have,
-    or that ends the doubt the visitor is likeliest to bring, and places it in the section whose
-    point it backs, under the lead, with who said it and what they do; where it backs no section's
-    point, in a section of its own right before the close, its heading what that customer now has.
-    A second quote is used only where it backs another section's point, and a quote whose section
-    is taken out or given another point is placed again. **Customers named** stand in one row
-    under the hero's button, by their logos where the company holds them, else by their names; the
-    row is a line of the hero and no section, and says nothing but that they use the product. A
-    quote is given in the customer's own words, cut only at a sentence's end and never reworded,
-    and the person's photograph stands with it where the slot holds one: without one there is no
-    picture of a person, no drawn or generated face and no empty circle in its place. The slot
-    absent, nothing of this is on the page.
+    one for another page where a quote speaks of what that page is about. It is never left out for
+    want of room. The argument agent picks **one quote**, the one in which the customer says what
+    they now have, or that ends the doubt the visitor is likeliest to bring, and places it in the
+    section whose point it backs, under the lead, with who said it and what they do; where it backs
+    no section's point, in a section of its own right before the close, its heading what that
+    customer now has. A second quote is used only where it backs another section's point, and a
+    quote whose section is taken out or given another point is placed again. **Customers named**
+    stand in one row under the hero's button, by their logos where the company holds them, else by
+    their names; the row is a line of the hero and no section, and says nothing but that they use
+    the product. A quote is given in the customer's own words, cut only at a sentence's end and
+    never reworded, and the person's photograph stands with it where the slot holds one: without one
+    there is no picture of a person, no drawn or generated face and no empty circle in its place.
+    The slot absent, nothing of this is on the page.
 
   The list goes into `<scratchpad>/material.md`; the hooks agent, the argument agent and the facts
   checks are given it beside the facts and read its points as lines of the facts. Step 4 names the
@@ -218,6 +215,13 @@ the same screens.
   are and what each shows, never the list of selling points:** a point that what is shown already
   proves is its section's lead, or goes. Sections that still match that list one for one are decided
   again, unless the return says why this buyer judges by it.
+- **The order is the argument's own, and none is the usual one.** Right under the hero stands what
+  this visitor needs first: the problem, where they take today's way for good enough or must
+  recognise their own trouble before the result means anything to them; the thing itself, where
+  seeing it is what makes them want it; or whatever else this buyer asks first. Each argument says
+  in a line of its return why it opens as it does: a line that would fit any product is no reason,
+  and the opening is chosen again. Two of the homepage's arguments at least open on different
+  things.
 - **Several arguments.** The argument agent (`docs/site/copy.md` → „The argument agent"), started
   once the inventories, the craft bar's homepages and the material are back, writes three or four
   arguments for the homepage that differ from one another, and **for any other page one**: nobody picks there, so what makes it
@@ -229,42 +233,39 @@ the same screens.
   one thing the product is mainly for: what the first visitor of `PRODUCT.md` → Users comes for, and
   what the first benefit gives or, where that benefit is a saving or a quality, the thing it is
   about. On another page it is the one thing that page is about, from the angle that fits it best.
-  Everyone who wants that thing wants the promise, whoever has none yet and wants a first one
-  included, where the product gives them one, and not only who has a trouble with the one they have.
-  The headline names that one thing; the page goes on to what is in the way of it today, what the
-  product does about it and the proof. What else the product does, for another visitor or with
-  another thing, is a section further down or the argument of the page that is about it. **A
-  capability the owner's words ask the page to carry** has a section of its own in every argument,
-  high among its proofs: the orchestrator gives it to the argument agent with the hooks. It does not
-  change what the homepage is about. A headline and a lead that list every part of the product, or
-  take a word wide enough to cover them all („your pages", „your product"), name nothing. **What
-  bothers the visitors comes after the promise, never before it**: each argument answers a
-  frustration of the product facts, of the result they have or of the effort it takes them, or what
-  they settle for today, in its first section; a visitor who has not met that trouble still wants
-  what the headline gives. A doubt about the product (an objection or a belief of the facts, „my
-  spreadsheet already does it") is answered by a section further down. Each leaves a different
-  belief and takes a different angle on the one finished thing (the angles below), or gives another
-  reason to believe in it, and chooses and orders its own proofs and their carriers. The promise is
-  the finished thing, never a better way to get there: a page that improves their process makes
-  visitors understand the product and not want it. How soon or how easily they have it may be part
-  of it, where the facts say so. Two arguments may lead with the same benefit where their angles
-  differ; two whose only difference is which benefit comes first, or which part of the product they
-  show, are one argument, and the second is rewritten from another angle. An argument whose headline
-  says how the product is used has no angle yet: it is rewritten from the result that use gives. Each
-  has its own notes and its part of the brief (below, „The stranger's brief"), from which the writer writes its headline (three ranked candidates, `docs/site/copy.md` → „The
-  writer"), hero lead and section headings and leads, each through the copy path
+  Everyone who wants that thing wants the promise, whoever wants a first one included, where the
+  product gives them one, and not only who has a trouble with theirs. The headline names that one
+  thing. What else the product does, for another visitor or with another thing, is a section further
+  down or the argument of the page that is about it. **A capability the owner's words ask the page
+  to carry** has a section of its own in every argument, high among its proofs: the orchestrator
+  gives it to the argument agent with the hooks. It does not change what the homepage is about. A
+  headline and a lead that list every part of the product, or take a word wide enough to cover them
+  all („your pages", „your product"), name nothing. **What bothers the visitors comes after the
+  promise, never before it**: each argument answers a frustration of the product facts, of the
+  result they have or of the effort it takes them, or what they settle for today, in a section about
+  it or by what another section shows them free of. A doubt about the product (an objection or a
+  belief of the facts, „my spreadsheet already does it") is answered by a section too. Each
+  leaves a different belief and takes a different angle on the one finished thing (the angles
+  below), or gives another reason to believe in it, and chooses and orders its own proofs and their
+  carriers. The promise is the finished thing, never a better way to get there. How soon or how
+  easily they have it may be part of it, where the facts say so. Two arguments may lead with the
+  same benefit where their angles differ; two that differ only in their order, or in which part of
+  the product they show, are one argument, and the second is rewritten from another angle. An
+  argument whose headline says how the product is used has no angle yet: it is rewritten from the
+  result that use gives. Each has its own notes and its part of the brief (below, „The stranger's
+  brief"), from which the writer writes its headline (three ranked candidates, `docs/site/copy.md` →
+  „The writer"), hero lead and section headings and leads, each through the copy path
   (`docs/site/core.md` → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the
   agent's first prompt leaves them out, and it is resumed with the hooks once its first return is
   in. On the homepage that resume also carries the site's structure (`docs/site/structure.md`):
   which proofs the homepage carries, as far as „How much is said" (below) holds them, and which have
-  a page of their own to send the visitor to. Each argument takes one hook, named: its frustration
-  is answered in the first section, its belief or objection in a section further down. Each also
-  starts from what convinces a buyer (above) and from the audience (`PRODUCT.md` → Users, and what the
-  product facts say the visitor has today and believes).
-  **The owner meets it by its name**, so it is named by its angle, in two to six plain words that
-  need nothing of the run to be understood — for example „From job to invoice", „Professional
-  invoices" —, with one sentence on what it promises („A finished job becomes a sent invoice.").
-  Both are in the language the run speaks with the owner, and neither is a line for the page.
+  a page of their own to send the visitor to. Each argument takes one hook, named, and a section
+  answers it. Each also starts from what convinces a buyer (above) and from the audience
+  (`PRODUCT.md` → Users, and what the product facts say the visitor has today and believes). **The
+  owner meets it by its name**, so it is named by its angle, in two to six plain words that need
+  nothing of the run to be understood — for example „From job to invoice", „Professional invoices"
+  —, with one sentence on what it promises („A finished job becomes a sent invoice."). Both are in
+  the language the run speaks with the owner, and neither is a line for the page.
   - **The one test of an argument is how well it sells the product (named in the product facts'
     title) to this audience.** The product facts' ranking for the page — the homepage's order, or
     its area's lead benefit — is one candidate for the order of its proofs; an argument that
@@ -288,18 +289,19 @@ the same screens.
     - who comes, what they really want it for (the wish behind the thing: the client pays,
       visitors want to try it), what they have today and what is wrong with it, and what they are
       not good at or have no time for;
-    - for each argument, its angle, no two with the same one; the reason it leads with; the
-      trouble its first section names; and, where a section answers a doubt, the doubt and the
-      answer;
+    - for each argument, its angle, no two with the same one; the reason it leads with; the trouble
+      it answers, and which section is about it, if one is; and, where a section answers a doubt,
+      the doubt and the answer;
     - the reasons to want the product, one for each selling point the pages use, in their order,
       each as what the visitor has, can do or is rid of; beside any of them, a **plain fact**
       about what they end up with that makes it easier to believe, where there is one that someone
       who has never heard of the product understands with no explanation;
-    - each argument's sections in order, each by its reason and, where two share one, what the visitor
-      gets from each; what the site's structure or the material's „expected"
-      brings; the price where the facts state one; whether starting is free, and on what terms;
-      the door's words, and when they can start; what someone must have before they start (what it
-      runs in or on); and each link a section sends the visitor on by, with what they find there;
+    - each argument's sections in order, each by its reason and, where two share one, what the
+      visitor gets from each; what is seen in one that simply shows; what the site's structure or
+      the material's „expected" brings; the price where the facts state one; whether starting is
+      free, and on what terms; the door's words, and when they can start; what someone must have
+      before they start (what it runs in or on); and each link a section sends the visitor on by,
+      with what they find there;
     - each guarantee, testimonial or record an argument uses, in its own words, copied as „Trust
       is content" holds it, with the section it stands in, and the customers named, as one row
       under the hero's button that says only that they use the product: the one part of the brief
@@ -323,16 +325,16 @@ the same screens.
       and work nothing out. They read a line or two of a section at most, and less the further
       they are down the page. Every line has one job: they want to try the product.
     - **How much is said.** Below the first screen a section, or each part of one that sets two or three points side by side,
-      is its heading and one sentence; the
-      problem's and the one after it may take two. No section says more than the one above it, and
-      the last ones may be a heading alone. It has no other line, but for what this leaves out of
-      the count: the close's commands, a price, a link, a guarantee or testimonial in its own
-      words with who said it, and the questions and answers the site's structure brings. The close is a heading and at most one sentence,
-      whatever stands above it. A page holds the problem, at most five sections after it, what the
-      material marks „expected" among them, and the close; only what the site's structure has the
-      homepage carry, what the owner's words ask for, or a quote that backs no section's point
-      (above, „Proof from peers always has a place") may add one. A reason that finds no place is
-      left out: the visitor who wants more finds it after they have started.
+      is its heading and one sentence; the first two may take two. No section says more than the one
+      above it, and the last ones may be a heading alone, as may one that simply shows (below),
+      which this count passes over. It has no other line, but for what this leaves out of the count:
+      the close's commands, a price, a link, a guarantee or testimonial in its own words with who
+      said it, and the questions and answers the site's structure brings. The close is a heading and
+      at most one sentence, whatever stands above it. Between the hero and the close a page holds at
+      most six sections, the problem's and what the material marks „expected" among them; only what
+      the site's structure has the homepage carry, what the owner's words ask for, or a quote that
+      backs no section's point (above, „Proof from peers always has a place") may add one. A reason
+      that finds no place is left out: the visitor who wants more finds it after they have started.
     - **How a line is said.** A sentence holds one idea in at most fourteen words, its subject
       first, in words a twelve-year-old uses, with nothing hung on after a comma or a full stop to
       add, limit or contrast. Said aloud to a friend it sounds like speech; it is plain and not
@@ -361,41 +363,47 @@ the same screens.
     - **The hero's lead** answers what the visitor asks next, „what is this, and why is that good
       for me?", in one or two sentences, twenty-five words at most. One says in a plain verb what
       the product does for them (it makes, writes, sends, keeps); the other says what that gets
-      them, or what they no longer have to do or be good at. With the headline they could tell a
-      friend what they would be getting. Neither says the headline again in other words: where the
-      headline already names the thing and who it is for, the lead goes on from there.
+      them, or what they no longer have to do or be good at. Neither says the headline again in
+      other words: where the headline already names the thing and who it is for, the lead goes on
+      from there.
     - **What someone must have before they start** (what it runs in or on) is a short note beside
       the button, eight words at most, a `Text` line of the hero, where the brief names it: never
       a sentence of the lead. **A free start is said there too**: where the facts' „Plans and
       price" state a free plan, a free trial or that the product is free, and a visitor can start
       today, a note of its own beside the button says so in the facts' terms, six words at most
       („Free for your first three invoices"), with „no card needed" after it, not counted, only
-      where the facts say it. A visitor who wants to try it learns at the button that trying costs
-      nothing. Any other price is not there: it stands once on the page, in its own place, and
-      this note is no second statement of it. While the product is not open yet there is no such
-      note (`docs/site/records.md` → „A product not open yet").
-    - **The first section is the problem**, in things the visitor can see in what today's way
-      gives them, or in what they go through to get it, and what it costs their product or their
-      work. It may name the tool they use today and what comes out of it, as they see it
-      themselves. Its heading says what goes wrong, as a whole statement, in up to two short
-      sentences: read with nothing round it, it is the visitor's trouble, and never only the name
-      of what today's way produces („A page of loose totals"), which reads as something this page
-      offers.
-    - **Every section after it, but one that holds a customer's quote alone, carries one
-      thing that convinces** (above, „What convinces a buyer of such a thing") with the selling point
-      it proves first (one under each heading, where it sets two or three side by side), one of the brief's
-      reasons. No other section shows the same thing; two may prove one point by different things. Its heading is what the
-      visitor gains, in two to eight words, never the mechanism, and says it alone: a visitor who
-      reads the page's headings and nothing else knows what they would get and has a reason to
-      want it. Its lead makes the gain real, in as few words as „How much is said" (above) allows:
-      what is different in the visitor's day, or in what they have in their hands, or the brief's
-      plain fact where that says more. A section a visitor would sum up as how the product works
-      carries no point, and a weak section is left out rather than written. Where an objection of
-      the facts is about how it works, one section near the end may answer it, its heading still
-      what the visitor can count on. What the material marks „expected" shares one section near
-      the end, but for what the site's structure has the homepage carry, which keeps its own
-      there, and for the one thing a page is there to give, which stands in its hero (above, „The
-      material").
+      where the facts say it. Any other price is not there: it stands once on the page, in its own
+      place. While the product is not open yet there is no such note (`docs/site/records.md` → „A
+      product not open yet").
+    - **A section about the problem**, where the argument's order has one, tells it in things the
+      visitor can see in what today's way gives them, or in what they go through to get it, and what
+      it costs their product or their work. It may name the tool they use today and what comes out
+      of it, as they see it themselves. Its heading says what goes wrong, as a whole statement, in
+      up to two short sentences: read with nothing round it, it is the visitor's trouble, and never
+      only the name of what today's way produces („A page of loose totals"), which reads as
+      something this page offers.
+    - **Every other section, but one that holds a customer's quote alone or simply shows (below),
+      carries one thing that convinces** (above, „What convinces a buyer of such a thing") with the
+      selling point it proves first (one under each heading, where it sets two or three side by
+      side), one of the brief's reasons. No other section shows the same thing; two may prove one
+      point by different things. Its heading is what the visitor gains, in two to eight words, never
+      the mechanism, and says it alone: a visitor who reads the page's headings and nothing else
+      knows what they would get and has a reason to want it. Its lead makes the gain real, in as few
+      words as „How much is said" (above) allows: what is different in the visitor's day, or in what
+      they have in their hands, or the brief's plain fact where that says more. A section a visitor
+      would sum up as how the product works carries no point, and a weak section is left out rather
+      than written. Where an objection of the facts is about how it works, one section near the end
+      may answer it, its heading still what the visitor can count on. What the material marks
+      „expected" shares one section near the end, but for what the site's structure has the homepage
+      carry, which keeps its own there, and for the one thing a page is there to give, which stands
+      in its hero (above, „The material").
+    - **A section may simply show**, where the thing shown is itself the proof: seen with no word
+      read, it makes this visitor want the product. The argument agent's return says why, for this
+      buyer; a reason that fits any product's screen is none. Its heading then only names what is
+      seen, and no sentence need follow. Where the thing is not understood without its heading, or
+      fails its readers, the section is headed by the gain, or goes. The page's other headings, the
+      hero's among them, still tell a visitor who reads nothing else what they would get and why
+      they would want it.
     - **The close** says where to start, in a heading and at most one sentence, and holds the
       button.
     - **Direct, and professional.** The page speaks to the visitor („you", „stop", „get"), may
@@ -405,7 +413,7 @@ the same screens.
       spoken words gives the page its fact, never its tone.
 
     **A page that does this**, for the invented product of the examples, an app its buyer judges by what
-    it does. How its lines speak is taken, never its words or its sections:
+    it does. How its lines speak is taken, never its words, its sections or their order:
 
     > **From finished job to sent invoice**
     > Wordbill writes the invoice for your translation job and sends it. You never type one by hand
@@ -456,14 +464,13 @@ the same screens.
     agency's says „checked against the agency's own count", never „always the agency's count"), a
     claim that a named product is bad or worse than this one, or a threat.
 - **The arguments, compared — which one makes this visitor read on** (on the homepage; elsewhere
-  there is one, and nothing to compare). An argument read alone gets a polite yes. So two fresh
-  agents start together, each a **comparison reader** that has seen nothing of the run. Each gets
-  one file and the site's visitor's paragraph (the one `docs/site/copy.md` → „The copy reader" →
-  „Each argument read whole" gives). The file holds the arguments' words alone, as a visitor would
-  read them, under neutral labels: first every argument's first screen (headline, lead, button),
-  then every argument whole; no angle, no hook, no ranking, no name. The first reads them in the
-  order they were written, the second in reverse. Each reader, as that visitor with all of them
-  open in tabs and a minute to spare, answers:
+  there is one, and nothing to compare). Two fresh agents start together, each a **comparison
+  reader** that has seen nothing of the run. Each gets one file and the site's visitor's paragraph
+  (the one `docs/site/copy.md` → „The copy reader" → „Each argument read whole" gives). The file
+  holds the arguments' words alone, as the copy reader gets them, under neutral labels: first every
+  argument's first screen (headline, lead, button), then every argument whole; no angle, no hook, no
+  ranking, no name. The first reads them in the order they were written, the second in reverse. Each
+  reader, as that visitor with all of them open in tabs and a minute to spare, answers:
   - from the first screens alone: for each, would I read on or close it, and what made me, in a
     sentence;
   - from the whole pages: all of them ranked by how much each makes me want the product, none
@@ -551,20 +558,19 @@ the same screens.
   app is staged. A structure may give a proof another thing to show, of those the argument agent listed (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
   carriers and order with a page the site has built is replaced by another before the deal.
 
-  **The argument and the structure split the page.** The argument fixes the belief, the proofs and
-  their ranking, and the lines. The dealt structure sets the rest: how the proofs are grouped into
-  sections and in what order, what carries each, its density, how its grounds alternate down the
-  page, how large its product stands and how it is staged. A grouping keeps to „How much is said"
-  (above). A section it creates or merges, whose heading or lead the argument does not hold, and
-  one its order leaves saying more than the one above it, go through the copy path (the argument
-  agent's note, the writer, the checks) before the screen is drawn. **The craft bar lends
-  ambition, not a skeleton:** the card reads from its captures what each site leads with, how
-  strong its colour is, its materials, how its product stands and how finished its pictures are,
-  and takes no site's section list as its own.
+  **The argument and the structure split the page.** The argument fixes the belief, what the page
+  opens on, the proofs and their ranking, and the lines. The dealt structure sets the rest: how the
+  proofs are grouped into sections and in what order, what carries each, its density, how its
+  grounds alternate down the page, how large its product stands and how it is staged. A grouping
+  keeps to „How much is said" (above). A section it creates or merges, whose heading or lead the
+  argument does not hold, and one its order leaves saying more than the one above it, go through the
+  copy path (the argument agent's note, the writer, the checks) before the screen is drawn. **The
+  craft bar lends ambition, not a skeleton:** the card reads from its captures what each site leads
+  with, how strong its colour is, its materials, how its product stands and how finished its
+  pictures are, and takes no site's section list as its own.
 
-  **What carries each section's finish is on the card.** A section looks finished because of how it
-  is staged far more than because of its order. For each section the card names its ground (a
-  photograph, footage — a video section, only where `docs/site/pictures.md` → „Video sections" →
+  **What carries each section's finish is on the card.** For each section the card names its ground
+  (a photograph, footage — a video section, only where `docs/site/pictures.md` → „Video sections" →
   „When a run proposes one" lets a run propose one, for a product that is software its app at work,
   its visitors' own world, or scenery whose card names what it tells this audience —, an art
   picture, a texture, a light field, a colour field), how it gives way to the next section
@@ -573,9 +579,8 @@ the same screens.
   visitor and what that adds, where anything does (`docs/site/graphics.md` → „Graphics built in the
   page, and their motion": no form is ruled out) and how much each picture holds — in the site's
   look, or as a new treatment with its one job (`docs/site/core.md` → 3 → „The identity's open
-  layer"). An arrangement drawn without what carries its finish reads unfinished, and pictures in
-  different sections standing alike on alike grounds read as one repeated module, whatever their
-  content.
+  layer"). Pictures in different sections standing alike on alike grounds read as one repeated
+  module, whatever their content.
 
   **It starts blank.** Its card carries the argument's proofs, ranking and lines with their
   notes, the owner's words where they are about the page as a whole, what the site's structure has
@@ -662,32 +667,27 @@ the same screens.
   project has a `ui` surface, the brief's capture may go in as a reference image (`--ref`), the
   prompt saying it gives the screen's content and structure, not the look
   (`docs/site/app-pictures.md`). The pair sets where the app stands, how large, and the ambition
-  of its treatment — its surface, depth, density, ground and crop. An image model tends to draw
-  the app as a small floating card; the prompt asks for the app at the scale and in the treatment
-  the screen wants, and a pair that shrinks it to a card is rendered again. Lettering in a pair or
-  a comp is never read as copy: image models garble it. In the coded pair and on the page as drawn:
-  `docs/site/graphics.md` → „A picture of the app on a first screen".
-- **Each section makes its point to a visitor who skims, in about three seconds.** A visitor scrolls
-  past a section in a few seconds and reads its prose only where those seconds won them: its heading
-  states its point, and its picture or element shows it at a glance; the lead and the body are for
-  the visitor who stopped, never needed to get the point, and a lead that repeats what the heading
-  and the picture already say goes, cut and not rewritten, taking no evaluator run or check since it
-  only leaves; the orchestrator takes it out of the argument's file. A section that needs its
-  paragraph read, its picture studied or its element watched through to be understood fails the
-  section reading (`docs/site/readings.md` → „Every section is read blind, whole"); one that carries
-  two points gives the second a heading of its own or moves it. A section of type alone — a heading
-  and a paragraph, no picture, number, quote or element — is planned on a page built whole only
-  where `docs/site/copy.md` → „The argument agent" lets it stand as words. Wherever there is one, it
-  stands only where its heading makes the point at a glance on its own and it fills the measure as
-  the sections around it do; otherwise its point goes into a neighbour's lead, where it is the fact
-  that makes that neighbour believable, written by the writer as a changed line on the copy path
-  (the neighbour's heading kept), and is left out where it is not, and the section goes. A section keeps the page's alignment and measure unless its card names why it leaves them.
-  Assessment A, which sees the whole page, marks a section of type alone that fails these tests and
-  a section that leaves the page's alignment or measure with no reason its card names; the section
-  reader, reading one crop, marks neither.
-- **Length is judged.** A page carries the argument in the fewest sections that hold its proofs,
-  each a thing that convinces: as many as „The promise first, said plainly" → „How much is
-  said" (above) allows, and fewer where fewer sell; the report states the built page's height.
+  of its treatment — its surface, depth, density, ground and crop. The prompt asks for the app at
+  the scale and in the treatment the screen wants, and a pair that shrinks it to a small floating
+  card is rendered again. In the coded pair and on the page as drawn: `docs/site/graphics.md` → „A
+  picture of the app on a first screen".
+- **Each section makes its point to a visitor who skims, in about three seconds.** Its heading
+  states its point, or names what is seen where the section simply shows, and its picture or element
+  shows it at a glance; the lead and the body are for the visitor who stopped, never needed to get
+  the point, and a lead that repeats what the heading and the picture already say goes, cut and not
+  rewritten, with no evaluator run or check; the orchestrator takes it out of the argument's file. A
+  section that needs its paragraph read, its picture studied or its element watched through to be
+  understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
+  whole"); one that carries two points gives the second a heading of its own or moves it. A section
+  of type alone — a heading and a paragraph, no picture, number, quote or element — is planned on a
+  page built whole only where `docs/site/copy.md` → „The argument agent" lets it stand as words. It
+  stands only where its heading makes the point at a glance and it fills the measure as the sections
+  around it do; otherwise the section goes, its point left out, or put into the lead of a neighbour
+  it makes believable, as a changed line on the copy path (the neighbour's heading kept). A section
+  keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
+  marks a section that fails either test; the section reader, reading one crop, marks neither.
+- **Length is judged.** A page has the fewest sections that hold its proofs, within „How much is
+  said" (above); the report states the built page's height.
 
 ## 4 — The recommendation
 
@@ -803,8 +803,9 @@ frame is built on every page.
 
 ## 7 — Report
 
-- **What was chosen**: the argument, what it promises in one line, and on the homepage the runner-up;
-  on any other page the composition too, by its structure, and the angle it would have taken next.
+- **What was chosen**: the argument, what it promises and why it opens as it does, in a line each,
+  and on the homepage the runner-up; on any other page the composition too, by its structure, and
+  the angle it would have taken next.
 - **The built page is recorded.** The page as built goes into the calibration
   gallery's `approved/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says.
