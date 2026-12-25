@@ -638,8 +638,7 @@ of them say, since the question may be all the owner sees:
   has been through `show`; a sheet a redraw under another name replaced is forgotten with
   `design-harness show --drop <path>`. Beside it stands, a line each, only what holds whichever
   option is picked and is on neither the sheet nor the question (an example that is made up). It
-  describes no option and links none of the captures and mocks behind the sheet, but for the mock
-  page of an option whose motion plays there. An owner who asks to see one larger gets its capture's
+  describes no option and links none of the captures and mocks behind the sheet, but for the page of an option whose motion plays there. An owner who asks to see one larger gets its capture's
   link.
 - **The question decides.** Its first sentence is the sheet's title, word for word (the hook knows
   the question's sheet by it), and it is worded as the owner reads it, never in the procedure's own
