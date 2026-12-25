@@ -102,20 +102,19 @@ against a loud set produce a dull one. So:
     change that closes a gap and must do no harm (`no-harm`) passes unless the owner picks
     the base, and where the better arm was called only less bad the verdict says so. Both
     arms bad fails either.
-  - **One input.** What the stage takes from the stages before it is written once into
-    the trial's `input/input.md` and handed whole to every sample, the files it names
-    (captures, a mock, a snapshot of a reference site) put beside it in `input/`, which is
-    where a sample may read, and what the kind's entry leaves to this trial (the first
-    screens alone, the number of files) said in it too: stage B's argument (for a change to
-    how the picked direction is built in code, that direction's card and generated pair
-    too); stage C's picked language and argument, and what the `page` entry has the input
-    name; a picture's brief; for `interactive`, the homepage's screens as one HTML mock, drawn once by a fresh agent as the base's text has C
-    draw a page, with the picked direction's card, the argument they make and where the
-    product's material may be; for `sections`, the homepage's
-    captures, taken once and named by their paths; for `arguments`, the homepage's site
-    inventory and captures, taken once and named by their paths, the page's strings in
-    rendered order, and the run's note or that there is none; for `readme`, the README's
-    new outline and its first screen's words as step 4 would print them.
+  - **One input.** What the stage takes from the stages before it is written once into the trial's
+    `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
+    snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
+    what the kind's entry leaves to this trial (the first screens alone, the number of files) said
+    in it too: stage B's argument (for a change to how the picked direction is built in code, that
+    direction's card and generated pair too); stage C's picked language and argument, and what the
+    `page` entry has the input name; a picture's brief; for `interactive`, the homepage, drawn once
+    by a fresh agent as the base's text has it and saved with `page-mock`, with the picked
+    direction's card, the argument they make and where the product's material may be; for
+    `sections`, the homepage's captures, taken once and named by their paths; for `arguments`, the
+    homepage's site inventory and captures, taken once and named by their paths, the page's strings
+    in rendered order, and the run's note or that there is none; for `readme`, the README's new
+    outline and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
     sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
     30 to 90 minutes, about 30% went into the first drawing, 30% into redraws and 3% into
@@ -214,8 +213,18 @@ against a loud set produce a dull one. So:
       A change to what becomes of a flaw the checks find on a finished page draws no roll and is
       tried on one built page known to have some: its source, its picked screens, its argument
       and look are the input, given as a page a creation has just built, and step 6 alone runs
-      on it, with all its fix rounds and what follows them, which the input says. Its `sheet/`
+      on it, with its fix round and what follows it, which the input says. Its `sheet/`
       holds the page as it then stands, as a live page.
+
+      **A change to the way a page is made** (its stages, what is drawn when, how many rounds it
+      takes) is tried whole, on one page, one sample per arm (`--samples 1`): from the taken
+      argument to the end of step 6, with every reading, round and commit the arm's own text has,
+      made in the scratch project, and this holds over what is said above of few sections and one
+      redraw. The input gives the argument, the material and the notes of the pages before it, and
+      the project stands as the page before it left it. The `sheet/` holds the page as built, as a
+      live page's folder, and nothing else. It takes as long as making a page, both arms side by side;
+      `run`'s minutes per sample are part of the result, and the owner hears them only once they have
+      judged.
     - `picture`, a change to what a picture drawn alone must be or keep: one picture of the
       homepage, redrawn from its brief (`docs/site/graphics.md`).
     - `interactive`, a change to what makes a page get an interactive element, or to how it

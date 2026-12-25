@@ -2,7 +2,7 @@
 
 Read by the agent that prepares a reading — the capture agent on today's page, a page's first
 screens and the built page; the picture agent on its own piece; the directions agent on the
-looks' renders and the coded pair's pictures — for the sections its prompt names, and by
+looks' renders, the coded pair's pictures and a page's comps — for the sections its prompt names, and by
 Assessment A for the section tests. The orchestrator reads „Every picture of the app is read
 blind", „Every section is read blind, whole" and „Judged against the calibration gallery, not
 counted" once, before the first reading whose answers it acts on; when each reading runs and
@@ -105,11 +105,11 @@ misses the heading.
 **A picture with a stock idea, or one that misses its heading, is not mended**, dimmed, cropped or
 cleared of words: the redraw takes another picture, of another thing, or none, the section then
 standing as words on no such picture (`docs/site/copy.md` → „The argument agent"). A picture of the
-app, or one taken for another business's, is drawn again from its brief so that it shows what the
+app, or one taken for another business's, is arranged anew from its brief so that it shows what the
 reader missed (the product's part in it: `docs/site/graphics.md` → „Whose it is must be seen"), and
-gives way likewise where it fails again. Where the picture has an idea of its own and it is the heading that says
-something else, the heading is changed to what the section shows, on the copy path, and the picture
-stays.
+gives way likewise where it fails again. Where the picture has an idea of its own and it is the
+heading that says something else, the heading is changed to what the section shows, on the copy
+path, and the picture stays.
 
 The eye's path is evidence for these, not a test of its own: a path that turns from text to picture and
 back is how a two-column section is read. How plain or how bold a composition is stays the direction's:
@@ -156,7 +156,7 @@ only called unfinished. Every other screen goes on as drawn, its place and the r
 printed. (A language pair's floor: `docs/site/look.md` → 3 → „Then the pairs are read against
 the calibration gallery".)
 
-**A section of words alone placed so gets no picture made up for it**: it is drawn again in type,
+**A section of words alone placed so in an improve run gets no picture**: it is drawn again in type,
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a
 neighbour (`docs/site/copy.md` → „The argument agent").
 

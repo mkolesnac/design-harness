@@ -67,9 +67,8 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
 
 ## 5 — What the homepage's build makes of the structure
 
-The homepage, the site's look and its structure are built through one plan (the shared step 5 →
-„Then route", Route B), so that they land together and the site is in one look from the first
-commit:
+The homepage, the site's look and its structure are built in the phases of `docs/site/page.md` → 5,
+the frame and the other pages in the first, so that the site is in one look from the first commit:
 
 - **The look on every page's frame.** The tokens, the header, the footer and the close carry the
   picked look, on the homepage and on every other page of the structure.
@@ -80,8 +79,8 @@ commit:
 - **`IDENTITY.md` → „Pages"** gets a row per page: the page, its path, what it argues or, where
   its job has yet to argue it, what the structure has it carry.
 
-The plan's brief names `docs/site/core.md` → 5 for the implementer's reading, and the surface's
-checks (`surfaces.<s>.checks`) run after each phase, or each group of phases built side by side.
+The surface's checks (`surfaces.<s>.checks`) run after each phase, or each group of phases built
+side by side.
 
 **At step 6** the state list holds each of these pages whole, at the judging and the phone
 viewport, so the checks of every built page read it too, and the implementer's detector run takes

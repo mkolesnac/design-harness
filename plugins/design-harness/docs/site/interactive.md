@@ -1,6 +1,6 @@
 # The site procedure — interactive elements
 
-Read by a site run at step 5, before the spec is written (`docs/site/core.md` → 5 → „Interactive
+Read by a site run at step 5 (`docs/site/core.md` → 5 → „Interactive
 elements"), by the agent this doc starts, and by the implementer of a build that places an
 element („On the page"). It says when a section of a page gets something the visitor can use,
 how it is found and made, and what it must pass to stand in place of the section as a still.
@@ -21,7 +21,10 @@ the page gets none, and that is an ordinary result; a weak one is the worst.
 
 Once the run's first screens are done and before the spec is written, for the sections those
 screens draw and the run builds; another page's head, or the homepage's hero, drawn to show the
-frame is none of them. Nothing is asked: the run decides, and the report says what it decided
+frame is none of them. On a page built whole the maker starts with the builders of the page's
+sections, once the first phase is built (`docs/site/page.md` → 5), and the closing phase places the
+element once it has passed „The check" (below); where it does not, the section stands as built.
+Nothing is asked: the run decides, and the report says what it decided
 and why. A run that builds no first screen skips it, save for a note that asks for one, or a catch-up that
 marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
 
@@ -43,15 +46,17 @@ marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
 
 ## The still
 
-What an element replaces, and stands down for, is **the still**: the section as the run would
-build it without the element. That is its first screen; else its redrawn picture, in its mock;
-else today's section, which the capture agent saves with `design-harness page-mock`, the lines
-the copy path changed and the fixes the run builds in that section put in; where today's element
-shows what is gone, that section with its words alone (`docs/site/improve.md` → „What the
-catch-up leaves to draw"). Before the maker starts, the agent that drew the mock makes it hold
-at the phone width where it does not — every section whole, nothing scrolling sideways — and the
-capture agent takes the page at the judging and the phone width, with today's page for the
-sections the mock leaves out.
+What an element replaces, and stands down for, is **the still**: the section as the run would build
+it without the element. That is its first screen; on a page built whole its comp and, once built,
+the section itself: the capture agent saves the page as the first phase left it, before the builders
+start, with `design-harness page-mock`, and the maker sets its section's lines in it; else its
+redrawn picture, in its mock; else today's section, which the capture agent saves with
+`design-harness page-mock`, the lines the copy path changed and the fixes the run builds in that
+section put in; where today's element shows what is gone, that section with its words alone
+(`docs/site/improve.md` → „What the catch-up leaves to draw"). Before the maker starts, the agent
+that drew the mock, where one did, makes it hold at the phone width where it does not — every
+section whole, nothing scrolling sideways — and the capture agent takes the page at the judging and
+the phone width, with today's page for the sections the mock leaves out.
 
 ## The maker
 

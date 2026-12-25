@@ -827,8 +827,8 @@ When the build reports:
    detector again over the pages it changed. **Two fix rounds at most**; a residual miss, and one
    whose fix would change the surface's look itself, is reported, not looped on; where the run
    itself drew or rewrote what still fails and today's was sound, today's is put back. On a site's
-   page made whole it is replaced by a plainer form that passes, and a fix that changes a drawn
-   screen is built (`docs/engine/create.md` → „No flaw is left for the owner").
+   page made whole there is one round, what still fails is replaced by a plainer form that passes, and
+   a fix that changes what was drawn is built (`docs/engine/create.md` → „No flaw is left for the owner").
 
 **A correction the owner makes**, once the result is before them, is a new dated section of the
 spec, built by a fresh agent from that section (split into consecutive builders, one per area, when

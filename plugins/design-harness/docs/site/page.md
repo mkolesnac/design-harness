@@ -42,11 +42,8 @@ part, in the improve run's report.
 
 ## Build paths
 
-The drawn first screens are checked against comps before they are built
-(`docs/engine/directions.md` → „The comp check"): the look's pair on the homepage, the
-composition's on any other page. Without image generation (`docs/site/graphics.md`) these are HTML
-sketches of the same screens, a composition's section comps are skipped and the builder draws from
-the card.
+Without image generation (`docs/site/graphics.md`) the comps of 3 → „C" are quick HTML sketches of
+the same screens.
 
 ## 2b — The site inventory
 
@@ -535,17 +532,18 @@ the card.
   them, when a new one is taken and how it is printed is as „The picked argument's round" (above)
   says. A runner-up swapped in afterwards is read once more beside its lead.
 - **The stages.** Each is settled before the next is drawn: the homepage's structure, its
-  argument, its look on two screens, its plan, its first screens; any other page's argument, then its
-  composition, inside the site's look.
+  argument, its look on two screens, its plan, its comps; any other page's argument, then its
+  composition, inside the site's look, on its comps.
 
-  **C. The page's first screens** (`docs/site/core.md` → 3 → „C. The page's first screens"), one
-  per section, in the picked argument. **Every section is built in the one look** — its type,
-  palette, shape and depth — and a section may bring a module of its own kind (a number, a quote,
-  a timeline, an accordion) drawn in it. How the homepage is planned whole, and what its screens are
-  drawn from: `docs/site/look.md` → 3 → „The homepage is planned whole before its sections are
-  drawn", „The homepage's first screens".
+  **C. The page on comps**, one per section, in the picked argument. The page itself is drawn once,
+  at step 5, with no mock before it: what another passage says of its first screens or mock is its
+  section as drawn there. **Every section is built in the one look** — its type, palette, shape and
+  depth — and a section may bring a module of its own kind (a number, a quote,
+  a timeline, an accordion) drawn in it. How the homepage is planned whole, and which
+  comps it lacks: `docs/site/look.md` → 3 → „The homepage is planned whole before its sections are
+  drawn", „The homepage's comps".
 
-  **On any other page, C deals one composition of the whole page, comps it, and draws it.** The
+  **On any other page, C deals one composition of the whole page, and comps it.** The
   directions agent starts once the taken argument's round is done and runs `design-harness
   concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
   deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
@@ -589,78 +587,65 @@ the card.
   `DESIGN.md`'s compositions, `IDENTITY.md`'s „Built so far" and its open layer's examples stay
   out of it. The frame (header, heads, close, footer) is the site's as built.
 
-  **The comps.** The card is shown first as two comps — its hero and the body section the card names
-  as its signature — each one screen at the judging viewport at full fidelity, made with
-  `design-harness generate-image --size 1536x864 --quality high` into the scratchpad under
-  `docs/engine/directions.md` → „Drawing a direction" and the DRAWING rules the deal printed. Each
-  prompt carries what the product is in one paragraph (the product facts → „In one paragraph"), the
-  two screens' copy from the taken argument, the card's structure and finish for those sections,
-  each picture of the app described from its brief (below, „A picture of the app on a language
-  pair"), and the fixed core's values — its faces, the canvas, its action colour — with a screenshot
-  of a built page of the site (its head) as `--ref`, the prompt saying the reference gives the
-  faces, the colours and the finish of the photographs and the type, and leaves the arrangement and
-  each piece's surface to the card's briefs. At most two renders per comp; a comp that shrinks the
-  app to a small floating card is rendered again within them.
+  **What readers turn down is answered on the card first** (on the homepage, on its plan). For
+  each section, a line each:
+  - *its picture:* what in it teaches a visitor something of this product or this point, its labels
+    covered (the lines of a document, a screen or a command stay). A device, a window or a desk
+    round it is that answer only where it is the point, and in a thing made for another business
+    this product's part shows (`docs/site/graphics.md` → „Whose it is must be seen"). Where nothing
+    is, another thing is shown, or none. A ground or an atmosphere under the words is the look's,
+    and is not asked;
+  - *without a picture:* what makes its point at a glance (its words' scale, place and space count,
+    a box or an icon does not) and sets it apart from its neighbours, or why it repeats them. Where
+    nothing, its point goes to a neighbour (below, „Each section makes its point"), but for a
+    section that always stands (`docs/engine/create.md`);
+  - *its heading, and what carries it*, each in a few words, as if the other were not there. Where
+    the second does not show, prove or answer the first, one changes now: the picture, or the lines,
+    on the copy path.
 
-  **The two comps are judged before the rest is drawn.** The orchestrator opens them together and
-  asks of them what the page is for: does the hero say at a glance what the page is about, and do
-  both look as finished as the homepage does. Where one does not, the card is mended with the reason
-  in words and its comps are made once more; where they fail again on a fact it can name (the
-  structure hides the argument's first proof, say), the run deals again (`docs/engine/directions.md`
-  → „The deal"), once. The report names the composition by its structure in a few words. A section
-  whose point a still leaves out, one of the two or not, is judged on its working sketch too, for
-  what it says and never for its finish (`docs/engine/directions.md` → „A working sketch"): the
-  directions agent makes it once its comp is there, or from the card where it gets none, and the
-  page's builder gets it with the comps.
+  **Beside them stands what the readers turned down on the pages before**, in their own words, from
+  each page's „Turned down" in a creation's `run.md`. It bans no form: a section that uses the like
+  says what differs.
 
-  **Its other sections are comped before any is drawn.** Before any is
-  rendered, every section of the composition whose heading or lead the argument does not hold goes
-  through the copy path once, together (above). Then the directions agent comps every section its
-  two comps do not show, the same way. A staging written on a card and drawn from words alone
-  comes out flat — a large number alone at one end of an empty gradient — so every section the
-  builder draws has a picture of its finish to reach for. A section goes uncomped only where its
-  finish is its type alone: its card names its carrier as type alone and gives it no ground, panel
-  or picture of its own (the questions' accordion, the footer); a number, a quote or a staging on
-  a ground is comped. Such a section is drawn in the comps' finish. The `--ref` stays the page
-  head, not the hero's comp: a reference image anchors its own layout, and every section would
-  come back arranged as the hero.
+  **The words of every picture stand in its brief**, and go through the copy checks
+  (`docs/site/copy.md` → „The words inside a designed piece are copy") before the first render.
 
-  **The composition is drawn.** One builder draws it as C draws a page — one screen at the
-  judging viewport per section in its own order, its real copy in the site's language and its
-  pictures from their briefs, the whole page also at the phone width — in a scratchpad mock whose
-  CSS is the site's own design tokens, without the component layer, with the card's new treatments
-  written in the mock. A section whose card gives it footage has its loop placed as
-  `docs/site/pictures.md` → „Video sections" says, that passage, „App reels" and „Photographs" →
-  „A stock photograph" given to the directions agent with the card and to this builder: its comps
-  draw the loop's poster frame; the builder places the owner's footage, else, for software where
-  the card asks for its app at work, an app reel, else a stock clip, else a generated loop, each
-  as those passages say, else its still. Its comps are its target: each comped section is drawn to
-  match its comp. A builder that meets a section without lines returns it for the copy path and
-  resumes on the lines (past ~250k `subagent_tokens` a fresh one, handed the first one's prompt
-  and passages, the card, the comps and what was drawn). Every check and reader of C runs on it.
+  **Every section is comped, all together**, one screen each at the judging viewport at full
+  fidelity, those of type alone too, once their lines are through the copy path (above). Each is
+  made with `design-harness generate-image --size 1536x864 --quality high` into the scratchpad under
+  `docs/engine/directions.md` → „Drawing a direction" and, where there was a deal, the DRAWING rules
+  it printed. Each prompt carries what the product is in one paragraph (the product facts → „In one
+  paragraph"), the section's copy, the card's structure and finish for it, each picture of the app
+  described from its brief (below, „A picture of the app on a language pair"), and the fixed core's
+  values — its faces, the canvas, its action colour — with a screenshot of a built page of the site
+  (its head; on the homepage, the coded hero's) as `--ref`, which gives the faces, the
+  palette and the finish, and leaves the ground, the arrangement and each piece's surface to the
+  card; never another section's comp, whose layout would come back. A real thing a section shows
+  goes in as a second `--ref`. At most two renders per comp; a comp that shrinks the app to a small
+  floating card, or strays from its brief in what carries it, is rendered again.
 
-  **One round, for defects and for the comps.** Once drawn, the page is read once: the gallery
-  reader on its screens, the picture reader on each piece, the section reader on each screen
-  (`docs/site/readings.md`), the copy checks on the words inside its pieces (for a generated
-  picture, already before its render), the measured checks (every ground at 1.3 : 1 against its
-  parent, small text at 4.5 : 1, no screen whose loud colour `design-harness glare` marks ✗ (a
-  loud ground the owner's words, `PRODUCT.md` → „What binds every design direction" or
-  `IDENTITY.md`'s fixed core pin aside) and no running text on a loud ground, `contrast`'s
-  `running text ✗` (`docs/site/look.md` → 3a → „Loud colour is spent, never spread"), nothing
-  inside a piece under 14 px but the lettering inside a generated picture, whose legibility the
-  picture reader judges, and the small lines of a thing made of text (`docs/site/graphics.md` →
-  „How much a screen asks the visitor to read"), each capture's scale, no horizontal scroll at the
-  phone width, the page holding its composition on a wide window, `design-harness measure <the
-  mock's folder> --pages <its page> --viewports <the wide viewport> --hold` printing `holds ✓`
-  (`docs/site/verification.md` → „Wide windows"), the sections countable on the thumbnail), and
-  the directions agent beside the comps, naming for each comped section what its comp dared that
-  the drawn screen did not (`docs/engine/directions.md` → „The comp check"). The builder answers
-  all of it in one redraw.
-
-  **What a check still finds** after the redraw is drawn or written again before the build,
-  never passed on marked, on every page (`docs/engine/create.md` → „No flaw is left for the
-  owner" → „1 — Before the build"); a place in the gallery is no fault. The page is then built
-  from its screens, the build's targets.
+  **The comps are read before anything is drawn.** The directions agent copies them for the readers
+  (`docs/site/readings.md`); the orchestrator runs, in one message, the section reader on each and
+  the gallery reader on them all, and opens them side by side: does the hero say at a glance what
+  the page is about, does each look as finished as the site's built pages (on the homepage, the
+  coded pair), does over half the body share one pattern, the card naming no visitor's gain (the
+  later ones fail). A comp answers for its idea: what carries the section, how that stands, what the
+  heading says beside it, how much there is to read. Garbled small lettering, and the finish of a
+  thing the build shows as itself or sets in HTML, are the image model's, and no fault; a photograph
+  is judged by its subject, and a thing the brief never named is left out of the build. Looking like
+  a template or AI-made fails no type or atmosphere, and a comp whose idea is its own only where it
+  belies the section's words.
+  - **A section whose point a still leaves out** is judged on its working sketch too, for what it
+    says (`docs/engine/directions.md` → „A working sketch"), made once its comp is there, and never
+    takes its plain form for what the comp alone fails. Its builder gets the sketch too.
+  - **A section that fails is changed where it failed**, on the card: another picture or none,
+    another arrangement, or its lines on the copy path, never a failed one adjusted. It is comped
+    and read again, twice at most. The others stand.
+  - **One its section reader fails a third time takes its plain form** (`docs/engine/create.md` →
+    „No flaw is left for the owner"), written on the card, then its target, uncomped; one that only the gallery fails stands after its second comp, or, of words alone below the hero,
+    at once.
+  - Where what fails is the structure, on a fact the run can name, the run deals again
+    (`docs/engine/directions.md` → „The deal"; on the homepage, takes its next plan), once.
 - **Pages may cut.** Its argument ranks the proofs; the page carries the belief and the leading
   proofs, and which of the rest get a section of their own, become the one fact of a neighbour
   they make believable, or move to the page that is about that part of the product: its card names
@@ -680,28 +665,26 @@ the card.
   of its treatment — its surface, depth, density, ground and crop. An image model tends to draw
   the app as a small floating card; the prompt asks for the app at the scale and in the treatment
   the screen wants, and a pair that shrinks it to a card is rendered again. Lettering in a pair or
-  a comp is never read as copy: image models garble it. In the coded pair and on a first screen:
+  a comp is never read as copy: image models garble it. In the coded pair and on the page as drawn:
   `docs/site/graphics.md` → „A picture of the app on a first screen".
-- **Each section makes its point to a visitor who skims, in about three seconds.** A visitor
-  scrolls past a section in a few seconds and reads its prose only where those seconds won them:
-  its heading states its point, and its picture or element shows it at a glance; the lead and the
-  body are for the visitor who stopped, never needed to get the point, and a lead that repeats
-  what the heading and the picture already say goes, cut and not rewritten, taking no evaluator
-  run or check since it only leaves; the orchestrator takes it out of the argument's file. A
-  section that needs its paragraph read, its picture studied or its element watched through to be
-  understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
-  whole"); one that carries two points gives the second a heading of its own or moves it. A
-  section of type alone — a heading and a paragraph, no picture, number, quote or element — is
-  planned on a page built whole only where `docs/site/copy.md` → „The argument agent" lets it
-  stand as words. Wherever there is one, it stands
-  only where its heading makes the point at a glance on its own and it fills the measure as the sections around it do;
-  otherwise its point goes into a neighbour's lead, where it is the fact that makes that neighbour
-  believable, written by the writer as a changed line on the copy path (the neighbour's heading
-  kept), and is left out where it is not, and the section goes. One the gallery reader places too quiet at C is drawn again as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" says, and gets no picture made up for it. A section keeps the page's alignment
-  and measure unless its card names why it leaves them. Assessment A, which sees the whole page,
-  marks a section of type alone that fails these tests and a section that leaves the page's
-  alignment or measure with no reason its card names; the section reader, reading one crop, marks
-  neither.
+- **Each section makes its point to a visitor who skims, in about three seconds.** A visitor scrolls
+  past a section in a few seconds and reads its prose only where those seconds won them: its heading
+  states its point, and its picture or element shows it at a glance; the lead and the body are for
+  the visitor who stopped, never needed to get the point, and a lead that repeats what the heading
+  and the picture already say goes, cut and not rewritten, taking no evaluator run or check since it
+  only leaves; the orchestrator takes it out of the argument's file. A section that needs its
+  paragraph read, its picture studied or its element watched through to be understood fails the
+  section reading (`docs/site/readings.md` → „Every section is read blind, whole"); one that carries
+  two points gives the second a heading of its own or moves it. A section of type alone — a heading
+  and a paragraph, no picture, number, quote or element — is planned on a page built whole only
+  where `docs/site/copy.md` → „The argument agent" lets it stand as words. Wherever there is one, it
+  stands only where its heading makes the point at a glance on its own and it fills the measure as
+  the sections around it do; otherwise its point goes into a neighbour's lead, where it is the fact
+  that makes that neighbour believable, written by the writer as a changed line on the copy path
+  (the neighbour's heading kept), and is left out where it is not, and the section goes. A section keeps the page's alignment and measure unless its card names why it leaves them.
+  Assessment A, which sees the whole page, marks a section of type alone that fails these tests and
+  a section that leaves the page's alignment or measure with no reason its card names; the section
+  reader, reading one crop, marks neither.
 - **Length is judged.** A page carries the argument in the fewest sections that hold its proofs,
   each a thing that convinces: as many as „The promise first, said plainly" → „How much is
   said" (above) allows, and fewer where fewer sell; the report states the built page's height.
@@ -786,16 +769,42 @@ the difference.
 page's, its composition in `DESIGN.md` and, in `IDENTITY.md`, its row in „Pages" with what it
 argues and its line in „Built so far".
 
-**The implementer** (`docs/site/core.md` → 5 → „The implementer"). On the homepage the picked look
-— its card and its coded pair's CSS — and the first screens are the design record: `DESIGN.md` and
+**The page is drawn once, in the site's own code**, each section from its comp and its card straight
+into its component. These are the plan, so no plan agent runs; the phases are `docs/engine/steps.md`
+→ 5 → „Phases built side by side"'s:
+
+1. **The first phase**, by one implementer: the page with each section's component made, empty but
+   whole, and placed in its order, its files listed in the return; the shared classes and tokens the
+   card brings; the style of each kind of generated picture more than one section has; the first
+   picture of a business followed down the page; the hero, drawn whole, with the section it opens
+   into, and on the homepage the coded pair's other screen.
+2. **The other sections, side by side**, at most three builders at once, each with two or three that
+   stand next to each other. Each is given the whole card and every comp.
+3. **The closing phase**, alone: the seams, the page seen whole beside its comps, no two pictures
+   showing the same thing, the interactive element where one passed, the records, the polish, the detector run and the surface's checks.
+
+**A builder draws a section to match its comp**, its real copy in it and its pictures made from
+their briefs, footage as `docs/site/pictures.md` → „Video sections" says. Beside what every
+implementer reads (`docs/site/core.md` → 5) it reads `docs/site/graphics.md` and
+`docs/engine/directions.md` → „Drawing a direction" → „Code or picture". Before it returns it captures its
+sections on the dev server at the judging and the phone viewport, names what each comp dared that
+the section does not and closes it (`docs/engine/directions.md` → „The comp check"), and measures:
+every ground at 1.3 : 1 against its parent, small text at 4.5 : 1, no loud colour past
+`docs/site/look.md` → 3a → „Loud colour is spent, never spread" (`design-harness glare`, `contrast`),
+nothing inside a piece under 14 px but what `docs/site/graphics.md` → „How much a screen asks the
+visitor to read" exempts, no sideways scroll at the phone width. It mends what it finds and runs no
+reader but a render's lettering check.
+
+**The implementer.** On the homepage the picked look — its card and its coded pair's CSS, taken into
+the site's stylesheet — with the plan and the comps is the design record: `DESIGN.md` and
 `IDENTITY.md` describe nothing built yet and bind nothing. On any other page `IDENTITY.md`'s fixed
-core binds, and the composition's screens and card are the design record for everything above it.
-A change to the frame is built on every page.
+core binds, and the card and its comps are the design record for everything above it. A change to the
+frame is built on every page.
 
 ## 7 — Report
 
 - **What was chosen**: the argument, what it promises in one line, and on the homepage the runner-up;
-  on any other page the composition too, and the angle it would have taken next.
-- **The built page is recorded.** Its first screens and the page itself go into the calibration
-  gallery's `approved/` folder with a row each in its `README.md`, committed as
+  on any other page the composition too, by its structure, and the angle it would have taken next.
+- **The built page is recorded.** The page as built goes into the calibration
+  gallery's `approved/` folder with a row in its `README.md`, committed as
   `docs/site/core.md` → 7 → „What the run files after the build's commit" says.
