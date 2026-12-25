@@ -129,13 +129,13 @@ did not name.
   again keeping the strongest move and quieting the rest.
 - **Code or picture.** What a region of a comp is decides how it is built, never what feels
   buildable. A figure, a product object, any illustration with perspective, shading or drawing
-  skill, and any texture by name (cloth, paper grain, leather, brushed metal, a film grain over a
-  gradient; the grain, dots or dither of a field drawn in code under the type is that field's own,
-  `docs/site/look.md` → 3a → „its texture") is a picture and ships as one, made from the comp's
-  region as `docs/site/graphics.md` → „A generated picture of the app" makes plates: the region's
-  crop is the reference the picture is generated from, never the shipped picture itself. Text,
-  controls, chrome, diagrams with countable elements, flat shape systems, a field set in characters,
-  dots or light, and anything that must move, scale or respond are drawn in code, and a comp's text
-  and controls are never made into a picture. Writing CSS for a painted finish, or a many-point
-  `clip-path` for a torn edge, quietly deletes the picked design. A region the build leaves out is
-  named in the report, never flattened in silence.
+  skill, and any texture by name (brushed metal, a film grain over a gradient; the grain, dots or
+  dither of a field drawn in code under the type is that field's own, `docs/site/look.md` → 3a →
+  „its texture") is a picture and ships as one, made from the comp's region as
+  `docs/site/graphics.md` → „A generated picture of the app" makes plates: the region's crop is the
+  reference the picture is generated from, never the shipped picture itself. Text, controls, chrome,
+  diagrams with countable elements, flat shape systems, a field set in characters, dots or light,
+  and anything that must move, scale or respond are drawn in code, and a comp's text and controls
+  are never made into a picture. Writing CSS for a painted finish, or a many-point `clip-path` for a
+  torn edge, quietly deletes the picked design. A region the build leaves out is named in the
+  report, never flattened in silence.

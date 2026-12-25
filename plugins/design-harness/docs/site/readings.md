@@ -220,12 +220,12 @@ carry, how finished their pictures are —, in the run's own words, and never wh
 has or their order, nor how such a buyer is convinced (`docs/site/page.md` → 3 → „What convinces a
 buyer of such a thing").
 
-**They are a floor, never an excuse.** A screen that looks unfinished or ready-made, is hard to use,
-or whose words and pictures say nothing of this product fails where a reader or a review finds it
-so, as that reading's own passage says and with its exceptions, though it holds beside every site of
-the craft bar; and no finding is answered by pointing at one. What a direction may take:
-`docs/site/look.md` → 3a → „The craft bar sets how much, never what". What a composition may take:
-`docs/site/page.md` → 3 → „C".
+**They are a floor, never an excuse.** A screen that looks unfinished, ready-made or dressed up as
+an object, is hard to use, or whose words and pictures say nothing of this product fails where a
+reader or a review finds it so, as that reading's own passage says and with its exceptions, though
+it holds beside every site of the craft bar; and no finding is answered by pointing at one. What a
+direction may take: `docs/site/look.md` → 3a → „The craft bar sets how much, never what". What a
+composition may take: `docs/site/page.md` → 3 → „C".
 
 ## The craft bar's ambition
 

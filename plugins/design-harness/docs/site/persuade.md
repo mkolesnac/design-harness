@@ -19,8 +19,8 @@ leads from the first screen.
 ## Drawing
 
 The look carries the page and is never a picture of it: a screen painted whole as a facade, a book
-cover or a travel poster, with no working parts in it, is a picture, not a website. One dominant
-move acts out an idea; the other regions stay in the look's material.
+cover or a travel poster is a picture, not a website. One dominant move acts out an idea; the other
+regions stay in the look's material.
 
 The dealt composition sets the skeleton, and a comp follows its card. A comp that falls
 back to a headline over subcopy and a button with a row of equal cards below, or to copy
