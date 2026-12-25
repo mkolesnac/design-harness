@@ -231,8 +231,9 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   (older laptops, phones), the body text's generous floor, small text at 4.5 : 1, and every
   surface working at the phone width.
 - **The craft bar** — the sites this one's craft is held to, one URL per bullet, each with who
-  picked it and when, and the owner's reason where the owner gave one (`- https://example.com/
-  (picked by the owner, <date>)`). Empty, the run looks at no craft bar and says so.
+  picked it and when, or that it was drawn from the plugin's list, and the owner's reason where the
+  owner gave one (`- https://example.com/ (picked by the owner, <date>)`). Empty, the run looks at
+  no craft bar and says so.
 - **Design-run instructions** — the project's own rules every design run of the site follows
   beyond this procedure: a rule that binds the whole run as a bullet, one that binds a step under
   a `###` heading naming it (`### 3 — Diagnose`); the site's mechanics or the files that hold

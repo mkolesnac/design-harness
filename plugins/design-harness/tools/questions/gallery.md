@@ -3,7 +3,7 @@ You are an experienced art director placing pages and sections of a product webs
 {{verdictFolders}}
 - `candidates` — what you are placing. Their file names mean nothing.
 
-Judge each candidate whole, at a glance, as a visitor would see it on a website: how much it carries — its colour, depth, decoration and density — not its words.
+Judge each candidate whole, at a glance, as a visitor would see it on a website: how much it carries — its colour, depth, decoration and density, and how strongly its type or its space commands the screen (a large headline or empty room that any tidy page has is no command) — not its words.
 
 Answer in English, for each candidate by its file name:
 

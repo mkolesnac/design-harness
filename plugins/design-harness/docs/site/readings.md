@@ -121,7 +121,7 @@ enough to be read, not how few things it holds.
 ## Judged against the calibration gallery, not counted
 
 The calibration gallery (`surfaces.<s>.records.calibration`) holds pictures: the look as built,
-the reference sections the owner pointed at, and what the owner turned down, each in the verdict
+the craft bar's pictures, and what the owner turned down, each in the verdict
 folder that names the reaction (`defaults.calibration.verdictFolders` names the usual ones),
 with a line on why (its `README.md`). They say how much a page carries, and are never a layout
 to describe.
@@ -180,6 +180,19 @@ every part below is skipped, and step 4 says so.
   opens one slice of each site to see that none covers the page, taking a covered site again
   once, then writes `home/done.md`. A site still covered is read from its uncovered slices and
   its cut-out pictures, and step 4 names it.
+- **A site of the plugin's list that no longer serves** is replaced, where its bullet says it is the
+  quiet or the bold one of that list: it cannot be captured either way, or it has plainly been made
+  over into something poor (stock or template pictures, first screens that would fit any product with
+  the name changed; a sale or a season's dress is no such thing, nor is a taste of the agent's own).
+  The agent runs `design-harness craft-bar pick --tone <the bullet's> --not <every site the section
+  names or named, and the product's own>`, puts the printed bullet in the old one's place in
+  `PRODUCT.md`, deletes the old site's folder in the snapshot, runs `snapshot` again with the parts
+  it was asked for, and `crops` too where the gallery's `references/` holds the old site's, and
+  captures what it lists. Twice at most for one place, which then stays empty, its bullet taken out.
+  Where the gallery's `references/` holds the old site's crops, they and their lines in its
+  `README.md` give way to the new site's, cut for it. Where the run has a worktree, it commits those
+  files alone. The report says in a line which site went, why, and what took its place. A site the
+  owner named is never replaced, nor one an earlier setup searched for.
 - **Its product pictures and designed graphics** (`crops/<nn>.png`): every one the slices show,
   cropped whole with `design-harness crop`. A graphic its slice shows caught in motion (half
   drawn, partly lit, between two states) is also filmed: its selector, one that matches it
@@ -206,10 +219,15 @@ every part below is skipped, and step 4 says so.
 
 **What a page takes from them** is how much — how strong the sites' colour is, how much depth they
 carry, how finished their pictures are —, in the run's own words, and never which sections a page
-has or their order. How they convince such a buyer is the argument agent's to read (`docs/site/page.md`
-→ 3 → „What convinces a buyer of such a thing"). What a direction may take: `docs/site/look.md` → 3a
-→ „The craft bar sets how much, never what". What a composition may take: `docs/site/page.md` → 3 →
-„C".
+has or their order, nor how such a buyer is convinced (`docs/site/page.md` → 3 → „What convinces a
+buyer of such a thing").
+
+**They are a floor, never an excuse.** A screen that would fit any product with the name changed,
+looks like a template or looks unfinished fails where a reader or a review finds it so, as that
+reading's own passage says and with its exceptions, though it holds beside every site of the craft
+bar; and no finding is answered by pointing at one. What a direction may take: `docs/site/look.md` →
+3a → „The craft bar sets how much, never what". What a composition may take: `docs/site/page.md` → 3
+→ „C".
 
 ## The craft bar's ambition
 
@@ -229,7 +247,8 @@ section-heading and body sizes and of the steps between them, from the type tabl
 quietest site read as a whole, named by no site and in amounts alone, never what they come from,
 what moves or how: how strong its colour is, how much depth it carries and how finished its pictures
 are — the floor of a round's quiet one and, under a note that asks for less, of every direction
-(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). Every count of kinds
+(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"); with the bar's quiet place
+empty, the file says that instead. Every count of kinds
 measures how much the sites carry: the directions agent reads it for how much, never for what to
 take, and what moves on the sites for how well it moves, never for how much a direction must.
 
@@ -248,7 +267,7 @@ run's reading of them.
   copies each site's capture under `defaults.craftBar.maxAgeDays` days old into a folder per site
   and prints what each still lacks, exiting 3 while anything is (a list to take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any
-  consent `--css` the printed notes give, reused), then run `design-harness craft-bar save` on
+  `--css` the snapshot prints, reused), then run `design-harness craft-bar save` on
   the same folder, which writes what was taken back to the store.
 - **A later step that needs a part the snapshot lacks** calls `snapshot` again with that part
   and `save` after. Every step reads the craft bar from the snapshot alone, so what the

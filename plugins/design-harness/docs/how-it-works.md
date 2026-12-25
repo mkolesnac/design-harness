@@ -521,8 +521,10 @@ visitors are, what bothers them today and what your product gives them, and mark
 by Claude". Correct these as soon as you can, in your next message, since the pages are built on
 them.
 
-For a site, Claude also picks three well-made sites to measure yours against, names them when setup
-is done, and lets you name others. They set how finished your site must be. They are never copied.
+For a site, two well-made sites to measure yours against are drawn at random from a fixed list of
+ten that the plugin carries: one quiet, one bold. The summary names them, and you can name others
+instead. They set how finished your site must be. They are never copied, and a page that looks
+generic or unfinished fails even if it holds up beside them.
 
 ## What it keeps in your project
 
@@ -531,7 +533,7 @@ and edit all of them, but for the two marked as the plugin's own.
 
 | File | What it holds | Who changes it |
 |---|---|---|
-| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed |
+| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed. A run replaces a site it drew to match, if that site is gone or no longer well made |
 | `DESIGN.md` | The look as built: colours, type, parts | Runs that change what it describes |
 | `IDENTITY.md` | For a site: its pages, and what every page keeps | The build of a new site, and runs that add or remove a page |
 | `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | The catch-up, and the build of a new page |

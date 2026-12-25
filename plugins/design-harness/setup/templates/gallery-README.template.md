@@ -7,7 +7,7 @@ or a picture the owner turns down (at the learnings, on the owner's yes) are fil
 draft of the run's is.
 
 - `approved/` — the site's look as it was built.
-- `references/` — sections of other sites the owner pointed at.
+- `references/` — pictures of the craft bar's sites.
 - `too-quiet/`, `too-loud/`, `too-analogue/`, `wireframe-like/` — pages, sections and pictures the
   owner rejected, by the reaction; `wireframe-like/` holds what looked unfinished or cheap.
 

@@ -5,13 +5,16 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, test } from 'vitest';
 
 import { loadConfig } from '../../lib/config.mjs';
+import { DEFAULTS } from '../../lib/defaults.mjs';
 import { craftBarSites } from '../../lib/records.mjs';
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 
 import {
+  TONES,
   cropFloor,
   daysBetween,
   describeParts,
+  drawSites,
   filesToSave,
   filesToSnapshot,
   freshness,
@@ -24,15 +27,62 @@ import {
   prunableFolders,
   parseCraftBarArgs,
   partsOf,
+  siteBullet,
 } from './craftBarLib.mjs';
 
 afterAll(cleanup);
+
+describe("a new site's craft bar is drawn from the plugin's list", () => {
+  const list = DEFAULTS.craftBar.collection;
+  const run = (args, cwd = tempDir()) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
+
+  test('the list holds each site once, as a host, with enough of each tone to replace one', () => {
+    expect(new Set(list.map((c) => c.site)).size).toBe(list.length);
+    for (const { site } of list) expect(craftBarSites(`## The craft bar\n\n- https://${site}/\n`)).toEqual([site]);
+    for (const tone of TONES) expect(list.filter((c) => c.tone === tone).length).toBeGreaterThanOrEqual(3);
+    expect(list.every((c) => TONES.includes(c.tone))).toBe(true);
+  });
+
+  test('one quiet and one bold site by lot, never one named by --not; every site can come up', () => {
+    const quiet = list.filter((c) => c.tone === 'quiet');
+    expect(drawSites(list, { random: () => 0 }).map((c) => c.tone)).toEqual(['quiet', 'bold']);
+    const drawn = quiet.map((_, i) => drawSites(list, { tones: ['quiet'], random: () => i / quiet.length })[0]);
+    expect(drawn).toEqual(quiet);
+    expect(drawSites(list, { tones: ['quiet'], not: [quiet[0].site], random: () => 0 })).toEqual([quiet[1]]);
+    expect(drawSites(list, { tones: ['quiet'], not: quiet.map((c) => c.site) })).toEqual([]);
+  });
+
+  test('a bullet is one „The craft bar" is read from', () => {
+    const bullet = siteBullet({ site: 'play.date', tone: 'bold' }, '2026-12-25');
+    expect(bullet).toBe("- https://play.date/ (the bold one of the plugin's list, 2026-12-25)");
+    expect(craftBarSites(`## The craft bar\n\n${bullet}\n`)).toEqual(['play.date']);
+  });
+
+  test('pick prints the bullets outside any project, one with --tone, and refuses when none is left', () => {
+    const both = run(['pick']);
+    expect(both.status).toBe(0);
+    expect(both.stdout).toMatch(/^- https:\/\/\S+\/ \(the quiet one .*\)\n- https:\/\/\S+\/ \(the bold one .*\)\n$/);
+    expect(run(['pick', '--tone', 'bold']).stdout).toMatch(/^- https:\/\/\S+\/ \(the bold one .*\)\n$/);
+    const none = run(['pick', '--tone', 'bold', '--not', list.map((c) => `https://www.${c.site}/`).join(',')]);
+    expect(none.status).toBe(1);
+    expect(none.stderr).toMatch(/no site left to draw/);
+    expect(run(['pick', '--tone', 'loud']).stderr).toMatch(/--tone takes quiet or bold/);
+  });
+
+  test("snapshot prints the --css of a listed site whose dialog has no refusal", () => {
+    const repo = makeRepo({ fixture: true });
+    writeFileSync(join(repo, 'site', 'PRODUCT.md'), '# Product\n\n## The craft bar\n\n- https://clay.com/\n- https://linear.app/\n');
+    const r = run(['snapshot', join(tempDir(), 'craft-bar'), '--need', 'home'], repo);
+    expect(r.status).toBe(3);
+    expect(r.stdout.match(/capture it with --css '#transcend-consent-manager\{display:none!important\}'/g)).toHaveLength(1);
+  });
+});
 
 describe('the craft-bar sites come from PRODUCT.md, the limits from the defaults', () => {
   test("the fixture site's PRODUCT.md names its sites; the age and the crop floor are the plugin's", async () => {
     const { config } = await loadConfig({ cwd: makeRepo({ fixture: true }), runUrl: false });
     expect(config.surfaces.web.craftBar).toEqual(['stripe.com', 'linear.app', 'mercury.com']);
-    expect(config.defaults.craftBar).toEqual({ section: 'The craft bar', maxAgeDays: 30, minCrops: 6, minCropSites: 3 });
+    expect(config.defaults.craftBar).toMatchObject({ section: 'The craft bar', maxAgeDays: 30, minCrops: 6, minCropSites: 2 });
   });
 
   test('„The craft bar" is read one URL per bullet, with or without a reason; anything else is skipped', () => {
@@ -167,13 +217,13 @@ describe('what a run takes', () => {
     expect(missingParts(partsOf(['home/a.png']), ['home'])).toEqual(['home']);
   });
 
-  test('the crop floor counts only done sites and needs six from three by default', () => {
+  test('the crop floor counts only done sites and needs six from two by default', () => {
     const site = (n, done = true) =>
       partsOf([...Array.from({ length: n }, (_, i) => `crops/c${i}.png`), ...(done ? ['crops/done.md'] : [])]);
-    expect(cropFloor([site(3), site(3)])).toEqual({ crops: 6, sites: 2, met: false });
-    expect(cropFloor([site(2), site(2), site(2), site(0)])).toEqual({ crops: 6, sites: 3, met: true });
+    expect(cropFloor([site(3), site(3), site(0)])).toEqual({ crops: 6, sites: 2, met: true });
+    expect(cropFloor([site(6), site(0)])).toEqual({ crops: 6, sites: 1, met: false });
     expect(cropFloor([site(4), site(4, false), site(1), null])).toEqual({ crops: 5, sites: 2, met: false });
-    expect(cropFloor([site(3), site(3)], { minCrops: 6, minSites: 2 })).toEqual({ crops: 6, sites: 2, met: true });
+    expect(cropFloor([site(3), site(3)], { minCrops: 6, minSites: 3 })).toEqual({ crops: 6, sites: 2, met: false });
   });
 
   test('section crops are taken once done, and meet the same floor over their own count', () => {
@@ -307,7 +357,7 @@ describe('the CLI against the fixture project', () => {
     expect(again.stdout).toMatch(/stripe\.com\s+fresh\s+\S+ \(0 d\)\s+home 1/);
     const status = run(['status', '--need', 'home,crops'], repo);
     expect(status.status).toBe(0);
-    expect(status.stdout).toMatch(/floor 6 from 3: NOT met/);
+    expect(status.stdout).toMatch(/floor 6 from 2: NOT met/);
   });
 
   test('a site not in the craft bar cannot be refreshed; an empty craft bar and no settings are refused', () => {

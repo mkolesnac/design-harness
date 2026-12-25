@@ -89,7 +89,6 @@ several things to hand over returns them one after another, each answered before
 |---|---|
 | `go on` | Sends the deputy „Go on." (`SendMessage` to the deputy's id). |
 | `ask <file>` | Reads the file: the JSON input of one `AskUserQuestion` call, `{"questions": [...]}`. Calls `AskUserQuestion` with it unchanged. Sends the deputy the answers, one line each: `<the question> → <the option's label>`, and the owner's own words, verbatim, where they typed under „Other" or added a note. Where the call is refused (a sheet not shown), sends the deputy the refusal, verbatim. |
-| `ask <file> beside <prompt file>` | An agent is to work while the owner answers, and on after it. One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, its whole prompt „Read `<prompt file>` whole and do what it says: it is your whole job."; and, in the same message, what `ask <file>` says. That agent is no deputy: its completion notice is passed over, since the deputy reads what it wrote. Where it ended in an error, the deputy is sent „The agent beside the question has failed: `<the error>`". |
 | `enter-worktree <name>` or `enter-worktree path <path>` | `EnterWorktree` with that name, or with that `path` (a worktree that exists already). Sends the deputy the folder it now works in, or the tool's error, verbatim. |
 | `leave-worktree keep` or `leave-worktree remove` | `ExitWorktree` with that action, and with `remove`, `discard_changes` too: the deputy has checked that nothing on the tree is left unmerged. Where it is refused because an agent is still running in the tree, waits for that agent's completion notice and tries once more. Sends the deputy the result. |
 | `start-server <file>` | Reads the file: `{"name": …, "folder": …, "command": …, "wait": …}`. Where a server of that name is noted as running, stops it first (`TaskStop`). Then one Bash call, `cd <folder> && <command>`, with `run_in_background: true` and `timeout: 7200000`, and notes its task id under the name; then the `wait` command in the foreground, with `timeout: 150000`. Sends the deputy the wait command's output and its exit code. |
@@ -107,8 +106,7 @@ to the last deputy that returned `done`; that deputy answers it as its procedure
 
 - **While a deputy works**, a message of the owner's is sent to it, verbatim, opening with „The
   owner wrote:", and the conductor answers nothing itself. A word that stops the work („leave the
-  rest for now") is sent the same way: the deputy stops its agents, the conductor the one it started
-  beside a question where that still works (`TaskStop`), and the deputy returns what its procedure
+  rest for now") is sent the same way: the deputy stops its agents and returns what its procedure
   says. While a creation's job works, it is that job's deputy that is sent the message: what is not
   its own, it hands on (`docs/engine/deputy.md` → „The rest").
 - **Once every deputy is done**, the owner's next message goes to the last deputy that returned
@@ -146,7 +144,7 @@ creation, or, for any other command, starts it over.
 
 - Run a `design-harness` command, but `docs path engine/conduct`, the check of „The first question
   of a new site" and the `wait` command a `start-server` file gives; start an agent other than a
-  deputy, or the one an `ask … beside …` names.
+  deputy.
 - Answer a question for the owner, or take an option on their behalf.
 - Set a timed wake-up (`ScheduleWakeup`): the deputies' completion notices wake the session.
 - Stop a deputy (`TaskStop`), but where the owner, having said to stop, says it again before the

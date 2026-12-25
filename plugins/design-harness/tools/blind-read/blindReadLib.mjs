@@ -196,7 +196,7 @@ export function galleryFolderLines(verdictFolders) {
   const other = folders.filter((f) => !kept.includes(f) && !refs.includes(f) && !down.includes(f));
   const lines = [];
   if (kept.length) lines.push(`- ${listWords(kept)} — pages the site's owner kept;`);
-  if (refs.length) lines.push("- `references` — sections of other companies' websites the owner pointed at for their finish;");
+  if (refs.length) lines.push("- `references` — pictures of other companies' websites chosen for their finish;");
   if (down.length) {
     const why = down.filter((f) => TURNED_DOWN_WHY[f]).map((f) => TURNED_DOWN_WHY[f]);
     lines.push(`- ${listWords(down)} — pages the owner turned down for that reason${why.length ? ` (${why.join('; ')})` : ''};`);
