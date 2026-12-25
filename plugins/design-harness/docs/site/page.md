@@ -45,14 +45,6 @@ part, in the improve run's report.
 Without image generation (`docs/site/graphics.md`) the comps of 3 → „C" are quick HTML sketches of
 the same screens.
 
-## 2b — The site inventory
-
-7. **The craft bar's sections, listed** (`docs/site/core.md` → 2b, item 7). For a page other than
-   the homepage each site's nearest page of that kind (a product page, a pricing page, an about
-   page) is taken and listed the same way (`design-harness craft-bar snapshot` with `--need
-   page:product`, `page:pricing` or `page:about`, its slices and sections.md in the site's
-   snapshot folder under `pages/<kind>/`; where the site has none, a none.md there says so).
-
 ## 3 — Diagnose
 
 - **A visitor with no frustration in the facts is given one first.** Before the hooks agent starts

@@ -218,24 +218,22 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
    step 6 captures the built one the same way. Where the walker did not reach the state, the
    piece is named not walked, is not redrawn, and the report says so. The inventory lists the
    pictures of the app.
-7. **The craft bar's sections, listed.** In every run that reviews or draws a page the capture
-   agent takes each craft-bar site's homepage and its list of sections into the run's craft-bar
-   snapshot, and the parts the run's readings need (`docs/site/readings.md` → „The craft bar,
-   looked at", „The craft-bar store"). The lists are a vocabulary of what can carry a section —
-   not an order, a grouping or a sequence. For a page other than the homepage built whole, what
-   is taken besides: `docs/site/page.md` → 2b, item 7.
+7. **The craft bar, captured.** In every run that reviews or draws a page the capture agent takes
+   each craft-bar site's homepage into the run's craft-bar snapshot, and the parts the run's
+   readings need (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"). They
+   say how well made a page must be and how others win such a buyer, never which pages or sections
+   it has.
 
 ## 3 — Diagnose
 
 - **A page built whole is not reviewed at the diagnosis.** Neither Assessment A nor Assessment B
   starts at step 3, no section or piece is read, and no before score is recorded: there is no design
   to judge, the site's starter page and a page that carries only its frame included. The page's
-  agents start as their docs say, and only what reads the craft bar's pictures, lists and type
-  tables waits for them: the capture agent returns first with the craft-bar sites' page sets, where
-  the structure pass waits for them (`docs/site/structure.md`), and their homepages, and is resumed
-  for the rest. Step 4 prints „A new page: no before score". Step 6 runs Assessment A on the built
-  page as ever, with no before captures and no before findings, by the spec's acceptance criteria.
-  Step 7 prints the after score alone.
+  agents start as their docs say, and only what reads the craft bar's pictures and type tables waits
+  for them: the capture agent returns first with the craft-bar sites' homepages, and is resumed for
+  the rest. Step 4 prints „A new page: no before score". Step 6 runs Assessment A on the built page
+  as ever, with no before captures and no before findings, by the spec's acceptance criteria. Step 7
+  prints the after score alone.
 - **Assessment A** (an improve run's diagnosis) also gets the product facts (what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), `IDENTITY.md`, whose fixed core binds its proposals, the section and header crops
@@ -269,8 +267,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   the shared step's list (3 → „On a page read top to bottom as sections"): what carries each
   section, its parts in order, what each claims beside its heading, and the page-level finding
   where more than half of the body — the sections between the hero and the close — is one
-  pattern, the same parts with only their placement changed. Step 4 prints that list beside the
-  same list for each craft-bar site, with the page's height beside theirs.
+  pattern, the same parts with only their placement changed. Step 4 prints that list.
 - **Assessment B:** a picture of the app shows the app's screen, so a „card inside a card" on
   one is expected; that finding, and a detector finding that is the look as picked (below, „The
   „Refuse" list on this site"), is not counted as a defect: it is left unfixed and named in the
@@ -447,7 +444,7 @@ before score it holds, beside the shared list:
   real case walked through, a number worth stating
   — is never stood in for either (what a picture lacks is made as an example: `docs/site/graphics.md` → „What is real in it"): it goes to the report's **content to make**; the page ships
   without it, keeping no section or place for it (`docs/site/records.md` → „Trust is content").
-- **The list of the page's sections beside the craft bar's**, after A's section verdicts.
+- **The list of the page's sections**, after A's section verdicts.
 - **What was drawn:** each first screen and each redrawn picture, linked, with its readers'
   words, and each that failed twice and is not built.
 
@@ -657,8 +654,8 @@ Assessment A:
 - **Where the run drew first screens or comps, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed
-  beside the before list and the craft bar's; a drawn body that comes back as one pattern in
-  more than half its sections is a miss where it departs from its screens.
+  beside the before list; a drawn body that comes back as one pattern in more than half its sections
+  is a miss where it departs from its screens.
 - **Each motion the spec lists is filmed on the built page**, as `docs/site/graphics.md` → „How a
   motion is filmed" says; A gets the frames beside each motion's line, and returns whether they
   show what the line says it tells, and whether under reduced motion the piece stands still and

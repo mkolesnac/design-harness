@@ -4,7 +4,7 @@
  * shared by every run and every worktree, so a run captures only what is missing or old.
  *
  * Usage:
- *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home,sections[,crops,section-crops,type,page:<kind>] [--max-age 30] [--refresh <site,…>] [--surface NAME]
+ *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home[,crops,type] [--max-age 30] [--refresh <site,…>] [--surface NAME]
  *   design-harness craft-bar save <scratchpad>/craft-bar [--surface NAME]
  *   design-harness craft-bar status [--need …] [--max-age 30] [--surface NAME]
  *   design-harness craft-bar path
@@ -27,9 +27,12 @@
  * counted over sites whose `crops/done.md` says every product picture their slices show
  * is cut; while it is not met and no site has crops left to take, each site whose crops
  * came from the store is listed to cut again, once per capture (`crops/recut.md`, carried
- * into the store by `save`). With `section-crops`, which no design run needs any more, it prints the homepage's section crops
- * against the same floor, counted over sites whose `section-crops/done.md` says every
- * section their `sections.md` lists is cut. `--refresh` takes the sites named afresh whatever the store
+ * into the store by `save`). The parts `sections`, `section-crops` and `page:<kind>` are kept
+ * for a project that asks for them; no design run does: each run names the parts it needs (without
+ * `--need`, `home,sections` is asked for). With `section-crops` it prints the
+ * homepage's section crops against the same floor, counted over sites whose
+ * `section-crops/done.md` says every section their `sections.md` lists is cut. `--refresh`
+ * takes the sites named afresh whatever the store
  * holds (a site the run has reason to think has changed), unless the snapshot already
  * took from the store for them. Exit 3 when something is to take.
  *

@@ -200,8 +200,8 @@ Walked in full to where each run says; what a homepage or a page job does inside
   records; no image key is set. At the first question the owner types under „Other": „Wordbill, it
   does invoicing for freelance translators: it counts the words of a job and sends the invoice".
   Then: „Go on without them for now" for the keys; „Join a waitlist" for what a visitor can do
-  today; the name „Wordbill" typed where it is asked; „All correct"; „None yet" for proof. The
-  candidates' agent passes four sites.
+  today; the name „Wordbill" typed where it is asked; „All correct"; „None yet" for proof. One
+  of the three sites the candidates' agent finds cannot be captured.
 - **Route:** the conductor's check lists only the licence, no branch and no unfinished run, so in
   one message it starts the first deputy and asks where the product can be read about. The deputy:
   `docs/engine/create.md` → 0 (no unfinished creation; no site), saved, `NEXT: start setup … part
@@ -217,7 +217,8 @@ Walked in full to where each run says; what a homepage or a page job does inside
     sites to match: each is a draft, marked so where the doc says, and the first two stand in the
     found list with the visitor and the craft bar's line;
   - the candidates' agent works beside a question through `NEXT: ask … beside …`, the found list
-    waits for it not at all, and S5 for its done file;
+    waits for it not at all, and S5 for its done file; it captures three sites, one of them in
+    place of the site that failed, and makes no sheet;
   - no settings are written before the scaffold is in place; then `setup --yes` writes one surface
     `site` with nothing asked;
   - the facts' „Stage" line says waitlist, no price is stated, and each trust slot is absent;
