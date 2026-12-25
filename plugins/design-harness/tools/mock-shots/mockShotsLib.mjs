@@ -849,7 +849,8 @@ export function motionLine({ tag, count, longest }, framesAlike) {
  * The Playwright code `playwright-cli run-code` runs: for every capture, set
  * the viewport, load the page, hide the dev chrome (`hideCss`), scroll through it so
  * anything that plays on entry has played, return to the top, and take the
- * first screen and the full page. Pure: the captures and paths are baked into
+ * first screen and the full page. Where the page stands still and a box in it
+ * scrolls, the box is scrolled instead (`PAGE_SCROLLER_FN`). Pure: the captures and paths are baked into
  * the returned string.
  */
 export function buildRunCode({
@@ -901,6 +902,7 @@ export function buildRunCode({
     // once every other page is done — otherwise the dev server's 404 page is
     // filed under the page's name.
     '  const missing = [];',
+    `  await page.addInitScript(${PAGE_SCROLLER_FN});`,
     ...(dismissConsent ? consentHelperLines() : []),
     ...(reducedMotion
       ? [
@@ -924,36 +926,37 @@ export function buildRunCode({
     `    await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
     ...injectedCssLines(css, '    '),
     '    await page.waitForTimeout(400);',
-    '    const total = await page.evaluate(() => document.documentElement.scrollHeight);',
-    '    for (let y = 0; y < total; y += Math.floor(s.viewport.height * 0.8)) {',
-    '      await page.evaluate((yy) => window.scrollTo(0, yy), y);',
+    '    const total = await page.evaluate(() => window.__mockShotsScroll.height());',
+    '    const view = await page.evaluate(() => window.__mockShotsScroll.view());',
+    '    for (let y = 0; y < total; y += Math.floor(view * 0.8)) {',
+    '      await page.evaluate((yy) => window.__mockShotsScroll.to(yy), y);',
     '      await page.waitForTimeout(120);',
     '    }',
     ...settleLines(SCROLL_SETTLE_CAP_MS, '    '),
     // A dialog that only came up during the scroll-through is hidden, not pressed.
     ...consentCallLines(dismissConsent, '    ', false),
-    '    await page.evaluate(() => window.scrollTo(0, 0));',
+    '    await page.evaluate(() => window.__mockShotsScroll.to(0));',
     '    await page.waitForTimeout(300);',
     '    if (s.files.first) await page.screenshot({ path: s.files.first });',
-    '    if (s.files.full) await page.screenshot({ path: s.files.full, fullPage: true });',
+    ...fullPageLines(),
     // Viewport-height slices: the page read at its rendered size, one screen at a
     // time, which a full-page capture shrunk to a thumbnail cannot give.
     '    if (s.slicePrefix) {',
     '      let i = 0;',
-    '      for (let y = 0; y < total; y += Math.floor(s.viewport.height * 0.9)) {',
+    '      for (let y = 0; y < total; y += Math.floor(view * 0.9)) {',
     '        i += 1;',
-    '        await page.evaluate((yy) => window.scrollTo(0, yy), y);',
+    '        await page.evaluate((yy) => window.__mockShotsScroll.to(yy), y);',
     '        await page.waitForTimeout(250);',
     "        await page.screenshot({ path: s.slicePrefix + String(i).padStart(2, '0') + '.png' });",
     '      }',
-    '      await page.evaluate(() => window.scrollTo(0, 0));',
+    '      await page.evaluate(() => window.__mockShotsScroll.to(0));',
     '    }',
     // Each match of --element alone, scrolled to the middle of the screen and
     // held until its entry motion has played, so it is captured at rest.
     '    if (s.elGroups) {',
     '     for (const g of s.elGroups) {',
     ...(scrollFrames > 0 ? scrollLoop(scrollFrames) : elementLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss, dismissConsent, reducedMotion, sweep })),
-    '      await page.evaluate(() => window.scrollTo(0, 0));',
+    '      await page.evaluate(() => window.__mockShotsScroll.to(0));',
     '     }',
     '    }',
     '  }',
@@ -973,6 +976,112 @@ export function buildRunCode({
   else if (reducedMotion && frames > 0) lines.push(`  return ${JSON.stringify(MOTION_REPORT_MARK)} + JSON.stringify(motionReport);`);
   lines.push('}');
   return lines.join('\n');
+}
+
+/**
+ * Run in every page before its own scripts: `window.__mockShotsScroll`, what the
+ * captures scroll by. It is the window, or, where the page itself stands still
+ * and a box covering most of the window scrolls instead (an app shell, a site
+ * with `overflow: auto` on its outermost element), that box; scrolling the window
+ * there would capture the first screen again and again. Found at the first call,
+ * so once the page has loaded, and kept until the next load.
+ */
+export const PAGE_SCROLLER_FN = `() => {
+  let found;
+  const shown = (el) => {
+    const r = el.getBoundingClientRect();
+    const left = Math.max(0, r.left);
+    const top = Math.max(0, r.top);
+    return { left, top, width: Math.min(innerWidth, r.right) - left, height: Math.min(innerHeight, r.bottom) - top };
+  };
+  const find = () => {
+    if (document.documentElement.scrollHeight - innerHeight > innerHeight / 2) return null;
+    let best = null;
+    let most = innerWidth * innerHeight * 0.5;
+    for (const el of document.querySelectorAll('body, body *')) {
+      if (el.scrollHeight - el.clientHeight < 50 || !/auto|scroll|overlay/.test(getComputedStyle(el).overflowY)) continue;
+      const r = shown(el);
+      if (r.width <= 0 || r.height <= 0 || r.width * r.height < most) continue;
+      if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const before = el.scrollTop;
+      el.style.setProperty('scroll-behavior', 'auto', 'important');
+      el.scrollTop = before + 1;
+      const moves = el.scrollTop !== before;
+      el.scrollTop = before;
+      if (!moves) continue;
+      best = el;
+      most = r.width * r.height;
+    }
+    return best;
+  };
+  const box = () => (found === undefined || (found && !found.isConnected) ? (found = find()) : found);
+  window.__mockShotsScroll = {
+    box,
+    y: () => (box() ? box().scrollTop : window.scrollY),
+    to: (y) => (box() ? void (box().scrollTop = y) : window.scrollTo(0, y)),
+    max: () => (box() ? box().scrollHeight - box().clientHeight : Math.max(0, document.documentElement.scrollHeight - innerHeight)),
+    view: () => (box() ? Math.floor(shown(box()).height) : innerHeight),
+    height: () => (box() ? window.__mockShotsScroll.max() + window.__mockShotsScroll.view() : document.documentElement.scrollHeight),
+    shown: () => (box() ? shown(box()) : null),
+  };
+}`;
+
+/**
+ * Hides what floats over a scrolling box (a header or a button, fixed or sticky,
+ * under 40 % of the window's height), so that it is not repeated down the full
+ * capture; `RESTORE_FIXED_FN` shows it again.
+ */
+export const HIDE_FLOATING_FN = `() => {
+  const box = window.__mockShotsScroll.box();
+  for (const n of document.querySelectorAll('body *')) {
+    if (n.contains(box) || !/fixed|sticky/.test(getComputedStyle(n).position)) continue;
+    if (n.getBoundingClientRect().height >= innerHeight * 0.4) continue;
+    n.setAttribute('data-mockshots-hidden', n.style.getPropertyValue('visibility'));
+    n.style.setProperty('visibility', 'hidden', 'important');
+  }
+}`;
+
+/**
+ * The lines that take `-full.png`. Playwright's own full-page capture ends at the
+ * window where a box scrolls, so there the box is captured one screen after
+ * another and the screens are laid under each other on a blank page of the same
+ * session, which is captured whole.
+ */
+function fullPageLines() {
+  return [
+    '    if (s.files.full) {',
+    '      const at = await page.evaluate(() => window.__mockShotsScroll.shown());',
+    '      if (!at) await page.screenshot({ path: s.files.full, fullPage: true });',
+    '      else {',
+    '        const max = await page.evaluate(() => window.__mockShotsScroll.max());',
+    '        const screens = [];',
+    '        for (let y = 0; ; y = Math.min(max, y + Math.floor(at.height))) {',
+    '          await page.evaluate((yy) => window.__mockShotsScroll.to(yy), y);',
+    '          await page.waitForTimeout(250);',
+    "          screens.push({ y, src: 'data:image/png;base64,' + (await page.screenshot()).toString('base64') });",
+    `          if (y === 0) await page.evaluate(${HIDE_FLOATING_FN});`,
+    '          if (y >= max) break;',
+    '        }',
+    `        await page.evaluate(${RESTORE_FIXED_FN});`,
+    '        await page.evaluate(() => window.__mockShotsScroll.to(0));',
+    '        const { width: w, height: h } = s.viewport;',
+    '        const bottom = at.top + at.height;',
+    // Each piece is one screenshot shown through a window onto the part it gives.
+    "        const piece = (src, top, x, y, pw, ph) => '<div style=\"position:absolute;overflow:hidden;left:' + x + 'px;top:' + top + 'px;width:' + pw + 'px;height:' + ph + 'px\"><img src=\"' + src + '\" style=\"position:absolute;left:' + -x + 'px;top:' + -y + 'px;width:' + w + 'px;height:' + h + 'px\"></div>';",
+    "        const html = piece(screens[0].src, 0, 0, 0, w, bottom)",
+    "          + screens.slice(1).map((c) => piece(c.src, at.top + c.y, at.left, at.top, at.width, at.height)).join('')",
+    "          + (bottom < h ? piece(screens[0].src, bottom + max, 0, bottom, w, h - bottom) : '');",
+    '        const sheet = await page.context().newPage();',
+    '        try {',
+    '          await sheet.setViewportSize({ width: w, height: h });',
+    "          await sheet.setContent('<body style=\"margin:0;position:relative;height:' + (h + max) + 'px\">' + html, { waitUntil: 'load' });",
+    '          await sheet.screenshot({ path: s.files.full, fullPage: true });',
+    '        } finally {',
+    '          await sheet.close();',
+    '        }',
+    '      }',
+    '    }',
+  ];
 }
 
 /**
@@ -1002,12 +1111,12 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
     '        rests.push(await els.nth(i).evaluate((node) => {',
     '          const r = node.getBoundingClientRect();',
     // A piece taller than the window is taken from the whole page, in its coordinates.
-    '          const whole = r.height > window.innerHeight;',
+    '          const whole = r.height > window.innerHeight && !window.__mockShotsScroll.box();',
     '          const x = Math.max(0, Math.floor(r.left));',
     '          const y = Math.max(0, Math.floor(r.top + (whole ? window.scrollY : 0)));',
     '          const width = Math.min(window.innerWidth, Math.ceil(r.right)) - x;',
     '          const height = (whole ? Math.ceil(r.bottom + window.scrollY) : Math.min(window.innerHeight, Math.ceil(r.bottom))) - y;',
-    '          return { top: window.scrollY, whole, clip: width > 0 && height > 0 ? { x, y, width, height } : null };',
+    '          return { top: window.__mockShotsScroll.y(), whole, clip: width > 0 && height > 0 ? { x, y, width, height } : null };',
     '        }));',
     '      }',
     ...(reducedMotion
@@ -1028,7 +1137,7 @@ function filmLoop({ elementWait, frames, frameInterval, keepFixed, css, hideCss,
     `        await page.addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} });`,
     ...injectedCssLines(css, '        '),
     '        await page.waitForTimeout(400);',
-    '        await page.evaluate((y) => window.scrollTo(0, y), top);',
+    '        await page.evaluate((y) => window.__mockShotsScroll.to(y), top);',
     // What starts on coming into view starts within a frame or two, and is held there.
     '        await page.waitForTimeout(100);',
     ...(keepFixed ? [] : [`        await el.evaluate(${HIDE_FIXED_OUTSIDE_FN});`]),
@@ -1081,22 +1190,22 @@ function scrollLoop(frames) {
     "        const tag = g.prefix + String(i + 1).padStart(2, '0');",
     '        const el = els.nth(i);',
     '        const { seen, vh } = await el.evaluate((node, step) => {',
-    '          const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);',
+    '          const max = window.__mockShotsScroll.max();',
     '          const seen = [];',
     '          for (let y = 0; ; y = Math.min(max, y + step)) {',
-    '            window.scrollTo(0, y);',
+    '            window.__mockShotsScroll.to(y);',
     '            const r = node.getBoundingClientRect();',
-    '            seen.push([window.scrollY, r.top, r.bottom]);',
+    '            seen.push([window.__mockShotsScroll.y(), r.top, r.bottom]);',
     '            if (y >= max) break;',
     '          }',
-    '          window.scrollTo(0, 0);',
+    '          window.__mockShotsScroll.to(0);',
     '          return { seen, vh: window.innerHeight };',
     `        }, ${SCROLL_WALK_STEP_PX});`,
     `        const walk = scrollWalk(seen, vh, ${Number(frames)});`,
     "        if (!walk) throw new Error('--scroll-frames: ' + g.selector + ' (match ' + (i + 1) + ') never shows in the window on ' + s.url);",
     '        let still = true;',
     '        for (let f = 0; f < walk.positions.length; f += 1) {',
-    '          await page.evaluate((y) => window.scrollTo(0, y), walk.positions[f]);',
+    '          await page.evaluate((y) => window.__mockShotsScroll.to(y), walk.positions[f]);',
     `          await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
     "          await page.screenshot({ path: tag + '-s' + String(f + 1).padStart(2, '0') + '.png' });",
     '          if (f === Math.floor((walk.positions.length - 1) / 2)) {',
@@ -1118,7 +1227,7 @@ function scrollLoop(frames) {
     '        }',
     // The wheel pass: from where the piece first shows to where it last does, in notches,
     // every display frame's interval recorded in the page.
-    '        await page.evaluate((y) => window.scrollTo(0, y), walk.start);',
+    '        await page.evaluate((y) => window.__mockShotsScroll.to(y), walk.start);',
     `        await page.waitForTimeout(${SCROLL_SETTLE_MS});`,
     '        await page.mouse.move(Math.floor((page.viewportSize() || { width: 800 }).width / 2), Math.floor(vh / 2));',
     '        await page.evaluate(() => {',
