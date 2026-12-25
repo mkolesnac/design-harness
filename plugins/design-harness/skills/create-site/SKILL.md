@@ -1,6 +1,6 @@
 ---
 name: create-site
-description: "Makes a new marketing website for your product, in one go, on a branch merged into yours when it reports (design-harness). Use when the owner of a project wants a website made, created, built or started over from nothing: it sets the project up where it is not, builds the homepage on the message and the look the owner picks, then every other page in that look by itself. Where a site exists, it asks whether to discard it or stop. Not for changing a site that stays (/design-harness:improve-site), a README (/design-harness:create-readme) or a product's app (/design-harness:create-app)."
+description: "Makes a new marketing website for your product, in one go, on a branch merged into yours when it reports (design-harness). Use when the owner of a project wants a website made, created, built or started over from nothing: it sets the project up where it is not, builds the homepage the owner picks of three, then every other page in that look by itself. Where a site exists, it asks whether to discard it or stop. Not for changing a site that stays (/design-harness:improve-site), a README (/design-harness:create-readme) or a product's app (/design-harness:create-app)."
 argument-hint: "[note…]"
 ---
 
@@ -36,7 +36,7 @@ as `design-harness <tool>`, with `--surface <s>` where it takes one.
 ## Where it stops, and how it ends
 
 At the question whether to discard a site that exists (`docs/engine/create.md` → „Where one exists
-already") or to go on with an unfinished creation, at setup's questions, once at the message and the
-look, at a sign-in the session lacks and, once the owner says the work is done, at the lessons. It
+already") or to go on with an unfinished creation, at setup's questions, once at the choice of three
+homepages, at a sign-in the session lacks and, once the owner says the work is done, at the lessons. It
 ends with its work committed on its worktree's branch and merged into the owner's, the report saying
 so (or why not, naming the branch) beside the preview link.

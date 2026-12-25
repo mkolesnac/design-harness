@@ -6,9 +6,9 @@
  * files, and grey boxes stand where pictures go.
  *
  * Usage:
- *   design-harness copy-sheet --out <scratch>/messages.png \
- *        [--title "Which version should your homepage use?"] [--session NAME] \
- *        [--note "Colours, pictures and layout are chosen in the next step."] \
+ *   design-harness copy-sheet --out <scratch>/pages.png \
+ *        [--title "Which homepage should your site have?"] [--session NAME] \
+ *        [--note "Each page from top to bottom, as a sketch."] \
  *        --option "From job to invoice" copy/a.md --recommended \
  *             --for "A finished job becomes a sent invoice." \
  *             --readers "Ranked 1st and 2nd" --weak "No customer's word for it yet" \

@@ -4,7 +4,7 @@ Read by `/design-harness:create-site`, `/design-harness:create-app` and
 `/design-harness:create-readme`, and by each job a creation starts. Each command makes the one thing
 its name says, from nothing to a branch merged into the owner's: a marketing site, an app's look and
 main screens, or the repository's README. **It always works as in an empty
-repository**: new arguments, new looks, new layouts, nothing kept of one that was there. Where one
+repository**: new pages, new looks, new layouts, nothing kept of one that was there. Where one
 is there, the owner is asked one thing, whether to discard it or to stop; an app that is there is
 left alone.
 
@@ -27,7 +27,7 @@ begins and ends.
 | Job | What it makes | What it reads |
 |---|---|---|
 | `setup <file>` | the records and the settings, from the words in the file | `engine/create`, `engine/saved-run`, `engine/setup` |
-| `homepage` | the site's pages and their order, its message and its look, the homepage | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/structure`, `site/page`, `site/look` |
+| `homepage` | the site's pages and their order, the homepage and the site's look | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/structure`, `site/page`, `site/look` |
 | `page <page>` | one other page, in that look | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/page` |
 | `app` | the app's main screens and their look | `engine/create`, `engine/saved-run`, `engine/steps`, `ui/create` |
 | `readme` | the README, whole | `engine/create`, `engine/saved-run`, `engine/steps`, `readme/run`, `readme/core` |
@@ -135,11 +135,11 @@ with a run"), its server or preview started again on the port its `run.md` names
 
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told, as
 rough lengths and never a promise: **at the start**, that setup's questions come at once, that
-Claude then works alone for about an hour, sometimes longer, before it asks for the message and the
-look, that the homepage then takes about two hours, sometimes longer, and each other page about as
+Claude then works alone for about an hour, sometimes longer, before it asks which of three homepages
+to keep, that the homepage then takes about two hours, sometimes longer, and each other page about as
 long after it, by itself, and that they can leave meanwhile, since the question waits;
-**once setup has reported**, that nothing is asked for about an hour; **once the message and the
-look are picked**, by the homepage's job, that it takes about two hours from here, sometimes longer,
+**once setup has reported**, that nothing is asked for about an hour; **once the homepage is
+picked**, by the homepage's job, that it takes about two hours from here, sometimes longer,
 with nothing to answer. Where the project has an app that signs in and the session lacks its
 account, the first two add that the job may ask for it. An app's creation says, once setup has what
 the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
@@ -211,9 +211,9 @@ says to publish first and what needs the owner.
 ## 5 — The homepage
 
 `create-site` alone: the `homepage` job, on the index page (`defaults.indexPage`). It settles the
-site's structure and takes it unasked (`docs/site/structure.md`), then asks **one call with two
-questions**, the message and the look (`docs/site/page.md` → „Where a site run stops";
-`docs/site/look.md` → „Where a site run stops"), and besides only the sign-in where it captures the
+site's structure and takes it unasked (`docs/site/structure.md`), then asks **one
+question**, which of three homepages, each a page of its own in its own look, the site should have
+(`docs/site/look.md` → „Where a site run stops"), and besides only the sign-in where it captures the
 app. It builds the homepage and every other page's frame, and writes the look into `IDENTITY.md`,
 which every page after it and every later run keeps.
 
@@ -230,7 +230,7 @@ what was shown, the reader's words, what took its place; and **the page queue**
 ## 6 — Every other page
 
 One `page` job per entry of the queue, in its order, none asked anything. Each finds in the
-creation's `run.md` the entry's note, the homepage's message, and what the owner left out or struck
+creation's `run.md` the entry's note, the homepage's idea and headline, and what the owner left out or struck
 at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
 built, what it chose at each choice with the runner-up, what a visitor can use on the page, what
 needs the owner, a craft-bar site replaced, the findings left open, the detector's lines and its own
@@ -360,7 +360,7 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to another such thing, or goes, and its section stands as
-  words (`docs/site/copy.md` → „The argument agent"). The ground, the light and the texture the
+  words. The ground, the light and the texture the
   picked look leads with stay: they are quieted where a reader calls them `in the way`, and never
   taken out; a motion it leads with at worst stands still. A page stripped to plain text is not what
   this asks for.
@@ -407,7 +407,7 @@ once more here, after the plain forms are built.
 
 **The hero's headline** on the homepage is the one the owner picked, so it is the last thing to
 change. Where the run, opening the changed hero, still cannot tell from it what the product does, or
-a check fails the headline itself, the next of its runners-up in the same argument takes its place.
+a check fails the headline itself, the next of its runners-up on the same page takes its place.
 On another page the run chose the headline, and it changes like any other line.
 
 **What the report carries.** What was found and what became of it stay in the runs' records and in

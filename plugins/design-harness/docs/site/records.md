@@ -79,7 +79,7 @@ sections:
   is cut if neither, however good it is on its own. A free tool, a feed or an article index lives
   on its own page and in the navigation.
 - **Positioning** — what the product is sold as, how far the look goes from what its buyers know
-  (`close` or `own`, the tone, and why), and what holds for every argument.
+  (`close` or `own`, the tone, and why), and what holds for every page.
 - **Operating Context** — what the site is built with (the mechanics: „Design-run instructions",
   below), and any part a visitor works in rather than reads (a tool, a form), judged as walked
   (`design-harness site-walks`).
@@ -134,14 +134,14 @@ sections:
   1. **Proof from peers** — named, consented testimonials, specific (what it was like before, what
      changed), each with the person's photograph where the owner gave one, and customers who
      agreed to be named (with their logos where the owner gave them), never invented (below,
-     „Testimonials are real or unpublished"). Held, it has a place in every new homepage argument
+     „Testimonials are real or unpublished"). Held, it has a place in every new homepage
      (`docs/site/page.md` → 3 → „Proof from peers always has a place").
   2. **A public record of expertise** — things the company has demonstrably done, shown as a
      record with dates, never as a claim.
   3. **Accountability in writing** — the guarantee in the owner's wording and the price as a plain
      fact, each stated once on a page, where the visitor decides (a free plan or trial is also
-     said in the note beside the hero's button: `docs/site/page.md` → 3 → „The promise first, said
-     plainly").
+     said in the note beside the hero's button: `docs/site/page.md` → 3 → „How a line is
+     said").
   4. **A human path** — a way to reach a person, and what it promises.
 
   **A missing slot is an item to collect, not a place to design.** The run's report names it

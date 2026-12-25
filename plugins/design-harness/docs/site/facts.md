@@ -7,10 +7,8 @@ catch-up brings it up to date together with the pages that state it (`docs/site/
 follow this file. Sessions working on the product never edit the facts: each would draw its own
 line between a feature and a detail, so the file would bloat and still go stale.
 
-Every other run reads the facts as they stand and reports their staleness. What one adds to them
-with its build is only what it found them to lack before it argued a page: a visitor's
-frustration, and the selling points the product's own docs hold (`docs/site/page.md` → 3 → „The
-material").
+Every other run reads the facts as they stand and reports their staleness. A creation's build adds
+to them only what the owner corrected (`docs/site/page.md` → 5).
 
 **The code the facts are checked against** is the roots of the project's surfaces of kind `ui`
 (`surfaces.<u>.root` of each — the product's own code), read from `design-harness config show` run
@@ -49,8 +47,7 @@ is asked of the project's commit messages: good ones save reading, poor ones cos
 No stamp, or a sha the log cannot resolve, means a full re-read: every section of the file is
 unverified and checked against the code.
 
-**Where the facts hold a „Read from" line**, what it names is read too (as `docs/site/page.md` → 3
-→ „The material" reads it), and a capability it states that the facts lack, or state otherwise, is
+**Where the facts hold a „Read from" line**, what it names is read too (its words for whoever uses the product, never its code), and a capability it states that the facts lack, or state otherwise, is
 a change, its file beside it.
 
 ## Only what a visitor would notice
@@ -141,8 +138,7 @@ and the report says so.
 ## A visitor with no frustration
 
 Where „What the visitor has today, and what they believe" says what a visitor does today and holds
-no complaint of theirs about it, the line is drafted by setup, or by a run about to argue a page,
-from that visitor's own lines and the file's paragraph: **what is wrong with the result today's
+no complaint of theirs about it, the line is drafted by setup, from that visitor's own lines and the file's paragraph: **what is wrong with the result today's
 way leaves them with, as the people it is for see it, and what that costs them** (the client
 queries the invoice and pays late), before the effort it takes (the hours, the rounds, not knowing
 what is wrong), given after it where today's way plainly costs it. What the visitor does, told

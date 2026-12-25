@@ -329,14 +329,13 @@ against a loud set produce a dull one. So:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
-    - `arguments`, a change to how a site run's several arguments are written, checked,
-      ranked or compared before the owner picks one (`docs/site/page.md` → 3 → „Hooks",
-      „Several arguments"; `docs/site/copy.md` → „The argument agent"; `docs/site/core.md` →
-      3 → „The copy path"), or to the rules a page's lines answer to
+    - `arguments`, a change to how a new homepage's three pages are thought of, written
+      and read before they are drawn (`docs/site/page.md` → 3; `docs/site/copy.md` → „The
+      copy reader"), or to the rules a page's lines answer to
       (`PRODUCT.md` → Voice, as `docs/site/records.md` and
       `setup/templates/PRODUCT.template.md` state it): that stage alone, from the
-      hooks to the arguments step 4 would show the owner, stopping before the argument
-      question and drawing no sheet of them. The sample follows its arm's text for whatever that text says happens
+      ideas to the three mended pages (called arguments here), stopping before any look is
+      drawn and making no sheet of them. The sample follows its arm's text for whatever that text says happens
       before the arguments are written and before they are shown (checks, readers,
       rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
       order its arm would offer them, the recommended one marked, and for each only what

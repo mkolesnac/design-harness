@@ -380,39 +380,41 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 ### H1 — the homepage, the owner taking what is recommended
 
 - **Starts in:** the job `homepage part of <id>`.
-- **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Three
-  arguments pass their readers; the one the comparison puts first is taken. One look's hero is an idea the visitor has
-  to use; the other two show theirs whole in a still. The owner answers the one
-  call with both marked options. At C one section's comp fails its reader for how it is
+- **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
+  ideas for the homepage two would be told apart only by their words, and one is the facts' benefits, one
+  after another. A copy reader, given what is seen on one page alone, names the trade of the business its
+  examples show. One look's hero is an idea the visitor has
+  to use; the other two show theirs whole in a still. The owner takes the marked option. At C one section's comp fails its reader for how it is
   drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
   seam between two sections still fails its check. One of the craft bar's sites is gone from the web.
   `PRODUCT.md` says the look stays `close`, with no calm tone.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
-- **Stops:** one call with two questions: „Which version should your homepage use?" and „Which look
-  should your site have?".
+- **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
   - the job starts saving before it captures, takes the worktree and asks nothing about unfinished
     work;
-  - the site map is printed, never asked; it goes to the arguments, to the looks and to the copy
-    path, which writes each page's head, lead and navigation label;
+  - the site map is printed, never asked; it goes to the directions agent, which also
+    writes each page's head and lead once the owner has picked;
   - no assessment runs at the diagnosis and no before score is printed; nothing waits for a craft-bar
     capture it does not read;
   - two of the three looks stand on arrangements these buyers know, one goes further, and none is
     turned down for a familiar arrangement;
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
-    rewritten and committed, and the report says so; the argument agent finds one site that sells
-    such a thing, and nothing is measured by it;
-  - each argument has a writer of its own that sees no notes and no facts; the taken one has its
-    round beside the directions agent's cards, which are rendered only once the round is done;
-  - two of the arguments at least open on different things right under the hero, each with its
-    reason; the report says why the taken one opens as it does;
-  - the three looks are drawn in the taken argument's words, on the hero and one feature section,
-    and differ in the world a visitor sees at a glance; one of them is led by movement or use, and
-    the card of each screen that stands still says why, for this product; the look whose idea is in
-    its use, and it alone, has a working hero, read in two shots, tried by the run and linked in the message before
-    the call with what to try there; each question has a sheet of its own, both
-    linked in the message before the call, which describes no option;
+    rewritten and committed, and the report says so; nothing on the page is planned by it;
+  - one agent thinks of the pages, writes them and draws them, and no agent lists the product's points
+    first; the two ideas alike and the one that is a list give way to others; the three taken stand in
+    `page-ideas.md` with their tests answered;
+  - each page has a file with its lines and, for each part, what is seen there; all three are read
+    in one message and mended once before a prompt is written; on the page whose examples hid the
+    product, what is shown changes and not only a line;
+  - each look is drawn in its own page's words, on the hero and the screen that carries most of its idea,
+    and the three differ in what the page is made of and in the world a visitor sees at a glance; one of
+    them is led by movement or use, and the card of each screen that stands still says why, for
+    this product; the look whose idea is in its use, and it alone, has a working hero, read in two
+    shots, tried by the run and linked in the message before the call with what to try there; the
+    looks and the whole pages have a sheet each under the question's title, both linked in that
+    message, which describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;
   - the section whose comp failed is changed on the plan and comped once more, which the directions
@@ -438,28 +440,24 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 ### H2 — the homepage, every answer typed
 
 - **Starts in:** as H1.
-- **State:** as H1, but the facts hold no frustration, so the run drafted one, and one selling point
-  the run found in the app's docs is not in them. (a) At the one call the owner types for the
-  message „the second, but nobody loses an evening, take that out, and don't mention the PDF
-  download", and for the look „the third, with less going on". At the look's next question: „no,
-  start over, these all look like a bank". At the next: „the first one but in our green". (b) They
-  type for the message „none of these, say more about rates", and take the marked look.
-- **Route:** as H1 up to the call, then what `docs/site/page.md` → „Where a site run stops" and
-  `docs/site/look.md` → „Where a site run stops" say of „Other". Walk to the start of C.
-- **Stops:** (a) the one call; the look alone, twice more. (b) the one call; the message alone, once
-  more.
+- **State:** as H1, and the facts hold a frustration setup drafted, on which the second page rests.
+  (a) At the question the owner types „the second, but nobody loses an evening, take that out, don't
+  mention the PDF download, and with less going on". At the next: „no, start over, these all look
+  like a bank". At the next: „the first one but in our green". (b) They type „the text of the first in
+  the look of the third".
+- **Route:** as H1 up to the question, then what `docs/site/look.md` → „Where a site run stops" says
+  of „Other". Walk to the start of C.
+- **Stops:** (a) the one question, twice more. (b) the one question, once more.
 - **Passes when:**
-  - the first call's text gave the drafted frustration as a guess and named the point the facts lack;
-  - (a) the second version is the pick, asked no more: its lines that rested on the struck
-    frustration and on the download are written again and checked before C; the build leaves the
-    frustration out of the facts and the download off the site, and both reach the creation's notes
-    for the pages to come;
-  - (a) the third look comes back redrawn at two strengths and is asked alone, the message standing;
-    turned down whole, a new round of three takes the reason in its brief; the third typed answer is
-    drawn as worded and taken, and nothing is asked again;
-  - (b) a new round of arguments takes the owner's reason and is asked alone, on a sheet of its own;
-    the picked look stands, its two screens keeping the words they were drawn in;
-  - neither question is asked more than three times.
+  - the first message gave the drafted frustration as a guess;
+  - (a) the second page's lines that rested on the struck frustration and on the download are written
+    again and read before its pair is redrawn at two strengths; the build leaves the frustration out
+    of the facts and the download off the site, and both reach the creation's notes for the pages to
+    come;
+  - (a) turned down whole, a new round brings three other ideas, the reason in its brief; the third
+    typed answer is drawn as worded and taken, and nothing is asked again;
+  - (b) the first page's two screens are drawn in the third's look and asked once more;
+  - the question is not asked more than three times.
 
 ### H3 — a page of the queue
 
@@ -473,9 +471,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   `NEXT: done`.
 - **Stops:** none.
 - **Passes when:**
-  - it finds the note, the homepage's message and what was left out in the creation's `run.md`, and
+  - it finds the note, the homepage's idea and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
-  - it writes one argument, from the angle it names among those it listed, and one composition, dealt
+  - it writes one page, from the idea it takes among the three it listed, and one composition, dealt
     with `concept-seed`, every section of it comped and read once before the page is drawn in
     the site's code; its card carries what the homepage's „Turned down" lists;
   - the look binds: the type, the palette and the frame are the homepage's, and what the page brings

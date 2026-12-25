@@ -73,9 +73,8 @@ owner's word, and the voice digest may overturn it.
 - **What the product is sold as:** {{positioning.soldAs}}
 - **How far the look goes from the usual:** {{positioning.reach}}
 - **Today's homepage argument:** {{positioning.today}}
-- **What holds for every argument:** it promises the one finished thing the visitor comes for,
-  answers what bothers them today after it, rests on the benefits of the product facts, and promises nothing their „What the product never
-  does" rules out.
+- **What holds for every page:** it makes the visitor want the finished thing they come for, and
+  promises nothing the product facts' „What the product never does" rules out.
 
 ## Operating Context
 

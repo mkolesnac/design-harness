@@ -79,20 +79,20 @@ The shared table's rows, extended for the site:
   job and files the bar's crops after the build's commit (7).
 - **Design review (Assessment A)** — in an improve run, resumed for the copy-fit pass; a page built
   whole it reviews once, as built (6).
-- **Directions** — on a page built whole, as `docs/site/look.md` and `docs/site/page.md` say; in
+- **Directions** — on a page built whole, finds its idea, writes it and draws it, as
+  `docs/site/look.md` and `docs/site/page.md` say; in
   an improve run, draws the sections' first screens (3 → „C"), once the synthesis has set which
   and the copy path is done.
 
 | Agent | Step | Starts when | Its prompt names | Returns |
 |---|---|---|---|---|
-| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the material is back | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
-| Writer | 3 | the argument agent's notes name a line to change; of an argument written new, one each, all together | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up; then one fix round, and the evaluator's reading of the final text |
+| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the page is written, for its check alone | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
+| Writer | 3 | the argument agent's notes name a line to change; never on a page built whole | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up; then one fix round, and the evaluator's reading of the final text |
 | Copy reader | 3 | the writer's page is back, or, when no writer ran, the argument agent's return | no doc: only its files and questions | what the first screen and each heading say alone; per section, what it understood and what it flags |
 | Picture | 3 | an improve run's synthesis marks a picture in a section no first screen is drawn for | `docs/site/graphics.md` → „A picture redrawn in an improve run", with the sections it names; `docs/site/pictures.md` | one version of each picture, in its section's mock |
 | Interaction maker | 5 | in an improve run, the first screens are done | `docs/site/interactive.md` | an element, or none |
 
-The agents only a page built whole has — structure, material, hooks and comparison readers —
-start and return as `docs/site/structure.md` and `docs/site/page.md` say. An agent is handed
+The agent only a new site has, structure, starts and returns as `docs/site/structure.md` says. An agent is handed
 only what its section says it gets; the copy reader, which reads no doc, gets its files and
 questions from the orchestrator, which reads `docs/site/copy.md` → „The copy reader" for them.
 
@@ -274,9 +274,9 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   every picture of the app (below, „The readings, and who acts on them"). No section reader runs: A
   judges each section by its tests.
 - **The copy path — from notes to lines.** It runs in every run but one whose note names only
-  pictures, where only the words inside the pictures are checked. Its order in an improve run;
-  of an argument written new, `docs/site/page.md` → 3 („Taken before it is picked, an argument is
-  mended alone", „The picked argument's round") says how the same agents are started:
+  pictures, where only the words inside the pictures are checked. Its order in an improve run
+  (a page built whole is read and mended as `docs/site/page.md` → 3 → „Each page is read once and
+  mended once" says):
   1. **The argument agent** returns its notes and the lines that change. Where no line changes, no
      writer starts, save for what 3 or 5 marks.
   2. **The writer** writes them as one piece.
@@ -298,7 +298,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   change"). The orchestrator passes on what one agent returned to the next, by its file, and
   never rewords it. The copy examples a language lacks are filled first (`docs/site/copy.md` →
   „A language without examples").
-- **A page built whole has a description.** Once its lines are final the writer writes it, or
+- **A page built whole has a description.** Once its lines are final it is written, or
   keeps the page's own where it is still true (`docs/site/copy.md` → „A page's description"). It
   is printed, never asked, in the first message the run prints after it, and before the build. A
   run that builds no page whole writes none.
@@ -476,8 +476,7 @@ built with the screen that carries it, with no question of its own.
   with its fixes. The spec holds (on a page built whole from the card and the briefs: its builders
   make the pictures, cuts and motions below and return each with its record and its line, which join
   the spec for step 6):
-  - **the lines** as they last stood: step 4's, or, of an argument taken from several, as its
-    file holds it after its round, less any left out since;
+  - **the lines** as they last stood: step 4's, or, of a page built whole, as its file holds them;
   - **each seam** between two sections, with its form, colours and depth, as one part of the page's own;
   - **each motion** those screens carry, by the line the agent that built it returned, standing
     at its final frame under reduced motion;

@@ -450,7 +450,7 @@ records".
 - **Read by:** the facts check (`docs/site/core.md` → 1), by which a run that is not the
   catch-up reports the facts' staleness and goes on: their stamp's commit is older than
   commits touching a `ui` surface's root, or, with no `ui` surface, the stamp is older than
-  `defaults.facts.maxAgeDays`; Assessment A, the writer and the hooks agent; `design-harness
+  `defaults.facts.maxAgeDays`; Assessment A, the writer and the directions agent; `design-harness
   evaluate-copy` (the paragraph); on a `ui` surface, a line that states a fact of the
   product's domain, where „Design-run instructions" name no other source.
 - **When absent:** a warning in `config show` on a `site` surface (setup writes no facts for a
@@ -462,15 +462,15 @@ records".
 - **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.` (a
   lower-case country code, or `worldwide`: a card for every market), who
   they are, what they do today instead, their objection, how they arrive, several
-  answers to one of them a bullet each. „A lens, not evidence": no hook cites a card as
+  answers to one of them a bullet each. „A lens, not „A lens, not evidence": no page cites a card as
   evidence.
 - **Written by:** setup; the owner.
-- **Read by:** the hooks agent (`docs/site/page.md` → 3 → „Hooks": the cards of the
+- **Read by:** the directions agent of a new page (`docs/site/page.md` → 3: the cards of the
   market the site is for) and the voice digest, for its segments. A `ui` surface's runs read
   none of the audience records: their readers' paragraph is the instructions' or
   `PRODUCT.md` → Users'.
-- **When absent:** a warning in `config show` on a `site` surface; the hooks name no
-  visitor by card and rest on „Users" in `PRODUCT.md`.
+- **When absent:** a warning in `config show` on a `site` surface; a new page
+  rests on „Users" in `PRODUCT.md`.
 
 ### The voice digest, `audience/voice.md` (`voice`)
 
@@ -482,12 +482,11 @@ records".
   registry numbers.
 - **Written by:** `/design-harness:improve-site` where its note names exports of what
   customers said (`docs/site/voice.md`), and nothing else.
-- **Read by:** the hooks agent, as committed in the run's own tree, and the weighing of a
-  creation's arguments (`docs/site/page.md`).
+- **Read by:** the directions agent of a new page, as committed in the run's own tree
+  (`docs/site/page.md` → 3).
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
-  show` (it is optional). The hooks cite the product facts only, the persona cards
-  naming whom each is for, and the report says so; an argument's „real evidence" is
-  owner-stated figures or none.
+  show` (it is optional). A new page rests on the product facts and the persona cards
+  only, and the report says so.
 
 ### The blind readers' paragraphs, `audience/reader.md` (`reader`)
 
