@@ -73,8 +73,10 @@ for ten seconds, answers the eight items of its question file, which the tests b
 - what it took in those three seconds is not what the section tells the visitor, so that its
   lead or body must be read for the point;
 - it cannot say what the section tells the visitor;
-- it proves something its heading and lead do not say and that has no heading of its own (a
-  second and a third proof standing under the first one's heading);
+- it proves something its heading and lead do not say and that has no heading of its own (a second
+  and a third proof standing under the first one's heading), but for what a section that simply
+  shows proves by the thing its heading names (`docs/site/page.md` → 3 → „A section may simply
+  show");
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
 - a picture has a caption or a label that says what it is, whose it is or which of several (the name of who said a quote, beside their

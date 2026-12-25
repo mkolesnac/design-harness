@@ -305,7 +305,8 @@ against a loud set produce a dull one. So:
       rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
       order its arm would offer them, the recommended one marked, and for each only what
       a visitor would read — the headline ranked first, its two runners-up, the hero's
-      lead, then every section's heading and lead in order, the button's words, and the line under
+      lead, then every section's heading and lead in order (under the heading of one that simply
+      shows, what is seen in it, in brackets), the button's words, and the line under
       the button and the command to copy where the page has them.
       The file is Markdown in this form, which the owner's page of wireframes is drawn from:
       `## Version <n>` opens each argument, with ` (Recommended)` after it on the recommended
