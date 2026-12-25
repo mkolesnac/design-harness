@@ -642,18 +642,18 @@ Assessment A:
   improve run, one the run drew that matches its screen and still fails is taken back
   (`docs/site/improve.md` → „A section, redrawn once"); any other failure is reported with the reader's
   words. A's section verdicts here are information beside these readings.
-- **A page built whole gets its one design review here.** Assessment A also reads the fixed
-  core (`IDENTITY.md` → „Fixed and open"), the craft bar's slices and the page's first screen
-  with the logo hidden (`design-harness mock-shots --css "<the logo's
-  selector>{visibility:hidden!important}"`), and says, with the logo covered, whether the page
-  reads as an established company's, and whether, held beside the craft bar, it looks as
-  finished as those sites, naming exactly what makes it less so (the ground, the object, the
-  type, the spacing, the amount of text, how the pieces are staged). It says too, those sites set
-  aside, which of its screens looks unfinished or ready-made, is hard to use, or, words and pictures
-  read together, says nothing of this product: a miss, however well the page holds beside them. An
-  arrangement visitors know from other sites is none, nor is a finished part alike on every site
-  (a form, a price table, the footer). The argument is settled: what it would change in it, it lists
-  apart, marking nothing.
+- **A page built whole gets its one design review here.** Assessment A also reads the fixed core
+  (`IDENTITY.md` → „Fixed and open"), the craft bar's slices and the page's first screen with the
+  logo hidden (`design-harness mock-shots --css "<the logo's
+  selector>{visibility:hidden!important}"`), and says, with the logo covered, whether the page reads
+  as an established company's, and whether, held beside the craft bar, it looks as finished as those
+  sites, naming exactly what makes it less so (the ground, the object, the type, the spacing, the
+  amount of text, how the pieces are staged). It says too, those sites set aside, which of its
+  screens looks unfinished or ready-made, wears a costume (`docs/site/look.md` → 3a), is hard to
+  use, or, words and pictures read together, says nothing of this product: a miss, however well the
+  page holds beside them. An arrangement visitors know from other sites is none, nor is a finished
+  part alike on every site (a form, a price table, the footer). The argument is settled: what it
+  would change in it, it lists apart, marking nothing.
 - **Where the run drew first screens or comps, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed

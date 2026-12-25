@@ -22,23 +22,25 @@ picture, in the scratchpad:
   has a shape of its own (a month as a grid of marks, a deadline as a date, the one overdue item in a ledger). Rows of names and states are one
   shape among these, chosen where the claim is a list and named so. The records below fill this
   idea; they do not set it. What the piece stands on stays its section's.
-- **The form**, in one line with its reason, picked for this piece (`PRODUCT.md`'s pictures'
-  rules): a generated picture where the piece is a physical thing with few words lying in its
-  scene; a designed piece in HTML where it carries a lot of text, shows a screen of the app (an
-  example's: below) or states words the site holds in one place, laid on a generated render where the object's
-  material is its appeal; and, where the project has a `ui` surface, a composed capture where
-  the real screen says it best. A real thing or an example („What is real in it", below) is shown as
-  itself: a crop of its file or of a capture of it, redrawn only in a material its card names. A thing made of text
-  whose small lines show is the generated form only where its render letters them clean; garbled, they are
-  set in HTML, on a generated render where the material is its appeal. A look at a glance whose appeal is rendered material — paper,
-  light, depth, texture, glass — leans to the generated form or a generated render, since that
-  material redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
-  surface's angles overlap its edges. In a picture drawn for a direction, on its pair and on its
-  first screens alike, that appeal is the thing's own material, or another where that is understood
-  at once (`docs/site/look.md` → 3a → „A direction's pictures are understood at once"). A generated
-  picture's brief lists each word it letters, verbatim, with the template or screen it comes from.
-  Without the picture maker (below, „Without image generation"), or where the blind call cannot run
-  and the piece letters words, the form is HTML.
+- **The form**, in one line with its reason, picked for this piece (`PRODUCT.md`'s pictures' rules):
+  a generated picture where the piece is a physical thing with few words lying in its scene; a
+  designed piece in HTML where it carries a lot of text, shows a screen of the app (an example's:
+  below) or states words the site holds in one place, laid on a generated render where the object's
+  material is its appeal; and, where the project has a `ui` surface, a composed capture where the
+  real screen says it best. A real thing or an example („What is real in it", below) is shown as
+  itself: a crop of its file or of a capture of it, redrawn only in a material its card names.
+  Content takes a real object for its frame only as `docs/site/look.md` → 3a → „A page is not
+  dressed up as a thing" says. A thing made of text whose small lines show is the generated form
+  only where its render letters them clean; garbled, they are set in HTML, on a generated render
+  where the material is its appeal. A look at a glance whose appeal is rendered material — light,
+  depth, glass — leans to the generated form or a generated render, since that material redrawn in
+  CSS comes out as flat boxes and HTML words fitted onto a rendered surface's angles overlap its
+  edges. In a picture drawn for a direction, on its pair and on its first screens alike, that appeal
+  is the thing's own material, or another where that is understood at once (`docs/site/look.md` → 3a
+  → „A direction's pictures are understood at once"). A generated picture's brief lists each word it
+  letters, verbatim, with the template or screen it comes from. Without the picture maker (below,
+  „Without image generation"), or where the blind call cannot run and the piece letters words, the
+  form is HTML.
 - **The claim** it proves: the section's proof from the argument and the moment in the product
   facts (`surfaces.<s>.records.facts`) it stages.
 - **What is real in it.** The picture shows the first of these that carries its claim, and the

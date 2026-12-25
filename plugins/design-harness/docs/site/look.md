@@ -94,8 +94,8 @@ those files under the same numbers.
     direction described from a kept arrangement returns that arrangement. A third-party capture
     never goes to an image generator.
   - **Each render is opened and held to these rules** by the directions agent:
-    - 3a → „A direction's pictures are understood at once": an image model stages a thing its prompt
-      did not;
+    - 3a → „A direction's pictures are understood at once", „A page is not dressed up as a thing":
+      an image model stages a thing its prompt did not;
     - `docs/site/graphics.md` → „One place to look";
     - 3a → „Three sites at a glance", the three heroes set side by side: a hero that reads as
       another direction's page is made again with its ground, palette and texture named in its
@@ -367,23 +367,21 @@ a word: the ground (light or dark, warm or cool), the palette and its temperatur
 and what the colour comes from (a flat fill, a gradient or light, a field drawn in code, a
 photograph, a rendered object). Two that share the ground's tone and the palette's temperature are
 one visual world however their layouts, faces or colour sources differ, and the second is rewritten
-before anything is rendered; the type's voice and what the colour comes from tell the three apart further. At most two of the three are clean and flat: at least one
-carries a texture of its own (its card's „its texture", below), chosen for its idea, save where the
-owner's words or `PRODUCT.md` → „What binds every design direction" rule textures out, or where
-neither generator's key is set: a texture then stands only in a field drawn in code
-(`docs/site/graphics.md` → „Without image generation"), no direction is written to lead with one for
-this rule, and a direction without one is drawn clean and flat. No ground is a default: a warm
-off-white or cream ground under dark type, the one a writer and an image model reach for unasked, is
-at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md` → „What
-binds every design direction" pin a ground or a colour, which every direction then carries; an
-action colour Brand Commitments names is each direction's default, which one may depart from as „its
-palette" says (below), and pins nothing here. The rewrite above then looks only at what they leave
-open: a pinned ground fixes its tone, and a pinned colour fixes the palette's temperature only where
-the pin names one. Where one of the two is left open, two directions at most share it, and those two
-differ in the type's voice and what the colour comes from; where neither is left open, all three
-differ in those two. The starter page's tokens set no direction's ground or palette either, and the
-colours of the thing a picture shows (a white page, a paper invoice) are the thing's own, never the
-page's ground or palette.
+before anything is rendered. At most two of the three are clean and flat: at least one carries a
+texture of its own in its pictures, grounds, light or a field (its card's „its texture", below),
+chosen for its idea, save where the owner's words or `PRODUCT.md` → „What binds every design
+direction" rule textures out, or where neither generator's key is set: a texture then stands only in
+a field drawn in code (`docs/site/graphics.md` → „Without image generation"), no direction is
+written to lead with one for this rule, and a direction without one is drawn clean and flat. No
+ground is a default: a warm off-white or cream ground under dark type, the one a writer and an image
+model reach for unasked, is at most one direction's, chosen for its idea, save where the owner's
+words or `PRODUCT.md` → „What binds every design direction" pin a ground or a colour, which every
+direction then carries; an action colour Brand Commitments names is each direction's default, which
+one may depart from as „its palette" says (below), and pins nothing here. The rewrite above then
+looks only at what they leave open, and two directions at most share that; those alike in ground and
+palette differ in the type's voice and what the colour comes from. The starter page's tokens set no
+direction's ground or palette either, and the colours of the thing a picture shows are the thing's
+own, never the page's.
 
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The craft bar"
 says how finished and how committed a direction must be; what it looks like is its own. No direction
@@ -396,11 +394,9 @@ reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/readings.
 bar's ambition"), which names no site, colour or face, but never their captures, their crops or the
 gallery's `references/`. Once the language is set, the coded pair and C read the craft bar as their
 own passages say. Each direction is as committed as those sites are — one visual world carried
-through its two screens, more than an accent on a neutral template — and what makes it a language is
-that its parts are visually compatible and read as one polished site. Type and palette follow from
-each direction's own idea of how this page sells to this audience, drawn from the product, what it
-makes and who it is for; two directions may share a face, one hue or what their colour comes from,
-never the ground's tone and the palette's temperature together („Three sites at a glance").
+through its two screens, more than an accent on a neutral template — and its parts read as one
+polished site. Type and palette follow from each direction's own idea of how this page sells to this
+audience, drawn from the product, what it makes and who it is for.
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
 colour is, how much depth they carry and how finished their pictures are, and a direction carries as
@@ -416,15 +412,13 @@ sites use it. One direction of the three at most stands at the bar's quiet end, 
 its own idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
 that it is the quiet one. Colour that stands in a direction's pictures is its colour: a white page
 with black type round large pictures full of colour is as strong as they are, and not the quiet one
-for its plain ground. Quiet is an amount of colour, never of finish: the gallery reading holds it to
-the same floor as the other two (3 → „Then the pairs are read against the calibration gallery").
-Where a second direction would stand there, it is rewritten before anything is rendered, save in the
-two cases below. Each card says in one line how its colour, its depth, its pictures, or its type and
-space, reach that amount. Where the owner's words („too loud", „busy") or a `calm` tone ask for
-less, the floor is the bar's quietest site, or its finish alone where that is bold: any direction
-may stand at the quiet end, and none is the round's quiet one. With „The craft bar" empty there is
-no ambition: the floor is the one visual world above, and none is the quiet one. No direction is
-read as quiet for standing still.
+for its plain ground. Quiet is an amount of colour, never of finish. Where a second direction would
+stand there, it is rewritten before anything is rendered, save in the two cases below. Each card
+says in one line how its colour, its depth, its pictures, or its type and space, reach that amount.
+Where the owner's words („too loud", „busy") or a `calm` tone ask for less, the floor is the bar's
+quietest site, or its finish alone where that is bold: any direction may stand at the quiet end, and
+none is the round's quiet one. With „The craft bar" empty there is no ambition: the floor is the one
+visual world above, and none is the quiet one. No direction is read as quiet for standing still.
 
 **Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a
@@ -454,22 +448,20 @@ A direction is written one sentence per part, and the parts hold together as one
   rests the eye on it, and which quiet ground carries the running text („Loud colour never tires the
   eye");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
-  film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
-  another its idea asks for; chosen, like every part, for the direction's own idea of this
-  audience, and carried by every atmosphere and photograph it generates and by the grounds its
-  card names, so the page reads as one material. A named texture ships as a picture
-  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"), never as a filter
-  laid over the built page; drawn in code, it lives in a field (its dots or dither,
-  `docs/site/graphics.md` → „A field drawn in code") and in a seam between two sections, and any
-  other ground the card names carries it as a picture. It
-  is the texture of the direction's atmosphere and of its photographs' style, and a piece's own
-  surface and motion's filters are no part of it: a picture of the product, or of what the product
-  makes, keeps its words and states sharp („A direction's pictures are understood at once"), so a
-  grain may lie over a generated one, never over a capture, and a soft focus over none (what a
-  motion does to a piece on its way is the motion's: `docs/site/graphics.md` → „Motion of any other
-  kind"). It lives in the pictures, so it earns nothing on the „Refuse" list: a blur or a glass on
-  the built page is a component's, named on the card with its own why (`docs/site/core.md` → 3 →
-  „The „Refuse" list on this site");
+  film grain or noise over a gradient or a photograph, soft focus, gloss or glass, or another its
+  idea asks for; chosen, like every part, for the direction's own idea of this audience, and carried
+  by every atmosphere and photograph it generates and by the grounds its card names, so the page
+  reads as one piece. A named texture ships as a picture (`docs/engine/directions.md` → „Drawing a
+  direction" → „Code or picture"), never as a filter laid over the built page; drawn in code, it
+  lives in a field (its dots or dither, `docs/site/graphics.md` → „A field drawn in code") and in a
+  seam between two sections, and any other ground the card names carries it as a picture. It is the
+  texture of the direction's atmosphere and of its photographs' style, and a piece's own surface and
+  motion's filters are no part of it: a picture of the product, or of what the product makes, keeps
+  its words and states sharp („A direction's pictures are understood at once"), so a grain may lie
+  over a generated one, never over a capture, and a soft focus over none (what a motion does to a
+  piece on its way is the motion's: `docs/site/graphics.md` → „Motion of any other kind"). A blur or
+  a glass on the built page is a component's, named on the card with its own why
+  (`docs/site/core.md` → 3 → „The „Refuse" list on this site");
 - **its composition and spacing** — the grid, the measure, the space between and inside sections,
   and where a large element breaks the column. The hero's layout is the direction's own choice — a
   centred stack, the words beside the picture, or another — read as `PRODUCT.md`'s perception checks
@@ -529,30 +521,36 @@ makes, a stranger sees in a few seconds what the thing is and what it has to do 
 That is the test, not how ordinary the setting is: it may stand as its user sees it, in a place or a
 material it never has, or beside something that stands for an idea. An unusual staging tells
 something of the product that the plain thing does not, which the card says. It fails where the
-staging is seen before the product, or a visitor has to work out what the thing is or why it is
-there. It is drawn finished, as the craft bar's ambition says its sites' pictures are: a page, a
-report or a screen the product makes is a designed one, with its colours, its type and its pictures,
-never grey boxes, a wireframe or a blur standing in for it. The rest stays the direction's own: how
-large the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or
-the gradient it stands on. A thing that is physical may lie where such a thing lies, and a
-photograph or an illustration of the visitor's own world is as open a lead as any.
+staging is seen before the product, or a visitor has to work out what the thing is, why it is there
+or what a mark on it means. It is drawn finished, as the craft bar's ambition says its sites'
+pictures are: a page, a report or a screen the product makes is a designed one, with its colours,
+its type and its pictures, never grey boxes, a wireframe or a blur standing in for it. The rest
+stays the direction's own: how large the thing is, its crop, a tilt, an overlap, a shadow, a glow or
+a reflection, the colour or the gradient it stands on. A photograph or an illustration of the
+visitor's own world is as open a lead as any.
+
+**A page is not dressed up as a thing.** Its ground, its frames and its controls are a website's.
+Made to look like a real object (a folder, an open book, a clipboard) round the page's own content,
+they are a costume where the object only repeats what the product deals in. The card sets the same
+content beside it with no object, as well made, and names what a visitor learns or does only through
+the object; where plain sections, tabs or rows would tell it too, or it is a mood or a likeness, the
+object goes. An object pictured as itself (what the product makes, a photograph's subject) is no
+costume.
 
 **The design never waits for material.** A direction leads with whatever serves it best, whether or
 not the owner has it at hand: something real that may be shown goes to the image model as a
 reference, and an example is described in the prompt as the finished thing it is
 (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it").
 
-Beside those two rules, which hold though `PRODUCT.md` leaves the rest of the look to the
-direction, what every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
-direction": the audience truths, the owner's standing rules, the honesty rules and the perception
-checks. Each direction's card carries that list whole, copied from the file, never retyped from
-memory or from this one; its item on the identity's fixed core binds nothing here, since the site
-has none yet, and the card says so. A prompt written from the card carries the two rules above,
-less what the owner's words ask for against them (the card says so), and those of the list's a
-picture can break, in their own words — the product's mark aside, since a comp's logo is a
-placeholder. Within those, a direction is judged only by how well its page sells to the audience
-(`PRODUCT.md` → Users) — a gradient, a large visualization or purposeful motion is modern design,
-and an art piece fails that test, not a rule.
+Beside those three rules, what every direction keeps is listed once, in `PRODUCT.md` → „What binds
+every design direction": the audience truths, the owner's standing rules, the honesty rules and the
+perception checks. Each direction's card carries that list whole, copied from the file; its item on
+the identity's fixed core binds nothing here, since the site has none yet, and the card says so. A
+prompt written from the card carries the three rules above, less what the owner's words ask for
+against them (the card says so), and those of the list's a picture can break, in their own words —
+the product's mark aside, since a comp's logo is a placeholder. Within those, a direction is judged
+only by how well its page sells to the audience (`PRODUCT.md` → Users) — a gradient, a large
+visualization or purposeful motion is modern design, and an art piece fails that test, not a rule.
 
 - **Measured before it is built:** every text-on-ground pair of the picked direction with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits on is

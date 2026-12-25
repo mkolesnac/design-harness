@@ -528,8 +528,8 @@ example, gets a more unusual one. The list you check says which, and why, so you
 
 Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
 The summary names them, and you can name others instead. They set how finished your site must be.
-They are never copied, and a page that looks unfinished or ready-made, is hard to use or says
-nothing about your product fails even if it holds up beside them.
+They are never copied, and a page fails even if it holds up beside them where it looks unfinished or
+ready-made, is dressed up as an object, is hard to use or says nothing about your product.
 
 ## What it keeps in your project
 

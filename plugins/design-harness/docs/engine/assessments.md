@@ -436,14 +436,15 @@ attention and patience, types as little as possible and prefers taps and selecti
 ## The craft floor
 
 The checks the builder of a `site` or `ui` surface runs on what it built (`docs/engine/steps.md` →
-5), beside `docs/engine/refuse.md` and its „Craft habits"; a README's builder runs neither. Each is
-a check on the built result, not an intention, and all run together in each batched look at a
-render, never one screenshot trip each. The spec's direction and its named deviations outrank a
-check; the builder's own habit does not.
+5), beside `docs/engine/refuse.md` and its „Craft habits"; a README's builder runs neither. All are
+checked together on the result in each look at a render, never one trip each. The
+spec's direction and its named deviations outrank a check; the builder's own habit does not.
 
 - **Contrast** — body and placeholder text at least 4.5:1, large text 3:1.
 - **Spacing** — tight within a group, generous between groups, more space above a
   heading than below it, read from the computed values.
+- **Edges** — two near each other look exactly lined up or clearly apart. None is placed by
+  `100vw`: it counts the scroll bar, which captures hide.
 - **Type** — body measure 65–75ch, headings balanced, obvious steps of size and weight.
   The real copy runs at every breakpoint, and what overflows is fixed.
 - **States** — hover, disabled, loading, error, empty; real content, working controls, a
