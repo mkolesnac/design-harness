@@ -41,7 +41,7 @@ picture, in the scratchpad:
   letters, verbatim, with the template or screen it comes from. Without the picture maker (below,
   „Without image generation"), or where the blind call cannot run and the piece letters words, the
   form is HTML.
-- **The claim** it proves: the section's proof from the argument and the moment in the product
+- **The claim** it proves: what the section is there to make a visitor believe, and the moment in the product
   facts (`surfaces.<s>.records.facts`) it stages.
 - **What is real in it.** The picture shows the first of these that carries its claim, and the
   brief says which it is, from which file, screen or line of the facts, and why none before it does:

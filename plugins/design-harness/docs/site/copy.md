@@ -4,9 +4,8 @@ Read by the agents that write and check the site's lines: the argument agent, th
 agent that draws a picture with words in it; and by the orchestrator, „The copy reader" alone,
 to write that reader's files and questions. Each reads the sections its prompt names; when each
 starts, and what is done with what it returns, is `docs/site/core.md` → 3 → „The copy path". On
-a page the run builds whole the argument is written new, several side by side for the homepage
-and one for any other page: the passages of `docs/site/page.md` → 3 that a section names here
-hold as well. `<s>` is the run's surface; the page's language is `surfaces.<s>.language`.
+a page the run builds whole the directions agent writes the lines with the page (`docs/site/page.md`
+→ 3): no writer starts there, the argument agent only checks, and the copy reader reads. `<s>` is the run's surface; the page's language is `surfaces.<s>.language`.
 
 ## The argument agent
 
@@ -26,26 +25,13 @@ examples where they are missing (below, „A language without examples").
   carrier with another proof. A gap the facts or the company's proof can fill is filled in the
   section it belongs to, and what is untrue or no longer relevant goes; a different wording of
   the same belief is not a change; and what only another argument would mend is named for the
-  report. On a page the run builds whole there is no argument to keep: `docs/site/page.md` → 3 →
-  „Several arguments".
+  report.
   - **Each proof names the carrier that proves it best** — a confident line, a number, a quote,
     a document, a picture of the app or another picture — chosen for that proof, never a picture
     of the app by default: a benefit the visitor believes from one sentence needs no screen of
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
     visitor sees in it, in one sentence („the invoice sent this morning, its total large"), which its section's note carries. A customer's quote and the customers named
     are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
-  - **On a page the run builds whole, what can be shown is listed first**, before any proof is given
-    a picture (`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real
-    in it"): the product's screens, and what it makes, the same list whether or not
-    the owner has it at hand, since the run makes examples of what is missing. A proof
-    has a picture only where one of them shows what its words cannot, or the owner's words ask for one; the picture's sentence names
-    that thing and where it comes from. An idea of the point is none: a row of labels, boxes joined
-    by lines, a scene of how the product works.
-    **A proof none of them shows gets no picture of the product.** It stands as words, its heading and
-    one sentence, on a picture of the visitor's world where the look uses them,
-    or becomes the one fact of a neighbour; two or three such proofs that belong together stand side by side
-    as one section, each under its own heading. No picture is added only to fill a section. The problem is such a section
-    as a rule.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each
     client and what a report holds — are one proof with one section, kept where the
@@ -54,11 +40,8 @@ examples where they are missing (below, „A language without examples").
 - **A message note per section.** For each section the page keeps or adds, what the visitor
   should take away from its heading and lead: one or two plain English sentences naming the
   claim and the fact behind it in the product facts — or, for a proof the company holds, its
-  slot of `PRODUCT.md` → „Trust is content", by its number; for a section that opens on the
-  visitor's pain, the pain and the line of the facts it rests on, too; of an argument written new, the
-  claim and its source alone, with no list of what the line must not say (`docs/site/page.md` →
-  3 → „True, and not hedged" is the one test) — and no wording: no phrase in the page's language
-  and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
+  slot of `PRODUCT.md` → „Trust is content", by its number; for a section that opens visitor's pain, the pain and the line of the facts it rests on, too — and no wording: no phrase in
+  the page's language and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
   visitor sees in it, a description for the owner and never a line of the page. Every later step
   checks a line against its note.
 - **Which lines change.** The headline, the hero's lead and each section's heading and lead are
@@ -82,17 +65,17 @@ its reason; the sections that carry each proof, with each proof's carrier, or th
 is missing; per section its note; the lines in rendered order — kept, or to change with the
 failure; the content to make, each item with what it would prove and where it would go once it
 exists; and, once the copy path is done, each changed line with its runners-up and any mark
-still on it. Of an argument written new, what `docs/site/page.md` → 3 → „Several arguments" adds.
+still on it.
 
 **Its check of the writer's page.** Resumed with the page, it reads each line three ways: its
 literal English back-translation beside its section's note (a line that claims what the note
 does not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and the
 product facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` →
 „Trust is content" (a line not quite true gets a smaller claim named, and the sentence is not
-bent to fit the fact; of an argument written new a line is marked only where an ordinary
-customer would feel misled by it, or where it rests on no line of the facts or the material, and
-the mark names another true claim as strong, never a condition to add: `docs/site/page.md` → 3 →
-„True, and not hedged"). A precise but awkward line is what the evaluator is there to catch.
+bent to fit the fact). On a page the run builds whole there are no notes: it is given the page's
+file, `PRODUCT.md` and the product facts, and marks a line, or what a `Picture` line shows, only
+where an ordinary customer would feel misled by it, naming another true claim as strong, never a
+condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is what the evaluator is there to catch.
 After the fix round it checks only the lines that round changed, against the product facts and
 the trust slots alone, a pain or a result read as just said — save a line written from a note it
 changed (below, „The copy reader"), which it reads three ways again.
@@ -134,40 +117,18 @@ where it can answer a mark only by saying less, the line stands with its reason 
 owner with the mark. Once that round is done and checked it runs the evaluator on the final
 text (below).
 
-**An argument written new** (one of the homepage's several, or another page's one) has a writer
-of its own, the homepage's all started together, and it writes that argument's whole page,
-headline to close. It is told nothing of how the product works: it gets the stranger's brief
-(`docs/site/page.md` → 3 → „The stranger's brief"), the passage there on „The promise first,
-said plainly" whole, the native examples and the owner's own voice where `PRODUCT.md` → Voice
-holds it, and nothing else: no notes, product facts, material or docs, and of the surface's own
-rules only those about wording, with no file they name. It is told which of the brief's
-arguments is its own, and that the others are being written by others from the same brief: its
-page stays on its own angle and the reason it leads with. Once the pages are back, the orchestrator
-sets their headlines and first headings side by side: where two say the same thing, the one the
-argument agent ranked lower, or listed later where it ranked neither, is told which words are taken
-when its lines are next written; its line keeps the finished thing it names and says its own reason
-for it. What reaches it in a later round comes through the brief too.
-
-**The page's file.** Each argument's page is written into `<scratchpad>/copy/<argument>.md` (the
-argument's name in lower case, hyphens for spaces), in the form `design-harness copy-sheet
---help` gives: every line a visitor would read, its runners-up under it, and nothing of the
-pictures, which the writer is not told of, but for what a section that simply shows holds. The
-orchestrator then adds a `Picture` line to each section whose proof has a picture as its carrier,
-holding the note's sentence on what a visitor sees in it, copied as given, in the language the run
-speaks with the owner. Every later change is put there by the orchestrator, and what is drawn and
-built takes its lines from there.
-
 **What the owner's words change.** A wording the owner dictates is used as given: it goes
 through the checks and the evaluator for marks in the report only, and none rewrites it. The
 orchestrator puts a dictated line in place after the argument agent returns, drops any writer
 round spent on that line, and resumes the argument agent once for its check on it; the reader
-and the evaluator read it with the rest. An argument the owner combines or changes:
-`docs/site/page.md` → 3 → „What the owner's words change".
+and the evaluator read it with the rest. A page of a new
+site that the owner combines or changes: `docs/site/page.md` → 3 → „What the owner's words change".
 
 ## A page's description
 
 The page's `description`, the sentence or two a search engine prints under its link; without one
-the engine picks some text of the page. The writer writes it in the page's language once the
+the engine picks some text of the page. The writer, or on a page built whole the agent that
+wrote the page, writes it in the page's language once the
 page's lines are final: at most 155 characters that say what the product is and what the visitor
 gets. It says only what the page's own lines say, so nobody checks it against the facts again;
 it answers to Voice, and goes through `design-harness evaluate-copy` once; on a FAIL it is
@@ -181,7 +142,7 @@ another language word for word, or one with a language model's turns (a contrast
 run of three for its rhythm, a stock word of generated copy), as readily as it was written. So the
 final text goes through `design-harness evaluate-copy --surface <s>` (`--lang` names another
 language than the surface's) **once, when every other check and its fix round are done**, since a
-line another check still changes would be read for nothing. The writer runs it (where a review of a
+line another check still changes would be read for nothing. The writer runs it (on a page built whole the agent that wrote the page; where a review of a
 page started none, the argument agent, and a writer is started only for what it marks) on the lines
 that would ship — each heading, lead and caption the step names — and on a heading's next runner-up
 only where the one above it FAILs. It sends each sentence on its own to a blind Claude call that
@@ -189,7 +150,7 @@ sees only the brief and the sentence's section: one run, and two more only for a
 run flags, so a majority decides every flag.
 
 **Its files.** One copy file per page, each line in a section of its own with the lines rendered
-beside it and its note (of an argument written new, the brief's reason or trouble it says) as
+beside it and its note (on a page built whole, what is seen there) as
 the section's `>` line, so no sentence is judged beside its rivals. Several pages go in one
 command, with an `--out` for each in their order:
 `<scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff. A file whose worst
@@ -211,9 +172,7 @@ names ending `-a`, `-b`), and the command is sent again.
 - **What it changed is checked for truth:** the argument agent, resumed, reads the lines
   changed here against the product facts and the trust slots. One it finds untrue, or that
   FAILs again, is not taken: the line before it stands, printed with its mark, and one left
-  with no true line is left out. A new headline or hero's lead of an argument written new is
-  also read once as a first screen (below, „What a first screen must pass"); where it does not
-  pass and the earlier one did, the earlier stands, with its mark.
+  with no true line is left out.
 - **When it cannot run** — no `claude` CLI, exit 1 (but for a file over the cap) or exit 2 — the
   lines (at 2, those its report marks ERROR) are marked „not evaluated" and a heading's line is
   its best-ranked candidate without a FAIL.
@@ -222,72 +181,35 @@ It is calibrated for a language by its native examples: a native line there shou
 
 ## The copy reader
 
-What each section tells a visitor, read by one fresh agent per page (of several arguments, one
-per argument, since a reader of one version knows the product when it opens the next). It has
-seen neither the product facts, the argument, the notes, the app nor the pictures. It gets only the
-page's words in rendered order, with, under the heading of a section that simply shows
-(`docs/site/page.md` → 3 → „A section may simply show"), its `Picture` sentence in brackets, the two
-read as one, and it is told only what the site's visitor does and which tools they know, taken from
-the section reader's paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such
-record, one sentence written from `PRODUCT.md` → Users) with what they need, lack or are bothered by
-left out: a reader told the trouble understands a line that names it badly. Whether a sentence is
-natural in the language is the evaluator's call.
+What each section tells a visitor, read by one fresh agent per page (one for each of the homepage's
+three, since a reader of one knows the product when it opens the next). It has seen neither the
+product facts, the notes, the app nor the pictures. It gets only the page's words in rendered order,
+on a page the run builds whole with the `Picture` line of each section in brackets, and it is told
+only what the site's visitor does and which tools they know, taken from the section reader's
+paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such record, one sentence
+written from `PRODUCT.md` → Users) with what they need, lack or are bothered by left out: a reader
+told the trouble understands a line that names it badly. Whether a sentence is natural in the
+language is the evaluator's call.
 
 It gets them as files, and is told to open them in this order, to write down its answers to one
 before it opens the next, and not to change them afterwards:
 
-1. **The first screen and the headings alone**, no lead below the hero: from the first screen,
-   what this is, what the visitor would have with it and why they would want that; from each
-   heading, read by itself, what they would get or which trouble of theirs it names, or „I
-   cannot tell".
-2. **Every section whole**, its heading with its lead, for each: in one sentence, what the
-   visitor gets; why they would want it, or „it tells me how it works"; every phrase it had to
-   read twice, cannot explain or could take in another sense; and the first section where it
-   would have stopped reading, with why.
-3. **Of an argument written new, the visitor and the door** — „Each argument read whole", below.
+1. **The first screen and the headings alone**, no lead below the hero and no picture: from the first
+   screen, what this is, what the visitor would have with it and why they would want that; from each
+   heading, read by itself, what they would get, which trouble of theirs it names or what it says is
+   there to see, or „I cannot tell".
+2. **Of a page the run builds whole, what is seen, with every word covered**: the `Picture` lines
+   alone, in order. What does the company whose page this is sell?
+3. **Every section whole**, for each: in one sentence, what the visitor gets or sees; why they would
+   want it, or „it tells me how it works"; whether what is seen and what is said are one thing; every
+   phrase it had to read twice, cannot explain or could take in another sense; and the first section
+   where it would have stopped reading, with why.
 
-In an improve run it reads every heading and lead of the page, kept and changed alike.
-
-- **A point nobody wants is replaced, not reworded.** On a page the run builds whole, a section
-  that carries a selling point and that the reader cannot tell the gain of, sees no reason to
-  want, stops reading at, or calls how the product works goes to the argument agent before the
-  fix round: it gives the section another thing that convinces, gives what the section says to
-  the section whose point it makes believable, as its fact, or takes the section out; only where
-  the point is sound and its words hid it does the note stand and the writer word it afresh. A
-  customer's quote whose section goes is placed again (`docs/site/page.md` → 3 → „Proof from
-  peers always has a place"). The problem's section, the close, the one the material's
-  „expected" share, one that answers an objection, one that holds a customer's quote alone, what
-  the taken structure brings to the page and a capability the owner's note asks for are never
-  replaced or taken out: a mark on one goes to the writer, and of the problem's section only
-  that the reader cannot tell what goes wrong is a mark. A first screen that leaves one of its
-  three answers out goes to the argument agent too, which changes the hero's note within the
-  argument's angle, and the writer writes its headline and lead again. In an improve run the
-  line goes to the writer, and a section that still says only how the product works is reported.
-- **What a first screen must pass.** From the headline, the lead and the button alone, the
-  reader says what the product is, what the visitor would have with it and why they would want
-  it, and none of it is a guess, a step on the way or a phrase it could not explain. The
-  orchestrator passes a first screen only where all three answers are there in the reader's
-  words and are true of the product. On a page the run builds whole, a fresh reader reads the
-  taken argument's first screen and headings after its fix round; one that does not pass goes to
-  the argument agent and the writer once more, its first screen alone, with the reader's words;
-  its new lines go through the argument agent's check, and it is read again by another fresh
-  reader. Lines that are untrue are not taken, and the earlier ones stand. What the reader says
-  last stands.
-- **Each argument read whole, for whether it persuades** (an argument written new only). Its third
-  file holds the site's visitor's paragraph (`surfaces.<s>.records.reader`, its `## understand`;
-  with no such record, one written from `PRODUCT.md` → Users and, for what they do today, the
-  product facts' „What the visitor has today, and what they believe", naming no product), since a
-  visitor with nothing to weigh the page against says yes to any clear one; and the page's door, in
-  the words of `PRODUCT.md` → Users → „The outcome a design is ranked by". As that visitor it reads
-  the argument's lines again in order, headline to close, and answers two questions of the whole:
-  the one thing it would remember, and whether it would take the door or carry on with what it does
-  today — yes, quoting the line that moved it, or no, saying what holds it back, in a sentence. A
-  yes that quotes no line of the argument is a no, its reason that no line moved it. A no goes to
-  the argument agent before the argument's fix round: it answers the reason once, in that argument's
-  notes (a proof added or moved, a section that answers it in the place of the weakest, a claim the
-  facts back more plainly), keeping the argument's angle, the hook it takes and the belief it
-  leaves, and what it changes goes to the writer, through the brief, with every other mark. Neither
-  answer ranks an argument.
+In an improve run it reads every heading and lead of the page, kept and changed alike, and its marks
+go to the writer; a section that still says only how the product works is reported. On a page the run
+builds whole they go to the agent that wrote the page (`docs/site/page.md` → 3 → „Each page is read
+once and mended once"). An answer to 2 that names another trade, or the business of an example, is a
+mark on the page's idea: what is shown changes, never a line.
 
 ## The words inside a designed piece are copy
 

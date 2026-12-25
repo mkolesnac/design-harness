@@ -2,62 +2,58 @@
 
 Read by a creation's `homepage` job after `docs/engine/steps.md`, `docs/site/core.md`,
 `docs/site/structure.md` and `docs/site/page.md`. It holds how the new site's look is found: three
-design directions, each a design language of its own, rendered on the homepage's hero and one
-feature section, and the one the owner picks built straight in the site. What the homepage argues,
-its first screens after the look, its build and its report are `docs/site/page.md`'s. It joins the
-steps of those files under the same numbers.
+design directions, each a design language of its own made for one of the homepage's three pages
+(`docs/site/page.md` → 3), rendered on two of that page's screens, and the one the owner picks built
+in code. What the pages are, the homepage's first screens after the look, its build and its report
+are `docs/site/page.md`'s. It joins the steps of those files under the same numbers.
 
 ## Where a site run stops
 
-- **The language sheet** (3 → „B. The language"): „Which look should your site have?", asked in one
-  call with the page's message (`docs/site/page.md` → „Where a site run stops"), the directions
-  drawn in the argument the run took. One option per direction, the one that suits the product's
-  buyers best first and marked „(Recommended)", never one a reading still places below the floor,
-  while another is not so (a pair redrawn for the owner's change, or two combined, is never passed
-  over for a reading). The question's text says that the pictures are still, that each option's
-  description names what will move or why nothing does, that a look with a working screen, where one
-  has one, is best tried at its link in the message, and that all other motion is built once a look
-  is picked. Picking a direction as it stands ends this stop, and it is the site's look from then
-  on.
+- **The language sheet** (3 → „B. The language"): „Which homepage should your site have?", one
+  question for the page and its look together. One option per direction, by its page's name, the one
+  that would make this product's visitors want it most first and marked „(Recommended)", never one a
+  reading still places below the floor, while another is not so (a pair redrawn for the owner's
+  change, or two combined, is never passed over for a reading). The question's text says that the
+  pictures are still, that each option's description names what will move or why nothing does, that
+  an option with a working screen, where one has one, is best tried at its link in the message, that
+  all other motion is built once one is picked, that examples in the pictures are made up and can be
+  replaced, and each capability that is not published yet (`docs/site/page.md` → 3 → „Nothing is
+  left out without asking"). Picking one as it stands ends this stop: its page is the homepage, and
+  its look the site's from then on. An answer that only corrects a guess or leaves something out
+  picks nothing: the lines are changed and the question is asked again.
 
-  Under „Other" the owner combines two, names what to change, or turns all three down. A direction
-  picked with a change, or two combined, comes back as its pair redrawn to their words, at a
-  quieter and a richer step where these are about strength („too much", „more life"); all three
-  turned down bring a new round of three, their reason in its brief. Either is asked the same way,
-  the redrawn pairs as the options, alone, a message picked in the first call standing. The stop
-  is asked at most three times in all: a third „Other" answer is drawn as the owner words it and
-  taken as the look, and nothing further is asked about it. Nothing beyond the two screens is
-  drawn before then.
+  Under „Other" the owner combines two (one's page in another's look among them), names what to
+  change, or turns all three down. A direction picked with a change, or two combined, comes back as
+  its pair redrawn to their words, at a quieter and a richer step where these are about strength
+  („too much", „more life"), its page changed as `docs/site/page.md` → 3 → „What the owner's words
+  change" says; all three turned down bring a new round of three, their reason in its brief. Either
+  is asked the same way, the redrawn pairs as the options. The stop is asked at most three times in
+  all: a third „Other" answer is drawn as the owner words it and taken, and nothing further is asked
+  about it. Nothing beyond the two screens is drawn before then.
 
 ## 3 — Diagnose
 
-- **B. The language, on two screens.** Three design directions, each a complete language (3a),
-  rendered as the same two screens at full size: the hero and one feature section, the one of the
-  argument whose picture shows its point without being read (never one whose picture is made of text
-  while another section's is not; where none has a picture, the first not about the problem), each
-  one screen at the judging viewport (`design-harness generate-image --size 1536x864 --quality
-  high`, into the scratchpad). All three carry the same copy in the site's language
-  (`surfaces.<s>.language`) — the hero and that section of the argument the run took
-  (`docs/site/page.md` → 3 → „Taken before it is picked, an argument is mended alone") — so among
-  the three the language is the one thing that differs. The pairs stand beside nothing: the starter
-  page is no design, and the sheet has no „Today" column.
-  - **The directions agent** starts once the craft bar's ambition is written (where the craft bar
-    has sites) and the run has taken an argument, beside that argument's round
-    (`docs/site/page.md` → 3 → „The picked argument's round"; a deputy starts it in two steps:
-    `docs/engine/deputy.md` → „The rest"), and is told that a round is on its lines. It writes its
-    three cards and the brief of each screen's picture, where it has one, from the argument's file as it stands, then
-    hands back. Once the round is done it is resumed with the file: it reads the lines again,
-    mends whatever in a card or a brief rested on a line that changed or was left out, and only
-    then writes the prompts and renders, so no prompt holds a line the round may still change. It
-    returns the three cards, each pair's renders, what the readings below found, each direction it
-    wrote again or replaced, and what is still wrong in a render. It is resumed to plan the homepage
-    whole and make its comps, while its last completion notice reports under ~250k
-    `subagent_tokens`; past that a fresh one takes over with its first prompt, the picked card, the
-    pair's folder, the homepage's plan once it is written, the owner's words at the pick and the
-    passages it was given for the pair, and is the one resumed from then on.
+- **B. The language, on two screens.** Three design directions, each a complete language (3a) for a
+  page of its own: the idea comes first, and the look is the one that serves it. Each is rendered on
+  the same two places of its page at full size: the hero, and the screen below it that carries most
+  of what the page is made of; each one screen at the judging viewport (`design-harness
+  generate-image --size 1536x864 --quality high`, into the scratchpad), in that page's own words, in
+  the site's language (`surfaces.<s>.language`). The pairs stand beside nothing: the starter page is
+  no design, and the sheet has no „Today" column.
+  - **The directions agent** starts once the site's structure is taken and the craft bar's ambition
+    is written (where the craft bar has sites). It finds the three ideas, writes the three pages, a
+    card for each and the brief of each screen's picture, then hands back for the readings
+    (`docs/site/page.md` → 3 → „Each page is read once and mended once"). It is resumed with their
+    marks, mends the pages, and only then writes the prompts and renders. It returns the three cards
+    and pages, each pair's renders, what the readings below found, each direction it wrote again or
+    replaced, and what is still wrong in a render. It is resumed to build the
+    picked pair in code, then to plan the homepage whole and make its comps, while its last
+    completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
+    its first prompt, the picked card and its page's file, the pair's folder, the
+    homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
     what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch" and
-    „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the
+    „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md` → 3 to its „C", and that file's and the
     graphics' passages for this stage (`docs/site/graphics.md`), the site's records, the calibration
     gallery as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has
     it read, less its `references/`, the craft bar's ambition (3a; until the look is picked, never
@@ -65,10 +61,8 @@ steps of those files under the same numbers.
     craft-bar snapshot's crops, passed to `blind-read` and never opened, the snapshot's folder,
     opened only once the look is picked, and, where the project has a `ui` surface, its server's URL
     (`docs/site/app-pictures.md` → „Its server"). It gives what the run has settled:
-    - the taken argument, the two screens' copy, and what each screen's picture claims (while the
-      argument's round runs, as its file stands);
-    - the header's items and what the homepage carries, those of the site's structure
-      (`docs/site/structure.md`);
+    - what `docs/site/page.md` → 3 → „The page is thought of whole, before any part of it" has it
+      given, the site's structure among it, whose navigation gives the header's items;
     - the owner's words about the look, and what they said of the site as a whole.
 
     With them go the rules every agent prompt carries, what to return, the detector's `--rules-off`
@@ -77,7 +71,7 @@ steps of those files under the same numbers.
     the owner left out (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the
     site has no recorded look. A fact the agent needs is never held back; what stays out is the
     run's own view of how the looks should come out: no look to avoid, no idea, scene or comparison
-    to look for in the copy, and no reason the site has to stand out, such as that it must not look
+    of its own, and no reason the site has to stand out, such as that it must not look
     ordinary, generated or like others of its kind. The plugin's passages are read where they stand,
     as `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds
     no words of its own to them.
@@ -157,7 +151,7 @@ steps of those files under the same numbers.
     (next).
   - **Then the pairs are read against the calibration gallery** by the reader
     `docs/site/readings.md` → „Judged against the calibration gallery, not counted" gives,
-    which the directions agent starts the same way: each direction's hero and feature render
+    which the directions agent starts the same way: each direction's hero and second render
     copied into `<scratchpad>/gallery/candidates/`, the key in
     `<scratchpad>/gallery-candidates.md`, and `design-harness blind-read --question gallery
     --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's pictures>"`, the
@@ -177,9 +171,10 @@ steps of those files under the same numbers.
       again are read once more, alone, for reading and against the same gallery, in folders numbered
       on.
     - **A direction still below the floor is replaced, not shown:** the directions agent writes a
-      new one from another idea of how this page sells to this audience, still a visual world of
-      its own beside the other two, and not the failed one with a part changed; its card and both
-      its screens are made, held to the rules above and read as the first three were, and it is
+      new one in another visual world for the same page, or, where the page's idea is what fails,
+      from the next of its ideas, its page written and read as the first three were; it stays a
+      visual world of its own beside the other two, and is not the failed one with a part changed;
+      its card and both its screens are made and held to the rules above, and it is
       written again once where a reading asks for it. A round replaces at most two directions, a
       replacement that fails in its turn counted. Past that, a direction below the floor goes on
       the sheet with the reader's words in its caption.
@@ -280,10 +275,10 @@ steps of those files under the same numbers.
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
     giving their words.
 
-- **The homepage is planned whole before its sections are drawn.** Once the look is picked and the
-  taken argument's round is done, the directions agent writes three plans of the whole page into
-  `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its ground, what
-  carries it, what is seen in that before a word is read, how large it stands, how it gives way to
+- **The homepage is planned whole before its sections are drawn.** Once the owner has picked and the
+  page's last reading is done, the directions agent writes three plans of the whole page into
+  `<scratchpad>/page-plan.md`. Each has a row per section, in the page's order: its ground, what
+  carries it, as the page's file says, what is seen in that before a word is read, how large it stands, how it gives way to
   the next section (`docs/site/graphics.md` → „Where two sections meet"), and what of it moves or
   answers the visitor, with what that adds, or why, for this product, it stands still. All three
   keep the look (its type, palette, material and components) and the pair's two screens as picked;
@@ -304,7 +299,7 @@ steps of those files under the same numbers.
     holds more than a still shows; a part named here passes the removal test.
   - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
     page off its tone, or that seems to sell another thing, is no plan.
-  - **The one taken** carries the argument best to a visitor who only scrolls, never the plainest
+  - **The one taken** carries the page's idea best to a visitor who only scrolls, never the plainest
     for being safest nor the boldest for being bold. The return names it, and in a line each what
     the other two did. The build's closing phase sets the page's thumbnail beside its plan: a turn,
     a seam or a part the plan names and the page lacks is put in, and a turn it does not name taken
@@ -321,8 +316,8 @@ steps of those files under the same numbers.
 
 Each of a round's three directions (3 → „B. The language") is a complete design language of its own,
 and none is another direction with one part swapped. The directions differ where a design is decided
-— in composition and in what leads the page: two whose hero, or whose feature section, shares a
-layout and a lead and differs in face and colour are one direction, and the second is rewritten
+— in what the page is made of (`docs/site/page.md` → 3), in composition and in what leads it: two
+whose hero, or whose second screen, shares a layout and a lead and differs in face and colour are one direction, and the second is rewritten
 before anything is rendered. No lead, layout, colour, effect or motion is ruled out for its kind,
 one nothing here names included: what this procedure says of one is how it is made well and what it
 must add.

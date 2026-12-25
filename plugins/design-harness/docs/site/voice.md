@@ -2,17 +2,17 @@
 
 The voice digest (`surfaces.<s>.records.voice`, `audience/voice.md`) is what the site's audience
 really said — on a call, in a demo or an interview, in a support message, in a note the team wrote
-— grouped by theme and counted. A site design run writes its hooks from it (`docs/site/page.md` →
-3 → „Hooks"), beside the product facts, and weighs its arguments by its counts. Where the
+— grouped by theme and counted. A new page is thought of from it (`docs/site/page.md` → 3), beside the
+product facts, and its counts outweigh a guess. Where the
 conversations live — a CRM, a call log, an inbox — is the project's, which a session may not
 reach, so the owner exports them and this procedure writes the digest.
 
 **When it runs.** Where the note of `/design-harness:improve-site` names one or more exports of what
 prospects and customers said (a CSV of calls or demos, interview transcripts, a support inbox
 export, sales notes), by path. The run does this first, by itself, and then whatever else its note
-asks, in the same worktree. A run that writes hooks says in its report when the digest is missing or
-older than `defaults.voice.maxAgeMonths` months, by the export day in its stamp: its hooks are then
-written from the product facts alone.
+asks, in the same worktree. A run that makes a page says when the digest is missing or
+older than `defaults.voice.maxAgeMonths` months, by the export day in its stamp: the page then rests
+on the product facts alone.
 
 It works in a worktree of the run's own (`docs/engine/steps.md` → 1 → „Isolation"), edits only the
 digest, and commits it alone, so that whatever else the note asks reads it; it is merged as any

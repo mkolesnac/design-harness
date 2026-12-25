@@ -215,9 +215,8 @@ every part below is skipped, and step 4 says so.
   own.
 
 **What a page takes from them** is how much — how strong the sites' colour is, how much depth they
-carry, how finished their pictures are —, in the run's own words, and never which sections a page
-has or their order, nor how such a buyer is convinced (`docs/site/page.md` → 3 → „What convinces a
-buyer of such a thing").
+carry, how finished their pictures are —, in the run's own words, and never what a page is
+made of (`docs/site/page.md` → 3).
 
 **They are a floor, never an excuse.** A screen that looks unfinished, ready-made or dressed up as
 an object, is hard to use, or whose words and pictures say nothing of this product fails where a

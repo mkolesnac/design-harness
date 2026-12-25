@@ -2,7 +2,7 @@
 
 Read by a creation's `homepage` job (`docs/engine/create.md`), after `docs/engine/steps.md` and
 `docs/site/core.md`. It settles which pages the new site has and what each carries, before the
-homepage is argued, says what the homepage's build makes of that structure, and gives the creation
+homepage is thought of, says what the homepage's build makes of that structure, and gives the creation
 the list of pages still to build. It joins the steps of those files under the same numbers.
 
 ## The structure pass — which pages the site has, and what each carries
@@ -14,8 +14,7 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
   other agents' output. Prompt: `PRODUCT.md` (Users, Product Purpose with the one-subject rule,
   Positioning, „Trust is content" and „Capabilities and Constraints" → „Who runs the site"), the
   product facts (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor has
-  today and believes), `docs/site/page.md` → 3 → „What convinces a buyer of such a thing" (it opens
-  no site for it), `docs/engine/methods.md` → „The way around" (its navigation patterns, taxonomy,
+  today and believes), `docs/engine/methods.md` → „The way around" (its navigation patterns, taxonomy,
   labels and wayfinding), and what the owner said about the site's pages, where they said anything.
 - **What it asks of every page** it would give the site: would a visitor arrive at it on their own
   — from a search, an e-mail, a shared link, or a navigation label naming a question they have (a
@@ -27,35 +26,29 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
   content"); who runs the site may have a page of its own, set where a visitor looks for it, never
   as a proof. A page that only lists other pages earns its place where visitors arrive at it or
   where it compares what no single page can.
-- **What it asks of the site as a whole:** how many pages the site's visitor (`PRODUCT.md` →
-  Users) opens before meeting the argument's leading proofs; whether the homepage carries them, as
-  what convinces a buyer, or sends the visitor elsewhere for them; whether the pages split the product the way the visitor
+- **What it asks of the site as a whole:** whether the pages split the product the way the visitor
   thinks of their own work or the way the app is built; whether pages that share one layout differ
-  in what they prove.
+  in what they prove. **What the homepage shows is not settled here:** it comes from the page's own
+  idea (`docs/site/page.md` → 3). The structure says only which things have a page of their own.
 - **It returns** two or three structures for the site, ranked by the outcome `PRODUCT.md` names.
-  They differ in what the homepage carries and how many pages the product is split across, not in
-  their labels alone. Each is a site map — the navigation's items, every page with its path, its
-  depth and what it carries, and what the homepage carries —, with what the visitor gains by it
+  They differ in how many pages the product is split across, not in
+  their labels alone. Each is a site map — the navigation's items, every other page with its path,
+  its depth and what it carries —, with what the visitor gains by it
   and what it costs to build and keep.
 - **The first in its ranking is taken.** Where the owner has said which pages the site is to have,
-  before the argument agent is resumed with the structure, that is what is built: a structure
+  that is what is built: a structure
   among those returned that answers it is taken, and where none does the agent is resumed once
   with their words and what it then returns is taken. The run prints the site map it takes,
-  indented (the navigation, every page, what the homepage carries), with what it gains the
+  indented (the navigation, every page), with what it gains the
   visitor, and the report names it and the runner-up it passed over.
 
 **Where it goes.** The structure is settled as soon as its agent has returned:
 
-- to the **argument agent**, when it is resumed with the hooks, so that the homepage is argued for
-  the pages the site will have (`docs/site/page.md` → 3 → „Several arguments");
-- to the **looks**, as what the homepage carries and the header's items (`docs/site/look.md` → 3 →
-  „B. The language");
-- to the **copy path**: the structure's own lines — each navigation label, and the head and the
-  lead of every page but the homepage — are written, read and fixed once, together, with the notes
-  the argument agent gives for them when it is resumed (`docs/site/core.md` → 3 → „The copy
-  path"), by one writer of their own, given what `docs/site/copy.md` → „The writer" lists with those
-  notes, whose lines and readings never reach the writers of the homepage's arguments. Step 4 prints
-  them;
+- to the **directions agent**, which thinks of the homepage for the pages the site will have and
+  takes the header's items from the navigation (`docs/site/page.md` → 3);
+- to the **lines of the frame**: once the owner has picked, the same agent writes the head and the
+  lead of every page but the homepage, as `docs/site/page.md` → 3 → „How a line is said" says, and
+  they are read with the picked page's last reading. Step 4 prints them;
 - to the **build** (below).
 
 ## 5 — What the homepage's build makes of the structure

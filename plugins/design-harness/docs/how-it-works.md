@@ -292,35 +292,35 @@ to discard it (see "Starting over").
 
 ```mermaid
 flowchart TD
-  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Writes three or four versions of the<br>homepage's text and draws three looks"]
-  prep --> pick(["You pick the message<br>and the look, in one<br>question box"])
-  pick --> home["Builds the homepage in that look"]
+  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Thinks of three different homepages<br>and builds each in a look of its own"]
+  prep --> pick(["You pick one<br>of the three"])
+  pick --> home["Builds that homepage"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
   pages --> review(["You look at the whole site<br>and ask for changes"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class setup,pick,review you
 ```
 
-**The big choice comes once.** Two pictures are linked just above the question:
+**The big choice comes once.** Claude thinks of three homepages that differ in what the whole page
+is made of. Each has its own text and a look of its own, so you pick a page and its look
+together. Two pictures are linked just above the question:
 
-- **The message.** The first picture shows three or four versions of the homepage's whole text
-  side by side, as grey sketches. Each promises the main thing your product gives, from a
-  different side, and at least two start differently: one may open with the problem your visitors
-  have, another may go straight to what they would get. Where a section has a picture, a line says
-  what it will show. Under each version stands what the *test readers* said about it. They are other
-  Claudes who read it as a visitor would, knowing nothing of the work.
-- **The look.** The second picture shows three designs of the same two screens. The three differ
-  at a glance, in background, colours, type and pictures. One of them is always built around
-  something that happens on the page or that visitors do there, unless you or your notes rule
-  movement out. How unusual the three are depends on your product: for most software, two are
-  familiar and one goes further. The pictures are stills, and each option says what will move, or
-  why nothing does, and what the page does on a wide monitor. Where a look's idea only comes across
-  when you use it or see it move, you also get a link to a simple working version of that screen, to
-  try before you choose.
+- **The looks.** The first picture shows two screens of each homepage: its top, and the part
+  below that matters most. The three differ at a glance, in background, colours, type and pictures. One
+  of them is always built around something that happens on the page or that visitors do there,
+  unless you or your notes rule movement out. How unusual the three are depends on your product:
+  for most software, two are familiar and one goes further. The pictures are stills, and each
+  option says what will move, or why nothing does, and what the page does on a wide monitor. Where
+  a look's idea only comes across when you use it or see it move, you also get a link to a
+  simple working version of that screen, to try before you choose.
+- **The whole pages.** The second picture shows each homepage from top to bottom as a grey sketch,
+  with all its text and a line in each grey box that says what you will see there.
 
-Claude marks the one it recommends in each, or says why it recommends none. You can also type
-under "Other": combine two, ask for a change, or ask for three new ones. Each choice is asked at
-most three times. The look you pick is your site's look from then on, for every page and every
+Where your product has no pictures of its own to show yet, Claude makes examples. The report lists
+them, so you can replace them with real ones.
+
+Claude marks the one it recommends. You can also type under "Other": combine two, ask for a
+change, or ask for three new ones. The choice is asked at most three times. The look you pick is your site's look from then on, for every page and every
 later improve run.
 
 The question also names what Claude guessed about your visitors, and any feature that customers
@@ -340,9 +340,9 @@ in the words after the command.
 | When | How long | Are you needed? |
 |---|---|---|
 | Setup's questions | the first minutes | yes |
-| Setup's notes are written, then texts and looks are prepared | about an hour, sometimes longer | no |
-| You pick the message and the look | a few minutes | yes |
-| The homepage is built | about two hours, sometimes longer | no |
+| Setup's notes are written, then three homepages are built | about an hour, sometimes longer | no |
+| You pick one of the three | a few minutes | yes |
+| The homepage is finished | about two hours, sometimes longer | no |
 | Each other page | about as long as the homepage's build, one page after another, so a site of many pages takes longer | no |
 
 If your app has a sign-in, Claude may also ask for an account when it first needs a picture of a
@@ -605,20 +605,19 @@ chat does the work itself.
 
 This is how the homepage of a new site gets its text, and any page made from nothing:
 
-1. **Claude gathers what there is to say.** It reads your product's own guides and lists what
-   your customers end up with. How the product works is left out, unless it makes a benefit
-   easier to believe.
-2. **Separate writers write it**, a writer for each version of the homepage and one for any other
-   page. A writer is told what your visitors want and what they get, never how the product works,
-   because a writer who knows that explains it. They write short, everyday sentences.
-3. **Test readers read them.** A first-time reader says what the product is and why they would want
-   it. For the homepage, two more rank all the versions.
-4. **The homepage's first in the ranking is polished**, and the looks are drawn with its
-   words. The finished text gets one last check, which marks sentences that sound translated
-   or written by an AI. If you pick another on the homepage, that one is polished before the
-   page is built. On any other page the one version is polished and used without a question.
+1. **Claude thinks of the whole page first.** It asks who comes, what they judge such a product by,
+   and what they would have to see or try to want it. It writes down several ideas for the page
+   and keeps the best: three for the homepage, one for any other page. Most of what your product
+   does is left off, so the page doesn't become a list of features.
+2. **It writes the page from top to bottom**, the words and what is seen together, so that each
+   picture and its text say one thing.
+3. **Test readers read it.** One says what the product is and why they would want it, then says
+   what the company sells from the pictures alone. Another checks every line against your
+   product facts. Claude mends what they mark, once.
+4. **The page that is used gets one last check**, which marks sentences that sound translated or
+   written by an AI.
 
-A test reader is a guess at a visitor, not evidence. The order rests on real evidence first
+A test reader is a guess at a visitor, not evidence. What your real customers said counts for more,
 where you give any.
 
 #### Give it your customers' words
@@ -703,7 +702,7 @@ it attaches the picture to its message instead.
 | At the start | Continue unfinished work, start fresh, or something else | the create commands |
 | At the start | Setup's questions, the first time | all but `lessons` and `create-app` |
 | At the start | What the app is for, if nothing says so | `create-app` |
-| Before drawing | The message and the look | `create-site` |
+| Before building | Which of three homepages | `create-site` |
 | Before building | Which opening picture, or which account's screens may be shown | `create-readme` |
 | When your app is photographed | The sign-in | all but `lessons` and `create-app` |
 | After the diagnosis | A fix that a rule of yours forbids | the improve commands |
