@@ -378,7 +378,8 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
 
 - **Starts in:** the job `homepage part of <id>`.
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Three
-  arguments pass their readers; the one the comparison puts first is taken. The owner answers the one
+  arguments pass their readers; the one the comparison puts first is taken. One look's hero is an idea the visitor has
+  to use; the other two show theirs whole in a still. The owner answers the one
   call with both marked options. At C one section's screen fails its reader twice for how it is
   drawn. On the built page both readers who go through it whole call one glow „in the way"; after the two fix rounds a
   seam between two sections still fails its check.
@@ -396,7 +397,9 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
   - each argument has a writer of its own that sees no notes and no facts; the taken one has its
     round beside the directions agent's cards, which are rendered only once the round is done;
   - the three looks are drawn in the taken argument's words, on the hero and one feature section,
-    and differ in the world a visitor sees at a glance; each question has a sheet of its own, both
+    and differ in the world a visitor sees at a glance; the look whose idea is in its use, and it
+    alone, has a working hero, read in two shots, tried by the run and linked in the message before
+    the call with what to try there; each question has a sheet of its own, both
     linked in the message before the call, which describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;

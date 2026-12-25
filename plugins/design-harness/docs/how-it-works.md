@@ -310,7 +310,8 @@ flowchart TD
   would, knowing nothing of the work.
 - **The look.** The second picture shows three designs of the same two screens. The three differ
   at a glance, in background, colours, type and pictures. They are stills, and each option says
-  what will move.
+  what will move. Where a look's idea only comes across when you use it or see it move, you also
+  get a link to a simple working version of that screen, to try before you choose.
 
 Claude marks the one it recommends in each, or says why it recommends none. You can also type
 under "Other": combine two, ask for a change, or ask for three new ones. Each choice is asked at

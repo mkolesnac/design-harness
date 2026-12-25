@@ -602,7 +602,9 @@ the card.
 
   **The two comps are judged before the rest is drawn.** The orchestrator opens them together and
   asks of them what the page is for: does the hero say at a glance what the page is about, and do
-  both look as finished as the homepage does. Where one does not, the card is mended with the
+  both look as finished as the homepage does. A section whose point a still leaves out is judged on
+  its working sketch, which the directions agent makes (`docs/engine/directions.md` → „A working
+  sketch"), whether or not it is one of the two. Where one does not, the card is mended with the
   reason in words and its comps are made once more; where they fail again on a fact it can name (the
   structure hides the argument's first proof, say), the run deals again (`docs/engine/directions.md`
   → „The deal"), once. The report names the composition by its structure in a few words.

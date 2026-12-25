@@ -15,8 +15,9 @@ those files under the same numbers.
   as strongest first and marked „(Recommended)", never one a reading still places below the floor,
   while another is not so (a pair redrawn for the owner's change, or two combined, is never passed
   over for a reading). There is no look of today to keep. The question's text says that the
-  pictures are still, that each option's description names what will move, and that the motion is
-  built once a look is picked. Picking a direction as it stands ends this stop, and it is the
+  pictures are still, that each option's description names what will move, that a look with a
+  working screen is best tried at its link in the message, and that all other motion is built once
+  a look is picked. Picking a direction as it stands ends this stop, and it is the
   site's look from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A direction
@@ -54,8 +55,8 @@ those files under the same numbers.
     its first prompt, the picked card, the pair's folder, the
     homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It
-    names what to read: this file, `docs/engine/directions.md` → „Drawing a direction" and „The comp
-    check", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the graphics' passages
+    names what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch"
+    and „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the graphics' passages
     for this stage (`docs/site/graphics.md`), the site's records, the calibration gallery as
     `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has it read,
     less its `references/`, the craft bar's ambition (3a; until the look is picked, never the craft
@@ -77,21 +78,17 @@ those files under the same numbers.
     held back; what stays out is the run's own view of how the looks should come out: no look to
     avoid, no idea, scene or comparison to look for in the copy, and no reason the site has to
     stand out, such as that it must not look ordinary, generated or like others of its kind. Such
-    a line pushes all three directions the same way, away from what well-made sites do and towards
-    what nobody understands, and the owner never sees that it was added. A look is ruled out by
-    the owner's words, the site's records or this procedure, and by nothing else. The plugin's
-    passages are read where they stand, as `docs/site/core.md` → 3 → „Passages a project
-    overrides" says: the brief names them and adds no words of its own to them.
+    a line pushes all three directions the same way, unseen by the owner. The plugin's passages are
+    read where they stand, as `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds no words of its own to them.
   - **Each prompt carries** what the product is in one paragraph (the product facts → „In one
     paragraph"), the two screens' copy, on the hero the header's items, the direction's language
     as 3a writes it, and the brief of each screen's picture, where it has one (`docs/site/page.md`
     → 3 → „A picture of the app on a language pair"), with the few words of it that are set to be
     read, the rest of the picture there to be seen (`docs/site/graphics.md` → „How much a screen
     asks the visitor to read"), and no more of the run's taste than the brief does. **A prompt
-    rules out only what the owner's words, the site's records or this procedure rule out.** It
-    names what the screen holds and never fences it with a list of what it must not: a line of the
-    directions agent's own that excludes a gradient, a glow, light, people, colour or motion is
-    its taste, and pushes all three directions towards the same bare page. **No gallery picture
+    rules out only what the owner's words, the site's records or this procedure rule out.** A
+    line of the directions agent's own that excludes a gradient, a glow, light, people, colour or
+    motion is its taste, and pushes all three towards the same bare page. **No gallery picture
     goes in as a reference, and no prompt describes one, its modules or its stagings**: a
     direction described from a kept arrangement returns that arrangement. A third-party capture
     never goes to an image generator.
@@ -130,6 +127,15 @@ those files under the same numbers.
     is picked, it is put right when the pair is built in code, and what the render shows wrong is
     from then on neither the reference a picture is made from (`--ref`) nor the target a screen is
     checked against, unless the owner's words ask to keep it.
+  - **A working screen** is made for each of a direction's two screens whose idea a still leaves
+    out (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
+    agent, from its render (without the picture maker, its HTML sketch), as „Then the pair is built
+    in code" (below) says, with the defect check. Where the render is made again, it is mended to
+    match. One whose motion still fails is not linked: the render's caption says that its motion did
+    not work yet, and another direction is recommended while one passes. The run uses each before it
+    recommends one, and has them served for the owner until the stop ends, each link in the message
+    before the question with what to try there in a line. A picked direction's is that screen of its
+    coded pair.
   - **Then each render is read for how much it asks the visitor to read**, before the reading
     below, since a screen may be handsome and still be a page of text. The directions agent runs
     `design-harness blind-read --question section --out-dir <scratchpad>/reading "a=<a render>"
@@ -168,8 +174,7 @@ those files under the same numbers.
       its screens are made, held to the rules above and read as the first three were, and it is
       written again once where a reading asks for it. A round replaces at most two directions, a
       replacement that fails in its turn counted. Past that, a direction below the floor goes on
-      the sheet with the reader's words in its caption: the owner is there to choose between looks
-      they could use, and one good look beside two rejected ones is no choice.
+      the sheet with the reader's words in its caption.
     - **What it does not redraw.** One placed right or too loud, and not called unfinished, goes
       on the sheet as drawn. Where the owner's words ask for less („too loud", „busy"), or „The
       craft bar" is empty, a pair placed too quiet is not below the floor.
@@ -194,7 +199,7 @@ those files under the same numbers.
     strongest after the readings, not the directions agent's pick before anything was drawn, its
     reason in that option's description.
   - **Then the pair is built in code**, by the directions agent, resumed with the owner's words.
-    Nothing moves before the pick: the picked pair is the first page that does. HTML and CSS in
+    But for a working screen, nothing moves before the pick. HTML and CSS in
     the scratchpad, every file it loads linked by a path relative to its page, in the direction's
     real faces and colours (each colour its sketches' check deepened at that deeper step), any
     picture of the app made from the same brief in its form, with data an account of the app could

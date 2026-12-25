@@ -1,14 +1,13 @@
 # Proposing directions
 
 How a creation of a site deals a page's compositions (`docs/site/page.md` → 3 → „C") and how a
-comp is drawn: a composition's, a look's (`docs/site/look.md`) or a picture's. „The brief" is any
-surface's. `PRODUCT.md` and the standing decisions it records outrank every rule here they
+comp is drawn: a composition's, a look's (`docs/site/look.md`) or a picture's. `PRODUCT.md` and the standing decisions it records outrank every rule here they
 contradict.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its guides
 `new-work.md`, `shape.md` and `visualize.md`, rewritten as the plugin's own text, the parts no run
 uses left out. A project's „Design-run instructions" that cite one of them, or its
-`mode-persuade.md`, mean what took it over: the roll, the brief and the comp discipline here, and
+`mode-persuade.md`, mean what took it over: the roll and the comp discipline here, and
 the „Directions" and „Drawing" of `docs/site/persuade.md`. A cited passage that neither doc kept
 binds nothing.
 
@@ -21,7 +20,9 @@ assets. A missing `DESIGN.md` does not erase a look the code holds: that look is
 **What it is for.** Left to itself, a run draws its favourite structure every time. So the lead
 lists its own five to seven candidate structures for the page, truly different from each other,
 each derived from the content, the task and how the site's visitors behave, ordered by how well
-each carries the task, its favourite first. A die then picks which of its first three is drawn.
+each carries the task, its favourite first. None stands lower for taking more to build, or because
+a still would show less of it (below, „A working sketch"). A die then picks which of its first
+three is drawn.
 
 **Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
@@ -54,6 +55,28 @@ scale, its staging, its strongest move. A comp is a test of a direction, not a m
 specification: the screen's text, its responsiveness, accessibility, semantics and states are the
 build's. A drawn screen translates its comp into working code and never recomposes it; keeping the
 colours while redrawing the arrangement is a second direction.
+
+## A working sketch
+
+A still flattens an idea whose point is what the visitor does, or what happens as it plays or as
+the page scrolls: beside pictures made to be looked at, it reads as plainer than it is and loses to
+one. So wherever a comp or a render is judged, by the owner, the run or a blind reader, such an
+idea is judged on a working sketch too.
+
+- **Which ideas.** The card says of each screen it names in a line what a still leaves out. A
+  sketch is made only where that is the point itself, so that without it the screen would tell
+  something else. What only enlivens the still (a drift, a loop, footage, an entrance, an answer to
+  the pointer) gets none. Many a page has none, and no screen is given movement to have one.
+- **What it is.** That one screen in code, at the judging viewport, made from its comp, which draws
+  its most telling state: its real words, that one motion whole, and nothing else that moves. It has
+  no phone width and no polish, and what is built later starts from it.
+- **How it is judged.** It first passes its motion's own check (`docs/site/graphics.md` → „Graphics
+  built in the page, and their motion"), mended once. The owner and the run use it. A blind reader,
+  who sees pictures alone, is given two shots of it as two labels, at rest and in its most telling
+  state: the screen fails only for what both fail, and the gallery reader gets the second. The comp
+  then answers for its finish alone.
+- **One that still does not work** is not shown as if it did: the idea is told in a form that
+  works, or gives way to another.
 
 ## Drawing a direction
 
@@ -109,24 +132,3 @@ did not name.
   and controls are never made into a picture. Writing CSS for a painted finish, or a many-point
   `clip-path` for a torn edge, quietly deletes the picked design. A region the build leaves out is
   named in the report, never flattened in silence.
-
-## The brief
-
-The smallest useful one:
-
-1. **Job and audience:** who arrives, their context and need, and what they come to do.
-2. **Outcome and proof:** the primary task or action, what success is, the real evidence, and what
-   is true of this product alone.
-3. **Selected direction:** the look it keeps, its idea of structure and interaction, the sequence,
-   the focal moment, and what follows for the build.
-4. **Scope and boundaries:** fidelity, breadth, interactivity, the named target, what stays
-   untouched, and what it must not become.
-5. **States and ranges:** realistic ranges of content and data, and the states that matter.
-6. **Interaction and layout:** hierarchy, structure, responsiveness, affordances, feedback and
-   transitions, as intent, not CSS.
-7. **Constraints and open decisions:** platform, delivery, accessibility, localisation, reusable
-   components, and the choices a builder must not invent.
-
-Three to five bullets where the task is clear; the full structure only for an ambiguous or
-multi-screen plan. Nothing is asked to write it: the run answers from the request and `PRODUCT.md`
-and lists its assumptions in step 4's print.
