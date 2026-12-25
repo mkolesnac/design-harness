@@ -65,17 +65,17 @@ CALLER:`, what only that deputy reads.
    leave-worktree remove`; `remove` discards what the tree holds, so return it only once the
    procedure's own check before a removal has passed. You then work in the main tree again.
 4. **A server.** Where the procedure starts a server in the background for the run (the surface's
-   dev server, a README's preview), write `{"name": …, "folder": …, "command": …, "wait": …}` to
-   `stops/server-<name>.json` — the name the surface's (`<s>`; a README's preview `<s>-preview`), so
-   that every deputy of the session names it alike; the folder and the start command as the
-   procedure gives them; and the command it waits for the server with — and return `NEXT:
-   start-server <that file's path>`. The answer is the wait command's output and exit code. A start
-   again is the same return; a stop is `NEXT: stop-server <name>`. A server a `design-harness` tool
-   serves inside its own command, and the `static-server` an agent starts for its own captures, are
-   no such server. `design-harness login`, whose browser waits for the owner to sign in, you run in
-   the foreground, with `--timeout 540` and its Bash `timeout` `600000`, once the line asking the
-   owner to act has gone to them in a return of its own with `NEXT: go on`; a timeout is a sign-in
-   that failed.
+   dev server, a README's preview, the looks' working screens), write `{"name": …, "folder": …,
+   "command": …, "wait": …}` to `stops/server-<name>.json` — the name the surface's (`<s>`; a
+   README's preview `<s>-preview`, the working screens `<s>-looks`), so that every deputy of the
+   session names it alike; the folder and the start command as the procedure gives them; and the
+   command it waits for the server with — and return `NEXT: start-server <that file's path>`. The
+   answer is the wait command's output and exit code. A start again is the same return; a stop is
+   `NEXT: stop-server <name>`. A server a `design-harness` tool serves inside its own command, and
+   the `static-server` an agent starts for its own captures, are no such server. `design-harness
+   login`, whose browser waits for the owner to sign in, you run in the foreground, with `--timeout
+   540` and its Bash `timeout` `600000`, once the line asking the owner to act has gone to them in a
+   return of its own with `NEXT: go on`; a timeout is a sign-in that failed.
 5. **A creation's job.** Return `NEXT: start <the job> part of <id>`; the words a setup is given go
    in a file, `stops/setup-brief.md`, and its line is `NEXT: start setup <that file's path> part of
    <id>`. The answer is what that job said to the owner, and what it wrote for you. **The lessons**

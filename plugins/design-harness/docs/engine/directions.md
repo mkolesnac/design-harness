@@ -1,8 +1,8 @@
 # Proposing directions
 
-How a creation of a site deals a page's compositions (`docs/site/page.md` → 3 → „C") and how a
-comp is drawn: a composition's, a look's (`docs/site/look.md`) or a picture's. `PRODUCT.md` and the standing decisions it records outrank every rule here they
-contradict.
+How a creation of a site deals a page's compositions (`docs/site/page.md` → 3 → „C") and how a comp
+is drawn: a composition's, a look's (`docs/site/look.md`) or a picture's. `PRODUCT.md` and the
+standing decisions it records outrank every rule here they contradict.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its guides
 `new-work.md`, `shape.md` and `visualize.md`, rewritten as the plugin's own text, the parts no run
@@ -18,11 +18,11 @@ A composition brings another structure, never another look: the lead first reads
 assets. A missing `DESIGN.md` does not erase a look the code holds: that look is the one kept.
 
 **What it is for.** Left to itself, a run draws its favourite structure every time. So the lead
-lists its own five to seven candidate structures for the page, truly different from each other,
-each derived from the content, the task and how the site's visitors behave, ordered by how well
-each carries the task, its favourite first. None stands lower for taking more to build, or because
-a still would show less of it (below, „A working sketch"). A die then picks which of its first
-three is drawn.
+lists its own five to seven candidate structures for the page, truly different from each other, each
+derived from the content, the task and how the site's visitors behave, ordered by how well each
+carries the task, its favourite first. None stands lower for taking more to build, or because a
+still would show less of it (below, „A working sketch"). A die then picks which of its first three
+is drawn.
 
 **Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
@@ -63,20 +63,24 @@ the page scrolls: beside pictures made to be looked at, it reads as plainer than
 one. So wherever a comp or a render is judged, by the owner, the run or a blind reader, such an
 idea is judged on a working sketch too.
 
-- **Which ideas.** The card says of each screen it names in a line what a still leaves out. A
-  sketch is made only where that is the point itself, so that without it the screen would tell
-  something else. What only enlivens the still (a drift, a loop, footage, an entrance, an answer to
-  the pointer) gets none. Many a page has none, and no screen is given movement to have one.
-- **What it is.** That one screen in code, at the judging viewport, made from its comp, which draws
-  its most telling state: its real words, that one motion whole, and nothing else that moves. It has
-  no phone width and no polish, and what is built later starts from it.
+- **Which ideas.** The card says of each screen it names in a line what a still leaves out. A sketch
+  is made only where that is the point itself, so that without it the screen would tell something
+  else. What only enlivens the still gets none; the test is what it tells, never its kind: a loop or
+  an answer to the pointer may be either. Footage stands as its poster frame. Many a page has no
+  sketch, and no screen is given movement to have one.
+- **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
+  judging viewport, made from its comp, which draws its most telling state: its real words, that one
+  motion whole, and nothing else that moves. It has no phone width and no polish. It is there to be
+  judged, never a mock the page is rebuilt from (a picked look's goes into its coded pair); the
+  screen's builder gets it beside the comp and may reuse its code.
 - **How it is judged.** It first passes its motion's own check (`docs/site/graphics.md` → „Graphics
-  built in the page, and their motion"), mended once. The owner and the run use it. A blind reader,
-  who sees pictures alone, is given two shots of it as two labels, at rest and in its most telling
-  state: the screen fails only for what both fail, and the gallery reader gets the second. The comp
-  then answers for its finish alone.
+  built in the page, and their motion") at the judging viewport alone, mended once. The owner and
+  the run use it. A blind reader, who sees pictures alone, is given two shots of it as two labels,
+  at rest and in its most telling state, in the comp's place: the screen fails for what both fail,
+  and where at rest it does not say what it is about or asks for a lot of reading. Its finish is
+  judged on the comp alone, the only one the gallery reader gets.
 - **One that still does not work** is not shown as if it did: the idea is told in a form that
-  works, or gives way to another.
+  works, or gives way to another (a look's: `docs/site/look.md` → 3 → „A working screen").
 
 ## Drawing a direction
 
@@ -100,14 +104,13 @@ did not name.
   the records or the procedure rule out: any other exclusion is the drawer's taste, which the
   image model obeys everywhere.
 - **The look comes from a picture wherever one exists.** Once the site has a page in its look, a
-  capture of one goes in as the reference (`--ref`), since a look described in words drifts where
-  a picture does not. The prompt adds one sentence on what it contributes and nothing more about
-  style; describing the style as well overrides the picture. The sentence also says what the
-  reference does not give: its own content and arrangement. A banner, a hero or a card lifted from
-  it is the reference leaking, not fidelity. Without one, the look goes in two to four sentences:
-  the ground and the main colours with what each does, the type voices, and the one thing that
-  makes it recognisable; no prompt lists colours past the main few or describes components one by
-  one.
+  capture of one goes in as the reference (`--ref`), since a look described in words drifts where a
+  picture does not. The prompt adds one sentence on what it contributes and nothing more about
+  style. The sentence also says what the reference does not give: its own content and arrangement. A
+  banner, a hero or a card lifted from it is the reference leaking, not fidelity. Without one, the
+  look goes in two to four sentences: the ground and the main colours with what each does, the type
+  voices, and the one thing that makes it recognisable; no prompt lists colours past the main few or
+  describes components one by one.
 - **The subject is in it.** Before a render is accepted, the agent points at the subject: a render
   that shows the setting and nothing of the subject fails however faithful its atmosphere, and is
   rendered again with the subject's content named.
@@ -119,7 +122,7 @@ did not name.
   otherwise: the direction enters through one dominant move and the material, type and spacing
   that support it, and the other regions hold still and keep their content at real reading size. A
   second element competing with the lead at the same scale is the picture shouting: it is rendered
-  again keeping the strongest move and quieting the rest. Busy is louder, not bolder.
+  again keeping the strongest move and quieting the rest.
 - **Code or picture.** What a region of a comp is decides how it is built, never what feels
   buildable. A figure, a product object, any illustration with perspective, shading or drawing
   skill, and any texture by name (cloth, paper grain, leather, brushed metal, a film grain over a
