@@ -399,8 +399,9 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
   - two of the arguments at least open on different things right under the hero, each with its
     reason; the report says why the taken one opens as it does;
   - the three looks are drawn in the taken argument's words, on the hero and one feature section,
-    and differ in the world a visitor sees at a glance; the look whose idea is in its use, and it
-    alone, has a working hero, read in two shots, tried by the run and linked in the message before
+    and differ in the world a visitor sees at a glance; one of them is led by movement or use, and
+    the card of each screen that stands still says why, for this product; the look whose idea is in
+    its use, and it alone, has a working hero, read in two shots, tried by the run and linked in the message before
     the call with what to try there; each question has a sheet of its own, both
     linked in the message before the call, which describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its

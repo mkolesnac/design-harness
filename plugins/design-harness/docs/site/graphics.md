@@ -59,11 +59,13 @@ picture, in the scratchpad:
   - **finished, and true to the product facts:** of the quality they claim, showing nothing they do
     not give the product; whoever it is for is invented, under a name no known company or person
     carries; several differ as real ones would, and none looks like the page round it;
-  - **a picture, never the thing itself**: the screen, page or document as one finished image from the
-    picture maker (below, „A generated picture of the app"), only as much of it as shows; a second
-    state of it is made from the first (`--ref`). No site, app or screen is built for it, in code or
-    with the product. Only words a visitor can read where it stands are listed, checked and must come out
-    clean, whatever this file says of a text's form, small lines or extra words. Where they do not, or there is no picture maker, the part shown, and no more, is drawn in HTML;
+  - **a picture, never the thing itself**: the screen, page or document as one finished image from
+    the picture maker (below, „A generated picture of the app"), only as much of it as shows; a
+    second state of it is made from the first (`--ref`). No site, app or screen is built for it, in
+    code or with the product, beyond the part that moves or is used. Only words a visitor can read
+    where it stands are listed, checked and must come out clean, whatever this file says of a text's
+    form, small lines or extra words. Where they do not, or there is no picture maker, the part
+    shown, and no more, is drawn in HTML;
   - **never called what it is not**: no line says a customer has it, counts it, dates it, gives a
     result or a quote it brought, or links to it as live. The page's own facts, customers, quotes
     and numbers are no material: none is ever made up;
@@ -98,11 +100,13 @@ picture, in the scratchpad:
   the content, before anything is drawn, and the brief writes:
   1. **what must be seen without a word**: what these things are to one another, to this product and
      to the visitor, in one sentence;
-  2. **three arrangements of different kinds**, never one in three spacings, each with what a visitor
-     would take it for with every word on the screen covered. One is how those who show such things
-     for a living show them. Size, order, overlap, cropping, depth, movement and the controls a
-     visitor knows from other sites all speak here, and a difference between two things is read as
-     meant: a larger one matters more;
+  2. **the plain arrangement and three of other kinds**, found as „How a form is chosen" (below)
+     says, never one in several spacings, each with what a visitor would take it for with every word
+     on the screen covered. One is how those who show such things for a living show them. One at
+     least tells it by moving or being used: it is weighed as if it played, says at rest what it is
+     about, and is taken no sooner for moving. Size, order, overlap, cropping, depth, movement and
+     the controls a visitor knows from other sites all speak here, and a difference between two
+     things is read as meant: a larger one matters more;
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
      content changes, to fewer things, another thing or none.
 
@@ -187,35 +191,42 @@ once more and its screen to the section reader once more (`docs/site/readings.md
 
 ## How much a screen asks the visitor to read
 
-Every first screen is checked for it before it goes on: one idea per section, a short lead,
-space around it, and a picture, a number or a confident display line carrying the section rather than paragraphs (`PRODUCT.md`'s perception checks — not text-heavy — and its pictures' rules:
-type wins the first screen as a picture does). A prompt asks for no more copy than that; a
-viewport that reads as a wall of text is redone, its words cut, never set smaller.
+Every first screen is checked for it before it goes on: one idea per section, a short lead, space
+around it, and a picture, a number or a confident display line carrying the section rather than
+paragraphs (`PRODUCT.md`'s perception checks and its pictures' rules: type wins the first screen as
+a picture does). A prompt asks for no more copy than that; a viewport that reads as a wall of text
+is redone, its words cut, never set smaller.
 
-**The words in a picture count as the screen's own:** a visitor does not know which words are
-not meant for them, and a picture made of sentences is a wall of text in a frame. At reading
-size its picture holds only the few words that carry the point (a name, a number, a verdict, one
-line), about fifteen at most, which its brief names; an app's rows, names and figures, seen as a
-screen and not read line by line, are not counted, while sentences and lists of phrases are.
+**One place to look, at most one thing to use.** The eye lands on one thing and goes on in one
+order; all else is smaller, quieter or gone. The words and the main button are one group. Equals
+(plans, a gallery, a form's fields) are one thing, their buttons with them. What the visitor uses is
+used where it is seen, begun by one obvious act, no field, button or note for it set apart. A screen
+where two things ask to be first, or one thing's controls lie scattered, is laid out again.
+
+**The words in a picture count as the screen's own:** a picture made of sentences is a wall of text
+in a frame. At reading size its picture holds only the few words that carry the point (a name, a
+number, a verdict, one line), about fifteen at most, which its brief names; an app's rows, names and
+figures, seen as a screen and not read line by line, are not counted, while sentences and lists of
+phrases are.
 
 **Everything a picture shows is finished content.** Each line, card, field and picture in it holds
-what it would hold in use: its words, its figures, its finished picture. Nothing stands in for
-content that is not there: no grey bars for lines of text, no empty card, box or frame, no
-sample picture, no filler words, no outline or blur of a page. Where there is more of the thing
-than can be filled so, the picture shows less of it: the crop goes closer, until all it shows is
-finished and the part that carries the claim is large enough to read where the section stands.
+what it would hold in use. Nothing stands in for content that is not there: no grey bars for lines
+of text, no empty card, box or frame, no sample picture, no filler words, no outline or blur of a
+page. Where there is more of the thing than can be filled so, the picture shows less of it: the crop
+goes closer, until all it shows is finished and the part that carries the claim is large enough to
+read where the section stands.
 
-**A thing made of text** (a page, a document, a sheet of versions) is there to be seen: it
-stands cropped and large, so that its design shows and not its lines, and the one part that
-carries the claim stands large in it. It stands whole and small only where the claim is how it
-looks as a whole or how many there are, and several are then each a finished one. Such a thing's small lines are real words, and are its design
-and not its lettering: no reader's word that they cannot be read, no lettering
-check (but for garbled letters) and no 14 px floor fails the piece for them, while the part that stands large answers to
-all three.
+**A thing made of text** (a page, a document, a sheet of versions) is there to be seen: it stands
+cropped and large, so that its design shows and not its lines, and the one part that carries the
+claim stands large in it. It stands whole and small only where the claim is how it looks as a whole
+or how many there are, and several are then each a finished one. Its small lines are real words, its
+design and not its lettering: no reader's word that they cannot be read, no lettering check (but for
+garbled letters) and no 14 px floor fails the piece for them, while the part that stands large
+answers to all three. Cropped, it shows no more lines than its claim takes, whatever the visitor
+does with them.
 
-A visitor reads less the further they scroll, so a screen's picture asks for no more reading
-than those above it. A point that no picture can show without being read is carried by a number,
-a quote or a display line instead.
+A screen's picture asks for no more reading than those above it. A point that no picture can show
+without being read is carried by a number, a quote or a display line instead.
 
 ## A picture of the app on a first screen
 
@@ -402,33 +413,31 @@ product really reads, named in text. A field drawn in code and a seam
 between two sections (below) are atmosphere, and so is a motion its card names for the screen's
 composition alone: they show no fact and claim none.
 
-**No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth
-picture and a video section (`docs/site/pictures.md`) are the forms whose making is written down, and
-not the list of what a page may do: a card may name any other („Motion of any other kind",
-below), a part the visitor drags or that follows the pointer included. Such a part, named by a
-direction's or a composition's card, or by the homepage's plan (`docs/site/look.md` → 3 → „The
-homepage is planned whole"; for a part the plan alone names, „its card" below is the plan), is built
-with its screen. One that answers the visitor —
-the pointer moving over it, a press, a drag —, is no ordinary control, no tool worked through to
-a result, and was named by neither is an interactive element, made once the screens are done
-(`docs/site/interactive.md`). A hero moves over its whole area in one way at a time: a field and
-a depth picture, say, never lie over each other.
+**No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture and
+a video section (`docs/site/pictures.md`) are the forms whose making is written down; a card may
+name any other („Motion of any other kind", below). Such a part, named by a direction's or a
+composition's card, a picture's brief or the homepage's plan (`docs/site/look.md` → 3 → „The
+homepage is planned whole"; „its card" below is whichever names it), is built with its screen. One
+that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary control, no
+tool worked through to a result, and was named by none is an interactive element, made once the
+screens are done (`docs/site/interactive.md`). A hero moves over its whole area in one way at a
+time: a field and a depth picture never lie over each other.
 
 ### How a form is chosen
 
 Left to itself a run draws what most generated sites have: flat blocks of colour one under another,
-a picture beside the words, tabs over a panel. These plain forms are not wrong, and often the right
-ones; the fault is to take one because nothing else was looked at. So for each place a passage
-sends here (how sections meet, a hero's picture, whether a hero opens, an interactive element),
-whoever writes the card, the plan or the brief first sets down **three other forms of different
-kinds**, a line each, or a small sketch in code where a line cannot tell, each grown out of this
-product, its visitors or what the page already shows. One that would suit any other product as well
-is dropped. The rest are weighed beside the plain form, and the one that fits this page's idea and
-its visitors best is taken: the plain one where another would be there for its own sake, another
-where it says or does more here. The line beside it says why, the plain one's too, and what the
-others were. No page needs an unusual form, and no run aims at a number of them. The forms a passage
-lists are examples, none of them the usual one, and one on no list is as good; where it tells how
-to build a form, that holds only once the form is chosen.
+a picture beside the words, tabs over a panel. These plain forms are often the right ones; the fault
+is to take one because nothing else was looked at. So for each place a passage sends here (how a
+section shows things, how sections meet, a hero's picture, whether a hero opens, what leads a look,
+an interactive element), whoever writes the card, the plan or the brief first sets down **three
+other forms of different kinds**, a line each, or a small sketch in code where a line cannot tell,
+each grown out of this product, its visitors or what the page already shows. One that would suit any
+other product as well is dropped. The rest are weighed beside the plain form, and the one that fits
+this page's idea and its visitors best is taken: the plain one where another would be there for its
+own sake, another where it says or does more here. The line beside it says why, the plain one's too,
+and what the others were. No page needs an unusual form, and no run aims at a number of them. The
+forms a passage lists are examples, none of them the usual one, and one on no list is as good; where
+it tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 
@@ -573,14 +582,12 @@ leads the hero.
 
 ### Motion of any other kind
 
-A card may name a form no passage describes, the hero's included: a row of things the
-visitor pulls along, a picture that bends, blurs or turns as it moves, a thing that stays in the
-window while the page's scroll changes what it shows, a part that follows the pointer, a field
-further down the page, a depth picture outside the hero, or one nobody has listed. These are
-examples, never forms to reach for. Its card says what it adds, and of one the visitor uses what
-they know after a press that they came to find out, never how the product works; it
-passes the removal test, as every motion does (`docs/site/look.md` → 3a → „where it moves");
-from then on it is judged by how it works, never for the kind of thing it is.
+A card may name a form no passage describes, the hero's included: a row of things the visitor pulls
+along, a picture that bends, blurs or turns as it moves, a thing that stays in the window while the
+page's scroll changes what it shows, a part that follows the pointer, a field further down the page,
+a depth picture outside the hero, or one nobody has listed. Its card says what it adds, and of one
+the visitor uses what they know after a press that they came to find out, never merely how the product works; it passes the removal test, as every motion does (`docs/site/look.md` → 3a → „where it
+moves"); from then on it is judged by how it works, never for the kind of thing it is.
 
 - **It is whole before it moves.** Its first frame is a finished picture, and so is what stands
   without its script and under reduced motion: a row is a row that scrolls sideways by itself, a
@@ -590,11 +597,13 @@ from then on it is judged by how it works, never for the kind of thing it is.
 - **What the visitor is looking at is sharp.** A bend, a blur or a distortion lies on what is
   arriving, leaving or standing at the side; the thing in the lead comes to rest plain, its words
   readable, though it shows the product.
-- **A part the visitor moves** follows the hand at once along its own axis and, let go, settles on
-  a whole item within about 0.6 s; a swipe across that axis scrolls the page. The arrow keys and
-  buttons with names take the same steps. At rest it shows that it can be moved: a neighbour cut by
-  the edge, the pointer's shape, the buttons. One that also plays by itself starts, steps, stops
-  and is paused as an interactive element is (`docs/site/interactive.md` → „4. How it behaves").
+- **A part the visitor moves** follows the hand at once and, let go, stays where the hand left it,
+  or goes on as the thing drawn would. A row left with no item whole rests on the nearest within
+  about 0.6 s. The wheel and a finger's swipe up or down still scroll the page. The arrow keys and
+  buttons with names move it in steps. At rest it shows that it can be moved and what for: a
+  neighbour cut by the edge, the pointer's shape, the buttons. One that also plays by itself starts,
+  steps, stops and is paused as an interactive element is (`docs/site/interactive.md` → „4. How it
+  behaves").
 - **A part the scroll changes** leaves the scroll to the visitor: no script or package takes it
   over or smooths it. It goes through two to four states, each read at a glance; where the page
   holds it for them, between three quarters of a screen and one screen of scroll for each. The
@@ -625,15 +634,14 @@ from then on it is judged by how it works, never for the kind of thing it is.
 
 ### How a motion is filmed
 
-Motion built this way is built in the page, not deferred as a paid clip is (`docs/engine/steps.md`
-→ 4 → „What the run decides itself" → „A generated moving picture is built as its still"). The
-agent that builds a motion in a mock films it and returns it in one line: what moves, what starts
-it (the page's load, its coming into view, the page's scroll, the pointer resting on a part, or the
-press) and what it tells the visitor or, for a seam or a motion for the composition alone, what
-its card says it adds. Every one is filmed and judged from its frames beside the
-craft bar's moving pieces, save a field, judged by the atmosphere its direction names, a seam and a
-motion its card names for the screen's composition alone, by what its card says it adds, and a
-depth picture, by its own checks (`docs/site/pictures.md` → „Depth pictures").
+Motion built this way is never deferred as a paid clip is. The agent that builds a motion in a mock
+films it and returns it in one line: what moves, what starts it (the page's load, its coming into
+view, the page's scroll, the pointer resting on a part, or the press) and what it tells the visitor
+or, for a seam or a motion for the composition alone, what its card says it adds. Every one is
+filmed and judged from its frames beside the craft bar's moving pieces, save a field, judged by the
+atmosphere its direction names, a seam and a motion its card names for the screen's composition
+alone, by what its card says it adds, and a depth picture, by its own checks
+(`docs/site/pictures.md` → „Depth pictures").
 
 - **One that plays as the page loads or comes into view** is captured as a filmstrip
   (`design-harness mock-shots <dir> --surface <s> --base <url> --pages / --element <selector>

@@ -5,13 +5,13 @@ elements"), by the agent this doc starts, and by the implementer of a build that
 element („On the page"). It says when a section of a page gets something the visitor can use,
 how it is found and made, and what it must pass to stand in place of the section as a still.
 
-An **interactive element** is a part of a section that answers what the visitor does with it:
-the pointer moving over it, a press, a drag, a choice. A page's ordinary controls are none — a
-link, a button, a menu, a form, a fold, the tabs a drawn screen is laid out in; nor is a tool
-the visitor works through to a result of their own (a question flow, an estimate), which is
-walked as a sequence (`docs/site/core.md` → 2 → „The interactive parts are sequences") — and
-neither is motion that plays by itself and answers nothing, or that a direction's or a composition's card, or the homepage's plan, named (`docs/site/graphics.md` → „Graphics built in the page, and their
-motion").
+An **interactive element** is a part of a section that answers what the visitor does with it: the
+pointer moving over it, a press, a drag, a choice. A page's ordinary controls are none — a link, a
+button, a menu, a form, a fold, the tabs a drawn screen is laid out in; nor is a tool the visitor
+works through to a result of their own (a question flow, an estimate), which is walked as a sequence
+(`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays
+by itself and answers nothing, or that a card, a picture's brief or the homepage's plan named
+(`docs/site/graphics.md` → „Graphics built in the page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product has or makes to show,
 never from an idea for an effect. Where the product has nothing a buyer would lean in to read,
@@ -111,11 +111,10 @@ form that hides the shape is wrong, however tidy it is.
 | parts that go into something | what comes from where | the thing itself, its parts lit with their source |
 | a few items, each needing its own line | what exactly each one says, in a line | a list whose chosen row shows its detail; tabs over one panel |
 
-The last row is the plain form, and the commonest mistake: taken for material of another shape, it
-turns a thousand things into five rows. The table is no closed list. Before it decides, the maker
-sketches it and **three other forms of different kinds** at real size with the real material, one of
-them on no row of the table, drops any of the three that would suit another product as well, and
-keeps the one that makes the buyer grasp its sentence with the words covered. It then reads the
+The last row is the plain form, a mistake for material of another shape. Before it decides, the
+maker sketches it and **three other forms of different kinds** at real size with the real material,
+one of them on no row of the table, drops any of the three that would suit another product as well,
+and keeps the one that makes the buyer grasp its sentence with the words covered. It then reads the
 craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A
 mark in a field is one server, one file, one order, drawn as such, never a dot standing for an idea.
 The drawing may be handsome — depth, an angle, fine lines, light on the one thing in use — and it is

@@ -15,9 +15,9 @@ those files under the same numbers.
   first and marked „(Recommended)", never one a reading still places below the floor, while another
   is not so (a pair redrawn for the owner's change, or two combined, is never passed over for a
   reading). The question's text says that the pictures are still, that each option's description
-  names what will move, that a look with a working screen, where one has one, is best tried at its
-  link in the message, and that all other motion is built once a look is picked. Picking a direction
-  as it stands ends this stop, and it is the site's look from then on.
+  names what will move or why nothing does, that a look with a working screen, where one has one, is
+  best tried at its link in the message, and that all other motion is built once a look is picked.
+  Picking a direction as it stands ends this stop, and it is the site's look from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A direction
   picked with a change, or two combined, comes back as its pair redrawn to their words, at a
@@ -77,10 +77,9 @@ those files under the same numbers.
     site has no recorded look. A fact the agent needs is never held back; what stays out is the
     run's own view of how the looks should come out: no look to avoid, no idea, scene or comparison
     to look for in the copy, and no reason the site has to stand out, such as that it must not look
-    ordinary, generated or like others of its kind. Such a line pushes all three directions the same
-    way, unseen by the owner. The plugin's passages are read where they stand, as
-    `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds no
-    words of its own to them.
+    ordinary, generated or like others of its kind. The plugin's passages are read where they stand,
+    as `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds
+    no words of its own to them.
   - **Each prompt carries** what the product is in one paragraph (the product facts → „In one
     paragraph"), the two screens' copy, on the hero the header's items, the direction's language
     as 3a writes it, and the brief of each screen's picture, where it has one (`docs/site/page.md`
@@ -95,6 +94,7 @@ those files under the same numbers.
     never goes to an image generator.
   - **Each render is opened and held to these rules** by the directions agent:
     - 3a → „A direction's pictures show the thing itself": an image model stages a thing its prompt did not;
+    - `docs/site/graphics.md` → „One place to look";
     - 3a → „Three sites at a glance", the three heroes set side by side: a hero that reads as
       another direction's page is made again with its ground, palette and texture named in its
       prompt;
@@ -133,13 +133,14 @@ those files under the same numbers.
     pair is built in code" (below) asks for, that one motion, judged by what its card says it adds
     and beside no craft-bar piece, and the defect check, and none of that passage's other steps. It
     returns each with what to try there in a line. Where the render is made again, it is mended to
-    match. One whose motion still fails is not linked: the render is read and shown, its caption
-    saying that its motion did not work yet, and another direction is recommended while one passes.
-    The run uses each before it recommends one, each link in the message before the question with
-    its line. They stand in one folder, served until the stop ends (`docs/engine/deputy.md` → „A
-    server"): `design-harness static-server <the folder> --port <a free port>`, waited for with
-    `curl -sI --retry 20 --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A
-    picked direction's is where that screen of its coded pair starts, finished as that passage says.
+    match. One whose motion still fails is replaced as 3a says, or not linked: the render is read
+    and shown, its caption saying that motion did not work, and another direction is recommended
+    while one passes. The run uses each before it recommends one, each link in the message before
+    the question with its line. They stand in one folder, served until the stop ends
+    (`docs/engine/deputy.md` → „A server"): `design-harness static-server <the folder> --port <a
+    free port>`, waited for with `curl -sI --retry 20 --retry-delay 1 --retry-connrefused
+    http://localhost:<port>/<a page>`. A picked direction's is where that screen of its coded pair
+    starts, finished as that passage says.
   - **Then each render is read for how much it asks the visitor to read**, before the reading below.
     The directions agent runs `design-harness blind-read --question section --out-dir
     <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render (a working screen's
@@ -197,9 +198,9 @@ those files under the same numbers.
     caption. None is below the floor for being called unfinished, a sketch standing in for a
     finish it cannot show.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"),
-    made once the readings are back: the three pairs side by side, a column per direction under
-    its name, its one sentence the run's read of it and where it moves (3a, „where it moves") as
-    its card says, or that it stays still. The one marked recommended is the run's own read of the
+    made once the readings are back: the three pairs side by side, a column per direction under its
+    name, its one sentence the run's read of it and where it moves (3a, „where it moves") as its
+    card says, or why it stays still. The one marked recommended is the run's own read of the
     strongest after the readings, not the directions agent's pick before anything was drawn, its
     reason in that option's description.
   - **Then the pair is built in code**, by the directions agent, resumed with the owner's words.
@@ -238,11 +239,10 @@ those files under the same numbers.
       a real app piece, or says holds a stand-in or looks like a placeholder, a template or
       something made by AI, is redrawn once from its brief, and one still so read is marked.
     - **The coded pair's sheet** holds both screens at both widths and what is still wrong; it is
-      linked in a message and not asked, with each motion named in one line (what moves, what
-      starts it and what it tells the visitor) beside a link the owner can open where it plays,
-      and the headline's and the body's size at the owner's width beside the craft bar's: a wide
-      capture shrunk onto a sheet hides how large the page is. The run goes on to C without a
-      stop, and the homepage's build carries the same files.
+      linked in a message and not asked, with each motion named in one line (what moves, what starts
+      it and what it tells the visitor) beside a link the owner can open where it plays, and the
+      headline's and the body's size at the owner's width beside the craft bar's. The run goes on to
+      C without a stop, and the homepage's build carries the same files.
   - **The defect check — the coded pair is checked before it is filmed**, and a sketch before it
     is read: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
@@ -290,14 +290,14 @@ those files under the same numbers.
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
     giving their words.
 
-- **The homepage is planned whole before its sections are drawn.** Drawn section by section, the
-  rest of the page comes out as one ground and one layout repeated. So once the look and the
-  argument are picked and that argument's round is done, the directions agent writes three plans of
-  the whole page into `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's
-  order: its ground, what carries it, what is seen in that before a word is read, how large it
-  stands, how it gives way to the next section, and what of it moves or answers the visitor, with
-  what that adds. All three keep the look (its type, palette, material and components) and the
-  pair's two screens as picked; they differ in where the page turns and in how it is staged.
+- **The homepage is planned whole before its sections are drawn.** Once the look and the argument
+  are picked and that argument's round is done, the directions agent writes three plans of the whole
+  page into `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its
+  ground, what carries it, what is seen in that before a word is read, how large it stands, how it
+  gives way to the next section, and what of it moves or answers the visitor, with what that adds,
+  or why, for this product, it stands still. All three keep the look (its type, palette, material
+  and components) and the pair's two screens as picked; they differ in where the page turns and in
+  how it is staged.
   - **The page changes on its way down.** A visitor who scrolls past without reading a word sees
     where one thing ends and the next begins, and is met by something new. The look's own ground, its card's words on it included, is where the
     page starts, not all it may stand on: a dark look may turn light and a light one dark,
@@ -329,96 +329,94 @@ those files under the same numbers.
 
 ## 3a — A design language per direction
 
-Each of a round's three directions (3 → „B. The language") is a complete design language of its
-own, and none is another direction with one part swapped. The directions differ where a design is
-decided — in composition and in what leads the page: two whose hero, or whose feature section,
-shares a layout and a lead and differs in face and colour are one direction, and the second is
-rewritten before anything is rendered. No kind of lead is asked for, and none is ruled out: the
-product, a photograph, footage, an illustration, a gradient under the type, a field the page draws
-in code, a part the visitor moves and type alone all work, and so does a lead nothing here names.
-Nor is a layout, a colour, an effect or a motion ruled out for its kind: what this procedure says
-of one is how it is made well and what it must add.
+Each of a round's three directions (3 → „B. The language") is a complete design language of its own,
+and none is another direction with one part swapped. The directions differ where a design is decided
+— in composition and in what leads the page: two whose hero, or whose feature section, shares a
+layout and a lead and differs in face and colour are one direction, and the second is rewritten
+before anything is rendered. No lead, layout, colour, effect or motion is ruled out for its kind,
+one nothing here names included: what this procedure says of one is how it is made well and what it
+must add.
 
-**Three sites at a glance.** The three also differ in the visual world a visitor sees before
-reading a word: the ground (light or dark, warm or cool), the palette and its temperature, the
-type's voice, and what the colour comes from (a flat fill, a gradient or light, a field drawn in
-code, a photograph, a rendered object). Set side by side, their first screens read as three sites,
-not as three screens of one. Two that share the ground's tone and the palette's temperature are
-one visual world however their layouts, faces or colour sources differ, and the second is
-rewritten before anything is rendered; the type's voice and what the colour comes from tell the
-three apart further where their ideas differ there. At most two of the three are clean and flat:
-at least one carries a texture of its own (its card's „its texture", below), chosen for its idea,
-save where the owner's words or `PRODUCT.md` → „What binds every design direction" rule textures
-out, or where neither generator's key is set: a texture then stands only in a field drawn in code
-(`docs/site/graphics.md` → „Without image generation"), no direction is written to lead with one
-for this rule, and a direction without one is drawn clean and flat. No ground is a default: a warm
-off-white or cream ground under dark type, the one a writer and an image model reach for unasked,
-is at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md` →
-„What binds every design direction" pin a ground or a colour, which every direction then carries;
-an action colour Brand Commitments names is each direction's default, which one may depart from as
-„its palette" says (below), and pins nothing here. The rewrite above then looks only at what they
-leave open: a pinned ground fixes its tone, and a pinned colour fixes the palette's temperature
-only where the pin names one. Where one of the two is left open, two directions at most share it,
-and those two differ in the type's voice and what the colour comes from; where neither is left
-open, all three differ in those two. The starter page's tokens set no direction's ground or
-palette either, and the colours of the thing a picture shows (a white page, a paper invoice) are
-the thing's own, never the page's ground or palette.
+**One of the three is led by what happens in it, or by what the visitor does there**, so that the
+owner has one to try; the run need not recommend it. Each one's lead is found as
+`docs/site/graphics.md` → „How a form is chosen" says. A design that would tell as much standing
+still, with a reveal, a drift, footage or an answer to the pointer laid on it, is not that one: at
+rest its hero says what the page is about, and what then happens tells what no still of it could.
+Its hero has a working screen (3 → „A working screen"). Where that still fails, or the readings
+replace the direction, another led so takes its place, once. The rule falls away where the owner's
+words or `PRODUCT.md` rule motion out. The other two move or stand still as their ideas ask.
+
+**Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
+a word: the ground (light or dark, warm or cool), the palette and its temperature, the type's voice,
+and what the colour comes from (a flat fill, a gradient or light, a field drawn in code, a
+photograph, a rendered object). Two that share the ground's tone and the palette's temperature are
+one visual world however their layouts, faces or colour sources differ, and the second is rewritten
+before anything is rendered; the type's voice and what the colour comes from tell the three apart further. At most two of the three are clean and flat: at least one
+carries a texture of its own (its card's „its texture", below), chosen for its idea, save where the
+owner's words or `PRODUCT.md` → „What binds every design direction" rule textures out, or where
+neither generator's key is set: a texture then stands only in a field drawn in code
+(`docs/site/graphics.md` → „Without image generation"), no direction is written to lead with one for
+this rule, and a direction without one is drawn clean and flat. No ground is a default: a warm
+off-white or cream ground under dark type, the one a writer and an image model reach for unasked, is
+at most one direction's, chosen for its idea, save where the owner's words or `PRODUCT.md` → „What
+binds every design direction" pin a ground or a colour, which every direction then carries; an
+action colour Brand Commitments names is each direction's default, which one may depart from as „its
+palette" says (below), and pins nothing here. The rewrite above then looks only at what they leave
+open: a pinned ground fixes its tone, and a pinned colour fixes the palette's temperature only where
+the pin names one. Where one of the two is left open, two directions at most share it, and those two
+differ in the type's voice and what the colour comes from; where neither is left open, all three
+differ in those two. The starter page's tokens set no direction's ground or palette either, and the
+colours of the thing a picture shows (a white page, a paper invoice) are the thing's own, never the
+page's ground or palette.
 
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The craft bar"
-says how finished and how committed a direction must be; what it looks like is its own. No
-direction is modelled on a craft-bar site, and none takes one site's look with its content
-swapped: its palette, its faces, its lead and the move it is known by together. A direction
-may share any one of these with a site, as any well-made site shares something with others; it is
-the set taken together that makes a copy. So while the directions are written and rendered, until
-the language is set at the sheet (a direction picked as it stands, or the stop's last answer, once
-drawn), the directions agent sees no picture of the craft bar's sites: it may read which sites
-they are and the owner's reasons for them in `PRODUCT.md`, the craft bar's ambition
-(`docs/site/readings.md` → „The craft bar's ambition"), which names no site, colour or face, but
-never their captures, their crops or the gallery's `references/`. Once the language is set, the
-coded pair and C read the craft bar as their own passages say. Each direction is as committed as
-those sites are — one visual world carried through its two screens, more than an accent on a
-neutral template — and what makes it a language is that its parts are visually compatible and read
-as one polished site. Type and palette follow from each direction's own idea of how this page
-sells to this audience, drawn from the product, what it makes and who it is for; two directions
-may share a face, one hue or what their colour comes from, never the ground's tone and the
-palette's temperature together („Three sites at a glance").
+says how finished and how committed a direction must be; what it looks like is its own. No direction
+is modelled on a craft-bar site, and none takes one site's look with its content swapped: its
+palette, its faces, its lead and the move it is known by together. A direction may share any one of
+these with a site. So while the directions are written and rendered, until the language is set at
+the sheet (a direction picked as it stands, or the stop's last answer, once drawn), the directions
+agent sees no picture of the craft bar's sites: it may read which sites they are and the owner's
+reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/readings.md` → „The craft
+bar's ambition"), which names no site, colour or face, but never their captures, their crops or the
+gallery's `references/`. Once the language is set, the coded pair and C read the craft bar as their
+own passages say. Each direction is as committed as those sites are — one visual world carried
+through its two screens, more than an accent on a neutral template — and what makes it a language is
+that its parts are visually compatible and read as one polished site. Type and palette follow from
+each direction's own idea of how this page sells to this audience, drawn from the product, what it
+makes and who it is for; two directions may share a face, one hue or what their colour comes from,
+never the ground's tone and the palette's temperature together („Three sites at a glance").
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
-colour is, how much depth they carry and how finished their pictures are, and a direction carries
-as much as the sites do, read as a whole: that is the floor its card is written to. The kinds the
+colour is, how much depth they carry and how finished their pictures are, and a direction carries as
+much as the sites do, read as a whole: that is the floor its card is written to. The kinds the
 ambition counts (a gradient, rendered light, a photograph, a live picture of the product) measure
-that amount and nothing else: a direction reaches it by the means its own idea chooses, and is
-never written to take a kind, a lead or an arrangement because the sites use it. One direction of
-the three at most stands at the bar's quiet end, less colour, where its own idea is a quiet one;
-it is never quieter than the bar's quietest site, and its card says that it is the quiet one.
-Colour that stands in a direction's pictures is its colour: a white page with black type round
-large pictures full of colour is as strong as they are, and not the quiet one for its plain ground.
-Quiet is an amount of colour, never of finish: the gallery reading holds it to the same floor as
-the other two (3 → „Then the pairs are read against the calibration gallery"). Where a second
-direction would stand there, it is rewritten before anything is rendered, save in the two cases
-below. Each card says in one line how its colour, its depth and its pictures reach that amount.
-Where the owner's words ask for less („too loud", „busy"), the floor is the bar's quietest site:
-any direction may stand at the quiet end, none quieter than that site, and none is the round's
-quiet one. With „The craft bar" empty there is no ambition: the floor is the one visual world
-above, and none is the quiet one. Motion is no amount: what a direction moves follows from what
-each moving part adds („where it moves"), never from how much moves on the sites, and a direction
-is never rewritten, nor read as quiet, for standing still.
+that amount and nothing else: a direction reaches it by the means its own idea chooses, and is never
+written to take a kind, a lead or an arrangement because the sites use it. One direction of the
+three at most stands at the bar's quiet end, less colour, where its own idea is a quiet one; it is
+never quieter than the bar's quietest site, and its card says that it is the quiet one. Colour that
+stands in a direction's pictures is its colour: a white page with black type round large pictures
+full of colour is as strong as they are, and not the quiet one for its plain ground. Quiet is an
+amount of colour, never of finish: the gallery reading holds it to the same floor as the other two
+(3 → „Then the pairs are read against the calibration gallery"). Where a second direction would
+stand there, it is rewritten before anything is rendered, save in the two cases below. Each card
+says in one line how its colour, its depth and its pictures reach that amount. Where the owner's
+words ask for less („too loud", „busy"), the floor is the bar's quietest site: any direction may
+stand at the quiet end, none quieter than that site, and none is the round's quiet one. With „The
+craft bar" empty there is no ambition: the floor is the one visual world above, and none is the
+quiet one. No direction is read as quiet for standing still.
 
 **Loud colour is spent, never spread.** Loud colour is strong colour that glows, a vivid blue, an
-orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never
-a deep dark of a hue nor a pale or muted tint. A screen that is mostly loud leaves the eye nowhere
-to rest, and running text on a loud ground tires it, whatever their contrast ratio. So on each of
-a direction's screens at the judging viewport, loud colour covers at most half: one block, band or
-field, or accents (a button, a highlight), the colour of its pictures counted too; the rest stands
-on a quiet ground, a tinted neutral, a deep dark, or a pale or muted tone of any hue. Running text
-— more than two lines: a lead, a list, a card's body — sits on a quiet ground; a loud one carries
-a headline, a short label or a button. `design-harness glare` measures a screen's share (✗ over
-half), and `design-harness contrast` marks a loud ground `running text ✗`. This rule says where
-colour goes, never how much a direction carries: the strength the craft bar's ambition counts is
-reached by a loud block that leads, a deep or rich ground, a gradient that passes through quiet
-tones, a photograph or a rendered object, and a bold direction stays bold. A loud ground the
-owner's words or `PRODUCT.md` → „What binds every design direction" pin is carried as pinned, its
-running text set on a quiet panel.
+orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a
+deep dark of a hue nor a pale or muted tint. So that the eye can rest, on each of a direction's
+screens at the judging viewport, loud colour covers at most half: one block, band or field, or
+accents (a button, a highlight), the colour of its pictures counted too; the rest stands on a quiet
+ground, a tinted neutral, a deep dark, or a pale or muted tone of any hue. Running text — more than
+two lines: a lead, a list, a card's body — sits on a quiet ground; a loud one carries a headline, a
+short label or a button. `design-harness glare` measures a screen's share (✗ over half), and
+`design-harness contrast` marks a loud ground `running text ✗`. This rule says where colour goes,
+never how much a direction carries: a bold direction stays bold. A loud ground the owner's words or
+`PRODUCT.md` → „What binds every design direction" pin is carried as pinned, its running text set on
+a quiet panel.
 
 A direction is written one sentence per part, and the parts hold together as one system:
 
@@ -457,12 +455,10 @@ A direction is written one sentence per part, and the parts hold together as one
   screen stands on one measure, centred (`docs/site/verification.md` → „Wide windows"): a window
   wider than the judging one adds only ground at each side. A ground, a band, a field, a colour
   block, a picture or a row bled to the edges may run to the window's edges; what is read on it
-  keeps to the measure, but for the things of a row, which keep their size, so a split drawn at
-  half the window, or words pinned to the window's edge, does not come apart on a large monitor.
-  The hero is one composed block: its words and its picture stand on one ground (the field, the
-  footage or the canvas behind both, or one panel under both), never on a scrim or a panel under
-  the words alone that fades out before a picture set beside them and leaves the field showing
-  between the two;
+  keeps to the measure, but for the things of a row, which keep their size. The hero is one composed
+  block: its words and its picture stand on one ground (the field, the footage or the canvas behind
+  both, or one panel under both), never on a scrim or a panel under the words alone that fades out
+  before a picture set beside them and leaves the field showing between the two;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window, where the product has a real place, thing or people and footage of it can be had; for a
   product that is software, its app at work, the owner's recording of the app or an app reel
@@ -471,42 +467,41 @@ A direction is written one sentence per part, and the parts hold together as one
   shown, on the same ground, `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
   type (a gradient set in characters, dots or a dither, or light from a shader, that drifts), or
-  type alone — and how that returns down the page; where seeing the app is the proof, how the app
-  is shown. Like every lead it is taken for the direction's own idea of this audience, never
-  because it is listed here: a field's material (characters, dots, light) tells the visitor which
-  world the page belongs to, so it suits a direction whose visitors would take that world as their
-  own (`PRODUCT.md` → Users). A field of characters is a picture made of glyphs, never the type's
-  voice nor gradient text; where its glyphs are monospace, the why its card gives earns it on the
-  „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on this site"). A
-  painting, an illustration or a photograph of the visitor's world that leads the hero takes
-  a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
-- **its header** — the one frame every page shares and the first thing on every screen, so each
-  direction arranges it from its own idea of the page: what the bar is (its surface on the canvas
-  and how it meets the hero), which doors it holds and where, the main door among them, the way
-  into the product (`PRODUCT.md` → Positioning), and how it changes once the page scrolls;
+  type alone — and how that returns down the page; where seeing the app is the proof, how the app is
+  shown. A field's material (characters, dots, light) suits a direction whose visitors would take
+  its world as their own (`PRODUCT.md` → Users). A field of characters is a picture made of glyphs,
+  never the type's voice nor gradient text; where its glyphs are monospace, the why its card gives
+  earns it on the „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on
+  this site"). A painting, an illustration or a photograph of the visitor's world that leads the
+  hero takes a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
+- **its header** — the one frame every page shares, arranged from the direction's own idea of the
+  page: what the bar is (its surface on the canvas and how it meets the hero), which doors it holds
+  and where, the main door among them, the way into the product (`PRODUCT.md` → Positioning), and
+  how it changes once the page scrolls;
 - **its components** — the few panels, cards, buttons, labels and lists every section is built
   from;
-- **where it moves, and what answers the visitor** — what moves as the page loads, what as a
-  section comes into view, what as the page scrolls, and what answers the pointer, a press or a
-  drag, each with what it adds. Any form is open: `docs/site/graphics.md` → „Graphics built in the
-  page, and their motion" says how each is made, with „Motion of any other kind" for one it does
-  not describe. **Nothing moves by default:** the page scrolls plainly. A part is named
-  only where it adds to the story the page or its section tells (the product at work, a result arriving, what changed, a hero field's marks opening onto what the
-  product makes of them), to the use of the page, or to the screen's composition (a seam that
-  carries the hero's material down the page); the mood it sets is no reason on its own, nor that
-  the craft bar's sites move. A field's slow drift and a depth picture's loop, pointer's answer and
-  slight shift as it scrolls away are their lead's own life and come with it, its reason the card's
-  for the lead. **Each grows out of the scene:** it moves or opens what the picture already holds
-  (a field's own marks, a scene's own motion), never a panel or a shape laid over a picture to have
-  something move.
-  **The removal test:** each part is weighed against the page without it; where the page would
-  tell the same, read as easily and hold together as well, the part is left out. A part named
-  here that answers the visitor is built with the direction, not later as an interactive element.
-  A direction that stays still is never rewritten to move („The craft bar
-  sets how much, never what"). Proved in code (3 → „B. The language"); a direction that leads with
-  footage is drawn as its poster frame on the pairs, and the coded pair plays the owner's footage
-  where there is some, an app reel, a stock clip or a generated loop where `docs/site/pictures.md`
-  → „Video sections" takes one, its still where there is none.
+- **where it moves, and what answers the visitor** — what moves as the page loads, what as a section
+  comes into view, what as the page scrolls, and what answers the pointer, a press or a drag, each
+  with what it adds. Any form is open, and made as `docs/site/graphics.md` → „Graphics built in the
+  page, and their motion" says. **Moving and standing still are both chosen**, neither by default:
+  for each of its two screens the card says what of this product a visitor would get from movement
+  or use that a still cannot give, and why the screen then moves or stands still. A reason that
+  would suit any product („calm", „clear") is none. A part is named only where it adds to the story
+  the page or its section tells (the product at work, a result arriving, what changed, a hero
+  field's marks opening onto what the product makes of them), to the use of the page, or to the
+  screen's composition (a seam that carries the hero's material down the page); the mood it sets is
+  no reason on its own, nor that the craft bar's sites move. A field's slow drift and a depth
+  picture's loop, pointer's answer and slight shift as it scrolls away are their lead's own life and
+  come with it, its reason the card's for the lead. **Each grows out of the scene:** it moves or
+  opens what the picture already holds (a field's own marks, a scene's own motion), never a panel or
+  a shape laid over a picture to have something move. **The removal test:** each part is weighed
+  against the page without it; where the page would tell the same, read as easily and hold together
+  as well, the part is left out. A part named here that answers the visitor is built with the
+  direction, not later as an interactive element. But for the one led by movement, no direction that
+  gives its reason is rewritten to move. Proved in code (3 → „B. The language"); a direction that
+  leads with footage is drawn as its poster frame on the pairs, and the coded pair plays the owner's
+  footage where there is some, an app reel, a stock clip or a generated loop where
+  `docs/site/pictures.md` → „Video sections" takes one, its still where there is none.
 
 **A direction's pictures show the thing itself.** Where one shows the product, or what the product
 makes, the thing is there as the person who uses it would see it: a page as a page, an invoice as

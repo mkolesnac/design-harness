@@ -67,7 +67,8 @@ idea is judged on a working sketch too.
   is made only where that is the point itself, so that without it the screen would tell something
   else. What only enlivens the still gets none; the test is what it tells, never its kind: a loop or
   an answer to the pointer may be either. Footage stands as its poster frame. Many a page has no
-  sketch, and no screen is given movement to have one.
+  sketch, and no screen is given movement to have one; one look of a round is led by movement and
+  has one (`docs/site/look.md` → 3a).
 - **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
   judging viewport, made from its comp, which draws its most telling state: its real words, that one
   motion whole, and nothing else that moves. It has no phone width and no polish. It is there to be
