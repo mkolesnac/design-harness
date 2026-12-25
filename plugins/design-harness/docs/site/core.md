@@ -85,7 +85,7 @@ The shared table's rows, extended for the site:
 
 | Agent | Step | Starts when | Its prompt names | Returns |
 |---|---|---|---|---|
-| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the material and the craft bar's homepages are back | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
+| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the material is back | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
 | Writer | 3 | the argument agent's notes name a line to change; of an argument written new, one each, all together | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up; then one fix round, and the evaluator's reading of the final text |
 | Copy reader | 3 | the writer's page is back, or, when no writer ran, the argument agent's return | no doc: only its files and questions | what the first screen and each heading say alone; per section, what it understood and what it flags |
 | Picture | 3 | an improve run's synthesis marks a picture in a section no first screen is drawn for | `docs/site/graphics.md` → „A picture redrawn in an improve run", with the sections it names; `docs/site/pictures.md` | one version of each picture, in its section's mock |
@@ -221,19 +221,17 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
 7. **The craft bar, captured.** In every run that reviews or draws a page the capture agent takes
    each craft-bar site's homepage into the run's craft-bar snapshot, and the parts the run's
    readings need (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"). They
-   say how well made a page must be and how others win such a buyer, never which pages or sections
-   it has.
+   say how well made a page must be, never which pages or sections it has.
 
 ## 3 — Diagnose
 
 - **A page built whole is not reviewed at the diagnosis.** Neither Assessment A nor Assessment B
   starts at step 3, no section or piece is read, and no before score is recorded: there is no design
   to judge, the site's starter page and a page that carries only its frame included. The page's
-  agents start as their docs say, and only what reads the craft bar's pictures and type tables waits
-  for them: the capture agent returns first with the craft-bar sites' homepages, and is resumed for
-  the rest. Step 4 prints „A new page: no before score". Step 6 runs Assessment A on the built page
-  as ever, with no before captures and no before findings, by the spec's acceptance criteria. Step 7
-  prints the after score alone.
+  agents start as their docs say, and only what reads the craft bar waits for its captures. Step 4
+  prints „A new page: no before score". Step 6 runs Assessment A on the built page as ever, with no
+  before captures and no before findings, by the spec's acceptance criteria. Step 7 prints the after
+  score alone.
 - **Assessment A** (an improve run's diagnosis) also gets the product facts (what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), `IDENTITY.md`, whose fixed core binds its proposals, the section and header crops
@@ -650,7 +648,11 @@ Assessment A:
   selector>{visibility:hidden!important}"`), and says, with the logo covered, whether the page
   reads as an established company's, and whether, held beside the craft bar, it looks as
   finished as those sites, naming exactly what makes it less so (the ground, the object, the
-  type, the spacing, the amount of text, how the pieces are staged). The argument is settled:
+  type, the spacing, the amount of text, how the pieces are staged). It says too, those sites set
+  aside, which of its screens, words and pictures read together, would fit any product with the name
+  changed, looks like a template or looks unfinished: a miss, however well the page holds beside
+  them. A part whose job is the same on every site (a form, a price table, a legal text, the footer)
+  is judged for its finish and its place in the look, never for being plain. The argument is settled:
   what it would change in it, it lists apart, marking nothing.
 - **Where the run drew first screens or comps, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
@@ -797,13 +799,14 @@ Beside the shared report:
 
 ## Constraints
 
-- **Before step 5** the run makes no edit of the project but two: the copy examples a language
-  without them is given (`docs/site/copy.md` → „A language without examples"), and a sheet the
+- **Before step 5** the run makes no edit of the project but three: the copy examples a language
+  without them is given (`docs/site/copy.md` → „A language without examples"), a sheet the
   owner turned down put into the calibration gallery (`docs/site/look.md` → 3 → „A round turned
-  down"); both are written in the run's tree and committed with its work. The copy-fit
-  pass's lines are put in and taken out again. Everything else — mocks, comps, renders, scratch
-  styles, the craft-bar snapshot — lives in the scratchpad, and the craft-bar store under `<main
-  tree>/.design-harness/`, which git ignores.
+  down"), both written in the run's tree and committed with its work, and a craft-bar site of the
+  plugin's list replaced (`docs/site/readings.md` → „The craft bar, looked at"), committed at once.
+  The copy-fit pass's lines are put in and taken out again. Everything else — mocks, comps, renders,
+  scratch styles, the craft-bar snapshot — lives in the scratchpad, and the craft-bar store under
+  `<main tree>/.design-harness/`, which git ignores.
 - **Every `design-harness generate-image` call** names its `--out` in the scratchpad; no comp
   folder is kept in the project.
 - **The owner is asked** only at the stops of „Where a site run stops".

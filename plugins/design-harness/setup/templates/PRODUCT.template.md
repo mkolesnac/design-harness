@@ -103,8 +103,7 @@ owner's word, and the voice digest may overturn it.
 
 - **Three words the visitor must come away believing:** {{brand.threeWords}}
 - **What the owner has fixed about the look:** {{brand.lookFixed}}
-- **The craft bar:** the sites in „The craft bar", below, the owner picked for their
-  finish.
+- **The craft bar:** the sites in „The craft bar", below, for their finish.
 
 ### Perception checks
 
@@ -249,7 +248,7 @@ The rules bind truth, never style.
 ## The craft bar
 
 The sites whose craft this one is held to, one per bullet, each with who picked it and
-when, and the owner's reason where the owner gave one.
+when, or that it was drawn from the plugin's list, and the owner's reason where the owner gave one.
 The one list of them: `design-harness craft-bar` captures these and no others.
 
 {{craftBar}}

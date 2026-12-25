@@ -200,8 +200,7 @@ Walked in full to where each run says; what a homepage or a page job does inside
   records; no image key is set. At the first question the owner types under „Other": „Wordbill, it
   does invoicing for freelance translators: it counts the words of a job and sends the invoice".
   Then: „Go on without them for now" for the keys; „Join a waitlist" for what a visitor can do
-  today; the name „Wordbill" typed where it is asked; „All correct"; „None yet" for proof. One
-  of the three sites the candidates' agent finds cannot be captured.
+  today; the name „Wordbill" typed where it is asked; „All correct"; „None yet" for proof.
 - **Route:** the conductor's check lists only the licence, no branch and no unfinished run, so in
   one message it starts the first deputy and asks where the product can be read about. The deputy:
   `docs/engine/create.md` → 0 (no unfinished creation; no site), saved, `NEXT: start setup … part
@@ -216,14 +215,13 @@ Walked in full to where each run says; what a homepage or a page job does inside
   - nothing asks the language, the market, who arrives, what frustrates them, the benefits or the
     sites to match: each is a draft, marked so where the doc says, and the first two stand in the
     found list with the visitor and the craft bar's line;
-  - the candidates' agent works beside a question through `NEXT: ask … beside …`, the found list
-    waits for it not at all, and S5 for its done file; it captures three sites, one of them in
-    place of the site that failed, and makes no sheet;
+  - the craft bar's two sites are drawn once with `craft-bar pick`, named in the found list and not
+    drawn again for being unlike the product; no agent looks for sites, and setup captures none;
   - no settings are written before the scaffold is in place; then `setup --yes` writes one surface
     `site` with nothing asked;
   - the facts' „Stage" line says waitlist, no price is stated, and each trust slot is absent;
   - setup is a part of the creation, saves topic by topic, commits on `main` unasked, and its report
-    lists what Claude drafted, with the three sites picked;
+    lists what Claude drafted, with the two sites drawn;
   - the owner is told how long it takes at the start and again once setup has reported;
   - the worktree starts at setup's commit, and no README is made, asked about or named.
 
@@ -341,8 +339,7 @@ One question decides. Each part is walked to where it says.
   - the session does the creation's steps and each job itself, one after another, each job saved with
     `--part-of`, each reading its row of `docs/engine/create.md` → „The jobs";
   - it asks, enters the worktree and starts the server with its own tools, writing no `NEXT:` line; it
-    starts the procedure's agents itself, the one beside a question in the same message as the
-    question;
+    starts the procedure's agents itself;
   - every word of the owner's that a deputy would have kept is still at hand for the lessons.
 
 ### C6 — a site nobody has set up, and a request
@@ -365,14 +362,14 @@ One question decides. Each part is walked to where it says.
   - no starter page is scaffolded, no setup is saved, and no image key is asked for;
   - `IDENTITY.md` and `DESIGN.md` are written from the code as the look the site has, every page
     under „Built so far"; the owner's `CLAUDE.md` keeps every line and gains the everyday section;
-  - Claude picks the craft bar's sites, and the crops are filed in this setup;
+  - the craft bar's sites are drawn from the plugin's list, and the crops are filed in this setup;
   - setup commits on `main`, and the run goes on with the request at once, asking nothing between.
 
 ## Set 2 — The homepage and the pages
 
 H1 to H3 are jobs of one creation: the fixture's app and its records; the new site set up in `site`,
 its folder's name its surface's; the worktree `create-site` entered; the starter page alone; the
-craft bar three sites, their homepages kept in the craft-bar store. „The facts" are
+craft bar two sites of the plugin's list, none captured before H1. „The facts" are
 `docs/product-facts.md`, the app's.
 
 ### H1 — the homepage, the owner taking what is recommended
@@ -383,7 +380,7 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
   to use; the other two show theirs whole in a still. The owner answers the one
   call with both marked options. At C one section's comp fails its reader three times for how it is
   drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
-  seam between two sections still fails its check.
+  seam between two sections still fails its check. The craft bar's bold site is gone from the web.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
 - **Stops:** one call with two questions: „Which version should your homepage use?" and „Which look
@@ -395,6 +392,9 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
     path, which writes each page's head, lead and navigation label;
   - no assessment runs at the diagnosis and no before score is printed; nothing waits for a craft-bar
     capture it does not read;
+  - the site that is gone is replaced by another bold one of the plugin's list, by lot, its bullet
+    rewritten and committed, and the report says so; the argument agent finds one site that sells
+    such a thing, and nothing is measured by it;
   - each argument has a writer of its own that sees no notes and no facts; the taken one has its
     round beside the directions agent's cards, which are rendered only once the round is done;
   - two of the arguments at least open on different things right under the hero, each with its

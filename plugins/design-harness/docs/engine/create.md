@@ -221,11 +221,11 @@ Its section in the creation's `run.md`, saved as „5 — The homepage", holds w
 the message and the look the owner picked, with their words; the structure taken; each choice taken
 on recommendation with its runner-up; the preview link; the interactive element, or why there is
 none; each capability the owner left out and each visitor whose frustration they struck; what is to
-be published before the site goes live; the examples to replace; what only the owner can give; the
-findings left open and the detector's lines; **„Turned down"**, one line for each thing a reader
-turned down on the page's comps or on the page: what was shown, the reader's words, what took its
-place; and **the page queue** (`docs/site/structure.md` → „7 — The page queue"), each entry its page
-and its note.
+be published before the site goes live; the examples to replace; what only the owner can give; a
+craft-bar site replaced, with why and by which; the findings left open and the detector's lines;
+**„Turned down"**, one line for each thing a reader turned down on the page's comps or on the page:
+what was shown, the reader's words, what took its place; and **the page queue**
+(`docs/site/structure.md` → „7 — The page queue"), each entry its page and its note.
 
 ## 6 — Every other page
 
@@ -233,12 +233,12 @@ One `page` job per entry of the queue, in its order, none asked anything. Each f
 creation's `run.md` the entry's note, the homepage's message, and what the owner left out or struck
 at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
 built, what it chose at each choice with the runner-up, the interactive element, what needs the
-owner, the findings left open, the detector's lines and its own „Turned down", which every later
-page's job reads, and is saved by that name. One line tells
-the owner which page is done and which is next. A word of theirs about the pages to come changes the
-queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add one about
-security") is queued with their words as its note, its job also doing what `docs/site/improve.md` →
-„A page that does not exist yet" says joins it to the site.
+owner, a craft-bar site replaced, the findings left open, the detector's lines and its own „Turned
+down", which every later page's job reads, and is saved by that name. One line tells the owner which
+page is done and which is next. A word of theirs about the pages to come changes the queue: a page
+they drop („no pricing page yet") is left unbuilt, and one they add („add one about security") is
+queued with their words as its note, its job also doing what `docs/site/improve.md` → „A page that
+does not exist yet" says joins it to the site.
 
 A page left unbuilt is run once more, at once, in a fresh job, what stopped the first written into
 its section before. One unbuilt after that is named in the report with the reason, and the next page
@@ -427,7 +427,8 @@ fixed. „What only the owner can give" (7) holds, in plain words and only where
 - a flaw that stands all the same, because everything above was tried or nothing could be made or
   checked in its place (an image key missing, a tool that did not run), with what stopped it. It is
   never left out to make the report look clean;
-- a link to another site's page that refused the automatic visit, for the owner to try.
+- a link to another site's page that refused the automatic visit, for the owner to try;
+- a craft-bar site of the plugin's list that was replaced, with why and by which.
 
 The report of each job gives the owner no more than this one would: its findings, its readers' words
 and places, its detector lines and what it fixed go under `FOR THE CALLER:`, from where they reach

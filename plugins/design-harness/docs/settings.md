@@ -367,8 +367,9 @@ records".
     where one is given; a recommendation made without one says so and names the figure,
     and the report gives the line for this section, for the owner to fill in.
   - **„The craft bar"** — the sites this one's craft is held to, one URL per bullet,
-    each with who picked it and when, and the owner's reason where the owner gave one
-    (`- https://example.com/ (picked by the owner, <date>)`). The one list of them:
+    each with who picked it and when, or that it was drawn from the plugin's list, and the
+    owner's reason where the owner gave one (`- https://example.com/ (picked by the owner,
+    <date>)`). The one list of them:
     `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
     where it has one. Read by `design-harness craft-bar` (what it snapshots and saves) and by
     every step that looks at the craft bar. **Absent or empty:** the run looks at no craft
@@ -389,7 +390,8 @@ records".
   owner answers (a new app's from the owner's words); then the owner;
   `/design-harness:lessons`, only on the owner's „Write it", in the owner's words; and
   on a site the catch-up, where a customer's quote goes or the product's stage changed
-  (`docs/site/sync.md` → „Step 6 — Build").
+  (`docs/site/sync.md` → „Step 6 — Build"), and any run that captures, where a craft-bar site
+  drawn from the plugin's list is gone (`docs/site/readings.md`).
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
   craft bar, the instructions); `design-harness evaluate-copy`, which judges copy by „Users"
   and „Voice" (`defaults.copy.readerSection`, `defaults.copy.voiceSection`), or as interface
@@ -514,7 +516,8 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   (`docs/engine/steps.md` → 8). A `liked/` folder an earlier version made is read as `approved/`.
 - **Written by:** setup (on a `site` surface the folders, the README and the craft bar's
   crops, which in a creation the homepage's build files; on a `ui` surface the README
-  alone); a site run, as `docs/site/core.md` → 5 → „The owner's reactions" says;
+  alone); a site run, as `docs/site/core.md` → 5 → „The owner's reactions" says, and where it
+  replaces a craft-bar site drawn from the plugin's list (`docs/site/readings.md`);
   `/design-harness:lessons`, on the owner's yes.
 - **Read by:** the gallery reading (`docs/site/readings.md`); the picture agent (`approved/`).
 - **When absent:** a warning in `config show`; with every verdict folder empty or
@@ -610,8 +613,12 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `anchors/sections/` included).
 - **`defaults.craftBar.section`** — `The craft bar`, the start of `PRODUCT.md`'s heading
   the sites are read from.
+- **`defaults.craftBar.collection`** — the plugin's list of ten very well-made sites, each with
+  its `tone` (`quiet` or `bold`, how strong its colour is) and, where its capture needs it, the
+  `css` that hides a dialog. `design-harness craft-bar pick` draws one of each tone for a site
+  whose owner names none. They measure finish, and are no source of a style.
 - **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again;
-  **`defaults.craftBar.minCrops`** — `6`, and **`defaults.craftBar.minCropSites`** — `3`:
+  **`defaults.craftBar.minCrops`** — `6`, and **`defaults.craftBar.minCropSites`** — `2`:
   the crops' floor, that many crops from at least that many sites, under which `design-harness
   craft-bar` has a site's pictures cut again.
 - **`defaults.copy.model`** — `claude-opus-5-5`; **`defaults.copy.maxRequests`** — `150`,

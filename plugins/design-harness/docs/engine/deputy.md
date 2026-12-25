@@ -89,13 +89,7 @@ CALLER:`, what only that deputy reads.
    deputy needs of it (`docs/engine/create.md`), and every word of the owner's you were to pass on.
 
 **Before you return, everything you started has ended**: an agent still running, or a command, holds
-up your return. So where the procedure has an agent work beside a question to the owner (a setup's
-craft-bar candidates), the conductor starts it for you: write its whole prompt, its done file's line
-last (below), to `stops/<its description, in lowercase with hyphens>.md`, remove its done file, note
-the done file's path in the run's notes, and return `NEXT: ask <the question's file> beside <that
-prompt file>`. You go on with the answer, and wait for the agent's done file where the procedure
-needs what it returns. Told that it failed, you hand it over once more beside your next question, or
-start it yourself where none is left; failing again, it counts as having found nothing.
+up your return.
 
 ## The rest
 

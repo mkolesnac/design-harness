@@ -200,13 +200,17 @@ the same screens.
   persona cards still naming who each is for, and step 4 says so (4, below).
 - **What convinces a buyer of such a thing.** What a product does, listed, makes nobody want it. So
   before it writes an argument the argument agent sets down, in a few lines of its return, what this
-  visitor must see to want what the product gives, and how those who live by selling such a thing
-  show it: rivals, and whoever does that work by hand today. It opens the craft bar's homepages in
-  the run's snapshot, whose folder its prompt gives, and looks up one or two such sites where none
-  of them is one; it takes no claim and no page's order from them. **That decides what the sections
-  are and what each shows, never the list of selling points:** a point that what is shown already
-  proves is its section's lead, or goes. Sections that still match that list one for one are decided
-  again, unless the return says why this buyer judges by it.
+  visitor must see to want what the product gives, from the facts first, and then how those who live
+  by selling such a thing show it. For that it finds one such site by a web search, the best made of
+  the rivals or, where people do by hand, for a living, what the product does, of them (where too
+  few sell such a result, a product its visitors already use), and looks at its homepage, captured
+  into `<scratchpad>/buyer-site/` as `docs/site/readings.md` → „The craft bar, looked at" → „The
+  homepage" says (another where it cannot be, once; else the facts alone). It is one way such a
+  thing is shown, never the way: no claim, no section and no order is taken from it, and nothing is
+  measured by how well it is made. **What this visitor must see decides what the sections are and
+  what each shows, never the list of selling points:** a point that what is shown already proves is
+  its section's lead, or goes. Sections that still match that list one for one are decided again,
+  unless the return says why this buyer judges by it.
 - **The order is the argument's own, and none is the usual one.** Right under the hero stands what
   this visitor needs first: the problem, where they take today's way for good enough or must
   recognise their own trouble before the result means anything to them; the thing itself, where
@@ -215,7 +219,7 @@ the same screens.
   and the opening is chosen again. Two of the homepage's arguments at least open on different
   things.
 - **Several arguments.** The argument agent (`docs/site/copy.md` → „The argument agent"), started
-  once the inventories, the craft bar's homepages and the material are back, writes three or four
+  once the inventories and the material are back, writes three or four
   arguments for the homepage that differ from one another, and **for any other page one**: nobody picks there, so what makes it
   good is its own round, not a choice among drafts. Before it writes that one, the agent lists in a
   line each the angles it sees (below), and takes the one real evidence backs best or, without any,

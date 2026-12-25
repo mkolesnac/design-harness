@@ -81,7 +81,26 @@ export const DEFAULTS = {
     section: 'The craft bar',
     maxAgeDays: 30,
     minCrops: 6,
-    minCropSites: 3,
+    minCropSites: 2,
+    /**
+     * The reference sites a new site's craft bar is drawn from (`design-harness craft-bar
+     * pick`): each looked at whole and approved by the plugin's owner for how well it is
+     * made, on 2026-12-25. They measure finish and are never a style to copy. `quiet` or
+     * `bold` is how strong its colour is; `css` hides a dialog that offers no refusal.
+     * What it takes to change the list: `docs/maintaining.md` → „The list of reference sites".
+     */
+    collection: [
+      { site: 'linear.app', tone: 'quiet' },
+      { site: 'granola.ai', tone: 'quiet' },
+      { site: 'oxide.computer', tone: 'quiet' },
+      { site: 'contentarchitecture.dev', tone: 'quiet' },
+      { site: 'daylightcomputer.com', tone: 'quiet' },
+      { site: 'stripe.com', tone: 'bold' },
+      { site: 'clay.com', tone: 'bold', css: '#transcend-consent-manager{display:none!important}' },
+      { site: 'play.date', tone: 'bold' },
+      { site: 'graza.co', tone: 'bold' },
+      { site: 'jeskojets.com', tone: 'bold' },
+    ],
   },
   copy: {
     model: 'claude-opus-5-5',

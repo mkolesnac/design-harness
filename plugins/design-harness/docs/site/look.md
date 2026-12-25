@@ -169,12 +169,13 @@ those files under the same numbers.
       owner's words, or the gallery picture the reader names closest, turn it down), or that still
       asks for a lot of reading, the round's quiet one like the others.
     - **It is written again once**, with less to read where that was the fault, with more finish
-      where it is called unfinished, else with more of whichever of its colour, its depth or its
-      finish its card holds least of beside the craft bar's ambition, by its own means, its colour
-      as 3a → „Loud colour never tires the eye" says, still a visual world of its own beside
-      the other two (3a → „Three sites at a glance"), and never towards the gallery picture the
-      reader names closest; and both its screens are rendered again. The renders made again are read
-      once more, alone, for reading and against the same gallery, in folders numbered on.
+      where it is called unfinished, else with more colour, depth or finish, or a stronger command
+      of its type or space, whichever serves its idea, up to the craft bar's ambition, by its own
+      means, its colour as 3a → „Loud colour never tires the eye" says, still a visual world of its
+      own beside the other two (3a → „Three sites at a glance"), and never towards the gallery
+      picture the reader names closest; and both its screens are rendered again. The renders made
+      again are read once more, alone, for reading and against the same gallery, in folders numbered
+      on.
     - **A direction still below the floor is replaced, not shown:** the directions agent writes a
       new one from another idea of how this page sells to this audience, still a visual world of
       its own beside the other two, and not the failed one with a part changed; its card and both
@@ -392,22 +393,28 @@ never the ground's tone and the palette's temperature together („Three sites a
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
 colour is, how much depth they carry and how finished their pictures are, and a direction carries as
-much as the sites do, read as a whole: that is the floor its card is written to. The kinds the
-ambition counts (a gradient, rendered light, a photograph, a live picture of the product) measure
-that amount and nothing else: a direction reaches it by the means its own idea chooses, and is never
-written to take a kind, a lead or an arrangement because the sites use it. One direction of the
-three at most stands at the bar's quiet end, less colour, where its own idea is a quiet one; it is
-never quieter than the bar's quietest site, and its card says that it is the quiet one. Colour that
-stands in a direction's pictures is its colour: a white page with black type round large pictures
-full of colour is as strong as they are, and not the quiet one for its plain ground. Quiet is an
-amount of colour, never of finish: the gallery reading holds it to the same floor as the other two
-(3 → „Then the pairs are read against the calibration gallery"). Where a second direction would
-stand there, it is rewritten before anything is rendered, save in the two cases below. Each card
-says in one line how its colour, its depth and its pictures reach that amount. Where the owner's
-words ask for less („too loud", „busy"), the floor is the bar's quietest site: any direction may
-stand at the quiet end, none quieter than that site, and none is the round's quiet one. With „The
-craft bar" empty there is no ambition: the floor is the one visual world above, and none is the
-quiet one. No direction is read as quiet for standing still.
+much as the sites do, read as a whole: that is the floor its card is written to. Colour and depth
+are weighed together: a flat design whose colour, type or space commands the screen is not under it
+for having no depth, nor a deep one for little colour; finish is never traded for either. Type or
+space commands where it is what a visitor would remember of the screen, shaped by this direction's
+own idea, which the card says: size alone, or room left empty, that any product's page could have,
+is no command. The kinds the ambition counts (a gradient, rendered light, a photograph, a live
+picture of the product) measure that amount and nothing else: a direction reaches it by the means
+its own idea chooses, and is never written to take a kind, a lead or an arrangement because the
+sites use it. One direction of the three at most stands at the bar's quiet end, less colour, where
+its own idea is a quiet one; it is never quieter than the bar's quietest site (its quiet place
+empty, its floor is finish and the one visual world above), and its card says that it is the quiet
+one. Colour that stands in a direction's pictures is its colour: a white page with black type round
+large pictures full of colour is as strong as they are, and not the quiet one for its plain ground.
+Quiet is an amount of colour, never of finish: the gallery reading holds it to the same floor as the
+other two (3 → „Then the pairs are read against the calibration gallery"). Where a second direction
+would stand there, it is rewritten before anything is rendered, save in the two cases below. Each
+card says in one line how its colour, its depth, its pictures, or its type and space, reach that
+amount. Where the owner's words ask for less („too loud", „busy"), the floor is the bar's quietest
+site (its quiet place empty, finish and the one visual world above): any direction may stand at the
+quiet end, none quieter than that site, and none is the round's quiet one. With „The craft bar"
+empty there is no ambition: the floor is the one visual world above, and none is the quiet one. No
+direction is read as quiet for standing still.
 
 **Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a

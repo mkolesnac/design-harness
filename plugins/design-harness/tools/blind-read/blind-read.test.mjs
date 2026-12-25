@@ -135,7 +135,7 @@ describe('assembling the question', () => {
   test('the gallery lists the verdict folders it is given, never the anchors', () => {
     expect(galleryFolderLines(DEFAULT_FOLDERS).split('\n')).toEqual([
       "- `approved` — pages the site's owner kept;",
-      "- `references` — sections of other companies' websites the owner pointed at for their finish;",
+      "- `references` — pictures of other companies' websites chosen for their finish;",
       '- `too-quiet`, `too-loud`, `too-analogue` and `wireframe-like` — pages the owner turned down for that reason (too analogue: read as stationery or a brand from the past rather than software; wireframe-like: read as a wireframe, a generated template or a dashboard rather than a finished site);',
     ]);
     // `liked` is an earlier version's second folder of kept pages: read as `approved` is.

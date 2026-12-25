@@ -38,19 +38,19 @@ options:
   the site's language and the country it sells to (topic 2), who arrives, what each visitor does
   today instead, what frustrates them about it, why they say no and how they arrive (topic 3), what
   the product is sold as (topic 4), the benefits (topic 5) and the sites whose finish the site is to
-  match (topic 6). The language, the market and who arrives are drafted before the found list and
-  stand in it; the sites are picked while the owner answers it; the rest is written once the
-  interview's answers are in, before S2. Where the brief states one, it is written as the brief
-  says, unmarked (what the product is sold as is stated where the brief names, in a few words, the
-  kind of product it is — „`<name>` is invoicing for freelance translators"); else it is drafted from
-  the description (topic 1), the brief, the repository and the owner's answers, each line carrying
-  the mark „(drafted by Claude, `<today>`)" in every record (the language and the market are codes,
-  written without a mark; the craft bar's sites carry „(picked by Claude, `<today>`)"). A draft states
-  no fact: no number, price, customer or proof, and no capability the description and the brief do
-  not name. „All correct" at the found list checks that nothing was misread; it confirms no draft,
-  whose mark goes only where the owner names, restates or confirms its line. An argument that leads
-  elsewhere than a draft needs no reason but selling better, and the voice digest may overturn one.
-  With no description and no brief to draft from, it is open.
+  match (topic 6). The language, the market, who arrives and those sites are settled before the found
+  list and stand in it; the rest is written once the interview's answers are in, before S2. Where
+  the brief states one, it is written as the brief says, unmarked (what the product is sold as is
+  stated where the brief names, in a few words, the kind of product it is — „`<name>` is invoicing
+  for freelance translators"); else it is drafted from the description (topic 1), the brief, the
+  repository and the owner's answers, each line carrying the mark „(drafted by Claude, `<today>`)"
+  in every record (the language and the market are codes, written without a mark; the craft bar's
+  sites carry the mark topic 6 gives them). A draft states no fact: no number, price, customer or
+  proof, and no capability the description and the brief do not name. „All correct" at the found
+  list checks that nothing was misread; it confirms no draft, whose mark goes only where the owner
+  names, restates or confirms its line. An argument that leads elsewhere than a draft needs no
+  reason but selling better, and the voice digest may overturn one. With no description and no brief
+  to draft from, it is open.
 - **A fact** — the product's name, its plans and price, what it never does, who runs the site,
   every trust slot's content — is never proposed or drafted. Its answer is the one the brief, the
   repository, a page of the existing site or an earlier answer gives (who runs the site and a
@@ -128,7 +128,7 @@ its answer was found, since whether the people quoted agreed is the owner's to s
 the found list's call is the whole interview.
 
 **The found list** is asked once, in the interview's last call (with topic 7's offer of proof
-and topic 8's question beside it, where they are made), as soon as its lines are written: it waits for no agent. The message
+and topic 8's question beside it, where they are made), as soon as its lines are written. The message
 before it lists, numbered:
 
 - every found answer, each with its question in a few plain words and its mark, and for topic 1's
@@ -293,21 +293,19 @@ question waits with them, in the call after.
    a page leads with (the product facts' „Ranking") is never asked: until the homepage is built,
    the benefits' order stands in for it.
 6. **The craft bar.** Sites whose finish the owner wants theirs to match. Not asked: they are a
-   found answer, or Claude picks them while the owner reads the found list, which has a line for
-   them either way.
+   found answer or drawn from the plugin's own list, and the found list has a line for them either
+   way.
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
-     with a page's own path where the owner names one page) and marked as found; no site is
-     searched for.
-   - **Else Claude picks them, and no question waits for it.** Once topics 2 and 3 are drafted, the
-     candidates' agent („The craft-bar candidates", below) starts in the background beside the
-     interview's next call (`docs/engine/deputy.md` → „What only the conductor can do"), and works
-     on after it. The found list's line says so: „sites to match for finish: Claude is picking three
-     well-made ones now. To use your own instead, type their addresses, or „none"". Corrected there,
-     the owner's sites are the craft bar and the agent is not waited for. Left as it stands, the
-     craft bar is the sites the agent returns, each marked „(picked by Claude, `<today>`)", written
-     at S5; the owner may name others after the setup's report. Where no site passed, the craft bar
-     is empty, and the report says so.
+     with a page's own path where the owner names one page) and marked as found; none is drawn.
+   - **Else two are drawn by lot, never chosen.** `design-harness craft-bar pick` (with `--not
+     <host>` for the product's own site, where it has one) prints one quiet and one bold site of
+     `defaults.craftBar.collection`, a list looked at and approved for how well its sites are made,
+     as the two bullets „The craft bar" takes. It is run once and its sites stand, however unlike
+     the product: they say how finished this site must be, and one taken for its likeness would pull
+     the site towards its style. The found list's line: „sites to match for finish: `<site>` and
+     `<site>`, from a fixed list of very well-made ones. To use your own instead, type their
+     addresses, or „none""; the owner may name others after the setup's report too.
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
    (`docs/site/records.md` → „`PRODUCT.md`": proof from peers, a public record of expertise,
    accountability in writing, a human path) are found, not asked: each is read in the brief, the
@@ -390,42 +388,11 @@ question waits with them, in the call after.
 
 Every open question is a line `Open — needs the owner: <what is missing, in a few words>`.
 
-## The craft-bar candidates
-
-One `general-purpose` agent, started at topic 6 where the owner names no site, finds and
-captures the craft bar: three sites, looked for as three, never more to choose from.
-Give it, written out in its prompt: the product's name (or that it has none yet), the owner's
-description (topic 1, else the brief's closest statement), its visitor (topic 3), the site's
-language and market (topic 2); the folder `<scratchpad>/craft-bar-candidates` (absolute); the
-viewport `defaults.viewports.site.judging`; the absolute path of the dispatcher, `<plugin
-root>/bin/design-harness` (`design-harness help`'s last line), to use only if `design-harness` is
-not found; the absolute path of `docs/site/readings.md`; and these steps:
-
-1. Search the web for three sites, each a public homepage that needs no sign-in: the best made you
-   find of two who sell the result the product gives (a rival; and, where people do by hand, for a
-   living, what the product does, one of them), and one product site of any field known for being
-   well made. Where too few sell such a result, a product its visitors already use stands in. A site
-   is its host, with no `www.` (`example.com`).
-2. Capture each homepage as `docs/site/readings.md` → „The craft bar, looked at" → „The homepage"
-   says, at the viewport above, into `<folder>/<site>/home`, with `--signed-out` and no `--surface`
-   (there may be no settings yet, and a `ui` surface they hold must load no sign-in for another
-   site), then its `home/done.md` (one line: the date and the viewport). Open its first two slices
-   (Read).
-3. Replace a site only where it cannot be captured, is broken, covered or half-loaded, or looks
-   poor: type with no clear scale, stock or template pictures, or first screens that would fit any
-   product with the name changed. A quiet page, or one without pictures, is not poor for that.
-   Remove its folder, search for another of its kind, and capture that. After three replacements in
-   all, a place still empty stays empty.
-4. Write `<folder>/sites.md`, a line per site kept: its address, which of the kinds it is, and what
-   on it was made for that product and makes it look finished; or the one line that no site passed.
-   Report the same, then a line on why for each site replaced.
-
 ## S2 — The records
 
 Each from its template in `setup/templates/`, every `{{…}}` replaced by an answer or by an `Open —
 needs the owner: …` line; when a file is written, grep it for `{{` — none may remain, save
-`{{references}}` in the gallery's `README.md` and, where Claude picks the craft bar's sites,
-`{{craftBar}}` in `PRODUCT.md`, which S5 fills. Every record goes in the layout of
+`{{references}}` in the gallery's `README.md`, which S5 fills. Every record goes in the layout of
 `docs/settings.md` → „The records" under the records folder, unless Step 3 found it already
 elsewhere. `{{productName}}` is the product's name and `{{productParagraph}}` its paragraph: topic
 1's description, less its sentence on who it is for where that was inferred; with none, the brief's
@@ -467,13 +434,12 @@ sold worldwide."); `{{date}}` today.
   the principles, the beliefs in order, who reads the site on what, `{{users.whyBuy}}`,
   `{{voice.owner}}` and `{{picturesOwnerFixed}}` are open unless the owner said them. Two sections
   close the file:
-  - **„The craft bar"** — `{{craftBar}}` (at S5, where Claude picks them): topic 6's sites, one
-    bullet each, `- <the site's address> (picked by Claude, <today>)`, the address written in full
-    (`https://example.com/`) so `design-harness config show` reads it; a site the brief or the
+  - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, a drawn one as `pick`
+    printed it, the address written in full (`https://example.com/`) so `design-harness config show`
+    reads it; a site the brief or the
     owner's words name, `(from the brief, <today>)` or `(from your answer, <today>)`, and one the
-    owner gives at the found list `(picked by the owner, <today>)`; „None recorded yet — no site was
-    found or named." where no site passed and none was named, or the owner corrected the line to
-    none.
+    owner gives at the found list `(picked by the owner, <today>)`; „None: the owner wants no site
+    to match." where the owner corrected the line to none.
   - **„Design-run instructions"** — as the template has it: one bullet naming
     `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads at step 0, and no rule
     under a step's heading yet.
@@ -613,33 +579,23 @@ An existing site's settings name it from the start, a new one's are written afte
 
 ## S5 — The craft bar's pictures in `references/`
 
-**First the sites themselves**, where the candidates' agent picks them (topic 6): wait for its
-return, in its done file where the conductor started it. A setup gone on with in another session
-reads the agent's `sites.md` instead, and starts the agent again where there is none. Then put its
-sites into `PRODUCT.md` in place of `{{craftBar}}` as S2 says, grep the file for `{{`, and move
-their folders, whole, from `<scratchpad>/craft-bar-candidates` into `<scratchpad>/craft-bar`, where
-the surface's judging viewport (`surfaces.<s>.viewports.judging`) is the one they were taken at: the
-snapshot below then finds their homepages taken.
-
 With no site in `PRODUCT.md` → „The craft bar", skip the rest: `references/` stays empty,
-`{{references}}` is „None: no craft-bar site was found or named yet.", and the report says
+`{{references}}` is „None: no craft-bar site is named yet.", and the report says
 that runs look at no craft bar until the owner lists sites there. Whatever `{{references}}` is
 filled with, grep the `README.md` for `{{` as in S2.
 
-**In a creation's setup** no agent is started and nothing waits here: the homepage's job takes what
-is missing and cuts the pictures itself while its texts are being written. Setup only keeps the
-homepages the candidates' agent captured, which a session ended here would lose: from the project
-root, `design-harness craft-bar snapshot <scratchpad>/craft-bar --need home --surface <s>` (an exit
-3 lists what is still to take, no failure), then `design-harness craft-bar save
-<scratchpad>/craft-bar --surface <s>`. `{{references}}` is „Not cut yet: the homepage's build files
-the craft bar's pictures here.", and the `.gitkeep` stays.
+**In a creation's setup** no agent is started and nothing waits here: the homepage's job captures
+the sites and cuts their pictures while its texts are being written. `{{references}}` is „Not cut
+yet: the homepage's build files the craft bar's pictures here.", and the `.gitkeep` stays.
 
 **In an improve command's setup** one `general-purpose` agent takes the captures in the background,
 while the setup goes on with the everyday section; Step 5 waits for it. Give it, written out in its
 prompt: the project root; the surface's name `<s>`; the snapshot folder `<scratchpad>/craft-bar`
-(absolute); the sites (`surfaces.<s>.craftBar`); the judging viewport; the absolute path of
-`references/` under `surfaces.<s>.records.calibration`; the absolute paths of the dispatcher, as
-above, and of `docs/site/readings.md`; and these steps:
+(absolute); the sites, each bullet whole, and the absolute path of the `PRODUCT.md` that
+holds them (`surfaces.<s>.records.product`); the judging viewport; the absolute path of
+`references/` under `surfaces.<s>.records.calibration`; the absolute paths of the dispatcher
+(`<plugin root>/bin/design-harness`, `design-harness help`'s last line, to use only if
+`design-harness` is not found) and of `docs/site/readings.md`; and these steps:
 
 1. From the project root, `design-harness craft-bar snapshot <snapshot folder> --need home,crops
    --surface <s>`. It prints per site what is still to take, and exits 3 while anything is — a list,
@@ -660,8 +616,10 @@ above, and of `docs/site/readings.md`; and these steps:
 4. Copy every crop, `crops/<nn>.png` (never its frames), to `references/` as
    `<site>-<nn>.png` (the site's dots as dashes), never into any other gallery folder.
 5. Report: per site the slices taken (or from the store), the crops cut, whether a dialog covered
-   it; the crops against the floor; and every file written to `references/`, by absolute path. A
-   site that cannot be captured (it refuses the browser, times out) is reported and skipped.
+   it; a site replaced (`docs/site/readings.md` → „A site of the plugin's list that no longer
+   serves"), with why; the crops against the floor; and every file written to `references/`, by
+   absolute path. A site the owner named that cannot be captured (it refuses the browser, times
+   out), or a place left empty, is reported and skipped.
 
 When the agent returns, fill `{{references}}`: one line per file, `` `references/<file>` — `<site>`
 ``, with the owner's reason after a colon where „The craft bar" in `PRODUCT.md` quotes one, and a
