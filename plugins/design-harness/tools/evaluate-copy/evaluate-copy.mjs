@@ -119,12 +119,15 @@ import {
   requestPlan,
   sentenceJobs,
   setNeedsMoreRuns,
+  callUsage,
+  dearCalls,
 } from './evaluateCopyLib.mjs';
 
 const CALL_TIMEOUT_MS = 180_000;
 
-/** One blind call, started outside the repository so no CLAUDE.md is read in, counted in `spent`, its copy file's tally. */
-function runClaude({ args, input }, spent) {
+/** One blind call, started outside the repository so no CLAUDE.md is read in, counted in `spent`, its copy file's tally, with what it cost and was sent (`spent.perCall`). */
+function runClaude({ args, input }, spent, what) {
+  const started = Date.now();
   return new Promise((resolve) => {
     let out = '';
     let err = '';
@@ -142,6 +145,7 @@ function runClaude({ args, input }, spent) {
       try {
         const data = JSON.parse(out);
         spent.costUsd += Number(data.total_cost_usd) || 0;
+        spent.perCall.push(callUsage(data, Date.now() - started, what));
         resolve({ data });
       } catch {
         resolve({ error: `the CLI exited ${code} without a JSON result${err ? `: ${err.trim().slice(0, 200)}` : ''}` });
@@ -240,7 +244,7 @@ async function main() {
       console.error(`evaluate-copy: ${where}the copy file holds no ${labels ? 'label to judge' : 'sentence'}`);
       return 1;
     }
-    const spent = { calls: 0, costUsd: 0 };
+    const spent = { calls: 0, costUsd: 0, perCall: [] };
     texts.push({ file, where, spent, asked: units.map((unit) => ({ unit, spent, runs: [] })) });
   }
   const examples = labels
@@ -263,7 +267,7 @@ async function main() {
   }
 
   async function judge(job, spent) {
-    const reply = await runClaude(buildSentenceCall({ model: parsed.model, brief, job, effort: parsed.effort }), spent);
+    const reply = await runClaude(buildSentenceCall({ model: parsed.model, brief, job, effort: parsed.effort }), spent, job.sentence);
     if (reply.error) return { error: reply.error };
     try {
       return { result: parseSentenceVerdict(cliReplyText(reply.data), job.sentence) };
@@ -273,7 +277,7 @@ async function main() {
   }
 
   async function judgeSet(set, spent) {
-    const reply = await runClaude(buildLabelsCall({ model: parsed.model, brief, set, effort: parsed.effort }), spent);
+    const reply = await runClaude(buildLabelsCall({ model: parsed.model, brief, set, effort: parsed.effort }), spent, set.labels.map((l) => (typeof l === 'string' ? l : l.text)).join(' | '));
     if (reply.error) return { error: reply.error };
     try {
       return { result: parseLabelsVerdict(cliReplyText(reply.data), set.labels) };
@@ -317,6 +321,11 @@ async function main() {
     if (several) console.log(`${index > 0 ? '\n' : ''}=== ${file}`);
     console.log(formatCopyReport(results, labels ? 'labels' : 'sentences'));
     console.log(`\nSpent: ${spent.calls} calls · $${spent.costUsd.toFixed(2)} at API list prices · ${parsed.model}, effort ${effortLabel}`);
+    for (const c of dearCalls(spent.perCall)) {
+      console.log(
+        `Dear call: $${c.costUsd.toFixed(2)}, ${c.timesMedian}× the median · ${c.turns} turn(s) · ${c.inputTokens} in, ${c.cacheWriteTokens} cache write, ${c.cacheReadTokens} cache read, ${c.outputTokens} out · ${Math.round(c.ms / 1000)} s · ${String(c.what).slice(0, 80)}`,
+      );
+    }
   });
 
   if (all.some((r) => r.error)) return 2;

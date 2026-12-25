@@ -812,3 +812,35 @@ export function formatCopyReport(results, unit = 'sentences') {
   );
   return lines.join('\n');
 }
+
+/**
+ * What one `claude -p --output-format json` call cost and was sent, from its JSON result:
+ * its price, its turns (a reply the schema refused is asked again, on the same context) and
+ * its tokens, so that a dear call can be traced to what it carried.
+ * @param {any} data the CLI's parsed JSON result
+ * @param {number} ms the call's wall time
+ * @param {string} what the sentence, or the screen, it judged
+ */
+export function callUsage(data, ms, what) {
+  const u = (data && data.usage) || {};
+  const n = (v) => Number(v) || 0;
+  return {
+    what,
+    costUsd: n(data && data.total_cost_usd),
+    turns: n(data && data.num_turns),
+    inputTokens: n(u.input_tokens),
+    cacheWriteTokens: n(u.cache_creation_input_tokens),
+    cacheReadTokens: n(u.cache_read_input_tokens),
+    outputTokens: n(u.output_tokens),
+    ms,
+  };
+}
+
+/** The calls of one run that cost more than `factor` times the run's median call. */
+export function dearCalls(calls, factor = 5) {
+  const costs = calls.map((c) => c.costUsd).filter((c) => c > 0).sort((a, b) => a - b);
+  if (costs.length < 3) return [];
+  const mid = Math.floor(costs.length / 2);
+  const median = costs.length % 2 ? costs[mid] : (costs[mid - 1] + costs[mid]) / 2;
+  return calls.filter((c) => c.costUsd > factor * median).map((c) => ({ ...c, timesMedian: Math.round((c.costUsd / median) * 10) / 10 }));
+}
