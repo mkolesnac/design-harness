@@ -71,7 +71,7 @@ those files under the same numbers.
     - the owner's words about the look, and what they said of the site as a whole.
 
     With them go the rules every agent prompt carries, what to return, the detector's `--rules-off`
-    list, the judging and the wide viewport, and each fact another passage has this agent told, such
+    list, the judging and the wide viewports, and each fact another passage has this agent told, such
     as a component's rulings, as history (`docs/engine/steps.md` → 3 → „Assessment A"), a capability
     the owner left out (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the
     site has no recorded look. A fact the agent needs is never held back; what stays out is the
@@ -199,10 +199,10 @@ those files under the same numbers.
     finish it cannot show.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"),
     made once the readings are back: the three pairs side by side, a column per direction under its
-    name, its one sentence the run's read of it and where it moves (3a, „where it moves") as its
-    card says, or why it stays still. The one marked recommended is the run's own read of the
-    strongest after the readings, not the directions agent's pick before anything was drawn, its
-    reason in that option's description.
+    name, its one sentence the run's read of it, where it moves (3a, „where it moves") as its card
+    says, or why it stays still, and what it does in a wide window. The one marked recommended is
+    the run's own read of the strongest after the readings, not the directions agent's pick before
+    anything was drawn, its reason in that option's description.
   - **Then the pair is built in code**, by the directions agent, resumed with the owner's words. But
     for a working screen, nothing moves before the pick. HTML and CSS in the scratchpad, every file
     it loads linked by a path relative to its page, in the direction's real faces and colours (each
@@ -237,11 +237,12 @@ those files under the same numbers.
       own (`design-harness blind-read --question piece`, one call per crop): one the reader calls
       a real app piece, or says holds a stand-in or looks like a placeholder, a template or
       something made by AI, is redrawn once from its brief, and one still so read is marked.
-    - **The coded pair's sheet** holds both screens at both widths and what is still wrong; it is
-      linked in a message and not asked, with each motion named in one line (what moves, what starts
-      it and what it tells the visitor) beside a link the owner can open where it plays, and the
-      headline's and the body's size at the owner's width beside the craft bar's. The run goes on to
-      C without a stop, and the homepage's build carries the same files.
+    - **The coded pair's sheet** holds both screens at both widths and at the widest wide viewport,
+      and what is still wrong; it is linked in a message and not asked, with each motion named in
+      one line (what moves, what starts it and what it tells the visitor) beside a link the owner
+      can open where it plays, and the headline's and the body's size at the owner's width beside
+      the craft bar's. The run goes on to C without a stop, and the homepage's build carries the
+      same files.
   - **The defect check — the coded pair is checked before it is filmed**, and a sketch before it
     is read: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
@@ -258,7 +259,7 @@ those files under the same numbers.
       font service;
     - text below the contrast floors (`design-harness contrast` on each text colour the census shows
       against the fill it sits on, or against the picture under it, the header's links and buttons
-      too, at the judging and the wide viewport and in the shorter window of each, as
+      too, at the judging and the wide viewports and in the shorter window of each, as
       `docs/site/verification.md` → „Grounds and text, measured" says; the detector's contrast reads
       name the pairs of flat fills), deepened as 3a → „Measured before it is built" says;
     - a page that scrolls sideways, and anything the screen holds that the judging viewport cuts
@@ -268,11 +269,9 @@ those files under the same numbers.
       one element the check adds), and a loud fill drawn back to at most half the screen, to the
       block, band or field its render gives it. A loud ground the owner's words or `PRODUCT.md`
       pin stays, its running text set on a quiet panel;
-    - a composition that does not hold on a wide window (`--hold`'s `✗`, the elements it names
-      stretching with the window or pinned to its edge): the screen's content set in one centred
-      container of a fixed largest width, no narrower than its layout takes at the judging
-      viewport, so that viewport's screen stays as it was, its grounds and fields still running to
-      the window's edges;
+    - a screen that takes a wide window another way than its card says, or carries a mark of
+      `--hold`'s the card does not mean (`docs/site/verification.md` → „Wide windows"), mended by
+      the card's own way, the judging viewport's screen left as it was;
     - each detector finding that is a reading the page fails (contrast, size, overflow). A finding
       that faults only a treatment the card names being there, and no reading, is the direction's
       look and stays; one on a treatment the card neither names nor its render shows, or on an
@@ -451,14 +450,20 @@ A direction is written one sentence per part, and the parts hold together as one
   the built page is a component's, named on the card with its own why (`docs/site/core.md` → 3 →
   „The „Refuse" list on this site");
 - **its composition and spacing** — the grid, the measure, the space between and inside sections,
-  and where a large element breaks the column. The hero's layout is the direction's own choice for
-  its content and design — a centred stack, the words beside the picture, or another — read as
-  `PRODUCT.md`'s perception checks say a hero reads, where they say. Whatever the layout, every
-  screen stands on one measure, centred, and what is bled to the window's edges may leave it, but
-  for what is read on it (`docs/site/verification.md` → „Wide windows"). The hero is one composed
-  whole, its words and its picture on one ground, or on several whose meeting is itself designed (a
-  light and a dark half, one running into the other), never on a scrim or a panel under the words
-  alone that fades out before a picture set beside them and leaves field showing between;
+  and where a large element breaks the column. The hero's layout is the direction's own choice — a
+  centred stack, the words beside the picture, or another — read as `PRODUCT.md`'s perception checks
+  say. **What a wide window does to it is chosen as well:** a monitor may be three times as wide as
+  the judging viewport, its window short. The page may stay its size in the middle, on more ground;
+  grow, its space and pictures first, its headline less, the text that is read hardly; spread to an
+  inset from the window's edges, its parts wider or further apart; or take another way, one section
+  unlike the next. A wider window gives a section room, never more to read, and no page looks like a
+  small one zoomed in. None is the usual one: the card thinks two unlike ways through on its two
+  screens at 3840 px and names the one taken, up to which width, and what this content gains by it
+  over the other; a gain any page could name is none. Either way a screen stays one composition
+  there (`docs/site/verification.md` → „Wide windows"). The hero is one composed whole, its words
+  and its picture on one ground, or on several whose meeting is itself designed (a light and a dark
+  half, one running into the other), never on a scrim or a panel under the words alone that fades
+  out before a picture set beside them and leaves field showing between;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the

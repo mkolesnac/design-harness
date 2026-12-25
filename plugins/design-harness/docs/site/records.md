@@ -308,12 +308,13 @@ The look as built, by kind, written by a creation's homepage build. Each named r
 today's look does it; a picture, a composition or a treatment a run builds is built as drawn, and
 the rule is rewritten from it. Every site's `DESIGN.md` records these, whatever its look:
 
-- **One measure.** One measure on every page: the header's edges, every block's content and the
-  footer share its two edges. The root size is fixed at every width, so the page does not scale
-  with the window: on a wide window the content stays on the measure and the canvas, or a video
-  section's ground, shows at each side; a ground, a band, a field, a colour block, a picture or a
-  row bled to the edges may run to the window's edges, what is read on it keeps to the measure, but
-  for the things of a row, which keep their size (`docs/site/verification.md` → „Wide windows").
+- **One measure.** On every page the header's edges, every block's content and the footer share two
+  edges, which a ground, a picture or a row may run past; a part the look sets otherwise is named.
+  What a wider window does to them, and up to which width, is the look's (`docs/site/look.md` → 3a →
+  „its composition and spacing"). A page that grows does so past the judging width: its space and
+  pictures (a capture within its band) with the window, by its height too; its running text and
+  buttons, `clamp()`ed in `rem`, to about 1.3 times their size. One that spreads keeps its inset,
+  its running text a measure.
 - **Outer gaps larger than inner ones.** The gap between two blocks is clearly larger than any gap
   inside one, so the sections can be counted on the thumbnail.
 - **Reduced motion.** Under the reduced-motion preference every duration and delay is zeroed, so

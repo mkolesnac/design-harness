@@ -685,11 +685,10 @@ Assessment A:
   capture, transcribed blind and compared as `docs/site/graphics.md` → „A generated picture of the
   app" says, a combined piece's HTML words left out of the comparison. That HTML sits inside its
   blank surface, or clear of every lettered word where it lies across as a staging; one covering a
-  lettered word is a miss, fixed in the HTML. The render passed that check, so a mismatch comes from
-  its preparation or its size on the page: it is a miss, and the asset is prepared once more from
-  the render at a larger width or a higher quality within 120 KB, nothing rendered again. One still
-  mismatched after that is taken back where an improve run redrew it, else stands and is an open
-  finding. Where the blind call cannot run, the piece is reported as not re-read.
+  lettered word is a miss, fixed in the HTML. A mismatch is a miss: the asset is prepared once more
+  from the render at a larger width or a higher quality within 120 KB, nothing rendered again. One
+  still mismatched after that is taken back where an improve run redrew it, else stands and is an
+  open finding. Where the blind call cannot run, the piece is reported as not re-read.
 
 **What is measured:**
 
@@ -698,7 +697,7 @@ Assessment A:
   (`surfaces.<s>.viewports.owner`; skipped and said so where that list is empty): the report
   prints the page's table beside theirs — a step that flattened between the first screens and
   the build is named, and so is a size that grows between the judging width and the owner's
-  width where the craft bar's sizes hold, with its factor.
+  width where the craft bar's sizes hold and the look has none grow, with its factor.
 - **Every composed capture's scale**, where the project has a `ui` surface:
   `docs/site/app-pictures.md` → „The scale, measured".
 - **Every built page is seen in lightness and colour vision, its loud colour measured, and its
@@ -715,31 +714,27 @@ Assessment A:
   each pair labelled (`label=#hex`) with what it is and where — text, a thin line, or a field that
   meets another, with its section, a text of more than two lines labelled as running text.
   Assessment A gets the sheets and the lines beside its prompt and returns each miss those bullets
-  name, with the view or the line that shows it. On a page made whole a miss is fixed; elsewhere it
-  is fixed where the run itself drew the thing, and reported where it stood before.
-- **Every built page is held on a wide window** (`docs/site/verification.md` → „Wide windows"):
-  `design-harness measure --surface <s> --base <url> --pages <the after captures' pages> --hold
-  --viewports <the viewports of surfaces.<s>.viewports.wide>`. A page marked `✗` is a miss where
-  the build's diff brought what it names.
-- **Every built page's loading is measured**, on the pages the site's build wrote and never on
-  the dev server, whose files are not what a visitor downloads: `design-harness load-speed
-  --surface <s> --pages <the after captures' pages>` prints when the main content is there and
-  how far the page jumps, each beside its target, and the heaviest files. The tool builds
-  nothing: the pages are those the surface's checks left when the implementer ran them. Its exit
-  4 (no built pages, or a build older than the source) is no miss: the report says that loading
-  was not measured, with the reason. A target marked ✗ is a miss where the build's diff adds or
-  changes what the tool names as the main content, what it names as moved, or one of the
+  name, with the view or the line that shows it.
+- **Every built page is held on a wide window** (`docs/site/verification.md` → „Wide windows");
+  Assessment A judges the marks and the captures.
+- **Every built page's loading is measured**, on the pages the site's build wrote and never on the
+  dev server, whose files are not what a visitor downloads: `design-harness load-speed --surface <s>
+  --pages <the after captures' pages>` prints when the main content is there and how far the page
+  jumps, each beside its target, and the heaviest files. The pages are those the surface's checks
+  left. Its exit 4 (no built pages, or a build older than the source) is no miss: the report says
+  that loading was not measured, with the reason. A target marked ✗ is a miss where the build's diff
+  adds or changes what the tool names as the main content, what it names as moved, or one of the
   heaviest files. The fix changes how a thing is delivered, never what was drawn — no picture,
-  typeface or section goes or is swapped for it: a picture prepared at twice the widest width it
-  is drawn at, whatever a CSS crop hides counted in, and no wider — but a picture with lettering
-  stays as its check left it, and a composed capture keeps its width and only its quality is
-  lowered —, its size written in the markup, one below the first screen loaded late and the
-  first screen's own loaded first, a video section's files cut again under their budget with
+  typeface or section goes or is swapped for it: a picture prepared at twice the width it is drawn
+  at in the wide viewport, whatever a CSS crop hides counted in, and no wider — but a picture with
+  lettering stays as its check left it, and a composed capture keeps its width and only its quality
+  is lowered —, its size written in the markup, one below the first screen loaded late and the first
+  screen's own loaded first, a video section's files cut again under their budget with
   `design-harness footage` (an app reel's with its `--tall-source` again) and its poster loaded
   first where the section is the first screen, a typeface cut to the glyphs the page's language
-  needs (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred.
-  The round ends with the surface's checks run again, so the new build is what is measured
-  again. A file the tool names as not found that the build's diff did not bring is reported.
+  needs (`docs/site/records.md` → „The glyph subset gates a new typeface"), a script deferred. The
+  round ends with the surface's checks run again, so the new build is what is measured again. A file
+  the tool names as not found that the build's diff did not bring is reported.
 
 **A page made whole is also gone through whole, once finished,** by two blind readers
 (`--question visit`), and what they find is a miss (`docs/engine/create.md` → „No flaw is left

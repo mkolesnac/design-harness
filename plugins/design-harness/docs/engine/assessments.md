@@ -562,7 +562,7 @@ No corner is perfected while the rest stays below the same bar.
 
 Walk the whole path again, with mouse, keyboard and touch where they apply, and check: the surface's
 viewports (`surfaces.<s>.viewports`: the judging and the phone viewport, and `wide` and `owner`
-where they hold any), and every width between them for sideways scroll (`design-harness measure
+where they hold any), and every width to 1920 for sideways scroll (`design-harness measure
 --surface <s> --overflow --sweep 320-1920:8`); loading, empty, error, success, disabled, long and
 missing content; zoom, contrast, focus, semantics and screen-reader names; console errors, read in
 its own named `playwright-cli` session (on a signed-in screen, the one `app-shots` left open, as

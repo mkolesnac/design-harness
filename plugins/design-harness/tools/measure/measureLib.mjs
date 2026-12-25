@@ -38,15 +38,22 @@ export const NEAR_SPACING_FROM = 4;
 export const TOKEN_PX_TOLERANCE = 0.5;
 /** A colour within this OKLab distance of a token is that token (a rounding, a canvas read). */
 export const TOKEN_COLOUR_TOLERANCE = 0.02;
-/**
- * `--hold` compares each viewport with a window this much wider: 1920 → 2560,
- * a large monitor beside the common desktop width.
- */
-export const HOLD_WIDER_PX = 640;
-/** How far an element may widen or move off the centred line before it drifts, in px. */
+/** The windows `--hold` compares a viewport with, those wider than it: a large monitor, and a 4K one at its full width. */
+export const HOLD_WINDOWS = ['2560x1440', '3840x2160'];
+/** How far an element may be off the way a page takes a wider window, in px, or as a share of that window where that is more (a page that grows rounds its sizes). */
 export const HOLD_TOLERANCE_PX = 4;
-/** The listed drifting elements: the outermost ones, the largest first. */
+export const HOLD_TOLERANCE_SHARE = 0.005;
+/** The listed elements of each kind: the largest first. */
 export const HOLD_LIST = 5;
+/** A gap, or a lean to one side, is marked from this share of the window up, where its share grew by at least `HOLD_GROWN`. */
+export const HOLD_GAP_SHARE = 0.25;
+export const HOLD_GROWN = 0.05;
+/** A line of running text longer than this many characters is marked. */
+export const HOLD_LINE_CHARS = 90;
+/** Running text that grew with the window past this many px is marked: the page looks zoomed in. */
+export const HOLD_TEXT_PX = 28;
+/** From this size in the narrower window up, long text (a quote, a statement) is display type and may grow. */
+export const HOLD_DISPLAY_PX = 40;
 /** At most this many elements are read on a page for `--hold`. */
 export const HOLD_MAX_ELEMENTS = 6000;
 /** The wait between `--hold`'s two reads of a page: an element whose box moved between them is moving. */
@@ -152,6 +159,9 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   if (opts.selectors.length === 0 && !opts.overflow && !opts.sweep && !opts.census && !opts.hold) {
     return { error: 'nothing to measure: give --select, --overflow, --sweep, --census or --hold' };
   }
+  if (opts.hold && opts.viewports.length > 0 && opts.viewports.every((v) => holdWider(parseViewport(v)).length === 0)) {
+    return { error: `--hold needs a viewport narrower than ${parseViewport(HOLD_WINDOWS.at(-1)).width} px to compare with a wider window` };
+  }
   if (opts.sweepReload && !opts.sweep) return { error: '--sweep-reload needs --sweep' };
   if (opts.props.length > 0 && opts.selectors.length === 0) return { error: '--props needs at least one --select' };
   if (opts.lines && opts.selectors.length === 0) return { error: '--lines needs at least one --select' };
@@ -165,17 +175,17 @@ export function resultKey(page, width) {
   return `${page}@${width}`;
 }
 
-/** The window `--hold` compares a viewport with: `HOLD_WIDER_PX` wider, its height in the same proportion. */
-export function holdWider({ width, height }) {
-  const wide = width + HOLD_WIDER_PX;
-  return { width: wide, height: Math.round((height * wide) / width) };
+/** The windows `--hold` compares a viewport with: each of `HOLD_WINDOWS` wider than it. */
+export function holdWider({ width }) {
+  return HOLD_WINDOWS.map(parseViewport).filter((w) => w.width > width);
 }
 
 /**
  * The jobs the browser runs: one `measure` job per viewport × page (selectors,
  * props and overflow, after a scroll-through so anything that plays on entry
  * has played) where any of those is asked for, one `hold` job per viewport ×
- * page with `--hold` (the page read at the viewport and at `holdWider` of it),
+ * page with `--hold` that has a wider window to compare with (the page read at
+ * the viewport and at each `holdWider` of it),
  * then one `sweep` job per page × sweep width (overflow only).
  * A page's first sweep job loads it (`load: true`); the rest resize the loaded
  * page, unless `sweepReload` asks for a fresh load at every width (a page whose
@@ -188,11 +198,8 @@ export function buildJobs({ base, pages, viewports, sweep, sweepReload = false, 
     for (const page of pages) {
       if (measure) jobs.push({ kind: 'measure', key: resultKey(page, vp.width), width: vp.width, height: vp.height, url: pageUrl(page, { base }) });
       if (hold) {
-        const wide = holdWider(vp);
-        jobs.push({
-          kind: 'hold', key: resultKey(page, vp.width), url: pageUrl(page, { base }),
-          width: vp.width, height: vp.height, wideWidth: wide.width, wideHeight: wide.height,
-        });
+        const wider = holdWider(vp);
+        if (wider.length > 0) jobs.push({ kind: 'hold', key: resultKey(page, vp.width), url: pageUrl(page, { base }), width: vp.width, height: vp.height, wider });
       }
     }
   }
@@ -497,17 +504,20 @@ export function formatCensus(census, { tokens = null } = {}) {
 
 /**
  * Runs inside the page for `--hold`: every element that shows something, as
- * `{ p, k, l, x0, x1 }` — `p` its place in the document (child numbers from
+ * `{ p, k, l, x0, x1, y0, y1 }` — `p` its place in the document (child numbers from
  * the body down, the same on every load of the page), `k` `box` (a picture, a
  * control, or an element that paints a fill, a border or a shadow) or `text`
  * (the element's own text, its glyphs' extent), `l` a label, `x0`/`x1` its left
- * and right edge in page pixels, `row: true` on what stands in a row wider than
- * the window (three things or more side by side in one element). Hidden elements, and the inside of an svg, are
+ * and right edge and `y0`/`y1` its top and bottom in page pixels, `c` on a text
+ * of more than `lineChars` characters those on its longest line and `f` its font size, `row: true` on what stands in a row wider than
+ * the window (three things or more side by side in one element), `frame: true` on what stands in the page's own
+ * header, footer or navigation. Hidden elements, and the inside of an svg, are
  * skipped. Returns `{ vw, items }`, `vw` the viewport's width without a scrollbar.
  */
-export function holdInPage({ maxElements }) {
+export function holdInPage({ maxElements, lineChars }) {
   const vw = document.documentElement.clientWidth;
   const sx = window.scrollX;
+  const sy = window.scrollY;
   const canvas = document.createElement('canvas');
   canvas.width = 1;
   canvas.height = 1;
@@ -558,8 +568,32 @@ export function holdInPage({ maxElements }) {
     const text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30);
     return el.localName + id + cls + (text ? ` „${text}"` : '');
   };
-  const items = [];
+  const inFrame = (el) => {
+    const f = el.closest('header, footer, nav');
+    return Boolean(f) && !f.closest('main, section, article');
+  };
   const range = document.createRange();
+  // The characters on a text's longest line: all its characters, shared among its lines by their widths.
+  const longestLine = (el) => {
+    const chars = (el.innerText || '').replace(/\s+/g, ' ').trim().length;
+    if (chars <= lineChars) return 0;
+    range.selectNodeContents(el);
+    const lines = [];
+    for (const q of range.getClientRects()) {
+      if (q.width < 1 || q.height < 1) continue;
+      const mid = (q.top + q.bottom) / 2;
+      const line = lines.find((l) => mid > l.top && mid < l.bottom);
+      if (!line) lines.push({ top: q.top, bottom: q.bottom, x0: q.left, x1: q.right });
+      else {
+        line.x0 = Math.min(line.x0, q.left);
+        line.x1 = Math.max(line.x1, q.right);
+      }
+    }
+    const widths = lines.map((l) => l.x1 - l.x0);
+    const all = widths.reduce((sum, w) => sum + w, 0);
+    return all > 0 ? Math.round((chars * Math.max(...widths)) / all) : 0;
+  };
+  const items = [];
   let read = 0;
   for (const el of document.body.querySelectorAll('*')) {
     if (read >= maxElements) break;
@@ -571,12 +605,14 @@ export function holdInPage({ maxElements }) {
     const cs = getComputedStyle(el);
     const p = placeOf(el);
     if (isRow(el)) rows.add(el);
-    const row = inRow(el) ? { row: true } : {};
+    const marks = { ...(inRow(el) ? { row: true } : {}), ...(inFrame(el) ? { frame: true } : {}) };
     if (replaced.has(el.localName) || paints(cs)) {
-      items.push({ p, k: 'box', l: labelOf(el), x0: Math.round(r.left + sx), x1: Math.round(r.right + sx), ...row });
+      items.push({ p, k: 'box', l: labelOf(el), x0: Math.round(r.left + sx), x1: Math.round(r.right + sx), y0: Math.round(r.top + sy), y1: Math.round(r.bottom + sy), ...marks });
     }
     let x0 = Infinity;
     let x1 = -Infinity;
+    let y0 = Infinity;
+    let y1 = -Infinity;
     for (const node of el.childNodes) {
       if (node.nodeType !== 3 || !/\S/.test(node.data)) continue;
       range.selectNodeContents(node);
@@ -584,9 +620,14 @@ export function holdInPage({ maxElements }) {
         if (q.width < 1 || q.height < 1) continue;
         x0 = Math.min(x0, q.left + sx);
         x1 = Math.max(x1, q.right + sx);
+        y0 = Math.min(y0, q.top + sy);
+        y1 = Math.max(y1, q.bottom + sy);
       }
     }
-    if (x1 > x0) items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1), ...row });
+    if (x1 <= x0) continue;
+    // A block's lines are read with the inline elements in them; one that holds other blocks is no one text.
+    const c = cs.display !== 'inline' && [...el.children].every((k) => getComputedStyle(k).display.startsWith('inline')) ? longestLine(el) : 0;
+    items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1), ...(c ? { c, f: Math.round(parseFloat(cs.fontSize)) } : {}), ...marks });
   }
   return { vw, items };
 }
@@ -610,7 +651,7 @@ function holdLines(loaded, waitMs) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     });
     await page.waitForTimeout(${Number(waitMs)});
-    const args = ${JSON.stringify({ maxElements: HOLD_MAX_ELEMENTS })};
+    const args = ${JSON.stringify({ maxElements: HOLD_MAX_ELEMENTS, lineChars: HOLD_LINE_CHARS })};
     const first = await page.evaluate(holdRead, args);
     await page.waitForTimeout(${HOLD_MOTION_MS});
     const second = await page.evaluate(holdRead, args);
@@ -651,8 +692,9 @@ ${hold ? holdLines(loaded, waitMs) : ''}  for (const job of jobs) {
       try {
         results.hold[job.key] = {
           narrow: await holdAt(job.url, job.width, job.height),
-          wide: await holdAt(job.url, job.wideWidth, job.wideHeight),
+          wider: [],
         };
+        for (const w of job.wider) results.hold[job.key].wider.push(await holdAt(job.url, w.width, w.height));
       } catch (e) {
         results.hold[job.key] = { error: String(e && e.message || e) };
       }
@@ -856,28 +898,72 @@ export function mergeLineRects(rects) {
     .map((l) => ({ x: Math.round(l.x), y: Math.round(l.y), w: Math.round(l.w), h: Math.round(l.h) }));
 }
 
-/** Whether an item reaches a window's edge: a ground, a band or a picture bled off the page, not held to the measure. */
+/** Whether an item reaches a window's edge: a ground, a band or a picture bled off the page. */
 function atEdge(item, vw) {
   return item.x0 <= 0 || item.x1 >= vw;
 }
 
+/** Whether one item stands inside the other in the document. */
+function nested(a, b) {
+  return a.p === b.p || a.p.startsWith(`${b.p}.`) || b.p.startsWith(`${a.p}.`);
+}
+
+/** The outermost of a list of entries `{ p, size }` (none inside another), the largest first, at most `list`. */
+function outermost(entries, list) {
+  const outer = [];
+  for (const d of [...entries].sort((a, b) => a.p.split('.').length - b.p.split('.').length || b.size - a.size)) {
+    if (!outer.some((o) => d.p === o.p || d.p.startsWith(`${o.p}.`))) outer.push(d);
+  }
+  return outer.sort((a, b) => b.size - a.size).slice(0, list);
+}
+
 /**
- * One `--hold` job's two reads → whether the composition holds on the wider
- * window: every element that stands clear of the window's edges at both
- * widths keeps its width and moves right by half the width added, so the
- * wider window adds only ground at each side. Returns `{ narrow, wide, added,
- * spans: [narrowSpan, wideSpan], edge, moving, drifts, listed, holds }`: a
- * span is the content's `{ x0, x1, left, right }` (left and right its margins;
- * null with no content), `edge` the elements at the window's edges at both
- * widths (grounds and bleeds, not held), `moving` those left out for moving,
- * `drifts` every element that widened, moved off the centred line, or reached
- * an edge at one width and not the other, `listed` the outermost of them
- * (none inside another listed), the largest first. In a row wider than the
- * window a wider one shows more things and none larger: they keep their width, and
- * where along the row they stand is not held.
+ * What stands beside an item of one read, in the same band of the page (they
+ * share a quarter of the shorter one's height), the page's own header, footer
+ * and navigation and what moves left out: the empty stretch to its right up to the
+ * nearest thing there (`gap`, with that thing as `next`; null where nothing is
+ * there or something lies across), and the extent of the band they make
+ * together (`x0`, `x1`), with whether the item is the `first` of it from the left
+ * and `alone` in it. What spans the whole window is the ground under it.
  */
-export function holdReport({ narrow, wide }, { tolerance = HOLD_TOLERANCE_PX, list = HOLD_LIST } = {}) {
-  const added = wide.vw - narrow.vw;
+function besideOf(item, read) {
+  const near = read.items.filter((o) =>
+    !o.moving && !o.frame && !(o.x0 <= 0 && o.x1 >= read.vw) &&
+    Math.min(o.y1, item.y1) - Math.max(o.y0, item.y0) >= Math.min(o.y1 - o.y0, item.y1 - item.y0) / 4 && !nested(o, item));
+  const right = near.filter((o) => o.x0 >= item.x1).sort((a, b) => a.x0 - b.x0)[0];
+  const across = right && near.some((o) => o.x0 < item.x1 && o.x1 > item.x1);
+  const band = [item, ...near];
+  const x0 = Math.max(0, Math.min(...band.map((o) => o.x0)));
+  const x1 = Math.min(read.vw, Math.max(...band.map((o) => o.x1)));
+  return { next: right, gap: right && !across ? right.x0 - item.x1 : null, x0, x1, first: band.every((o) => o.x0 >= item.x0), alone: band.length === 1 };
+}
+
+/**
+ * One viewport's read and one wider window's → how the page takes the wider
+ * window, and what usually goes wrong there by accident.
+ *
+ * `way` is what most of what stands clear of the edges does: `centred` (it
+ * keeps its width, the wider window adding ground at each side), `grows` (every
+ * width and every distance from the middle multiplied by `times`, up to the
+ * window's own ratio), or `widens` (its parts grow, move apart or rearrange, each
+ * by its own measure: a page that grows its pictures more than its text goes
+ * here, as one that spreads does);
+ * `others` counts those that do otherwise, `listed` the outermost of them.
+ *
+ * `marks`, each `{ kind, p, label, size, … }`, are the accidents, the outermost
+ * of each kind listed (`marked` counts them all):
+ * - `gap`: an empty stretch between two things side by side that takes a larger
+ *   share of the wider window than it took of the narrower one;
+ * - `side`: a thing outside any card, with whatever stands beside it, left further to one side;
+ * - `line`: running text on a line of more than `HOLD_LINE_CHARS` characters;
+ * - `zoomed`: running text that grew with the window past `HOLD_TEXT_PX`;
+ * - `short`: a ground or a picture that ran to an edge of the window and stops short of that edge of the wider one.
+ *
+ * The page's own header, footer and navigation, which may well stand at both ends of a
+ * wide window, are not read for `gap` and `side`; nor are things in a row wider
+ * than the window, and what moves is left out of everything.
+ */
+export function holdReport({ narrow, wide }, { list = HOLD_LIST } = {}) {
   const span = (read) => {
     const content = read.items.filter((i) => !i.moving && !i.row && !atEdge(i, read.vw));
     if (content.length === 0) return null;
@@ -888,60 +974,97 @@ export function holdReport({ narrow, wide }, { tolerance = HOLD_TOLERANCE_PX, li
   const before = new Map(narrow.items.map((i) => [`${i.p}|${i.k}`, i]));
   let edge = 0;
   let moving = 0;
-  const drifts = [];
+  const pairs = [];
+  const marks = { gap: [], side: [], line: [], zoomed: [], short: [] };
   for (const w of wide.items) {
     const n = before.get(`${w.p}|${w.k}`);
-    if (!n) continue;
-    if (n.moving || w.moving) {
+    if (w.moving || (n && n.moving)) {
       moving += 1;
       continue;
     }
+    if (w.c > HOLD_LINE_CHARS) marks.line.push({ p: w.p, label: w.l, size: w.c, chars: w.c });
+    if (!n) continue;
+    if (w.f > HOLD_TEXT_PX && w.f > n.f && n.f < HOLD_DISPLAY_PX) marks.zoomed.push({ p: w.p, label: w.l, size: w.f, was: n.f });
     const nEdge = atEdge(n, narrow.vw);
     const wEdge = atEdge(w, wide.vw);
-    if (nEdge && wEdge) {
-      edge += 1;
-      continue;
+    const short = (n.x0 <= 0 && w.x0 > 0) || (n.x1 >= narrow.vw && w.x1 < wide.vw);
+    if (short && !n.row) marks.short.push({ p: w.p, label: w.l, size: Math.max(w.x0, wide.vw - w.x1), left: w.x0, right: wide.vw - w.x1 });
+    if (nEdge && wEdge) edge += 1;
+    else if (!(n.row && w.row)) pairs.push({ n, w });
+  }
+
+  // How the page takes the wider window: the way most of its things go.
+  const ratio = wide.vw / narrow.vw;
+  const middle = (i, vw) => (i.x0 + i.x1) / 2 - vw / 2;
+  const goes = (times, tolerance) => ({ n, w }) =>
+    Math.abs((w.x1 - w.x0) - times * (n.x1 - n.x0)) <= tolerance &&
+    Math.abs(middle(w, wide.vw) - times * middle(n, narrow.vw)) <= tolerance;
+  const ratios = pairs.filter(({ n }) => n.x1 - n.x0 >= 40).map(({ n, w }) => (w.x1 - w.x0) / (n.x1 - n.x0)).sort((a, b) => a - b);
+  const times = Math.min(ratio, ratios.length > 0 ? ratios[Math.floor(ratios.length / 2)] : 1);
+  const centred = goes(1, HOLD_TOLERANCE_PX);
+  const grows = goes(times, Math.max(HOLD_TOLERANCE_PX, wide.vw * HOLD_TOLERANCE_SHARE));
+  const count = (test) => pairs.filter(test).length;
+  let way = 'widens';
+  let test = () => true;
+  if (count(centred) * 2 > pairs.length || pairs.length === 0) [way, test] = ['centred', centred];
+  else if (times > 1.02 && count(grows) * 2 > pairs.length) [way, test] = ['grows', grows];
+  const others = pairs.filter((pair) => !test(pair)).map(({ n, w }) => ({
+    p: w.p, label: w.l, k: w.k, from: [n.x0, n.x1], to: [w.x0, w.x1],
+    size: Math.max(Math.abs((w.x1 - w.x0) - (n.x1 - n.x0)), Math.abs(middle(w, wide.vw) - middle(n, narrow.vw))),
+  }));
+
+  const cards = pairs.map(({ w }) => w).filter((w) => w.k === 'box');
+  for (const { n, w } of pairs) {
+    if (w.frame) continue;
+    const [nb, wb] = [besideOf(n, narrow), besideOf(w, wide)];
+    if (wb.gap !== null && nb.gap !== null) {
+      const [was, share] = [nb.gap / narrow.vw, wb.gap / wide.vw];
+      if (share >= HOLD_GAP_SHARE && share - was >= HOLD_GROWN) marks.gap.push({ p: w.p, label: w.l, next: wb.next.l, size: wb.gap, was, share });
     }
-    const widens = (w.x1 - w.x0) - (n.x1 - n.x0);
-    const moves = w.x0 - n.x0;
-    const off = moves - added / 2;
-    if (n.row && w.row && Math.abs(widens) <= tolerance) continue;
-    if (nEdge !== wEdge || Math.abs(widens) > tolerance || Math.abs(off) > tolerance) {
-      drifts.push({ p: w.p, k: w.k, label: w.l, widens, moves, off, from: [n.x0, n.x1], to: [w.x0, w.x1], edge: wEdge ? 'wide' : nEdge ? 'narrow' : null });
+    // What stands in a card goes where the card goes.
+    if (!wb.first || cards.some((c) => w.p.startsWith(`${c.p}.`))) continue;
+    // The share of the window by which one margin of the band is larger than the other.
+    const lean = (2 * middle(wb, wide.vw)) / wide.vw;
+    const leaned = (2 * middle(nb, narrow.vw)) / narrow.vw;
+    const further = lean * leaned < 0 ? Math.abs(lean) : Math.abs(lean) - Math.abs(leaned);
+    if (Math.abs(lean) >= HOLD_GAP_SHARE && further >= HOLD_GROWN) {
+      marks.side.push({ p: w.p, label: w.l, alone: wb.alone, size: Math.abs(lean) * wide.vw, from: [nb.x0, narrow.vw - nb.x1], to: [wb.x0, wide.vw - wb.x1] });
     }
   }
-  const size = (d) => Math.max(Math.abs(d.widens), Math.abs(d.off));
-  const sorted = [...drifts].sort((a, b) => a.p.split('.').length - b.p.split('.').length || size(b) - size(a));
-  const outer = [];
-  for (const d of sorted) {
-    if (outer.some((o) => d.p === o.p || d.p.startsWith(`${o.p}.`))) continue;
-    outer.push(d);
-  }
-  const listed = outer.sort((a, b) => size(b) - size(a)).slice(0, list);
-  return { narrow: narrow.vw, wide: wide.vw, added, spans: [span(narrow), span(wide)], edge, moving, drifts, listed, holds: drifts.length === 0 };
+  const marked = Object.values(marks).reduce((sum, m) => sum + m.length, 0);
+  return {
+    narrow: narrow.vw, wide: wide.vw, way, times: way === 'grows' ? times : 1, ratio, spans: [span(narrow), span(wide)],
+    count: pairs.length, others: others.length, listed: outermost(others, list), edge, moving,
+    marks: Object.entries(marks).flatMap(([kind, m]) => outermost(m, list).map((d) => ({ kind, ...d }))), marked, holds: marked === 0,
+  };
 }
 
-/** One drifting element in words: `div.table „Invoices…" widens 640 px` / `… moves 0 px (centred: 320)`. */
-function driftLine(d, added) {
-  const parts = [];
-  if (d.edge === 'wide') parts.push(`reaches the window's edge at the wider width`);
-  else if (d.edge === 'narrow') parts.push(`leaves the window's edge at the wider width`);
-  if (Math.abs(d.widens) > HOLD_TOLERANCE_PX) parts.push(`${d.widens > 0 ? 'widens' : 'narrows'} ${Math.abs(d.widens)} px`);
-  if (Math.abs(d.off) > HOLD_TOLERANCE_PX) parts.push(`moves ${d.moves} px (centred: ${added / 2})`);
-  return `${d.label}${d.k === 'text' ? ' (text)' : ''} · x ${d.from[0]}–${d.from[1]} → ${d.to[0]}–${d.to[1]} · ${parts.join(', ')}`;
+const percent = (share) => `${Math.round(share * 100)} %`;
+
+/** One mark in words. */
+function markLine(m) {
+  if (m.kind === 'gap') return `gap · ${m.label} | ${m.next} · ${m.size} px between them, ${percent(m.was)} → ${percent(m.share)} of the window`;
+  if (m.kind === 'side') return `to one side · ${m.label} · ${m.alone ? 'nothing beside it' : 'with what stands beside it'}, margins ${m.from.join(' | ')} → ${m.to.join(' | ')}`;
+  if (m.kind === 'line') return `long line · ${m.label} · about ${m.chars} characters on a line`;
+  if (m.kind === 'zoomed') return `zoomed in · ${m.label} · running text of ${m.was} px grew to ${m.size} px`;
+  return `stops short · ${m.label} · at the window's edge before, now margins ${m.left} | ${m.right}`;
 }
 
-/** The printed lines for one page's `--hold` job. */
+/** The printed lines for one page's `--hold` job: a verdict per wider window. */
 export function formatHold(key, job) {
   if (job.error) return [`hold ${key} · read failed: ${job.error}`];
-  const r = holdReport(job);
   const spanText = (sp) => (sp ? `x ${sp.x0}–${sp.x1} (${sp.x1 - sp.x0} px, margins ${sp.left} | ${sp.right})` : 'nothing clear of the edges');
-  const out = [`hold ${key.replace(/@\d+$/, '')} · ${r.narrow} → ${r.wide} px · ${r.holds ? 'holds ✓' : `✗ ${r.drifts.length} element(s) stretch or drift`}`];
-  out.push(`  content · ${spanText(r.spans[0])} → ${spanText(r.spans[1])}`);
-  out.push(`  at the window's edges at both widths (grounds, bleeds; not held) · ${r.edge} · moving, left out · ${r.moving}`);
-  for (const d of r.listed) out.push(`  drifts · ${driftLine(d, r.added)}`);
-  if (r.drifts.length > r.listed.length) out.push(`  … and ${r.drifts.length - r.listed.length} more inside or smaller`);
-  return out;
+  return job.wider.flatMap((wide) => {
+    const r = holdReport({ narrow: job.narrow, wide });
+    const way = r.way === 'centred' ? 'stays its size, centred' : r.way === 'grows' ? `grows ×${r.times.toFixed(2)} (the window ×${r.ratio.toFixed(2)})` : 'widens: its parts grow, move apart or rearrange, each by its own measure';
+    const out = [`hold ${key.replace(/@\d+$/, '')} · ${r.narrow} → ${r.wide} px · ${way} · ${r.holds ? 'holds ✓' : `✗ ${r.marked} mark(s)`}`];
+    out.push(`  content · ${spanText(r.spans[0])} → ${spanText(r.spans[1])}`);
+    out.push(`  at the window's edges at both widths · ${r.edge} · moving, left out · ${r.moving}`);
+    for (const m of r.marks) out.push(`  ✗ ${markLine(m)}`);
+    if (r.marked > r.marks.length) out.push(`  … and ${r.marked - r.marks.length} more marks inside or smaller`);
+    if (r.others > 0) out.push(`  ${r.others} of ${r.count} go another way: ${r.listed.map((d) => `${d.label}${d.k === 'text' ? ' (text)' : ''} x ${d.from[0]}–${d.from[1]} → ${d.to[0]}–${d.to[1]}`).join('; ')}`);
+    return out;
+  });
 }
 
 /** The printed report: one block per page × viewport, then one line per page for the sweep. */

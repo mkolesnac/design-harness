@@ -579,10 +579,10 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
 `--viewports`.
 
 - **`defaults.url`** — `http://localhost:{port}`, the URL setup writes.
-- **`defaults.viewports.site`** — default `1366x768`, `390x844`; judging `1366x768`;
-  wide `1920x1080`; owner none. Read by every capture tool's default viewports, the judging
-  captures and readings, the wide checks (`docs/site/verification.md`) and the
-  owner's-width checks, which are skipped and said so while `owner` is empty.
+- **`defaults.viewports.site`** — default `1366x768`, `390x844`; judging `1366x768`; wide
+  `1920x1080`, `3840x2160`; owner none. Read by every capture tool's default viewports, the judging
+  captures and readings, the wide checks (`docs/site/verification.md`) and the owner's-width checks,
+  which are skipped and said so while `owner` is empty.
 - **`defaults.viewports.ui`** — default `1440x900`, `390x844`; judging `1440x900`; no
   wide or owner viewports.
 - **`defaults.viewports.readme`** — default `1280x800`, `390x844`; judging `1280x800`;

@@ -65,7 +65,7 @@ Checked with the craft floor, in the same look at the render:
   foreground, never grey.
 - **Depth:** a shadow carries an offset and a soft blur; a coloured halo at zero offset
   is decoration.
-- **Display type** at most 6rem, tracking no tighter than -0.04em.
+- **Display type** at most 6rem at the judging viewport, tracking no tighter than -0.04em.
 - **Browser surfaces:** what the page did not draw still carries the design. Text selection, the
   caret, custom scrollbars, focus rings, underline offset and the numerals of tabular data are
   themed from the palette, never left at the browser's defaults; where the spec's scope does not

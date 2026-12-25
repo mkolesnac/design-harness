@@ -324,9 +324,8 @@ that context, not by scaling it.
   columns where it helps, adapting to orientation; touch and pointer both, 44px targets in
   a denser layout than a phone's; navigation compact but visible.
 - **Wide screens:** the space used (several columns, the navigation visible, panels side by
-  side, navigation with its labels) within a maximum width; hover for extra information,
-  keyboard shortcuts, context menus, drag and multi-select where they help, touch still
-  working; more shown at once.
+  side, navigation with its labels), running text at its measure; hover for extra information,
+  keyboard shortcuts, context menus, drag and multi-select where they help, touch still working.
 - **E-mail:** at most 600px wide, one column, inline styles and table layout for the mail
   clients; large obvious buttons, no hover, deep links to the app for anything complex.
 - **Print:** breaks at logical points; navigation and controls removed; black and white or
