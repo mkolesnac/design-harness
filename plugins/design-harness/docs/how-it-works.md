@@ -343,7 +343,9 @@ If your app has a sign-in, Claude may also ask for an account when it first need
 screen.
 
 **No list of flaws to correct.** What Claude's checks find on a page is fixed before you see it.
-If two rounds of fixes don't solve something, that part gets a simpler version, such as a still
+Test readers first judge a quick sketch of every section, so a weak idea is changed before the page
+is made. The page is then made once. After that only a part that fails a check is changed. If one
+fix doesn't solve it, that part gets a simpler version, such as a still
 picture in place of an animation, or is taken out. Two fresh test readers also go through each
 finished page and say what the product does, where they got lost and which pictures told them
 nothing, and Claude fixes that too.

@@ -221,9 +221,11 @@ Its section in the creation's `run.md`, saved as „5 — The homepage", holds w
 the message and the look the owner picked, with their words; the structure taken; each choice taken
 on recommendation with its runner-up; the preview link; the interactive element, or why there is
 none; each capability the owner left out and each visitor whose frustration they struck; what is to
-be published before the site goes live; the examples to replace; what only the owner can give; the findings left open and the
-detector's lines; and **the page queue** (`docs/site/structure.md` → „7 — The page queue"), each
-entry its page and its note.
+be published before the site goes live; the examples to replace; what only the owner can give; the
+findings left open and the detector's lines; **„Turned down"**, one line for each thing a reader
+turned down on the page's comps or on the page: what was shown, the reader's words, what took its
+place; and **the page queue** (`docs/site/structure.md` → „7 — The page queue"), each entry its page
+and its note.
 
 ## 6 — Every other page
 
@@ -231,7 +233,8 @@ One `page` job per entry of the queue, in its order, none asked anything. Each f
 creation's `run.md` the entry's note, the homepage's message, and what the owner left out or struck
 at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
 built, what it chose at each choice with the runner-up, the interactive element, what needs the
-owner, the findings left open and the detector's lines, and is saved by that name. One line tells
+owner, the findings left open, the detector's lines and its own „Turned down", which every later
+page's job reads, and is saved by that name. One line tells
 the owner which page is done and which is next. A word of theirs about the pages to come changes the
 queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add one about
 security") is queued with their words as its note, its job also doing what `docs/site/improve.md` →
@@ -310,7 +313,7 @@ slip of language, a link of the site's that leads nowhere. These are none:
 - a comparison: the gallery reader's place, what a comp dared that its screen did not, the type
   table, the scores. Where the passage that makes one asks for a redraw or calls it a miss (a
   screen the gallery reader places below the floor, a comp's check), that passage's redraw or
-  the fix rounds answer it, and what is left after them stands;
+  the round answers it, and what is left after it stands;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
   „Assessment B"), what a tool says it could not judge, and an interactive element's blind
   readings (`docs/site/interactive.md` → „On the page");
@@ -323,42 +326,33 @@ slip of language, a link of the site's that leads nowhere. These are none:
 - a link waiting for a page of the queue („A job's start and end" → „Its links"), and another
   site's page that refuses automatic visits.
 
-**1 — Before the build.** A screen of C that still fails a reader or a measured check once the
-redraw that check gives is done is not passed on marked:
+**1 — Before the page is drawn.** A fault found on a comp is answered there (`docs/site/page.md` → 3
+→ „C"). Where the hero's words are at fault its lead changes first and, failing again, its headline,
+not its plain form (below); a proof no heading says gets a section of its own where „How much is
+said" has room for one, and is left out where it has none.
 
-- where the fault is in its words (its heading and lead ask for too much reading, its point is in
-  the lead and not in the heading, it proves something no heading says, its heading says something
-  else than a picture with an idea of its own shows), the argument agent and the
-  writer change those lines on the copy path, or give the proof a section of its own where „How much
-  is said" has room for one and leave it out where it has none (`docs/site/page.md` → 3 → „The
-  promise first, said plainly"), and the screen is drawn again in them. In the hero the lead
-  changes, and the headline as „The hero's headline" (below) says;
-- where it is in how the screen is drawn, the agent that drew it draws it once more another way:
-  the same point in the picked look, with another picture or another arrangement, never the one that
-  failed adjusted.
-
-The checks it failed read it again. One that fails then too is drawn in its plain form (below), and
-read once more; a section whose plain form fails is left out of the page, its point with it, but
-for a part that always stands („What always stands", below).
-
-**2 — On the built page.** Every flaw step 6 finds is a miss of the fix rounds
-(`docs/engine/steps.md` → 6, item 4), whichever passage calls it reported only. A fix that would
-change a picked screen's ground, picture or staging is built like any other, neither drawn as
+**2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
+reported only, and all are fixed together in one round. **Only the part that failed changes**: a
+section that passed is not touched but for a flaw of the page as a whole, and none is drawn again
+for a fault in one of its parts. Where a picture or an arrangement must change, the new one is
+another, never the failed one adjusted, comped and read as at C before it is built. The checks that
+failed then read the changed parts alone; the measured checks run on the whole page. A fix that
+would change a picked screen's ground, picture or staging is built like any other, neither drawn as
 variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
-what it leads with — and changes only the part that is wrong. **A part changed under this section is
-judged from then on by what its fix was to do**, and no longer against its picked screen, its mock
-or the spec's line for it: that it now differs from them is no miss. A P3 issue that is nothing else
-on the list above is no flaw and opens no round. One whose finding names its fix (a line that ends
-in a single word, a gap a few pixels off) is built with the page's misses in the round that follows
-it, where one does and the fix changes nothing the owner picked. Where none follows it is left;
-where its fix breaks something the fix is undone and it is left. Either is named only in `run.md`.
+what it leads with. **A part changed under this section is judged from then on by what its fix was
+to do**, and no longer against its picked screen, its mock or the spec's line for it: that it now
+differs from them is no miss. A P3 issue that is nothing else on the list above is no flaw and opens
+no round. One whose finding names its fix (a line that ends in a single word, a gap a few pixels
+off) is built with the page's misses in the round, where there is one and the fix changes nothing
+the owner picked. Where there is none it is left; where its fix breaks something the fix is undone
+and it is left. Either is named only in `run.md`.
 
 **3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
 pass them all and still be one that people admire and leave. So each page a run builds whole is also
 read whole, beside step 6's other blind readers. The capture agent runs `design-harness page-set
 --page <the page's full after capture at the judging viewport> --out <scratchpad>/visit-<n> --key
 <scratchpad>/visit-<n>-key.json`, which cuts it into screens for two readers; the orchestrator runs
-them with `design-harness blind-read --question visit`. Each of these is a miss of the first round:
+them with `design-harness blind-read --question visit`. Each of these is a miss of the round:
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
@@ -372,18 +366,18 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 
-**4 — After the rounds**, once, also where the first left no flaw, in this order: each part that
-still has a flaw is built in its plain form; the surface's checks are run and the page is captured
-again; the checks that failed read it once more, and, where anything on the page changed since the
-first reading, two fresh visitor readers go through it whole; what still has a flaw then, or gets
-one from those two, is taken out, with no gap and no anchor or link left to it, its point left out
-with it, but for a section whose picture alone fails, which stands as words; and the surface's
-checks are run a last time. Where what those two find is what the product does or the next step,
-nothing is taken out: the hero's headline gives way to its runner-up (below), or the button is put
-right, as this last change. The shared link's picture (`docs/site/core.md` → 6 → „What stands for
-each page outside the site is checked") is taken after this.
+**4 — After the round**, where it left a flaw or changed what the visitor readers named, in this
+order: each part that still has a flaw is built in its plain form; the surface's checks are run and
+the page is captured again; the checks that failed read it once more, and, where anything on the
+page changed since the first reading, two fresh visitor readers go through it whole; what still has
+a flaw then, or gets one from those two, is taken out, with no gap and no anchor or link left to it,
+its point left out with it, but for a section whose picture alone fails, which stands as words; and
+the surface's checks are run a last time. Where what those two find is what the product does or the
+next step, nothing is taken out: the hero's headline gives way to its runner-up (below), or the
+button is put right, as this last change. The shared link's picture (`docs/site/core.md` → 6 → „What
+stands for each page outside the site is checked") is taken after this.
 
-**What always stands**, before the build and after it: the header, the footer, the hero, the
+**What always stands**, on the comps and on the page: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor
 came to use or to read (a form, a tool, a price table, questions and answers, a legal text), and a
 section that holds a customer's quote alone. It is never taken out. Where its plain form fails too,
@@ -395,7 +389,7 @@ A customer's quote that stood in a part taken out or left out is placed again
 its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
 
 One implementer builds all of it. A new picture is made and read before it is given one, by the
-agent that draws the page's screens at C (a fresh one with its brief) and the picture reader; a new
+builder that drew its section (a fresh one with its brief) and the picture reader; a new
 line comes from the copy path.
 
 | What has the flaw | Its plain form |
@@ -405,14 +399,14 @@ line comes from the copy path.
 | A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea, a missed heading or another business taken for this one, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
-| A section | Its heading, its sentence and, where it has one that has passed its reader, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
+| A section | Its heading, its sentence and, where it has one no reader failed, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |
 | A form, a tool, a price table, questions and answers | The same fields, rows and answers, each asking, saying and sending what it did, in one column or one plain table on the look's quietest ground |
 | The header, the footer | The logo, every link and the one button in plain rows on the page's own ground |
 | A line of text | The point said in one shorter sentence |
 
-A flaw of the page as a whole (its loading, its width on a large window, its description, one
-pattern in most of its sections) has no plain form: it is mended as its own check says, in the
-rounds and once more here, after the plain forms are built.
+A flaw of the page as a whole (its loading, its width on a large window, its description, a pattern
+repeated against its card) has no plain form: it is mended as its own check says, in the round and
+once more here, after the plain forms are built.
 
 **The hero's headline** on the homepage is the one the owner picked, so it is the last thing to
 change. Where a reader still cannot tell from the hero what the product does once its lead and its

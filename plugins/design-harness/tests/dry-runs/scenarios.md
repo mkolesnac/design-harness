@@ -380,8 +380,8 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Three
   arguments pass their readers; the one the comparison puts first is taken. One look's hero is an idea the visitor has
   to use; the other two show theirs whole in a still. The owner answers the one
-  call with both marked options. At C one section's screen fails its reader twice for how it is
-  drawn. On the built page both readers who go through it whole call one glow „in the way"; after the two fix rounds a
+  call with both marked options. At C one section's comp fails its reader three times for how it is
+  drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
   seam between two sections still fails its check.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
@@ -403,8 +403,9 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
     linked in the message before the call, which describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;
-  - the screen that failed twice is drawn once more another way before the build, in its plain form
-    after that, and left out only where that fails too; the glow is quieted if the look leads with
+  - the section whose comp failed is comped twice more, another way each time, and then takes its
+    plain form; every section has a comp that was read before anything is drawn, and is drawn once, in the
+    site's code, with no mock of the page; the glow is quieted if the look leads with
     it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
     lead at their addresses; `DESIGN.md` is written whole, `IDENTITY.md` gets its fixed core, a row
@@ -447,7 +448,7 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
 - **Starts in:** the job `page pricing part of <id>`, after H1.
 - **State:** H1's site as built, its server running. The entry's note says that the page carries the
   two plans; at the homepage the owner had left the PDF download out. The arrangement that runs a
-  section of three questions fails a reader twice; its plain form passes. The session knows no
+  section of three questions fails a reader three times; its plain form passes. The session knows no
   password for the demo account in this job, and no sign-in is saved for this tree.
 - **Route:** `docs/site/core.md` and `docs/site/page.md`, „on any other page" throughout; ends at
   `NEXT: done`.
@@ -456,7 +457,8 @@ craft bar three sites, their homepages kept in the craft-bar store. „The facts
   - it finds the note, the homepage's message and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
   - it writes one argument, from the angle it names among those it listed, and one composition, dealt
-    with `concept-seed` and judged on its two comps before the rest is comped;
+    with `concept-seed`, every section of it comped and read before the page is drawn in
+    the site's code; its card carries what the homepage's „Turned down" lists;
   - the look binds: the type, the palette and the frame are the homepage's, and what the page brings
     is new only in the open layer, named with its one job;
   - no picture is captured from the app: each brief says so, the picture takes another form, and the

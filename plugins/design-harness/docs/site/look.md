@@ -49,7 +49,7 @@ those files under the same numbers.
     then writes the prompts and renders, so no prompt holds a line the round may still change. It
     returns the three cards, each pair's renders, what the readings below found, each direction it
     wrote again or replaced, and what is still wrong in a render. It is resumed to build the
-    picked pair in code, then to plan the homepage whole and draw C's first screens and their redraws, while its last
+    picked pair in code, then to plan the homepage whole and make its comps, while its last
     completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
     its first prompt, the picked card, the pair's folder, the
     homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
@@ -241,7 +241,7 @@ those files under the same numbers.
       starts it and what it tells the visitor) beside a link the owner can open where it plays,
       and the headline's and the body's size at the owner's width beside the craft bar's: a wide
       capture shrunk onto a sheet hides how large the page is. The run goes on to C without a
-      stop, and C's first screens carry the same files.
+      stop, and the homepage's build carries the same files.
   - **The defect check — the coded pair is checked before it is filmed**, and a sketch before it
     is read: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
@@ -316,20 +316,16 @@ those files under the same numbers.
     page those visitors would take for another kind of product's is no plan.
   - **The one taken** is the one that carries the argument best to a visitor who only scrolls, never
     the plainest for being safest. The return names it, and in a line each what the other two did.
-    The whole page as drawn is then set, as one thumbnail, beside its plan: a turn, a seam or a part
-    the plan names and the page lacks is put in before the readers read it.
-- **The homepage's first screens** (`docs/site/page.md` → 3 → „C") are drawn next, one per
-  section, by the same agent, from the plan, in one page from top to bottom, a section with
-  a seam taller than its screen by its room. Their mock is extended from the coded pair,
-  whose CSS is the look. As soon as they are drawn, before the picture and section readers read
-  them, it sets the hero's and the feature section's beside the pair's renders, names what each render dared that the screen did
-  not and closes it once, save what the render shows wrong („Built, it differs", above), which is
-  no target. Every later redraw of those two screens keeps the render's scale, staging and
-  strongest move, less what the render shows wrong, and moves only what its reader's or check's
-  words name; a picture the section reader rejects for a stock idea or a missed heading
-  (`docs/site/readings.md` → „A section fails") gives way to another, or one of the app is drawn again from its brief, in the same scale and staging; where the
-  staging itself is what fails, it is drawn as `docs/engine/create.md` → „1 — Before the build"
-  says, and the look stays. It also draws the head of one other page of the structure in the look.
+    The closing phase of the build sets the whole page, as one thumbnail, beside its plan: a turn, a
+    seam or a part the plan names and the page lacks is put in before the page is read.
+- **The homepage's comps.** The coded pair stands as the comps of the hero and the feature section
+  and is read with the others; where another argument was picked, each is comped anew in its words,
+  the coded screen as `--ref`. What a render shows wrong („Built, it differs", above) is no target.
+  The same agent comps every other section from the plan (`docs/site/page.md` → 3 → „C"). At step 5
+  the first phase takes the coded pair's CSS into the site's stylesheet and its two screens into
+  their sections. Whatever is changed later on those two sections keeps the render's scale, staging
+  and strongest move, unless the staging itself is what fails, and moves only what its reader's or
+  check's words name.
 
 ## 3a — A design language per direction
 
@@ -555,7 +551,7 @@ and an art piece fails that test, not a rule.
   under one line saying that the owner picked it at `/design-harness:create-site`, `<today>`, with
   any words they typed with the pick; and the pages that carry it in „Built so far". The generated
   pictures' style, where the look carries any, goes into the image styles
-  (`surfaces.<s>.records.imageStyles`; `docs/site/pictures.md` → „Styles"), and the first screens
-  and the built page into the calibration gallery's `approved/` folder, a row each in its
+  (`surfaces.<s>.records.imageStyles`; `docs/site/pictures.md` → „Styles"), and the
+  built page into the calibration gallery's `approved/` folder, a row in its
   `README.md`, committed as `docs/site/core.md` → 7 → „What the run files after the build's
   commit" says.
