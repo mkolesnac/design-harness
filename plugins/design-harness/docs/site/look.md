@@ -290,34 +290,35 @@ those files under the same numbers.
     `design-harness crop <sheet> <out> --rect x,y,w,h`, with a row in the gallery's `README.md`
     giving their words.
 
-- **The homepage is planned whole before its sections are drawn.** Once the look and the argument
-  are picked and that argument's round is done, the directions agent writes three plans of the whole
-  page into `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its
-  ground, what carries it, what is seen in that before a word is read, how large it stands, how it
-  gives way to the next section, and what of it moves or answers the visitor, with what that adds,
-  or why, for this product, it stands still. All three keep the look (its type, palette, material
-  and components) and the pair's two screens as picked; they differ in where the page turns and in
-  how it is staged.
-  - **The page changes on its way down.** A visitor who scrolls past without reading a word sees
-    where one thing ends and the next begins, and is met by something new. The look's own ground, its card's words on it included, is where the
-    page starts, not all it may stand on: a dark look may turn light and a light one dark,
-    or either to a deep or a muted tone of its palette (3a → „Loud colour is spent, never spread"),
-    where the argument turns (from the problem to what
-    ends it, from what it does to what it leaves the visitor), and neighbours differ in how they are
-    staged as well. A ground is never swapped by turns for its own sake. A page that keeps one
-    ground from the hero to the close is a plan only where its row says what holding it tells this
-    visitor that a turn would not, or where the owner's words or `PRODUCT.md` pin the ground.
-  - **Each meeting of two sections is chosen**, an edge or a seam
-    (`docs/site/graphics.md` → „Where two sections meet"), a seam in the look's kind, where it has one.
-  - **What the visitor can do** is looked for in every section whose material, examples counted, holds more than a
-    still shows; a part named here is built with its screen, as one a card names is (3a → „where it
-    moves"), and has passed the removal test.
+- **The homepage is planned whole before its sections are drawn.** Once the look is picked and the
+  taken argument's round is done, the directions agent writes three plans of the whole page into
+  `<scratchpad>/page-plan.md`. Each has a row per section, in the argument's order: its ground, what
+  carries it, what is seen in that before a word is read, how large it stands, how it gives way to
+  the next section (`docs/site/graphics.md` → „Where two sections meet"), and what of it moves or
+  answers the visitor, with what that adds, or why, for this product, it stands still. All three
+  keep the look (its type, palette, material and components) and the pair's two screens as picked;
+  they differ in how it is staged and, where that is open, in what the page stands on.
+  - **The page brings something new on its way down.** A visitor who scrolls past without reading
+    sees where one thing ends and the next begins, and meets something new: in how a thing is shown,
+    its size, the type, the space or the ground. Neighbours are staged differently: the
+    same arrangement mirrored, or with another picture in it, is not new, save in a run of like
+    things shown alike on purpose.
+  - **One ground from the hero to the close and a ground that turns are equal choices.** Whatever
+    the look's card says, at least one plan takes each, save where the owner's words, `PRODUCT.md`
+    or a pair on two grounds settle it. Each plan says in a line why its choice suits this visitor;
+    a reason any product could give is none. A ground turns where the page's subject does (as from
+    the problem to what ends it), never by turns for its own sake: between light and dark, or to a
+    deep or muted tone of the palette (3a → „Loud colour is spent, never spread"). A plan on one
+    ground names what here carries it: its type, scale, pictures or space.
+  - **What the visitor can do** is looked for in every section whose material, examples counted,
+    holds more than a still shows; a part named here passes the removal test.
   - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
     page those visitors would take for another kind of product's is no plan.
-  - **The one taken** is the one that carries the argument best to a visitor who only scrolls, never
-    the plainest for being safest. The return names it, and in a line each what the other two did.
-    The closing phase of the build sets the whole page, as one thumbnail, beside its plan: a turn, a
-    seam or a part the plan names and the page lacks is put in before the page is read.
+  - **The one taken** carries the argument best to a visitor who only scrolls, never the plainest
+    for being safest nor the boldest for being bold. The return names it, and in a line each what
+    the other two did. The build's closing phase sets the page's thumbnail beside its plan: a turn,
+    a seam or a part the plan names and the page lacks is put in, and a turn it does not name taken
+    out, before the page is read.
 - **The homepage's comps.** The coded pair stands as the comps of the hero and the feature section
   and is read with the others; where another argument was picked, each is comped anew in its words,
   the coded screen as `--ref`. What a render shows wrong („Built, it differs", above) is no target.
@@ -428,9 +429,9 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart; every ground clears
   1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section gives way to the
-  next (`docs/site/graphics.md` → „Where two sections meet"): at an edge or in a seam, chosen as
-  „How a form is chosen" there says, and why; where a ground is loud, which block, band or field it
-  is, and which quiet ground carries the running text („Loud colour is spent, never spread");
+  next, and why (`docs/site/graphics.md` → „Where two sections meet"); where a ground is loud, which
+  block, band or field it is, and which quiet ground carries the running text („Loud colour is spent,
+  never spread");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, paper, gloss or glass, or
   another its idea asks for; chosen, like every part, for the direction's own idea of this

@@ -554,33 +554,34 @@ the same screens.
   directions agent starts once the taken argument's round is done and runs `design-harness
   concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
   deal" says. Its candidates are structures that tell the taken argument, each a grouping of the
-  proofs into sections, what carries each section, the rhythm of grounds down the page and how the
-  app is staged. A structure may give a proof another thing to show, of those the argument agent listed (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
+  proofs into sections, what carries each section, its one ground or where that turns, and
+  how the app is staged. A structure may give a proof another thing to show, of those the argument
+  agent listed (`docs/site/copy.md` → „The argument agent"). A candidate whose sections share their
   carriers and order with a page the site has built is replaced by another before the deal.
 
   **The argument and the structure split the page.** The argument fixes the belief, what the page
   opens on, the proofs and their ranking, and the lines. The dealt structure sets the rest: how the
-  proofs are grouped into sections and in what order, what carries each, its density, how its
-  grounds alternate down the page, how large its product stands and how it is staged. A grouping
-  keeps to „How much is said" (above). A section it creates or merges, whose heading or lead the
-  argument does not hold, and one its order leaves saying more than the one above it, go through the
-  copy path (the argument agent's note, the writer, the checks) before the screen is drawn. **The
-  craft bar lends ambition, not a skeleton:** the card reads from its captures what each site leads
-  with, how strong its colour is, its materials, how its product stands and how finished its
-  pictures are, and takes no site's section list as its own.
+  proofs are grouped into sections and in what order, what carries each, its density, whether its
+  ground holds or turns, and why, how large its product stands and how it is
+  staged. A grouping keeps to „How much is said" (above). A section it creates or merges, whose
+  heading or lead the argument does not hold, and one its order leaves saying more than the one
+  above it, go through the copy path (the argument agent's note, the writer, the checks) before the
+  screen is drawn. **The craft bar lends ambition, not a skeleton:** the card reads from its
+  captures what each site leads with, how strong its colour is, its materials, how its product
+  stands and how finished its pictures are, and takes no site's section list as its own.
 
   **What carries each section's finish is on the card.** For each section the card names its ground
-  (a photograph, footage — a video section, only where `docs/site/pictures.md` → „Video sections" →
-  „When a run proposes one" lets a run propose one, for a product that is software its app at work,
-  its visitors' own world, or scenery whose card names what it tells this audience —, an art
-  picture, a texture, a light field, a colour field), how it gives way to the next section
+  (the plain ground, a photograph, footage — a video section, only where
+  `docs/site/pictures.md` → „Video sections" → „When a run proposes one" lets a run propose one, for a
+  product that is software its app at work, its visitors' own world, or scenery whose card names
+  what it tells this audience —, an art picture, a texture, a light field, a colour field), how it gives way to the next section
   (`docs/site/graphics.md` → „Where two sections meet"), how its product or graphic stands on that
   ground (framed, tilted, overlapping, at what size against it), what of it moves or answers the
   visitor and what that adds, or why, for this product, it stands still (`docs/site/graphics.md` →
   „Graphics built in the page, and their motion") and how much each picture
   holds — in the site's look, or as a new treatment with its one job (`docs/site/core.md` → 3 → „The
   identity's open layer"). Pictures in different sections standing alike on alike grounds read as
-  one repeated module, whatever their content.
+  one repeated module, save like things alike on purpose.
 
   **It starts blank.** Its card carries the argument's proofs, ranking and lines with their
   notes, the owner's words where they are about the page as a whole, what the site's structure has
