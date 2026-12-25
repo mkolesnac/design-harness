@@ -119,13 +119,16 @@ the change was.
 Where the staged diff adds or changes a rule on what a design must be, may be or may not be, one
 more fresh `general-purpose` agent (`model: opus`, `effort: medium`) tests it, beside the rules
 check. It is given the diff, the passages it changed as they now stand, and
-`plugins/design-harness/docs/maintaining.md` → „A design rule is tested both ways" with the bullet
-before it; never what the owner said, the samples, or what this session thinks of the rule. It
-returns, for each such rule, one of three:
+`plugins/design-harness/docs/maintaining.md` → „A design rule is tested both ways" with the bullets
+before and after it, and it reads for itself the older passages a design meets on its way; never
+what the owner said, the samples, or what this session thinks of the rule. It returns, for each
+such rule, one of three:
 
-- **Fine**, with the three unlike designs that can all follow it, and what makes the page drawn
+- **Fine**, with the three unlike designs that can all follow it, the two ideas it joined and the
+  passages that pair was followed through (or why nothing joins), and what makes the page drawn
   without a thought fail it;
-- **Too narrow**, with a good design it shuts out or the one form it forces, quoted;
+- **Too narrow**, with a good design it shuts out, alone or joined, or the one form it forces,
+  quoted, or the older passage that shuts it out;
 - **Too loose**, with the generic page that follows it, and what the text lacks.
 
 A rule called too narrow or too loose is mended as that passage says, and both checks run again on

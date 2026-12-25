@@ -47,7 +47,14 @@ against a loud set produce a dull one. So:
   screen or a motion must be, may be or may not be.
   - **Too narrow?** Name three products with little in common, and for each a good design, the three
     unlike one another. The rule passes where all three can follow it. It fails where it forces one
-    form on them, names one as the usual one, or shuts out a good design for its kind.
+    form on them, names one as the usual one, or shuts out a good design for its kind. Then, where
+    the rule bears on a form that can be joined to another, join to one of the three an idea of
+    another kind that the procedure already knows, where the two tell more than either alone, and
+    follow the pair through the older passages it meets as well as the changed ones, with the
+    questions of „A concept the owner names" below. The rule fails where it shuts the pair out. An
+    older passage that does is mended in the same change, since no later diff would show it, unless
+    it is a limit that holds for any design or was asked for by the owner in so many words (the
+    commit that wrote it quotes them).
   - **Too loose?** Picture the page a model draws when it is told nothing: the plain, tidy one that
     would suit any product. The rule fails where that page follows it without a thought spent. A
     rule may let a plain design win, but not unweighed: it says what is looked at first, what makes
@@ -58,6 +65,33 @@ against a loud set produce a dull one. So:
   that holds for any design (a text's contrast, a page that stutters, a claim that is untrue) is
   narrow on purpose, and passes. Who runs the test: `.claude/commands/commit.md` → step 4 → „The
   design-rule test".
+- **A concept the owner names is followed through the whole run**, whether they ask if a run could
+  make a site like one they like, or ask that runs consider an idea from now on. „No rule forbids
+  it" is no answer: a design passes many steps on its way to a page, and any of them can lose it.
+  First the idea is taken from the example, as the bullets above say: what it does for its visitor,
+  which parts make it, and how they are joined. The site itself is named in the answer, never in the
+  repository or a commit message. Then every step that kind of design passes is read as it stands,
+  whatever the age of a passage (for a site, from the looks proposed in `docs/site/look.md` and
+  `docs/engine/directions.md` through the page's card, the readers' questions,
+  `docs/engine/refuse.md` and the build of that form, to the records the next page starts from),
+  with these questions:
+  - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
+  - **Shown as it is?** Do the card, the comp and the working sketch show what makes it good before
+    anything is picked, a motion moving and its parts together, or does it stand there as a plain
+    still?
+  - **Judged fairly?** Would a reader's question, a floor, a check or a „Refuse" entry turn it down
+    for its kind, not for how it was made? A rule that does so only when read to the letter counts
+    too.
+  - **Built whole?** Can it be made with the tools, the budgets and the build rules there are, alone
+    and joined to the other forms?
+  - **Kept open?** Does what the first page records leave it open to the next pages?
+  - **Left free?** Does any passage tie it to a kind of product, or make it the usual choice?
+
+  The owner is told in plain words where the idea would be lost and by which rule, which of those
+  are limits that hold for any design, and what a real run did with such an idea where one is at
+  hand. Reading shows what stands in its way, never that a run would choose it: the answer says so.
+  Either is answered before anything is changed. What is then agreed rewrites the passages that lose
+  the idea; one more name on a list of forms mends none of them.
 - **What a change is checked by follows from what it does.** Every change passes the tests, a
   change to the procedure the rules check (1 below), and a design rule the test above. Beyond
   that:
