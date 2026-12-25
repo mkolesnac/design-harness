@@ -18,8 +18,8 @@ week's run.
 `/land` would ask, this command says what to do instead: the notes of every rules check that
 `/commit` and `/land` run here, and their own follow-ups, join step 5's judging (those found
 after step 5 are dropped), and nothing is offered; the follow-ups step 5's agent keeps are
-made; no trial is made (a fix that alters what a run draws lands untried, named in the pull
-request); a design rule that still fails „The design-rule test" after its two mends is put
+made; no showcase is made (a follow-up that would need one, `/commit` step 4 → „The showcase", is
+dropped, and named in the pull request); a design rule that still fails „The design-rule test" after its two mends is put
 back as it was before the fix, and named in the pull request; and where a step would stop
 for the owner (a red test the walk did not cause, a conflict whose right merge is not
 clear), stop, push the branch, open its pull request without auto-merge, and say in its
@@ -120,8 +120,9 @@ stop, guess, contradict a passage, or do something the scenario's criteria rule 
 every failure in the procedure, together, with the contradictions the walkers held where a
 run of the round failed; where a fix needs the steps around a failure, ask its walker for
 them (`SendMessage`). Commit the fixes through `/commit`: its rules check checks them, and
-its message says what each walk found and how it was fixed. A fix that alters what a run
-draws (`/commit` step 4 → „Which changes need a trial") is not tried; its message says so.
+its message says what each walk found and how it was fixed. A fix mends the text a run
+failed on and gives it nothing new to design, so it needs no showcase; one that alters how a
+design comes out says so in its message.
 
 No set walks again: the sets that failed, and those whose passages a fix moved, stay owed,
 and next week's `status` names them.
@@ -141,7 +142,8 @@ Run `/land` (Skill tool). Its rules check reads the branch's diff without
 request's title is „The week's dry-run walk, `<date>`"; its description says:
 
 - the sets walked (or their runs), each passed or failed;
-- each failure, the passage at fault and how it was fixed, and any fix that lands untried;
+- each failure, the passage at fault and how it was fixed, and any fix that alters how a
+  design comes out;
 - the follow-ups made, and the dropped ones with their reasons;
 - what the walk cost (`ledger.mjs usage --since <YYYY-MM-DD>`, today's date);
 - what is owed to next week's walk (`status` after the fixes).

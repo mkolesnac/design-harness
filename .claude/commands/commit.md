@@ -1,5 +1,5 @@
 ---
-description: Run the repository's checks — the tests, the read for project content, the rules check and the trial a procedure change needs — then commit
+description: Run the repository's checks — the tests, the read for project content, a showcase of a new design ability, the rules check — then commit
 argument-hint: "[commit message]"
 ---
 
@@ -11,7 +11,7 @@ command never pushes: `/land` pushes the branch and opens its pull request. `$AR
 the commit message.
 
 In a git worktree (`git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`)
-this commits on the worktree's branch, and the rules check and the trial of step 4 wait for
+this commits on the worktree's branch, and the showcase and the rules check of step 4 wait for
 `/land`, which runs them once on the text that reaches `main`. No commit walks the dry
 runs: a scheduled session walks them on `main` once a week (`.claude/commands/walk.md`). In a worktree, run git as plain,
 separate commands: an isolated session refuses a chain, a heredoc or a command
@@ -51,138 +51,55 @@ test that describes a real project's domain instead of the fixture's invented pr
 (`tests/fixtures/profile/`, Wordbill). Rewrite any in the fixture's terms. The commit
 message is read the same way in step 6.
 
-## Step 4 — A procedure change is checked against its rules and tried against its base
+## Step 4 — A new ability is shown, and a procedure change is checked against its rules
 
-**In a worktree, nothing is checked or tried here.** Say, in the report, whether the change
-needs a trial (below, „Which changes need a trial") and of which kind. The commit's message
-says that the rules check and the trial are done at landing. Then go on to the paragraph on
-tools at the end of this step.
+**In a worktree, nothing is shown or checked here.** Say, in the report, whether the change
+needs a showcase (below). The commit's message says that the rules check, and the showcase
+where one is needed, are done at landing, and names what the owner's next real run is to show,
+where the change bears on how whole sites come out. Then go on to the paragraph on tools at the end of
+this step.
 
-### The trial
+No commit makes a blind comparison: the owner asks for one where they want it
+(`.claude/commands/trial.md`).
 
-A change to what a run draws is run against the text it replaces, on the same input, and
-the owner judges the two blind before the change is committed:
-`plugins/design-harness/docs/maintaining.md` → „A change to what a run draws is tried
-before it is called done" says how. It is tried after „The rules check" and „The
-design-rule test" (both below), whose fixes change the text. Where the trial's rework changes the
-text, both run again on it.
+### The showcase
 
-**Which changes need a trial.** Read the staged diff against that passage's seven kinds:
-`look` (what a direction must be or keep, how a sheet is judged or filtered, or how the
-picked one is built in code), `page`
-(what a new page's compositions must be or keep, or how one is comped or
-drawn, or what becomes of a flaw found on a finished page), `picture` (what a picture drawn alone must be or keep), `interactive` (what
-makes a page get an interactive element, or how it is found, made or checked), `sections` (the
-section reader, Assessment A's section or header verdicts), `arguments` (how a site
-run's several arguments are written, checked, ranked or compared before the owner picks
-one, or the Voice rules a page's lines answer to) and `readme` (what the two first screens
-of a README written whole or its pictures must be or keep, or how the recommended one is
-picked). Read every hunk against them where the diff
-touches `docs/site/`, `docs/ui/`, `docs/readme/`, `docs/engine/steps.md`,
-`tools/questions/`, `setup/templates/PRODUCT.template.md` (its Voice binds a page's
-lines), or a tool a run draws or reads with (`blind-read`, `image`, `interaction-check`,
-`page-mock`, `mock-shots`, `option-sheet`, `copy-sheet`, `evaluate-copy`, `md-preview`,
-`readme-pictures`, `doc-rules`). A change that only deletes a superseded passage, repairs a
-reference or moves text needs no trial. Name in the report which kinds the change is. Where it
-is none, name the files of that list it touches and why none of the seven applies.
+A change that gives a run something new to design, or a new way to design something, is shown
+to the owner as one small example made by the new text, and lands once they are happy with it:
+`plugins/design-harness/docs/maintaining.md` → „A new design ability is shown before it lands"
+says which changes those are and how the example is made. Read the staged diff against that
+passage. A change the owner has already judged in a comparison they asked for (`/trial`), its
+text unchanged since, needs none.
+Where the change needs none, the report says why in a line. Where it bears on how whole sites
+come out, shown or not, the report and the commit's message name what the owner's next real run is
+to show.
 
-**For each kind the change is:**
+1. Have the example made as the passage says, by one fresh agent, from the text as it stands
+   in this tree. Where the machine lacks a tool or an image key it needs
+   (`plugins/design-harness/bin/design-harness doctor`), choose an example that needs neither;
+   where none would show the ability, say what is missing and ask the owner whether to provide
+   it or land the change unshown.
+2. Open it for the owner: a picture with `open <png>`, a page served
+   (`design-harness static-server <folder>`, in the background, running until they have
+   answered) and opened by its address. **In a cloud session** (`CLAUDE_CODE_REMOTE=true`)
+   neither a path nor a `localhost` address reaches them: a picture is attached to the message
+   that asks, and a page is published as one private page with every file it loads.
+3. Ask one question (`AskUserQuestion`, or the session's own way of putting a choice to the
+   owner), in words for someone who does not know the plugin's internals: what a site can now
+   have, what the example shows, that it is one example and not what every site will look like,
+   and where it is open. Its options are „Good, land it", „Something is wrong with it" (what,
+   in their words) and „Drop the change".
+4. On „Something is wrong with it", mend the instructions as the passage says, never the
+   example, and go back to 1. On „Drop the change", it is neither committed nor
+   landed: its uncommitted edits are undone, kept as a patch in the scratch folder; one
+   already committed on the branch is taken out of it (`git revert`), and the branch's other
+   changes go on.
 
-1. State the change's intent: `improves` where it is meant to make the output better,
-   `no-harm` where it closes a gap and must not make the output worse. Then check the
-   machine, `plugins/design-harness/bin/design-harness doctor`. Where it reports a
-   missing tool, or a missing image key for a kind that draws (every kind but
-   `interactive`, `sections` and `arguments`), stop and say what is missing. Ask the owner with
-   `AskUserQuestion` whether to fix it and run the trial, or skip the trial: this is the
-   only place the trial is skipped.
-2. For `arguments`, where the change is to what a headline or the hero's lead says, run the
-   first-screens trial first, as the kind's entry in maintaining.md says. Then prepare the arms
-   against `HEAD`:
+The commit's message carries one line: `Showcase: <what was made>, <n> round(s); the owner:
+„<their words>"`, or that none was made, on the owner's word.
 
-   ```
-   node plugins/design-harness/tests/trial.mjs prepare --kind <kind> --base HEAD --intent <intent>
-   ```
-
-   It makes the trial's folder under the scratch folder,
-   `~/.cache/design-harness/scratch/trial-<kind>-<UTC date and time>/`, and prints it first: that
-   is `<folder>` below. Never give `--out` a folder in or beside the repository
-   (`CLAUDE.md` → „Rules" → „A session's scratch goes in one folder").
-
-   Write the stage's input into the trial's `input/input.md`, the files it names beside it
-   (maintaining.md's bullet „One input" says what it holds for each kind), once, before any
-   sample runs, narrowed to what the change can show in („No larger than its question"
-   there): for a page's screens, one to three sections and one redraw, unless the kind's
-   entry says otherwise. For a change to the Voice rules, write each arm's rules into its
-   samples first („The arms").
-3. Run the samples, never as agents of this session, which would hand them the maintainer's
-   saved notes (maintaining.md → „One clean session per sample"). In one background command:
-
-   ```
-   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
-   ```
-
-   The samples load no settings, so the model and the effort are given: a run of the owner's
-   takes both from the session they start it in.
-
-   It ends when every sample has, with a line for each, also kept in `<folder>/run.log`:
-   send its output to no file of your own. Read none of their output. Where a
-   sample failed, run the same command once more: it starts only that one, afresh.
-4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner
-   the two labels side by side: where any sheet holds a live page (`interactive`, or a
-   piece that moves in any kind), the page `compare.html`, served (`design-harness static-server
-   <folder>/blind`, in the background, running until the owner has picked, its output, where it
-   is kept at all, in `<folder>/server.log`) and opened by its address; else, for a
-   kind that draws, one sheet per label (`plugins/design-harness/bin/design-harness
-   option-sheet`, one option per sample, its files in their numbered order), both opened with
-   one `open <png> <png>`; for `sections`
-   and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
-   with `open`. Never open the text files themselves: they land in whichever editor window
-   is in front.
-
-   **In a cloud session** (`CLAUDE_CODE_REMOTE=true`) nothing opens on the owner's screen,
-   and neither a path nor a `localhost` address reaches them. Hand them the same things
-   another way: a page (`compare.html`, live or of texts) is published as one private page
-   with every file under `<folder>/blind/` it loads, `compare.html` as the page's
-   `index.html` and every other file at its path relative to `blind/` (where the publishing
-   tool refuses the folder the trial is in, copy `blind/` into a folder it takes, the repository
-   only where it takes no other, publish the copy and remove it at once), and the question gives that page's address; the two
-   sheets are attached to the message that asks, or, where the session cannot attach a
-   file, published on one private page, X's above Y's.
-   Where the publishing tool has the session read a file first, it reads it and says
-   nothing about it; the key stays unread, so the session still cannot tell which version
-   is the new one. A live page that loads from a host the private page refuses (its
-   rules name the hosts) shows that part blank: say so in the question.
-
-   Then ask two questions in one `AskUserQuestion` call, both worded for
-   someone who knows the product and not the plugin's internals: „version X" and „version
-   Y", and no „arm", „base" or „intent". A cloud session without `AskUserQuestion` asks
-   them with its own way of putting a choice to the owner, the same questions and options.
-   - The first asks which version is better. It says what was changed and what the two
-     versions show, never which of them is the new one, where they are open (the
-     browser or the private page: X on the left and Y on the right, or, on `compare.html`'s
-     live pages, one at a time with a button for each version) and the full path of what was opened, so the
-     owner can open it again: in a cloud session, the private page's address, or that the
-     sheets are attached above. For `arguments` it adds that each side holds several proposals
-     for the page, judged together, drawn as the same wireframe so that only the words differ (or,
-     where `blind` said a text could not be drawn, that the page shows the texts alone). Its options are „X is better", „Y is better", „No difference"
-     and „Both are bad".
-   - The second asks whether the better one is good enough to use as it is, or only less bad
-     than the other: „X is better" alone passes for „solved" where X is the better of two bad
-     versions. Its options are „Good enough" and „Only less bad". It says that after „No
-     difference" or „Both are bad" either answer will do, since it is then not used.
-
-5. Run `trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>`, or after „No
-   difference" or „Both are bad" `trial.mjs reveal <folder> --pick <same|bad>` with no
-   `--bar`. Tell the owner the key and the verdict (of an `interactive` trial, each sample's
-   `notes.md` too). A change that fails is reworked and tried again in a new folder, or
-   dropped. So is an `improves` change that won and was called only less bad: the problem it
-   was for is not solved. That one alone may land all the same, as the better text, where the
-   owner says so.
-
-The commit's message carries the line `reveal` printed (the kind, the intent, the samples, the
-owner's answers and the verdict). Where an `improves` change called only less bad lands on the
-owner's word, the message says that the problem it was for is still open. If the owner chose
-to skip at item 1, the message says which trial was not made, on the owner's word.
+The showcase comes before the two checks below, so they read the text the owner's rounds
+settled, once. Where what they mend would change the example, it is made and shown again.
 
 ### The rules check
 
@@ -261,8 +178,8 @@ The message, unless `$ARGUMENTS` gives one, follows this repository's history
 - a subject that is one sentence saying what changed, in the plugin's terms — a tool's
   change may open with the tool's name and a colon;
 - for anything beyond a small fix, a body of short paragraphs: why the change was needed
-  (what went wrong, what a run found), what changed, the trial's line with the
-  owner's blind pick and verdict (step 4);
+  (what went wrong, what a run found), what changed, the showcase's line, and what the
+  owner's next real run is to show, where step 4 asks for them;
 - no trailer of its own; a trailer the session's own instructions add (an attribution
   line, a session link) is kept.
 
@@ -318,9 +235,10 @@ test 2, so the rounds end.
 ## Step 8 — Report
 
 A few lines: the commit (hash and subject), what was left out as another session's, the
-tests' result (and any flaky test, by name), the trial: its
-kind, intent, the owner's blind pick and verdict, or why no trial was needed (in a worktree:
-whether `/land` will run one), and step 5's outcome:
+tests' result (and any flaky test, by name), the showcase: what
+was shown and what the owner said, or why none was needed (in a worktree:
+whether `/land` will make one), and step 5's outcome:
 whether the guide needed a change, the diagrams rendered, and the fresh reader's findings.
+Where the change bears on how whole sites come out, what the owner's next real run is to show.
 Then the follow-ups as step 7 judged them: the kept ones, offered to do now, and the
 dropped ones, one line each with the reason.

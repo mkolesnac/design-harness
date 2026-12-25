@@ -56,7 +56,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tests/reader-docs.test.mjs        the docs for people and their mechanical rules
   tests/placeholders.test.mjs       every placeholder in a doc that GitHub would read as an HTML tag (`<date>`, `<s>`) stands in code marks
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
-  tests/trial.mjs                   a change to what a run draws, run against its base on the same input, judged blind (trialLib.mjs, its test)
+  tests/trial.mjs                   the blind comparison the owner asks for with `/trial`: a change to what a run draws, run against its base on the same input (trialLib.mjs, its test)
   tests/fixtures/profile/           the fixture project: a version-2 settings file and its two surfaces' records
   tests/fixtures/site/              the fixture's served pages
 ```
@@ -125,7 +125,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   folder (a surface's root or a worktree), with the seed salt at
   `~/.cache/design-harness/seed-salt` (else beside the ledger).
 - **A session's scratch goes in one folder.** What a session working on the plugin makes
-  for its own work and does not commit (a trial's folder, a copy of the repository to try a
+  for its own work and does not commit (a showcase's or a trial's folder, a copy of the repository to try a
   change in, a patch set aside, the output of a background command, a server's log, a page
   rendered to look at) goes under `~/.cache/design-harness/scratch/`, in a folder of its own
   named for the work, on whichever machine the session runs; what lasts no longer than the
@@ -218,6 +218,14 @@ the runs and for maintainers reading the history.
 Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/site/`,
 `docs/ui/`, the skills), running the dry runs, and updating Impeccable's detector follow
 `plugins/design-harness/docs/maintaining.md`.
+
+**A new design ability is shown; nothing waits for a blind comparison.** A change that gives a run
+something new to design, or a new way to design something, lands once the owner has seen one small
+example made by the new text and is happy with it; what they turn down is mended in the
+instructions, never in the example. Every other change lands on the tests, the rules check and,
+for a design rule, the test of it below. How whole sites come out is judged on the owner's own
+runs, and a blind comparison (`/trial`) is made only when the owner asks for one
+(`maintaining.md` → „What a change is checked by follows from what it does").
 
 **The owner's feedback is not copied into a rule.** An example they name stays an example, a sample
 they approve is one way to do it, and a flaw in a sample is no verdict on its kind. Nor does a rule

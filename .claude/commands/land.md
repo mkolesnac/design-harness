@@ -1,5 +1,5 @@
 ---
-description: Bring this branch onto main through a pull request — rebase onto GitHub's main, the tests, the rules check and the trial on the combined text, push, open the pull request — and, once it has merged, remove the branch and its worktree
+description: Bring this branch onto main through a pull request — rebase onto GitHub's main, the tests, any showcase and the rules check on the combined text, push, open the pull request — and, once it has merged, remove the branch and its worktree
 argument-hint: "[--into <branch>] [commit message for uncommitted work]"
 ---
 
@@ -8,12 +8,12 @@ argument-hint: "[--into <branch>] [commit message for uncommitted work]"
 Every change reaches `main` through a pull request on GitHub, from a cloud session or a
 maintainer's own clone alike (`CLAUDE.md` → „Changing the procedure"). This command makes
 a branch ready to merge: it rebases it onto GitHub's `main` (`origin/main`), runs the
-tests, the rules check and the trial on the combined text, pushes the branch and opens its
+tests, the showcase a new design ability needs and the rules check on the combined text, pushes the branch and opens its
 pull request, and turns on auto-merge: GitHub rebases it onto `main` once the tests check
 passes, with nobody clicking merge. Sessions that work in parallel on one machine each
 work in a git worktree of their own, so one session's edits never reach another's tests
 (`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). In a worktree
-`/commit` commits without the rules check or the trial; they are run here, on the text
+`/commit` commits without the rules check or the showcase; they are made here, on the text
 that reaches `main`: this branch's change on top of everything merged before it. No
 landing walks the dry runs: a scheduled session walks them on `main` once a week
 (`.claude/commands/walk.md`).
@@ -57,7 +57,7 @@ If `plugins/design-harness/node_modules` is missing, run `npm ci` in
 
 If `git status --porcelain` lists anything, run `/commit` (Skill tool) with `$ARGUMENTS` as
 its message, if given; the owner never has to run it first. In a worktree it commits without
-the rules check or the trial. Where it asks the owner something (work to split, a red test), its
+the rules check or the showcase. Where it asks the owner something (work to split, a red test), its
 question is answered before landing goes on.
 
 Then `git status --porcelain` again. If it still lists anything (a file `/commit` left out,
@@ -104,38 +104,38 @@ Then read the branch's whole diff (`git diff <main>...HEAD`) and its commit mess
 pull request merges itself, and no one reads it before it does. A hit is fixed here, in a
 new commit, or with a reworded message where it is in one.
 
-## Step 4 — The rules check and the trial, on the combined text
+## Step 4 — The showcase and the rules check, on the combined text
 
-First, the rules check, and beside it, where the diff changes a design rule, the design-rule test:
+First, the showcase. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 → „The
+showcase" says. Where it gives a run something new to design, make the example as that step says,
+from this branch's plugin root (`<tree root>/plugins/design-harness`), never another tree's. It is
+already made where a commit message of the branch carries its `Showcase:` line (or a trial's line,
+or says that the owner did without) and the text it speaks of has not changed since, by a later
+commit or by a conflict resolved in step 2. What the owner says is wrong is mended here, in a new
+commit, and a change they drop is reverted here, as that step's item 4 says; where nothing else is
+left on the branch, stop and report it: there is nothing to land. Where the diff needs none, say
+why in the report.
+
+Then the rules check, and beside it, where the diff changes a design rule, the design-rule test:
 `/commit` step 4 → „The rules check", „The design-rule test", given `git diff <main>...HEAD`, their
-fixes committed. The fixes change the text, so both run before the trial, and the trial tries the
-text they settled; where the trial's rework changes the text, they run again. Then the trial. Read the branch's diff (`git diff <main>...HEAD`) as `/commit` step 4 →
-„The trial" says. Where the diff is a change to what a run draws, try it as that step
-says, with `--base <main>`, from this branch's plugin root
-(`<tree root>/plugins/design-harness`), never another tree's. The owner judges the
-arms blind. A change that fails is reworked here, in a new commit,
-and tried again, unless the owner lands it as the better text, as that step's item 5 allows.
-Where the diff needs no trial, say why in the report.
+fixes committed. Where a fix would change the example, it is made and shown again.
 
 The dry runs are not walked: the week's walk on `main` walks what this change moved
 (`.claude/commands/walk.md`). A branch that `/walk` made already holds its walk.
 
 Then commit what this step changed, after `/commit`'s steps 2, 3 and 5 (the tests, the read for project content, the docs for people):
 
-- **No fix, only the trial's verdict:** amend the branch's last commit
-  (`git commit --amend -F <file in the scratchpad>`). Its message gets a closing paragraph
-  that carries the trial's line (`reveal`).
-- **Fixes:** stage them as one commit whose message says what the rules check or the trial
-  found and fixed, and carries the trial's line (`reveal`). A fix that alters what a run
-  draws goes back to the trial first.
-- **Skipped on the owner's word:** the last commit's message says which trial was not made.
+- **No fix, only the showcase's line:** amend the branch's last commit
+  (`git commit --amend -F <file in the scratchpad>`). Its message gets the line as a closing
+  paragraph.
+- **Fixes:** stage them as one commit whose message says what the owner or the rules check
+  found and how it was fixed, and carries the showcase's line where there was one.
 
 ## Step 5 — Onto main
 
 Without `--into`, `git fetch origin main` again. If `<main>` moved since step 2 (`git merge-base
 --is-ancestor <main> HEAD` fails), bring it in: rebase as step 2 says and run step 3. The
-trial is not made again unless a conflict's resolution changed what this branch's change
-draws.
+showcase is not made again unless a conflict's resolution changed the text it was made by.
 
 **Without `--into`: push and open the pull request.**
 
@@ -150,7 +150,7 @@ open for the branch (`gh api repos/<owner>/<repo>/pulls -X GET -f head=<owner>:<
 owner and repository read from `git remote get-url origin`); where the session's own
 instructions say how pull requests are opened and what their description carries, they
 hold. Its title is the change in one sentence; its description says what changed and why,
-the tests' result, and the trial's line from `reveal` or why none was needed (a branch
+the tests' result, and the showcase's line or why none was needed (a branch
 `/walk` made: the description its step 6 gives). Where `gh` is not signed in, give the owner the link that
 opens it: `https://github.com/<owner>/<repo>/compare/main...<branch>?expand=1`.
 
@@ -222,8 +222,9 @@ else `git merge --ff-only origin/main` in that tree.
 ## Step 7 — Report
 
 A few lines: the pull request's link (or, with `--into`, the commits landed, hashes and
-subjects), any conflict and how it was resolved, the tests' result, the trial: its line from
-`reveal`, or why none was needed, and what the owner does
+subjects), any conflict and how it was resolved, the tests' result, the showcase: its line,
+or why none was needed, what the owner's next real run is to show, where the change bears on how
+whole sites come out, and what the owner does
 next: nothing where auto-merge is on (it merges once the tests pass), else merge the pull
 request once they do. After step 6, whether the branch and worktree were removed. Where the owner may go on with another change in this
 session, the report's last line suggests typing `/compact` first: every turn after a
