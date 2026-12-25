@@ -234,6 +234,12 @@ a design rule is tested both ways before it lands, is in `maintaining.md` → �
 about a design", „A design rule is tested both ways". The same holds for a session's saved notes:
 they record what the owner said about what, not a rule drawn from it.
 
+**A concept the owner names, or a site they like, is followed through the whole run.** „Could the
+plugin make a site like this?" and „start considering this" are answered by reading every step the
+idea would pass, older passages included, and saying where it would be lost, before anything is
+changed; that no rule forbids it is no answer (`maintaining.md` → „A concept the owner names is
+followed through the whole run").
+
 Every change reaches `main` through a pull request on GitHub, whoever makes it and from
 wherever: a cloud session, or a maintainer's own clone in a local editor. Nobody pushes
 `main`, and nobody merges by hand. `/land` brings a branch up to date with GitHub's

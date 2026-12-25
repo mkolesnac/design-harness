@@ -14,15 +14,16 @@ pass the bar; and lands it all through `/land` as one pull request with auto-mer
 Nothing walks again this week: what the fixes touched, and what failed, is walked by next
 week's run.
 
-**Nobody is there to answer.** Never ask the owner (`AskUserQuestion`). Where `/commit` or
-`/land` would ask, this command says what to do instead: the notes of every rules check that
-`/commit` and `/land` run here, and their own follow-ups, join step 5's judging (those found
-after step 5 are dropped), and nothing is offered; the follow-ups step 5's agent keeps are
-made; no showcase is made (a follow-up that would need one, `/commit` step 4 → „The showcase", is
-dropped, and named in the pull request); a design rule that still fails „The design-rule test" after its two mends is put
-back as it was before the fix, and named in the pull request; and where a step would stop
-for the owner (a red test the walk did not cause, a conflict whose right merge is not
-clear), stop, push the branch, open its pull request without auto-merge, and say in its
+**Nobody is there to answer.** Never ask the owner (`AskUserQuestion`). Where `/commit` or `/land`
+would ask, this command says what to do instead: the notes of every rules check that `/commit` and
+`/land` run here, and their own follow-ups, join step 5's judging (those found after step 5 are
+dropped), and nothing is offered; the follow-ups step 5's agent keeps are made; no showcase is made
+(a follow-up that would need one, `/commit` step 4 → „The showcase", is dropped, and named in the
+pull request); a design rule that still fails „The design-rule test" after its two mends is put back
+as it was before the fix, and named in the pull request; an older passage that test finds shutting a
+design out is left as it is and named in the pull request, and is no reason to put the fix back; and
+where a step would stop for the owner (a red test the walk did not cause, a conflict whose right
+merge is not clear), stop, push the branch, open its pull request without auto-merge, and say in its
 description what stopped and what was walked.
 
 ## Step 0 — Start from GitHub's main
