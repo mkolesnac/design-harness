@@ -3,7 +3,7 @@
  * a sample's session is told and how it ended, the blind labels, the page two texts are judged on and the verdict. Tested by `tests/trial.test.mjs`.
  */
 
-/** The kinds of change a trial is for (docs/maintaining.md → „A change to what a run draws"). */
+/** The kinds of change a trial is for (docs/maintaining.md → „A blind comparison is made only when the owner asks for one"). */
 export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'readme'];
 /** The kinds whose stage is a creation's before its site has a look: the scratch project then holds none. */
 export const NEW_SITE_KINDS = ['look', 'arguments'];

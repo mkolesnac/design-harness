@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * trial: tries a change to what a run draws against the text it replaces, blind
- * (docs/maintaining.md → „A change to what a run draws is tried before it is called done";
- * `/commit` step 4 → „The trial"). A maintainer's script, not a `design-harness` tool: the
+ * (docs/maintaining.md → „A blind comparison is made only when the owner asks for one";
+ * `/trial`). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
  *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|readme> \

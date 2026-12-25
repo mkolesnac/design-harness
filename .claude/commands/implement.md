@@ -7,8 +7,8 @@ argument-hint: "[item numbers from this session, or a description of the change]
 
 This command builds changes to the plugin, lands them into this session's branch (the
 landing branch) and opens one pull request for them to `main`. The owner answers
-questions, approves once at the checkpoint (step 3), judges blind the trial of any lane that
-changes what a run draws (`/land` step 4), and types nothing else: the pull request merges
+questions, approves once at the checkpoint (step 3), looks at the showcase of any lane that
+gives a run something new to design (`/land` step 4), and types nothing else: the pull request merges
 itself once its tests pass.
 `$ARGUMENTS` says what to build:
 
@@ -21,7 +21,7 @@ What runs side by side is decided by `ledger.mjs lanes`, not by judgement: items
 the same file share a lane, an item goes after the item it builds on, every other item gets
 a lane of its own; this session builds the lane that touches most of the procedure, agents
 build the others, each in a worktree of its own; the lanes land one at a time into the
-landing branch, through `/land --into`, which runs the tests, the rules check and any trial
+landing branch, through `/land --into`, which runs the tests, any showcase and the rules check
 once per lane on the combined text (`plugins/design-harness/docs/maintaining.md` → „Parallel sessions"). Step 7's
 `/land` pushes the landing branch and opens the pull request; nothing else is pushed.
 
@@ -121,7 +121,7 @@ the procedure.
 
 Build the items below in order, one commit per item, each following
 `.claude/commands/commit.md` (read it): its steps 1–3 and 6. In a worktree it runs no rules
-check and no trial, and its step 5 is left to the session that lands this lane. Run git as plain,
+check and makes no showcase, and its step 5 is left to the session that lands this lane. Run git as plain,
 separate commands; write each commit message with the Write tool to a file in your
 scratchpad directory and commit with `git commit -F`. Where commit.md or the work says to ask the
 owner, do not guess: stop, and end with the question, the options and your recommendation.
@@ -149,7 +149,7 @@ not copied.
 
 Enter a worktree named for the lane (`EnterWorktree`), run `npm ci` in
 `plugins/design-harness/`, and build its items in order, one commit per item, each through
-`/commit` (Skill tool), which in a worktree runs no rules check and no trial. An agent's completion notice
+`/commit` (Skill tool), which in a worktree runs no rules check and makes no showcase. An agent's completion notice
 may arrive meanwhile: finish the item in hand, then see to it (step 6).
 
 If the session's lane has no items (every lane is an agent's), skip to step 6 and wait for
@@ -175,11 +175,14 @@ printed. Never two at a time.
    agent could not.
 
 **Then `/land --into <landing branch>`** (Skill tool), in the lane's worktree. It rebases
-onto the landing branch, which now holds the lanes landed before; runs the tests; runs the
-rules check and the blind trial of a change to what a run draws on the combined text;
+onto the landing branch, which now holds the lanes landed before; runs the tests; makes the
+showcase of a new design ability and runs the rules check on the combined text;
 fast-forwards the landing branch; removes the worktree; and leaves this session in the
-main tree. What the rules check finds is fixed there, in that lane. A stop in `/land`
-stops this command: report what has landed and what has not.
+main tree. What the rules check finds is fixed there, in that lane. A lane left empty because the owner
+dropped its change at the showcase is not a stop: remove its worktree and branch, and land the next
+lane. An item that builds on a dropped one is in the same lane or a later one: ask the owner
+whether it goes too. Any other stop in `/land` stops this command: report what has landed and
+what has not.
 
 After each landing, while this session's own lane is not finished, enter its worktree again
 (`EnterWorktree` with its path) and go on with it. Go on until every lane has landed.
@@ -190,7 +193,7 @@ Once every lane has landed, run `/land` (Skill tool, no `--into`) on the landing
 the main tree. It rebases onto GitHub's `main`, runs the tests again on what merged there
 meanwhile, pushes the branch and opens one pull request; its description lists the lanes.
 
-A short table: each lane, its items, who built it, its trial's verdict (or none needed), its
+A short table: each lane, its items, who built it, what the owner said of its showcase (or none needed), its
 commits. Then the pull request's link, and whether auto-merge is on; the
 items held back as waiting, each with what it waits on and the `/implement` that builds it
 once that is in; and anything an agent found that the brief did not foresee. The report's

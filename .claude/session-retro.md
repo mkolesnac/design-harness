@@ -13,9 +13,10 @@
   commit on `main` is tagged only once it passes.
 - **Example check**: `plugins/design-harness/tests/reader-docs.test.mjs`.
 - **Commit**: `/commit`. It runs the tests and reads the staged diff for project content
-  first. In the main tree it also runs the rules check and the blind trial.
+  first. In the main tree it also makes the showcase a new design ability
+  needs and runs the rules check.
 - **Landing**: `/land`, which rebases a branch onto GitHub's `main`, runs the tests, the
-  rules check and the trial on the combined text, pushes the branch and opens its pull
+  rules check and any showcase on the combined text, pushes the branch and opens its pull
   request with auto-merge on, which merges it once the tests pass;
   `.github/workflows/conflicts.yml` flags one that conflicts. `/implement` builds lanes, lands each into its own branch
   through `/land --into`, and opens one pull request.
@@ -25,7 +26,8 @@
   separate commands.
 - **Agent naming**: the week's dry-run walk (`/walk`, run by a scheduled cloud session
   once a week on `main`) names its agents `Dry-run walk, set <n>`, one per set.
-  A blind trial's samples are not agents of the session: since 2026-12-16
+  A showcase's example is made by one agent of the session per round. A blind trial is made
+  only when the owner asks for one (`/trial`); its samples are not agents of the session: since 2026-12-16
   `tests/trial.mjs run` starts each as a clean `claude -p` session named `s<n>` (its
   folder), so they are absent from this session's transcripts, and their cost is only in
   the line `run` prints per sample (`s1	done	5 min, $1.32`). `run` is started in the background, so

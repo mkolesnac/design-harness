@@ -41,8 +41,8 @@ against a loud set produce a dull one. So:
   - **A kind of design is required or banned only in the owner's own words**, which the commit
     message quotes. „I like this" and „this one is ugly" are no such words, and neither is a wish
     for more choice: that asks for other forms to be weighed, not for one of them on every page.
-  - **A lost trial drops its text, not the idea.** The report names what on the page the owner
-    turned down, and that is what is mended.
+  - **A showcase turned down, or a comparison lost, drops its text, not the idea.** The report
+    names what on the page the owner turned down, and that is what is mended.
 - **A design rule is tested both ways** before it lands: a text that says what a page, a picture, a
   screen or a motion must be, may be or may not be.
   - **Too narrow?** Name three products with little in common, and for each a good design, the three
@@ -58,26 +58,73 @@ against a loud set produce a dull one. So:
   that holds for any design (a text's contrast, a page that stutters, a claim that is untrue) is
   narrow on purpose, and passes. Who runs the test: `.claude/commands/commit.md` → step 4 → „The
   design-rule test".
-- **A change to what a run draws is tried before it is called done**, against the text
-  it replaces, so a swing, or a change that gains nothing, is caught in minutes rather
-  than after a full run. One sheet of the new text shows only that nothing looks broken:
-  two draws of the image model differ more than most changes do, and a generated
-  picture's finish flatters any text. So the stage is run on both texts, on the same
-  input, and the owner judges the two blind. A change of the plugin's own is tried at
-  commit (`.claude/commands/commit.md` → step 4 → „The trial"), or in a worktree at
-  landing (`.claude/commands/land.md` → step 4), after its rules check; a fix made after
-  the trial by the rules agent that alters what a run draws sends the change back to the
-  trial. The week's walk runs with no owner to judge a trial, so a fix it makes that alters
-  what a run draws lands untried, and its pull request names it as such. A change made for a consuming project's owner is tried on a clone of
-  that project (`--project`), used as committed. That owner judges it. A change of the
+- **What a change is checked by follows from what it does.** Every change passes the tests, a
+  change to the procedure the rules check (1 below), and a design rule the test above. Beyond
+  that:
+  - **Something new to design**, or a new way to design something: a showcase (the next bullet),
+    unless the owner has already judged the change in a comparison they asked for.
+  - **Anything else** (speed, cost, a trim, wording, the order of the steps, a check or a reader, a
+    rule made stricter, looser or clearer) lands with nothing drawn.
+  - **How whole sites come out** is judged on the owner's own runs of the plugin on a real
+    project, which show what no sample of a section does: how long a run takes, whether the page
+    says whose product it is. A change that bears on it names, in its commit message and its
+    report, what the next such run is to show. What a run shows to be wrong is mended, or the
+    change is taken back by a commit that reverts it, landed like any other.
+
+  Until 2026-12-25 every change to what a run draws was tried blind against the text it
+  replaced. The comparisons kept some worse texts out, but they held a change back for hours before the
+  plugin could be used on a real project, often ended without a difference, had one or two
+  samples a side, and showed none of the faults the first whole run did. The price of doing
+  without is that a change which makes designs slightly worse is noticed only in a real run.
+- **A new design ability is shown before it lands.** It is a kind of picture, motion, element,
+  look or screen, or a way of making one, that the text before the change would not have led a run
+  to. One example made by the new text is shown to the owner, who says what is wrong with it; that is how
+  a flaw nobody could foresee in the text is caught (an animation that imitates physics badly).
+  Where it is unclear whether a change is one, ask whether the owner, looking at one small
+  example, would have something new in it to judge; where not, no showcase.
+  - **Small, and quick.** The example is the least the ability can be seen in: one picture, one
+    section or one first screen, at one width, playing where it moves; never a whole page, and none of the run's stages
+    before it. Aim at a quarter of an hour. What takes more than half an hour is too large:
+    show less.
+  - **For a product it suits:** the fixture's (`tests/fixtures/profile/`), or another invented one
+    where the fixture gives the ability nothing to do. For a change a real project prompted, it may
+    be that project's, in a clone of it.
+  - **Made by the text alone.** One fresh `general-purpose` agent, on the session's model, makes it in
+    a folder of its own under the scratch folder
+    (`~/.cache/design-harness/scratch/showcase-<slug>/`). Its prompt gives the passages to follow,
+    by path in the tree the change is in, the product's facts, what to make and where, and
+    that it looks at the result once and mends what is broken. It is not told what the owner said,
+    what the session hopes to see or any idea for the design: whatever has to be added there is
+    missing from the text. Such an agent is still given this repository's `CLAUDE.md` and the
+    maintainer's saved notes, which a run in a consuming project never sees. A comparison cannot
+    have that („One clean session per sample" below); a showcase takes it, to be quick and to work
+    in a cloud session, so its prompt says to go by the passages alone.
+  - **The instructions are mended, never the example.** What the owner says is sorted as above, the
+    text changed, and a fresh agent makes the same example again from the changed text. A retouched
+    example shows what the session can do, not what a run will. It goes on until the owner is
+    happy or drops the change. A flaw in how the example was made is mended in the text too, as a
+    limit on how such a thing is made, since another run could repeat it. Only what is wrong
+    for the example's product alone changes no text: the session says so, and makes the example
+    again.
+
+  How the owner is shown it and asked, and the line the commit message carries:
+  `.claude/commands/commit.md` → step 4 → „The showcase". The week's walk has no owner to show
+  anything to, so it adds no design ability.
+- **A blind comparison is made only when the owner asks for one**, with
+  `.claude/commands/trial.md`: a change to what a run draws against the text it replaces, the stage
+  run on both texts, on the same input, and the owner judging the two blind. It answers which of two texts
+  draws better, where a showcase says only what one draws: two draws of the image
+  model differ more than most changes do, and a generated picture's finish flatters any
+  text. A change made for a consuming project's owner is compared on a clone of
+  that project (`--project`), used as committed, and that owner judges it. A change of the
   plugin's own, made because of what a run wrote or drew for one real project, may be
-  tried the same way.
+  compared the same way.
   - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
     <intent>` makes the trial's folder under the scratch folder,
     `~/.cache/design-harness/scratch/trial-<kind>-<YYYY-MM-DD-hh-mm-ss, UTC>/` (`--out` names
     another, never in or beside the repository: `CLAUDE.md` → „Rules"), and copies the
     plugin twice, as the base has it (`HEAD` for a
-    staged change, `/land`'s `<main>` for a branch) and as the working tree has it at that moment,
+    change not yet committed, the commit it left `main` at for a branch's) and as the working tree has it at that moment,
     unstaged edits included, and makes the samples of each arm, the base and the change: two
     of each, or one for `look`, the costliest, whose one sample already shows each arm's
     text on three directions (`--samples`
@@ -152,7 +199,7 @@ against a loud set produce a dull one. So:
     pictures, with a button for each version, sample, entry and width, the folder `blind/`
     served with `design-harness static-server`. In a cloud session, where neither a path nor a
     served address reaches the owner, the page is published as a private page and the sheets are attached to the
-    message that asks (`.claude/commands/commit.md` → „The trial", item 4). The owner sees
+    message that asks (`.claude/commands/trial.md`, item 4). The owner sees
     both and answers two questions: which is better („X is better", „Y is better", „No
     difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
     bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick
@@ -287,11 +334,10 @@ against a loud set produce a dull one. So:
       6, so it takes no trial.
 
   The commit message carries the line `reveal` prints (the kind, the intent, the samples, the
-  owner's answers and the verdict). A change that only deletes a superseded passage, repairs a
-  reference or moves text needs no trial.
+  owner's answers and the verdict), or, for a change already on `main`, the report does.
 - **The dry runs are walked once a week, on main.** No change is walked when it is
   committed or landed: `/commit` and `/land` run the tests, the rules check (1 below) and
-  the trial of a change to what a run draws, and leave `tests/dry-runs/passed.json` and
+  the showcase of a new design ability, and leave `tests/dry-runs/passed.json` and
   `tests/dry-runs/walks/` as they are. Once a week a scheduled cloud session runs
   `.claude/commands/walk.md` on GitHub's `main`: it walks every set `ledger.mjs status`
   names there, so the week's changes are walked together and each set once, fixes what
@@ -424,9 +470,9 @@ against a loud set produce a dull one. So:
   in a worktree): `.claude/settings.json` sets `worktree.baseRef` to `head`, so it
   branches from the session's own commit. In the shared tree one session's edits reach
   another's tests and commits. In a worktree `/commit` commits without the rules check or
-  the trial, and `.claude/commands/land.md` lands the branch: it rebases onto GitHub's
-  `main` (`origin/main`), runs the tests, the rules check and the trial of a change to
-  what a run draws on the combined text (this branch's change and every merge before
+  the showcase, and `.claude/commands/land.md` lands the branch: it rebases onto GitHub's
+  `main` (`origin/main`), runs the tests, the rules check and the showcase of a new
+  design ability on the combined text (this branch's change and every merge before
   it), pushes the branch and opens its pull request with auto-merge on. It walks no dry
   run: the week's walk does („The dry runs are walked once a week, on main" above). The
   tests run again on GitHub (`.github/workflows/test.yml`), and GitHub rebases the pull

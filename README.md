@@ -399,7 +399,9 @@ installed copy.
 
 1. Make the change on a branch of its own.
 2. In a Claude Code session in this repository, type `/commit`. It runs the tests and the
-   other checks `CLAUDE.md` asks for, then commits.
+   other checks `CLAUDE.md` asks for, then commits. If your change lets the plugin design
+   something new, Claude first shows you one small example made with it, and corrects the
+   change until you are happy with what you see.
 3. From the repository's root, check the plugin's two manifest files (the files that
    describe the plugin and its marketplace to Claude Code):
 
