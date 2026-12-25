@@ -21,6 +21,7 @@ import {
   WATCH_MOTION_FN,
   motionLine,
   parseMotionReport,
+  PAGE_SCROLLER_FN,
   SCROLL_SETTLE_CAP_MS,
   buildCompareHtml,
   isNumberedCapture,
@@ -253,9 +254,9 @@ describe('buildRunCode', () => {
     expect(INSTANT_SCROLL_CSS).toContain('scroll-behavior:auto');
     const instant = code.indexOf(`addStyleTag({ content: ${JSON.stringify(INSTANT_SCROLL_CSS)} })`);
     expect(instant).toBeGreaterThan(code.indexOf('page.goto(s.url'));
-    expect(instant).toBeLessThan(code.indexOf('window.scrollTo(0, yy)'));
+    expect(instant).toBeLessThan(code.indexOf('window.__mockShotsScroll.to(yy)'));
     const settle = code.indexOf(`{ timeout: ${SCROLL_SETTLE_CAP_MS} }`);
-    expect(settle).toBeGreaterThan(code.indexOf('window.scrollTo(0, yy)'));
+    expect(settle).toBeGreaterThan(code.indexOf('window.__mockShotsScroll.to(yy)'));
     expect(settle).toBeLessThan(code.indexOf('page.screenshot('));
     expect(code).toContain('document.getAnimations()');
   });
@@ -273,16 +274,73 @@ describe('buildRunCode', () => {
       setViewportSize: async () => {},
       goto: async (url) => ({ status: () => (url.includes('invoice/') ? 404 : 200) }),
       waitForLoadState: async () => {},
+      addInitScript: async () => {},
       addStyleTag: async () => {},
       waitForTimeout: async () => {},
       waitForFunction: async () => {},
-      evaluate: async () => 768,
+      // no box scrolls here, and every measure is one screen
+      evaluate: async (fn) => (String(fn).includes('.shown()') ? null : 768),
       screenshot: async ({ path }) => shots.push(path),
     };
     const run = (0, eval)(code);
     await expect(run(page)).rejects.toThrow('page not found: 404 http://localhost:5302/features/invoice/');
     expect(shots.some((p) => p.includes('pricing'))).toBe(true);
     expect(shots.some((p) => p.includes('invoice'))).toBe(false);
+  });
+});
+
+describe('a page whose content scrolls inside a box', () => {
+  /** A stand-in window: the page `doc` px high, and the boxes given, in a 1000 × 800 window. */
+  const install = (doc, boxes) => {
+    const els = boxes.map((b) => ({
+      isConnected: true,
+      scrollTop: 0,
+      clientHeight: b.height,
+      scrollHeight: b.content,
+      overflowY: b.overflowY ?? 'auto',
+      style: { setProperty() {} },
+      getBoundingClientRect: () => ({ left: 0, top: b.top ?? 0, right: b.width, bottom: (b.top ?? 0) + b.height }),
+      checkVisibility: () => !b.hidden,
+    }));
+    const window = { scrollY: 0, scrollTo(_, y) { this.scrollY = y; } };
+    const document = { documentElement: { scrollHeight: doc }, querySelectorAll: () => els };
+    new Function('window', 'document', 'innerWidth', 'innerHeight', 'getComputedStyle', `(${PAGE_SCROLLER_FN})()`)(window, document, 1000, 800, (el) => el);
+    return { scroll: window.__mockShotsScroll, window, els };
+  };
+
+  test('the box is scrolled where the page stands still, and measured as the page would be', () => {
+    const { scroll, window, els } = install(800, [{ width: 1000, height: 740, top: 60, content: 5000 }]);
+    expect(scroll.box()).toBe(els[0]);
+    scroll.to(900);
+    expect(els[0].scrollTop).toBe(900);
+    expect(window.scrollY).toBe(0);
+    expect(scroll.y()).toBe(900);
+    expect(scroll.max()).toBe(4260);
+    expect(scroll.height()).toBe(5000);
+    expect(scroll.view()).toBe(740);
+    expect(scroll.shown()).toEqual({ left: 0, top: 60, width: 1000, height: 740 });
+  });
+
+  test('the window is scrolled on every other page: one that scrolls itself, a small, hidden or fixed list', () => {
+    const list = { width: 1000, height: 800, content: 5000 };
+    for (const [doc, box] of [[6000, list], [800, { ...list, width: 300 }], [800, { ...list, hidden: true }], [800, { ...list, overflowY: 'hidden' }], [800, { ...list, content: 800 }]]) {
+      const { scroll, window } = install(doc, [box]);
+      expect(scroll.box()).toBeNull();
+      scroll.to(100);
+      expect(window.scrollY).toBe(100);
+      expect(scroll.height()).toBe(doc);
+      expect(scroll.shown()).toBeNull();
+    }
+  });
+
+  test('every step of a capture scrolls by it, and the full page is laid together from the box\'s screens', () => {
+    for (const extra of [{ slices: true }, { element: '.x' }, { element: '.x', frames: 4 }, { element: '.x', scrollFrames: 4 }]) {
+      const code = buildRunCode({ baseUrl: 'http://h', captures: planCaptures(['d.html'], ['1366x768']), shotsDir: '/s', compare: null, ...extra });
+      expect(() => new Function(`return (${code})`)).not.toThrow();
+      expect(code.replace(PAGE_SCROLLER_FN, '')).not.toContain('window.scrollTo(');
+      expect(code.indexOf('page.addInitScript(')).toBeLessThan(code.indexOf('page.goto('));
+      expect(code).toContain('page.context().newPage()');
+    }
   });
 });
 
@@ -359,11 +417,12 @@ describe('--element hides a floating header over the match', () => {
       baseUrl: 'http://127.0.0.1:1', base: 'http://localhost:5302', element: 'figure.vig',
       captures: planCaptures(['/'], ['1366x768']), shotsDir: '/s', compare: null,
     });
-    const hide = code.indexOf('data-mockshots-hidden');
-    const shot = code.indexOf('el.screenshot(');
-    expect(hide).toBeGreaterThan(code.indexOf('{ timeout: 3000 }'));
+    const each = code.slice(code.indexOf('if (s.elGroups)'));
+    const hide = each.indexOf('data-mockshots-hidden');
+    const shot = each.indexOf('el.screenshot(');
+    expect(hide).toBeGreaterThan(each.indexOf('{ timeout: 3000 }'));
     expect(shot).toBeGreaterThan(hide);
-    expect(code.indexOf('removeAttribute', shot)).toBeGreaterThan(shot);
+    expect(each.indexOf('removeAttribute', shot)).toBeGreaterThan(shot);
     expect(() => new Function(`return (${code})`)).not.toThrow();
   });
 
@@ -374,12 +433,14 @@ describe('--element hides a floating header over the match', () => {
       baseUrl: 'http://127.0.0.1:1', element: '.x', keepFixed: true,
       captures: planCaptures(['d.html'], ['390x844']), shotsDir: '/s', compare: null,
     });
-    expect(kept).not.toContain('data-mockshots-hidden');
+    expect(kept.slice(kept.indexOf('if (s.elGroups)'))).not.toContain('data-mockshots-hidden');
     const strip = buildRunCode({
       baseUrl: 'http://127.0.0.1:1', element: '.x', frames: 4,
       captures: planCaptures(['d.html'], ['390x844']), shotsDir: '/s', compare: null,
     });
-    expect(strip.indexOf('data-mockshots-hidden')).toBeLessThan(strip.indexOf("'-f'"));
+    const film = strip.slice(strip.indexOf('if (s.elGroups)'));
+    expect(film.indexOf('data-mockshots-hidden')).toBeGreaterThan(0);
+    expect(film.indexOf('data-mockshots-hidden')).toBeLessThan(film.indexOf("'-f'"));
   });
 
   test('the hide function skips the match, its ancestors and its descendants', () => {
@@ -593,7 +654,7 @@ describe("--dismiss-consent: another site's cookie or consent dialog closed befo
     const hides = code.split('await dismissConsent(s, false);').length - 1;
     expect(hides).toBe(2);
     expect(code.lastIndexOf('await dismissConsent(s, false);')).toBeLessThan(code.indexOf('page.screenshot'));
-    expect(code.lastIndexOf('await dismissConsent(s, false);')).toBeGreaterThan(code.indexOf('window.scrollTo(0, yy)'));
+    expect(code.lastIndexOf('await dismissConsent(s, false);')).toBeGreaterThan(code.indexOf('window.__mockShotsScroll.to(yy)'));
     expect(code).toContain(`return ${JSON.stringify(CONSENT_REPORT_MARK)} + JSON.stringify(consentReport);`);
   });
 

@@ -36,7 +36,10 @@
  *   3. for every page × viewport: resizes, loads, hides the dev chrome, turns
  *      the page's smooth scrolling off, scrolls through (so anything that plays
  *      on entry has played), returns to the top, and saves
- *      <out>/<page>-<width>-first.png and <out>/<page>-<width>-full.png — and
+ *      <out>/<page>-<width>-first.png and <out>/<page>-<width>-full.png (where the
+ *      page itself stands still and a box over most of the window scrolls, that box is
+ *      scrolled instead, here and in every capture below, and the full page is laid
+ *      together from its screens) — and
  *      with --slices also <out>/<page>-<width>-s01.png, -s02.png, … one viewport
  *      height apart, the page at its rendered size for reading section by section —
  *      and with --element SELECTOR also every match alone, <out>/<page>-<width>-el01.png,
