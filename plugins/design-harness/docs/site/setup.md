@@ -376,16 +376,14 @@ question waits with them, in the call after.
      quote), with this topic's options, the first, „Yes, real and agreed", without a mark, writing
      proof from peers as given, each with the mark it carries. Where the paste yields nothing, no
      question is asked.
-8. **What the site may show.** A real thing the product made convinces a visitor as no drawing does, and only the owner can say that it may be public. So the run looks for some: in
-   the brief, the repository and the existing site's pages, the pictures and finished examples
+8. **What the site may show.** Only the owner can say that a real thing the product made may be
+   public. So the run looks for some: in the brief, the repository and the existing site's pages, the pictures and finished examples
    their README, guide and docs show or link (for this topic alone a folder's pictures are looked
-   at), and whether the product can be used from this session to make one (a command or a plugin
-   that writes a document or builds a page, run on this computer, with no payment, no sign-up and
-   nothing sent to anyone). The screens of an app in this project are not asked about here: the
+   at). None is needed, and none is made with the product. The screens of an app in this project are
+   not asked about here: the
    account the owner names for them settles it (`docs/site/app-pictures.md`).
-   - **Something found or possible** is one question, in the found list's call: „May the site show
-     these real things your product made, or makes while the site is built? <each in a few words,
-     with where it is>" — „Yes, show them", „No" (its description: „Claude makes examples in their place, for you to replace"), then „Leave it open". What the
+   - **Something found** is one question, in the found list's call: „May the site show
+     these real things your product made? <each in a few words, with where it is>" — „Yes, show them", „No" (its description: „Claude makes pictures of invented ones instead, for you to replace"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
    - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
      found list's line of what was not found names it, „real things your product made (Claude makes examples in their place, for you to replace)", and one the owner gives by correcting that line may be shown.
@@ -405,8 +403,9 @@ not found; the absolute path of `docs/site/readings.md`; and these steps:
 
 1. Search the web for about ten candidate sites, each a public homepage that needs no
    sign-in: half in the product's own field or its visitors' world (a product its
-   visitors already use, a rival, a neighbour), half product sites of any field known
-   for being well made. A site is its host, with no `www.` (`example.com`).
+   visitors already use, a rival, a neighbour, and, where anyone does by hand, for a living, what the
+   product does, at least two of them), half product sites of any field known for being well made. A site is its host,
+   with no `www.` (`example.com`).
 2. Capture each homepage as `docs/site/readings.md` → „The craft bar, looked at" → „The homepage"
    says, at the viewport above, into `<folder>/<site>/home`, with `--signed-out` and no `--surface`
    (there may be no settings yet, and a `ui` surface they hold must load no sign-in for another
@@ -415,10 +414,11 @@ not found; the absolute path of `docs/site/readings.md`; and these steps:
 3. Open each site's first two slices (Read). A site that is broken, covered or half-loaded is
    dropped. Of the rest, keep the six that look most finished, or all of them where fewer pass: a
    confident first screen, type with a clear scale, pictures finished rather than stock or template.
-   Three are from the product's own field or its visitors' world where three pass, the rest from any
-   field. Order them by how finished they look, the most finished first; where the first three hold
-   only one kind, the most finished site of the other kind moves up to third. The first three are
-   the craft bar.
+   Three are from the product's own field or its visitors' world where three pass, one of them
+   someone who does the work by hand where one passes, the rest from any field. Order them by how
+   finished they look, the most finished first; but the first three, the craft bar, hold the most
+   finished one who does the work by hand, else of the product's own field, and the most finished
+   from any other, where one passed.
 4. Make the option sheets, at most three sites to a sheet, in the order kept; with none kept, no
    sheet. Each sheet: `design-harness option-sheet --numbered --out <folder>/sheet-<n>.png --title
    "Sheet <n>: well-made sites found for yours" --option "<site>" "<its s01 slice>::First screen"
@@ -520,8 +520,7 @@ sold worldwide."); `{{date}}` today.
     read, „Read from: `<the last source, as the owner gave it>`."; left out where the repository holds
     the product's own app, whose code and docs a run reads, and where the site's own pages describe
     the product.
-  - **`{{shownLine}}`**, from topic 8: „May be shown: `<each thing, with its path or address; „what
-    the product makes in a run", where that was agreed to>`, on the owner's word, `<today>`."; for a no,
+  - **`{{shownLine}}`**, from topic 8: „May be shown: `<each thing, with its path or address>`, on the owner's word, `<today>`."; for a no,
     „May be shown: no real example, on the owner's word, `<today>`."; „May be shown: none found,
     `<today>`.", also where only an app of this project could be shown; open, „May be shown: Open —
     needs the owner." Where the owner's words rule out made-up examples too, any of these ends „; no made-up example, on the owner's word"

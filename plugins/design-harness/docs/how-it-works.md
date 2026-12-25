@@ -496,9 +496,9 @@ What you are asked depends on what is set up:
   and a sentence or two on what the product is, if no file says so. If you have quotes from
   customers, you can paste them.
 - **What the site may show**, once: if Claude finds real things your product made, such as a
-  finished document, or can make one with your product on this computer, it asks whether the
-  site's pictures may show them. Where there are none, or too few, Claude makes finished-looking
-  examples to stand in their place, so the design never depends on what you have at hand. The report lists each example and recommends putting real ones in before
+  finished document, it asks whether the site's pictures may show them. You never have to provide
+  any. Where there are none, or too few, Claude makes pictures of invented examples to stand in
+  their place, such as an image of a finished screen. The report lists each example and recommends putting real ones in before
   the site goes live. That is your decision.
 - **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
   asked which well-made apps you want yours to match, and which account Claude may sign in with.

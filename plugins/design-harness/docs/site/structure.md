@@ -20,7 +20,8 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
   agents' output. Prompt: `PRODUCT.md` (Users, Product Purpose with the one-subject rule,
   Positioning, „Trust is content" and „Capabilities and Constraints" → „Who runs the site"), the
   product facts (`surfaces.<s>.records.facts`: the benefits and their ranking, what the visitor
-  has today and believes), the craft-bar sites' page sets, `docs/engine/methods.md` → „The way
+  has today and believes), the craft-bar sites' page sets, `docs/site/page.md` → 3 → „What convinces
+  a buyer of such a thing" (it opens no site for it), `docs/engine/methods.md` → „The way
   around" (its navigation patterns, taxonomy, labels and wayfinding), and what the owner said
   about the site's pages, where they said anything.
 - **What it asks of every page** it would give the site: would a visitor arrive at it on their own
@@ -34,8 +35,8 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
   as a proof. A page that only lists other pages earns its place where visitors arrive at it or
   where it compares what no single page can.
 - **What it asks of the site as a whole:** how many pages the site's visitor (`PRODUCT.md` →
-  Users) opens before meeting the argument's leading proofs; whether the homepage carries them or
-  sends the visitor elsewhere for them; whether the pages split the product the way the visitor
+  Users) opens before meeting the argument's leading proofs; whether the homepage carries them, as
+  what convinces a buyer, or sends the visitor elsewhere for them; whether the pages split the product the way the visitor
   thinks of their own work or the way the app is built; whether pages that share one layout differ
   in what they prove.
 - **It returns** two or three structures for the site, ranked by the outcome `PRODUCT.md` names.

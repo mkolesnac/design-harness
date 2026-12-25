@@ -64,15 +64,7 @@ screen.
 
 **The reader** (`--question section`, one per crop), as the site's visitor seeing the product
 for the first time (the section reader's paragraph of `surfaces.<s>.records.reader`), looking
-for ten seconds, writes: first, what it took from the first three seconds, as a visitor who
-skims takes it, from the heading and what carries it alone; then the order its eye took, naming
-each element it stopped on; in one sentence what the section tells the visitor; each separate
-thing the section claims or proves, and for each whether the heading or the lead says it; for
-each block of the section — a picture, a caption, a link with its text — what it belongs to: the
-heading and lead, or another block; which words it takes to
-describe which picture; whether the picture that carries the
-section, its labels covered, holds an idea of this product's own or a stock one, and whether the main thing the heading promises is shown in it; and how much
-the section asks it to read, the words in its pictures counted.
+for ten seconds, answers the eight items of its question file, which the tests below rest on.
 
 **A section fails** when
 
@@ -90,8 +82,9 @@ the section asks it to read, the words in its pictures counted.
   as a brief" → „The arrangement");
 - the reader cannot say what the things in a picture are to each other, or only words told them (the
   words of an app's own screen aside): the cure is the same;
-- a picture in it shows a website, a shop, a brand or an advertisement of another company, and the section's heading or lead does not say that it is what the product makes, or made (the row of customers
-  named aside);
+- a picture in it shows a page, a screen, an advertisement or another thing made for another
+  business, and going by the pictures alone the reader has the company selling what that business
+  sells, or calls it `another's`, whatever the words say (the row of customers named aside);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
 - a picture in it looks to the reader like a placeholder, a ready-made template or
@@ -112,8 +105,9 @@ misses the heading.
 **A picture with a stock idea, or one that misses its heading, is not mended**, dimmed, cropped or
 cleared of words: the redraw takes another picture, of another thing, or none, the section then
 standing as words on no such picture (`docs/site/copy.md` → „The argument agent"). A picture of the
-app is drawn again from its brief so that it shows what the reader missed, and gives way likewise
-where it fails again. Where the picture has an idea of its own and it is the heading that says
+app, or one taken for another business's, is drawn again from its brief so that it shows what the
+reader missed (the product's part in it: `docs/site/graphics.md` → „Whose it is must be seen"), and
+gives way likewise where it fails again. Where the picture has an idea of its own and it is the heading that says
 something else, the heading is changed to what the section shows, on the copy path, and the picture
 stays.
 

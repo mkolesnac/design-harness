@@ -173,7 +173,7 @@ such a thing (`docs/settings.md` → „The records"), in the worktree once ther
 
 **A site whose product facts hold no „May be shown" line** is asked what
 may be shown before the homepage's job starts: `docs/site/setup.md` → S1 → topic 8, its question
-alone, where something is found or possible. The answer, or that nothing was found, is written into the facts as that doc's „S2
+alone, where something is found. The answer, or that nothing was found, is written into the facts as that doc's „S2
 — The records" says, in the worktree once there is one, and committed.
 
 **A site that is published by files that stayed** is then made to fit them: where something was
@@ -402,7 +402,7 @@ line comes from the copy path.
 |---|---|
 | A motion, a seam, an opening hero | Its plain form where `docs/site/graphics.md` gives it one (a seam's is a straight edge), else its still |
 | An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
-| A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea or a missed heading, none, and the section stands as words |
+| A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea, a missed heading or another business taken for this one, none, and the section stands as words |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
 | A section | Its heading, its sentence and, where it has one that has passed its reader, its picture, arranged as a section of the page that passed; a customer's quote it holds stays, with who said it and their photograph where there is one, and a section that holds a quote alone is its heading and that quote, with no other picture |

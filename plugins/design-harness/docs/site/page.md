@@ -134,24 +134,19 @@ the card.
     change as for a struck point (4, below), and every agent started or resumed after the answer
     that writes a line, a brief or a picture is told so.
   - **A step is no point.** What the customer picks, types, reads or waits for on the way, and
-    what the product does on the way (how many drafts it makes, who reads them, what it scores or
-    checks, where it keeps its work) is how they get there, however clever it is and however much
+    what the product does on the way is how they get there, however clever it is and however much
     of the guide it fills. The test: take away everything the customer no longer has once the work
     is done; where nothing is left, it is a step. It goes to the point it helps a visitor believe,
     as its fact („every invoice lists its files and their words" backs „an invoice the client has
     no reason to question"), or is left out. A step the product takes over is a point only as the
-    work the customer is rid of. The product facts' „What it does" is read the same way: a line
-    there that states a step is a fact for a point.
-  - **What it looks for first:** what the finished thing is like beside what today's way leaves;
-    what the customer can do with it that they could not; what work, cost or waiting is gone; what
-    can no longer go wrong. Then, since a guide often says them in passing, the facts that make
-    those believable: what the result is held to or measured against, who judges it, what the
-    customer chooses between, what is kept out of it.
-  - **Their order** is how much the visitor wants the result, not how clever the mechanism is:
-    would they want it if nobody told them how it is done? First what makes the outcome itself
-    better than today's way gives; then what saves them work; last, marked „expected", what any
-    tool of its kind has (a preview, an export, an undo). Two points whose customer ends up with
-    the same thing are one.
+    work the customer is rid of.
+  - **What it looks for, in this order**, which is how much the visitor wants the result and not how
+    clever the mechanism is: what the finished thing is like beside what today's way leaves, and what
+    the customer can do with it that they could not; what work, cost or waiting is gone, and what can
+    no longer go wrong; last, marked „expected", what any tool of its kind has (a preview, an export,
+    an undo). Beside them the facts that make them believable:
+    what the result is measured against, who judges it, what the customer chooses between. Two
+    points whose customer ends up with the same thing are one.
   - **What joins the list without being read there**, each an entry that rests on its line of the
     product facts or its slot of „Trust is content", marked „expected": the price, where the facts
     state one; and, on the homepage, each thing the site's structure has it carry from the start
@@ -217,9 +212,18 @@ the card.
   stamp is more than `defaults.voice.maxAgeMonths` months back, the hooks are written with the
   product facts as their only evidence — a frustration, belief or objection they name — the
   persona cards still naming who each is for, and step 4 says so (4, below).
+- **What convinces a buyer of such a thing.** What a product does, listed, makes nobody want it. So
+  before it writes an argument the argument agent sets down, in a few lines of its return, what this
+  visitor must see to want what the product gives, and how those who live by selling such a thing
+  show it: rivals, and whoever does that work by hand today. It opens the craft bar's homepages in
+  the run's snapshot, whose folder its prompt gives, and looks up one or two such sites where none
+  of them is one; it takes no claim and no page's order from them. **That decides what the sections
+  are and what each shows, never the list of selling points:** a point that what is shown already
+  proves is its section's lead, or goes. Sections that still match that list one for one are decided
+  again, unless the return says why this buyer judges by it.
 - **Several arguments.** The argument agent (`docs/site/copy.md` → „The argument agent"), started
-  once the inventories and the material are back, writes three or four arguments for the homepage
-  that differ from one another, and **for any other page one**: nobody picks there, so what makes it
+  once the inventories, the craft bar's homepages and the material are back, writes three or four
+  arguments for the homepage that differ from one another, and **for any other page one**: nobody picks there, so what makes it
   good is its own round, not a choice among drafts. Before it writes that one, the agent lists in a
   line each the angles it sees (below), and takes the one real evidence backs best or, without any,
   the one whose promise the page's visitor wants most; its return gives the list and why. What is
@@ -249,11 +253,8 @@ the card.
   of it, where the facts say so. Two arguments may lead with the same benefit where their angles
   differ; two whose only difference is which benefit comes first, or which part of the product they
   show, are one argument, and the second is rewritten from another angle. An argument whose headline
-  says how the product is used (what the visitor asks it, how many screens at a time, that it
-  reviews its work, what it reads to make the thing) has no angle yet: it is rewritten from the
-  result that use gives, and the use is at most the fact in the lead of the section it makes
-  believable. Each has its own notes and its part of the brief (below, „The stranger's brief"), from
-  which the writer writes its headline (three ranked candidates, `docs/site/copy.md` → „The
+  says how the product is used has no angle yet: it is rewritten from the result that use gives. Each
+  has its own notes and its part of the brief (below, „The stranger's brief"), from which the writer writes its headline (three ranked candidates, `docs/site/copy.md` → „The
   writer"), hero lead and section headings and leads, each through the copy path
   (`docs/site/core.md` → 3 → „The copy path"). They are written from the hooks (above, „Hooks"): the
   agent's first prompt leaves them out, and it is resumed with the hooks once its first return is
@@ -261,8 +262,8 @@ the card.
   which proofs the homepage carries, as far as „How much is said" (below) holds them, and which have
   a page of their own to send the visitor to. Each argument takes one hook, named: its frustration
   is answered in the first section, its belief or objection in a section further down. Each also
-  starts from the audience (`PRODUCT.md` → Users, and what the product facts say the visitor has
-  today and believes) and from everything the product facts and the material say the product does.
+  starts from what convinces a buyer (above) and from the audience (`PRODUCT.md` → Users, and what the
+  product facts say the visitor has today and believes).
   **The owner meets it by its name**, so it is named by its angle, in two to six plain words that
   need nothing of the run to be understood — for example „From job to invoice", „Professional
   invoices" —, with one sentence on what it promises („A finished job becomes a sent invoice.").
@@ -297,7 +298,8 @@ the card.
       each as what the visitor has, can do or is rid of; beside any of them, a **plain fact**
       about what they end up with that makes it easier to believe, where there is one that someone
       who has never heard of the product understands with no explanation;
-    - which arguments use which reasons; what the site's structure or the material's „expected"
+    - each argument's sections in order, each by its reason and, where two share one, what the visitor
+      gets from each; what the site's structure or the material's „expected"
       brings; the price where the facts state one; whether starting is free, and on what terms;
       the door's words, and when they can start; what someone must have before they start (what it
       runs in or on); and each link a section sends the visitor on by, with what they find there;
@@ -382,9 +384,10 @@ the card.
       sentences: read with nothing round it, it is the visitor's trouble, and never only the name
       of what today's way produces („A page of loose totals"), which reads as something this page
       offers.
-    - **Every section after it, but one that holds a customer's quote alone, carries one selling point of the material (one under each heading, where it sets two or three side
-    by side)** (above, „The material"), one of the brief's reasons, and no other
-      section carries it, in their order as far as the argument allows. Its heading is what the
+    - **Every section after it, but one that holds a customer's quote alone, carries one
+      thing that convinces** (above, „What convinces a buyer of such a thing") with the selling point
+      it proves first (one under each heading, where it sets two or three side by side), one of the brief's
+      reasons. No other section shows the same thing; two may prove one point by different things. Its heading is what the
       visitor gains, in two to eight words, never the mechanism, and says it alone: a visitor who
       reads the page's headings and nothing else knows what they would get and has a reason to
       want it. Its lead makes the gain real, in as few words as „How much is said" (above) allows:
@@ -404,8 +407,8 @@ the card.
       („finally", „at last"), joke or chat. A frustration the facts hold in the visitor's own
       spoken words gives the page its fact, never its tone.
 
-    **A page that does this**, for the invented product of the examples. Its build is taken, never
-    its words:
+    **A page that does this**, for the invented product of the examples, an app its buyer judges by what
+    it does. How its lines speak is taken, never its words or its sections:
 
     > **From finished job to sent invoice**
     > Wordbill writes the invoice for your translation job and sends it. You never type one by hand
@@ -700,7 +703,7 @@ the card.
   alignment or measure with no reason its card names; the section reader, reading one crop, marks
   neither.
 - **Length is judged.** A page carries the argument in the fewest sections that hold its proofs,
-  each a selling point of its own: as many as „The promise first, said plainly" → „How much is
+  each a thing that convinces: as many as „The promise first, said plainly" → „How much is
   said" (above) allows, and fewer where fewer sell; the report states the built page's height.
 
 ## 4 — The recommendation

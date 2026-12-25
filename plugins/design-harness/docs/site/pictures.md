@@ -100,8 +100,9 @@ rules), with the same caution.
 A comment above each piece's markup names the app screen it abstracts and what it was checked
 against — the capture's shot, or the app's source strings, or, where nothing of the app is at
 hand, the product facts (`docs/site/graphics.md` → „Every picture of the app starts as a brief"
-→ „The screen"); or, for a real thing the product made, its path or address, or the
-command that made it, and the facts' „May be shown" line where they hold one; or, for an example, that the run made it and its record. Whenever that screen changes, every name, description and state in the piece is
+→ „The screen"); or, for a real thing the product made, its path or address, and the
+facts' „May be shown" line where they hold one; or, for an example, that the run made it and its
+record. Whenever that screen changes, every name, description and state in the piece is
 checked again against a new capture or the strings: a piece never updates itself. Decoration and
 staging take no entry; a mark laid on any form that carries a state or a label the app does not
 draw (a wash across rows, a ring and a tag on one row) is named there. A generated picture's

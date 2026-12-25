@@ -254,7 +254,7 @@ In an improve run it reads every heading and lead of the page, kept and changed 
 - **A point nobody wants is replaced, not reworded.** On a page the run builds whole, a section
   that carries a selling point and that the reader cannot tell the gain of, sees no reason to
   want, stops reading at, or calls how the product works goes to the argument agent before the
-  fix round: it gives the section another point of the material, gives what the section says to
+  fix round: it gives the section another thing that convinces, gives what the section says to
   the section whose point it makes believable, as its fact, or takes the section out; only where
   the point is sound and its words hid it does the note stand and the writer word it afresh. A
   customer's quote whose section goes is placed again (`docs/site/page.md` → 3 → „Proof from

@@ -529,8 +529,7 @@ any.
 **The design never waits for material.** A direction leads with whatever serves it best, whether or
 not the owner has it at hand: something real that may be shown goes to the image model as a
 reference, and an example is described in the prompt as the finished thing it is
-(`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it"). None
-is plainer, or passes a lead over, for want of material.
+(`docs/site/graphics.md` → „Every picture of the app starts as a brief" → „What is real in it").
 
 Beside those two rules, which hold though `PRODUCT.md` leaves the rest of the look to the
 direction, what every direction keeps is listed once, in `PRODUCT.md` → „What binds every design
