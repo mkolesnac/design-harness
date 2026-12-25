@@ -626,7 +626,7 @@ of them say, since the question may be all the owner sees:
   --about "<one sentence>" …`, a column per option, in the question's order (the tool refuses an
   option without a picture), every column's pictures in the same order and one that only some
   options have last. `--about` says what kind the option is and, where its card or its mock settles
-  that by then, what a still cannot show: where it moves, or that it stays still. What the procedure
+  that by then, what a still cannot show: where it moves, or why it stays still. What the procedure
   has reach the owner beside a picture — a reader's mark, a place — goes into that picture's
   caption, in plain words. The orchestrator makes the sheet once what its recommendation rests on is
   back, save where the procedure says otherwise.

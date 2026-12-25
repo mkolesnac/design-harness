@@ -310,9 +310,11 @@ flowchart TD
   what it will show. Under each version stands what the *test readers* said about it. They are other
   Claudes who read it as a visitor would, knowing nothing of the work.
 - **The look.** The second picture shows three designs of the same two screens. The three differ
-  at a glance, in background, colours, type and pictures. They are stills, and each option says
-  what will move. Where a look's idea only comes across when you use it or see it move, you also
-  get a link to a simple working version of that screen, to try before you choose.
+  at a glance, in background, colours, type and pictures. One of them is always built around
+  something that happens on the page or that visitors do there, unless you or your notes rule
+  movement out. The pictures are stills, and each option says what will move, or why nothing does.
+  Where a look's idea only comes across when you use it or see it move, you also get a link to a
+  simple working version of that screen, to try before you choose.
 
 Claude marks the one it recommends in each, or says why it recommends none. You can also type
 under "Other": combine two, ask for a change, or ask for three new ones. Each choice is asked at
@@ -616,8 +618,9 @@ months a report tells you it is too old.
 ### What a page can hold
 
 Claude uses the things below only where they help the page's point, and a page may stand completely
-still. For each place it first thinks of several unusual forms beside the plain one, and takes
-whichever suits your product. When a new site is made, Claude decides on them itself. An improve run
+still. For each place, and for the way each section shows its pictures, it first thinks of several
+unusual forms beside the plain one, and takes whichever suits your product. It writes down why, also
+where it leaves something still. When a new site is made, Claude decides on them itself. An improve run
 adds one only where it draws a section or you ask for it.
 
 | Element | What it is |
