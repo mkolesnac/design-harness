@@ -7,7 +7,7 @@
 //   design-harness image generate <style> "<subject>" [--engine vector|raster] [--n 1-4] [--aspect 4:3] [--seed N] [--resolution 1K|2K|4K] [--edit <image.png>] [--out DIR]
 //   design-harness image adopt <style> <image.png>
 //   design-harness image train <style>
-//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace] [--whiten] [--out DIR] [--over-cap]
+//   design-harness image animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace | --scene] [--whiten] [--out DIR] [--over-cap]
 //   design-harness image finish <still.png> <NN.raw.mp4> [--whiten] [--no-loop]
 //
 // From the settings (`--surface`, else the first `site` surface): the styles are
@@ -34,7 +34,8 @@
 // The named elements move slowly and slightly, noticed only on a second look;
 // with --natural-pace each moves at the pace it would have if the scene were
 // filmed, for a depth picture's loop or a video section's generated loop
-// (docs/site/pictures.md → „Depth pictures", „Video sections").
+// (docs/site/pictures.md → „Depth pictures", „Video sections"); with --scene, a video
+// section's alone, everything the motion text tells happens, a camera move included.
 //
 // Exit codes: 0 done · 1 bad arguments, no key, no style, a refused clip ·
 // 2 no styles to list.
@@ -471,7 +472,7 @@ function readBrief(path) {
 
 async function commandAnimate(positional, flags) {
   const usage =
-    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace] [--whiten] [--out DIR] [--over-cap]'
+    'Usage: animate <style> <still.png> "<what moves>" --brief <file.json> [--model kling|kling-pro] [--duration 5] [--n 1-2] [--no-loop] [--natural-pace | --scene] [--whiten] [--out DIR] [--over-cap]'
   const [name, still, motion] = positional
   if (!motion) fail(usage)
   const style = loadStyle(name)
@@ -585,9 +586,9 @@ function reportClip(clip, options) {
       `at most at once: ${pct(m.peakFrameArea)}, biggest frame-to-frame change: ${pct(m.biggestStep)}` +
       (options.loop ? `, loop seam: ${pct(m.seam)}` : ''),
   )
-  const warnings = judgeMotion(m, { loop: options.loop, naturalPace: options.naturalPace })
+  const warnings = judgeMotion(m, { loop: options.loop, naturalPace: options.naturalPace, scene: options.scene })
   for (const warning of warnings) console.log(`  ! ${warning}`)
-  if (warnings.length === 0) console.log(`  numbers look like a ${options.naturalPace ? 'clean' : 'quiet'} loop — judge the sheet, then the clip on its page`)
+  if (warnings.length === 0) console.log(`  numbers look like a ${options.scene || options.naturalPace ? 'clean' : 'quiet'} loop — judge the sheet, then the clip on its page`)
 }
 
 // Re-runs the finishing on a clip already downloaded (a re-encode with

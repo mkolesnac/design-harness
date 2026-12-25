@@ -33,7 +33,7 @@
  * An element may play by itself (`docs/site/interactive.md` → „How it behaves"): two
  * pictures at rest, 2.5 s apart, differ. Then a step of its loop must move, not switch: the
  * longest CSS or Web Animations motion in its frame during one step, its delay included, is
- * timed, and under 500 ms it misses (`calm · its loop's step`); with none seen, a note. Then it must stop while it is used and hold what
+ * timed, and under 250 ms it misses (`calm · its loop's step`); with none seen, a note. Then it must stop while it is used and hold what
  * it shows for a while after, but never for the pointer alone: the pointer is moved into the
  * frame's corner and, once a step under way has finished its own motion, it is pictured twice
  * 2.5 s apart, which must differ (`mouse · resting`); every press and touch is pictured again
@@ -51,15 +51,19 @@
  * A miss of use: a state that changes nothing, a control Tab never reaches, a focus that
  * cannot be seen or has no name, a swipe that does not scroll the page, a target under 24 px
  * on a phone, movement where less was asked for, a script error, a page that scrolls
- * sideways. A miss of calm, read off the mouse's pictures against the section at rest (where it
+ * sideways. A miss of calm, or a `look`, read off the mouse's pictures against the section at rest (where it
  * plays, against the picture taken just before each use, `-before`): its frame (`--frame`) runs the window's full width,
  * something changes outside the frame or the section changes its height, one use changes more
  * than 8 % of the window, a faint tint counted by its strength (aim under 4), or moves the
  * section's mean lightness by more than 6 of 255.
  *
+ * Of these, the frame's width, the share a use changes and the lightness it moves are figures
+ * well-made elements mostly keep, as is a loop's step of 500 to 1600 ms: one passed is printed
+ * as a `look`, to be watched again and kept with a reason, and is no miss.
+ *
  * `--moves` is for a piece whose use moves the piece itself: a row of things dragged along, a
  * viewer turned (`docs/site/graphics.md` → „Motion of any other kind"). A frame as wide as the
- * window, the share of the window a use changes and the lightness it shifts are then no miss;
+ * window, the share of the window a use changes and the lightness it shifts are then not said;
  * everything else is judged as above.
  *
  * Every picture is the whole section, what floats over the page hidden:
@@ -149,9 +153,10 @@ async function main() {
   const between = new Map();
   for (const [a, b] of comparisons(passes)) if (!between.has(`${a}|${b}`)) between.set(`${a}|${b}`, compare(await raw(a), await raw(b)));
   const { width, height } = parseViewport(opts.viewport);
-  const { misses, notes, passed } = judge(passes, (a, b) => between.get(`${a}|${b}`) ?? between.get(`${b}|${a}`), width * height, { moves: opts.moves });
+  const { misses, looks, notes, passed } = judge(passes, (a, b) => between.get(`${a}|${b}`) ?? between.get(`${b}|${a}`), width * height, { moves: opts.moves });
   for (const line of passed) console.log(`ok    ${line}`);
   for (const line of notes) console.log(`note  ${line}`);
+  for (const line of looks) console.log(`look  ${line}`);
   for (const line of misses) console.log(`MISS  ${line}`);
   console.log(`${misses.length ? `${misses.length} missed` : 'nothing missed'}; the pictures: ${out}`);
   return misses.length ? 3 : 0;

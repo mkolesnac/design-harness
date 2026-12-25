@@ -141,8 +141,9 @@ describe('judge', () => {
   test('calm: it stays in a frame of its own and changes little', () => {
     const wide = facts();
     Object.assign(wide.mouse.shots[0].frame, { x: 0, width: 1000 });
-    expect(judged(wide).misses).toEqual(["calm · the frame: it runs the window's full width, so a pointer meets it by accident"]);
-    expect(judged(facts(), ALIKE, { weight: 9000, step: 9 }).misses).toEqual(["calm · picked: one use changes 9.0 % of the window, over 8; the section's lightness jumps by 9 of 255, over 6"]);
+    expect(judged(wide).misses).toEqual([]);
+    expect(judged(wide).looks).toEqual(["calm · the frame: it runs the window's full width, so a pointer meets it by accident"]);
+    expect(judged(facts(), ALIKE, { weight: 9000, step: 9 }).looks).toEqual(["calm · picked: one use changes 9.0 % of the window, over 8; the section's lightness jumps by 9 of 255, over 6"]);
     expect(judged(facts(), ALIKE, { weight: 5000 }).passed).toContain('calm · picked: one use changes 5.0 % of the window, more than the 4 to aim under');
     expect(judged(facts(), ALIKE, { box: { x0: 200, y0: 100, x1: 400, y1: 350 } }).misses).toEqual(['calm · picked: something changes outside its frame']);
     expect(judged(facts(), ALIKE, { resized: true }).misses).toEqual(['calm · picked: the section changes its height']);
@@ -216,10 +217,10 @@ describe('judge, an element that plays by itself', () => {
     expect(judged(playing(), HELD).passed).toContain("calm · its loop's step: it moves over 950 ms");
     const quick = playing();
     quick.mouse.loopStep = 220;
-    expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself is told over 500 to 1600 ms, eased in and out"]);
+    expect(judged(quick, HELD).misses).toEqual(["calm · its loop's step: it switches in 220 ms; a step it plays by itself is told, mostly over 500 to 1600 ms, eased in and out"]);
     const dragging = playing();
     dragging.mouse.loopStep = 2400;
-    expect(judged(dragging, HELD).notes).toEqual(["calm · its loop's step: it moves over 2400 ms, past the 1600 a step takes at most; watch that it does not drag"]);
+    expect(judged(dragging, HELD).looks).toEqual(["calm · its loop's step: it moves over 2400 ms, past the 1600 a step mostly takes; watch that it does not drag"]);
     const unseen = playing();
     unseen.mouse.loopStep = 0;
     expect(judged(unseen, HELD).notes).toEqual(["calm · its loop's step: no CSS or Web Animations motion was seen in 8 s; a step that only switches looks cheap, so watch one"]);
@@ -235,8 +236,8 @@ describe('judge, an element that plays by itself', () => {
     nameless.pause.name = '';
     expect(judged(nameless, HELD).misses).toEqual(['pause: the control has no name for a screen reader']);
   });
-  test('a loop past the calm limits misses; one that never plays again is a note', () => {
-    expect(judged(playing(), HELD, { weight: 9000 }).misses).toContain('calm · playing by itself: in 2.5 s it changes 9.0 % of the window, over 8');
+  test('a loop past the calm limits is a look; one that never plays again is a note', () => {
+    expect(judged(playing(), HELD, { weight: 9000 }).looks).toContain('calm · playing by itself: in 2.5 s it changes 9.0 % of the window, over 8');
     expect(judged(playing(), [...HELD, 'mr|mr2']).notes).toEqual(['mouse · left: it had not played again 5 s after the pointer left']);
   });
   test('compares every pair the verdicts ask about', () => {

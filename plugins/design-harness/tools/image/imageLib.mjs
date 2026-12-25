@@ -325,7 +325,7 @@ export function clearFaintAlpha(data, floor) {
 //
 // The motion wanted is ambient: one or two things in a still picture drift,
 // sway or glow in a slow seamless loop while the rest stays put — never a
-// camera move or a scene. Both models take the still as the first frame and,
+// camera move or a scene, but with `--scene`. Both models take the still as the first frame and,
 // for a loop, the same still as the last frame, which is what makes the clip
 // loop without a jump.
 //
@@ -355,7 +355,8 @@ export const DEFAULT_VIDEO_MODEL = 'kling'
 export const MAX_VIDEOS = 2
 
 // Video models default to cinematic: a push-in, a parallax drift, the light
-// changing, a figure walking in. Every one of those has to be ruled out by name.
+// changing, a figure walking in. Every one of those has to be ruled out by name
+// (`--scene` names what may happen instead).
 export const MOTION_RULE =
   'The camera is locked off: no pan, zoom, dolly, tilt, parallax or shake. ' +
   'Only the elements named above move, slowly and slightly; everything else in the picture stays exactly as it is. ' +
@@ -371,6 +372,12 @@ export const MOTION_RULE_NATURAL_PACE =
   'Only the elements named above move, each at its own natural pace, as it would if the scene were filmed; everything else in the picture stays exactly as it is. ' +
   'No new objects, people or light appear, nothing enters or leaves the frame, and the style and colours never change.'
 
+// `--scene`: a video section's generated loop in which something happens or the camera
+// moves (`docs/site/pictures.md` → „Video sections"): the motion text says all of it.
+export const MOTION_RULE_SCENE =
+  'Exactly what is described above happens, the camera\'s move included, in one unbroken take at a natural, believable pace; a camera whose move is not described stands still. ' +
+  'Nothing else appears, enters or changes. People, hands and objects keep their shape and move as they do in life, and the style and colours never change.'
+
 export const LOOP_RULE = 'The last frame is identical to the first, so the clip loops seamlessly.'
 
 export const VIDEO_NO_TEXT_RULE = 'No text, letters or numbers appear at any point.'
@@ -379,10 +386,13 @@ export const MOTION_NEGATIVE_PROMPT =
   'camera movement, zoom, pan, dolly, parallax, shake, fast motion, morphing, new objects, people entering, ' +
   'text, flicker, colour shift, lighting change, blur, distortion, low quality'
 
-export function buildMotionPrompt(motion, style, loop, naturalPace = false) {
+/** For `--scene`: what a scene may hold (a camera's move, a thing passing) is not ruled out. */
+export const SCENE_NEGATIVE_PROMPT = 'cuts, shake, morphing, warped hands, extra limbs, text, flicker, colour shift, blur, distortion, low quality'
+
+export function buildMotionPrompt(motion, style, loop, naturalPace = false, scene = false) {
   const parts = [motion.trim().replace(/\.$/, '') + '.']
   if (style.motion) parts.push(style.motion.prompt.trim())
-  parts.push(naturalPace ? MOTION_RULE_NATURAL_PACE : MOTION_RULE)
+  parts.push(scene ? MOTION_RULE_SCENE : naturalPace ? MOTION_RULE_NATURAL_PACE : MOTION_RULE)
   if (loop) parts.push(LOOP_RULE)
   parts.push(VIDEO_NO_TEXT_RULE)
   return parts.join(' ')
@@ -402,8 +412,9 @@ export function resolveAnimateOptions(flags) {
 
   // Refused, not ignored: a caller passing it expects clips it could make again.
   if (flags.seed !== undefined) throw new Error(`--seed is not taken by animate: ${Object.keys(VIDEO_MODELS).join(' and ')} take no seed`)
+  if (flags.scene === true && flags['natural-pace'] === true) throw new Error('--scene and --natural-pace exclude each other')
 
-  return { model, duration, n, loop: flags['no-loop'] !== true, whiten: flags.whiten === true, naturalPace: flags['natural-pace'] === true }
+  return { model, duration, n, loop: flags['no-loop'] !== true, whiten: flags.whiten === true, naturalPace: flags['natural-pace'] === true, scene: flags.scene === true }
 }
 
 // A clip is the expensive half of a moving picture, so `animate` runs only
@@ -445,13 +456,13 @@ export function clipCapStatus(previous, n, { cap = ANIMATE_CLIP_CAP, overCap = f
 
 // One request per clip: neither model takes a clip count.
 export function buildVideoRequests({ motion, style, options, imageDataUri }) {
-  const prompt = buildMotionPrompt(motion, style, options.loop, options.naturalPace)
+  const prompt = buildMotionPrompt(motion, style, options.loop, options.naturalPace, options.scene)
   const { endpoint } = VIDEO_MODELS[options.model]
   const body = {
     prompt,
     start_image_url: imageDataUri,
     ...(options.loop ? { end_image_url: imageDataUri } : {}),
-    negative_prompt: MOTION_NEGATIVE_PROMPT,
+    negative_prompt: options.scene ? SCENE_NEGATIVE_PROMPT : MOTION_NEGATIVE_PROMPT,
     generate_audio: false,
     duration: String(options.duration),
   }
@@ -656,10 +667,11 @@ export function cubeLut3d(lut, multipliers = { r: 1, g: 1, b: 1 }) {
 
 // Advisory: what the numbers say before anyone looks. The sheet and the page
 // still decide.
-export function judgeMotion(metrics, { loop, naturalPace = false }) {
+export function judgeMotion(metrics, { loop, naturalPace = false, scene = false }) {
   const pct = (v) => `${(v * 100).toFixed(1)} %`
   const warnings = []
-  if (metrics.movingArea > 0.35) {
+  // In a scene the whole picture may move, as the camera does.
+  if (!scene && metrics.movingArea > 0.35) {
     // At its natural pace a scene may move widely (a billowing curtain), so only the
     // usual causes are named, not a call for smaller movements.
     warnings.push(

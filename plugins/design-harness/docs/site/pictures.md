@@ -169,19 +169,17 @@ its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs n
   run's folder>/<name>.loop`, in the picture's style, or a scratch style written from its brief
   where it has none (above, „Styles"); the brief's `approved` names where the still was taken (the
   look the owner picked, or the screen the run drew). The tool keeps the camera still and adds
-  nothing, and the loop ends on its still; `--natural-pace` lets what moves keep its own pace, where
-  a clip in a picture's frame moves only enough to be noticed on a second look. „`<what moves>`"
-  names only what moves in that scene by itself: water flowing, mist or cloud drifting, smoke
-  rising, leaves stirring, a light flickering, a moored boat rocking on the water. Nothing crosses
-  the picture or appears in it; nothing moves that looks right only where a model gets its physics
-  right (a figure walking or rowing, a bird in flight, a vehicle on its way); and the loop tells no
-  story and shows no symbol (a light travelling from one place to another, a thing carried across),
-  which a visitor reads as motion for its own sake. The loop is judged from the frame sheet
-  `animate` writes: the picture's style kept, nothing melting, morphing or added, the calm stretch
-  under the words still calm. One that fails is made once more, within `defaults.images.clipCap`; a
-  second failure leaves the hero drawn with depth on its still alone, and the report says so, with
-  nothing taken back to the owner. The loop is then cut whole with `design-harness footage <the
-  run's folder>/<name>.loop/01.mp4 <outBase> --fade 0` (the second clip's `02.mp4` where the first
+  nothing, since the depth map is made of one frame, and the loop ends on its still;
+  `--natural-pace` lets what moves keep its own pace, where a clip in a picture's frame moves only
+  enough to be noticed on a second look. „`<what moves>`" names only what moves in that scene by
+  itself: water flowing, mist or cloud drifting, smoke rising, leaves stirring, a light flickering,
+  a moored boat rocking on the water. Nothing crosses the picture or appears in it; a scene in which
+  something happens is a video section's. The loop is judged from the frame sheet `animate` writes:
+  the picture's style kept, nothing melting, morphing or added, the calm stretch under the words
+  still calm. One that fails is made once more, within `defaults.images.clipCap`; a second failure
+  leaves the hero drawn with depth on its still alone, and the report says so, with nothing taken
+  back to the owner. The loop is then cut whole with `design-harness footage <the run's
+  folder>/<name>.loop/01.mp4 <outBase> --fade 0` (the second clip's `02.mp4` where the first
   failed), a wide and a tall cut under their budgets, like a video section's (below, „Video
   sections" → „Prepared with"), and the words over it are measured on its frames (below, „Words over
   the loop are measured on every frame"). It is made once for each picture, where the picture is
@@ -407,11 +405,11 @@ the page, and their motion".
   rules let the app be shown so. The other is its visitors' own world: the place where they do the
   work the product serves, their desk, their counter, their tools, the people at that work, as a
   photograph of the visitor's world may show it (`docs/site/look.md` → 3a, „A direction's pictures
-  show the thing itself"), from a stock or a generated loop (below, 2 and 3). A run proposes a video
-  section for it on the same terms as for any product. Scenery (a landscape, a sky, a street) says
-  nothing of the visitors' work by itself, so a card that takes it for software names what the scene
-  tells this audience. A screen whose ground is the visitors' world still shows the app on it, as a
-  panel or a piece of the app on or beside that ground, where seeing the app is the proof
+  are understood at once"), from a stock or a generated loop (below, 2 and 3). A run proposes a
+  video section for it on the same terms as for any product. Scenery (a landscape, a sky, a street)
+  says nothing of the visitors' work by itself, so a card that takes it for software names what the
+  scene tells this audience. A screen whose ground is the visitors' world still shows the app on it,
+  as a panel or a piece of the app on or beside that ground, where seeing the app is the proof
   (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and never stands for the
   product.
 - **Where the footage comes from, in this order.**
@@ -438,15 +436,18 @@ the page, and their motion".
      `approved` naming where the still was taken, as for a depth picture. It is made with no end
      frame: a video section's calm scene told to end on its still came back frozen in trials, where
      one left to end freely moved at a glance. It is made once for each still, where the screen
-     that carries it is first built in code, and carried from there. „`<what moves>`" names only what
-     moves in that scene by itself, as „Depth pictures" → „Its loop" says (steam rising, a curtain
-     stirring, light and leaf shadows shifting, rain running down a window), so a visitor sees it
-     move at first glance and nothing in it is made up. The footage tool closes the clip `animate`
-     wrote (its `NN.mp4`) into a loop with `--find-loop --length 9` (below, „Prepared with"), since
-     a scene may change once and stay changed (a curtain blown in). Where the cut's frame sheet
-     shows the clip melting, morphing or adding a thing, or the tool calls the cut a still, the
-     clip is made once more within `defaults.images.clipCap`; a second failure leaves the section
-     on its still, and the report says so, with nothing taken back to the owner.
+     that carries it is first built in code, and carried from there. „`<what moves>`" names what
+     moves in that scene by itself (steam rising, a curtain stirring, rain running down a window),
+     or, with `--scene` in place of `--natural-pace`, all that happens in it, the camera's own move
+     too: a hand turning a page, a slow way into a room and back. It is chosen for what it tells here,
+     which its card says, never for motion's sake, and no visitor has to work it out. It must look
+     real: a model often gets a walk or a wing wrong, and a clip whose sheet shows it is made again,
+     calmer. The footage tool closes the clip `animate` wrote (its `NN.mp4`) into a loop with
+     `--find-loop --length 9` (below, „Prepared with"). Where the cut's frame sheet shows the
+     clip melting, morphing or adding a thing, or its end dissolving into another view, or the tool
+     calls the cut a still, the clip is made once more within
+     `defaults.images.clipCap`; a second failure leaves the section on its still, and the report
+     says so, with nothing taken back to the owner.
 
   A stock or a generated loop shows a general scene, or a software product's visitors' world,
   and is never presented as the product's own place, things or people, nor as a customer's: no

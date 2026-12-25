@@ -28,18 +28,17 @@ picture, in the scratchpad:
   example's: below) or states words the site holds in one place, laid on a generated render where the object's
   material is its appeal; and, where the project has a `ui` surface, a composed capture where
   the real screen says it best. A real thing or an example („What is real in it", below) is shown as
-  itself: a crop of its file or of a capture of it, never redrawn. A thing made of text whose
-  small lines show is the generated form only where its render letters them clean; garbled, they are
+  itself: a crop of its file or of a capture of it, redrawn only in a material its card names. A thing made of text
+  whose small lines show is the generated form only where its render letters them clean; garbled, they are
   set in HTML, on a generated render where the material is its appeal. A look at a glance whose appeal is rendered material — paper,
   light, depth, texture, glass — leans to the generated form or a generated render, since that
   material redrawn in CSS comes out as flat boxes and HTML words fitted onto a rendered
   surface's angles overlap its edges. In a picture drawn for a direction, on its pair and on its
-  first screens alike, that appeal is the thing's own material, never one it is remade in, save
-  where the owner's words ask for it (`docs/site/look.md` → 3a → „A direction's pictures show
-  the thing itself"). A generated picture's brief lists each word it letters, verbatim, with the
-  template or screen it comes from. Without the picture maker (below, „Without image
-  generation"), or where the blind call cannot run and the piece letters words, the form is
-  HTML.
+  first screens alike, that appeal is the thing's own material, or another where that is understood
+  at once (`docs/site/look.md` → 3a → „A direction's pictures are understood at once"). A generated
+  picture's brief lists each word it letters, verbatim, with the template or screen it comes from.
+  Without the picture maker (below, „Without image generation"), or where the blind call cannot run
+  and the piece letters words, the form is HTML.
 - **The claim** it proves: the section's proof from the argument and the moment in the product
   facts (`surfaces.<s>.records.facts`) it stages.
 - **What is real in it.** The picture shows the first of these that carries its claim, and the
@@ -91,8 +90,8 @@ picture, in the scratchpad:
   laid over a thing to say the heading again, are not drawn: with those words taken off, what is left
   must still be the product's own and worth looking at.
 
-  A real thing is shown as it is: cropped to the part that carries the claim, on the section's
-  ground, its words and figures unchanged. It shows no person's or customer's name or data that
+  A real thing is shown as it is: cropped to the part that carries the claim, its words and
+  figures unchanged. It shows no person's or customer's name or data that
   the line does not name, and no blank bars it may hold: the crop leaves them
   out, or another thing is taken.
 - **The arrangement**, which says as much as the content does: things put into one frame tell a
@@ -196,20 +195,21 @@ picture, a number or a confident display line carrying the section rather than p
 (`PRODUCT.md`'s perception checks). A prompt asks for no more copy than that; a viewport that reads
 as a wall of text is redone, its words cut, never set smaller.
 
-**One place to look, at most one thing to use.** The eye lands on one thing and goes on in one
-order; all else is smaller, quieter or gone, its picture's figures and blocks too. Size, weight,
-hard contrast and a filled width each call, louder in a wide window: one thing and its ground get
-them, and the eye has somewhere to rest. The words and the main button are one group. Equals (plans,
-a gallery, a form's fields) are one thing, their buttons with them. What the visitor uses is used
-where it is seen, begun by one obvious act, no field, button or note for it set apart. A screen
-where two things ask to be first, or one thing's controls lie scattered, is laid out again.
+**One place to look.** The eye lands on one thing and goes on in one order; all else is smaller,
+quieter or gone, its picture's figures and blocks too. Size, weight, hard contrast and a filled
+width each call, louder in a wide window: one thing and its ground get them, and the eye has
+somewhere to rest. The words and the main button are one group. Equals (plans, a gallery, a form's
+fields) are one thing, their buttons with them. What the visitor uses is used where it is seen,
+begun by one obvious act, no field, button or note for it set apart. Mostly that is one thing; with
+a second, a stranger still sees at once where to begin. A screen where two things ask to be first,
+or one thing's controls lie scattered, is laid out again.
 
 **The words in a picture count as the screen's own:** a picture made of sentences is a wall of text
 in a frame. At reading size it holds only the few words that carry the point (a name, a number, a
-verdict, one line), about fifteen at most, which its brief names; one app screen's rows, names and
-figures, smaller than the lead, are not counted, while sentences and lists of phrases are, and so is
-all that is lettered on things shown many times over (small pages, below, aside): a wall of full
-cards is noise.
+verdict, one line), which its brief names, past about fifteen each asked what the point loses
+without it; one app screen's rows, names and figures, smaller than the lead, are not counted, while
+sentences and lists of phrases are, and so is all that is lettered on things shown many times over
+(small pages, below, aside): a wall of full cards is noise.
 
 **Everything a picture shows is finished content.** Each line, card, field and picture in it holds
 what it would hold in use. Nothing stands in for content that is not there: no grey bars for lines
@@ -227,8 +227,10 @@ garbled letters) and no 14 px floor fails the piece for them, while the part tha
 answers to all three. Cropped, it shows no more lines than its claim takes, whatever the visitor
 does with them.
 
-A screen's picture asks for no more reading than those above it. A point that no picture can show
-without being read is carried by a number, a quote or a display line instead.
+A screen's picture asks for no more reading than those above it, save one its card names to win
+attention back.
+A point that no picture can show without being read is carried by a number, a quote or a display
+line instead.
 
 ## A picture of the app on a first screen
 
@@ -496,7 +498,7 @@ seam keeps to its kind.
   strip laid between them. One that mixes or dissolves has room, an eighth of the judging viewport's
   height or more; a cut edge is as deep as its shape asks. There is no step, hard line or stair of
   pixels nobody drew. Where colours mix, no tone is passed that belongs to neither ground nor the
-  palette, and a window in the middle of it keeps `design-harness glare`'s half.
+  palette, and a window in the middle of it does not tire the eye (`docs/site/look.md` → 3a).
 - **What is read stays clear of it:** no line of text lies in it and no picture is cut by it, save
   one that makes the seam. No window shows two; a section with one at both ends is that much
   taller, and none stands where a hero opens into the next section.
@@ -547,19 +549,18 @@ leads the hero.
   the hero's words and whole at a size its smallest words read (9 px or more on the screen), or, on
   a window too narrow for that, a crop of the picture's middle at that size: never an empty opening
   or a picture too small to read. The opening is clear of the words at rest, unless it is made of
-  them, at every width the page is captured at, a phone's included: where the window is too narrow
-  for the two side by side, it stands below the words, so the words are whole in the first frame at
-  every width.
+  them, at every width the page is captured at: where the window is too narrow for the two side by
+  side, one stands above the other.
 - **As the visitor scrolls,** what leads the hero gives way past the window's edges while the
   opening widens until the next section fills the window, its picture settling into its place in
   that section's layout and its heading arriving before the opening completes. The hero and the next
   section stand in one stage held by the scroll (a `position: sticky` stage in a wrapper taller than
-  the window by the hold), held for **between one and a half and three screens of scroll**, so no
-  wheel notch or two carries the visitor through it. The opening widens over nearly the whole hold
-  at an even pace: each equal stretch of scroll widens it by about the same share (a steady zoom),
-  easing in and out only over its first and last tenth, and what it draws eases toward the scroll
-  position as a seam's does. It is complete, the next section's heading, lead and picture whole and
-  still, by 0.85 of the hold, so a visitor who scrolls on reads the section at once.
+  the window by the hold), held long enough that **no wheel notch or two carries the visitor through
+  it**: mostly one and a half to three screens of scroll. The opening widens over nearly the whole
+  hold at an even pace: each equal stretch of scroll widens it by about the same share (a steady
+  zoom), easing in and out only over its first and last tenth, and what it draws eases toward the
+  scroll position as a seam's does. It is complete, the next section's heading, lead and picture
+  whole and still, by 0.85 of the hold, so a visitor who scrolls on reads the section at once.
 - **How it is built:** as its form asks, by transforms, a `clip-path` or a mask that grows, or a
   `<canvas>` (a field's drawn from its sprite sheet in the same display frame as the opening's edge,
   so the two never part), the picture never larger than the opening holds. The page scrolls at the
@@ -577,11 +578,11 @@ leads the hero.
   for the spec and the films. On a phone it plays as on a wider window.
 - **It is filmed** at each of the surface's viewports with `design-harness mock-shots <dir>
   --surface <s> --base <url> --pages <page> --element <the stage's selector> --scroll-frames 8`,
-  which must print a hold of between `1.50` and `3.00 screens` and no `(STALLS)` (a `(not
-  judged: …)` line is no miss and is named in the report), and once more with
-  `--reduced-motion`, where it must print `held for 0 px` and `still at rest`; its frames are
+  which must print a hold of `1.00 screens` or more (outside `1.50` to `3.00`, the return says why)
+  and no `(STALLS)` (a `(not judged: …)` line is no miss and is named in the report), and once more
+  with `--reduced-motion`, where it must print `held for 0 px` and `still at rest`; its frames are
   judged beside the craft bar's moving pieces.
-- **It misses** where it is held for less or more; where its frames show the opening's growth
+- **It misses** where it is held for less than a screen; where its frames show the opening's growth
   bunched into one or two steps of the walk; where its first frame at any width shows the hero short
   of the window, an opening empty or the hero's words not whole; where a frame has the opening cross
   hero words it is not made of, or a picture in it too small to read; where its next section is not
@@ -616,11 +617,10 @@ moves"); from then on it is judged by how it works, never for the kind of thing 
   behaves").
 - **A part the scroll changes** leaves the scroll to the visitor: no script or package takes it
   over or smooths it. It goes through two to four states, each read at a glance; where the page
-  holds it for them, between three quarters of a screen and one screen of scroll for each. The
-  change from one state to the next is spread over 300 px of scroll or more, so no wheel notch
-  carries a visitor through it, and what is drawn eases toward the scroll position as a seam's
-  does; between two changes the state stands whole and still, and the last one does before the hold
-  ends. No frame of the hold is empty.
+  holds it for them, mostly about a screen of scroll for each. The change from one state to the next
+  is spread, over 300 px of scroll or more, so no wheel notch carries a visitor through it, and what
+  is drawn eases toward the scroll position as a seam's does; between two changes the state stands
+  whole and still, and the last one does before the hold ends. No frame of the hold is empty.
 - **It may run the window's full width,** off both edges too. A wider window may show more of a row,
   or the row grows where the page does, and the words beside it keep the page's measure.
 - **It stays smooth.** It is moved by transforms, or drawn in a `<canvas>` at the device's pixel
@@ -630,16 +630,17 @@ moves"); from then on it is judged by how it works, never for the kind of thing 
 - **It is checked** beside being filmed (below). One the visitor pulls or turns: `design-harness
   interaction-check --moves`, its states file holding a drag and a button's press, each with its
   keyboard way, and `--pause <its pause control's selector>` where it plays by itself, must print
-  no miss. One that follows the pointer, a field that answers it included: `design-harness
+  no miss, each `look` answered. One that follows the pointer, a field that answers it included: `design-harness
   mock-shots --element <its selector> --sweep` shows in its three shots what its card says it adds,
   and `--frames 4 --reduced-motion` in place of `--sweep` prints `stands still`. One the scroll
   changes: `design-harness mock-shots --scroll-frames 12` at each of the surface's viewports prints
-  a hold of between 0.75 and 1.00 screens for each of its states, or none where the page does not
-  hold it, `still at rest` and no `(STALLS)` (a `(not judged: …)` line is no miss and is named in
-  the report), and with `--reduced-motion` `held for 0 px`. A miss is mended once in the mock, then
-  the part is built in its plain form, as it stands without its script; on the built page it is a
-  miss of the fix rounds. The agent that builds it hands on what the check takes: its selectors,
-  its states file where it has one, and how many states the scroll goes through.
+  a hold of 0.50 screens or more for each of its states (outside 0.75 to 1.00 it is watched again),
+  or none where the page does not hold it, `still at rest` and no `(STALLS)` (a `(not judged: …)`
+  line is no miss and is named in the report), and with `--reduced-motion` `held for 0 px`. A miss
+  is mended once in the mock, then the part is built in its plain form, as it stands without its
+  script; on the built page it is a miss of the fix rounds. The agent that builds it hands on what
+  the check takes: its selectors, its states file where it has one, and how many states the scroll
+  goes through.
 
 ### How a motion is filmed
 

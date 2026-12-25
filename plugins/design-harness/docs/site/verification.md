@@ -50,23 +50,22 @@ every visual change before landing"); a site run's step 6 does it with its reade
   and two strong fields side by side under the floor, are reported with the line `contrast`
   printed, as above. A field that sits on another is not this bullet's: „Sections and text"
   holds every ground to its floor against what it sits on, as on any build.
-- **Loud colour:** on each screen of each capture at the judging viewport, loud colour covers at
-  most half of it, and no running text (more than two lines) sits on a loud ground
-  (`docs/site/look.md` → 3a → „Loud colour is spent, never spread") — the captures read with
-  `design-harness glare`, the text pairs with `design-harness contrast`'s `running text` mark
-  (`docs/site/core.md` → 6). A screen marked ✗, and a text pair of running text marked `running
-  text ✗`, are reported with the line the tool printed, as above. A loud ground the owner's
-  words or `PRODUCT.md` pin, or the identity's fixed core holds, is not this bullet's miss;
-  running text on it is.
+- **Loud colour:** no screen of a capture at the judging viewport tires the eye, and no running text
+  (more than two lines) sits on a loud ground (`docs/site/look.md` → 3a → „Loud colour never tires
+  the eye") — the captures read with `design-harness glare`, the text pairs with `design-harness
+  contrast`'s `running text` mark (`docs/site/core.md` → 6). A screen marked `look again` that tires
+  once opened, and a text pair of running text marked `running text ✗`, are reported with the line
+  the tool printed, as above. A loud ground the owner's words or `PRODUCT.md` pin, or the identity's
+  fixed core holds, is not this bullet's miss; running text on it is.
 - **Where two sections meet:** each seam is checked as `docs/site/graphics.md` → „Where two sections
   meet" says, from its three captures or its film.
 - **Parts the scroll drives or the visitor moves:** a hero that opens into the next section, its
-  stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold of between
-  `1.50` and `3.00 screens` and no `(STALLS)` (a `(not judged: …)` in its place is no miss, and is
-  named in the report), and `held for 0 px` and `still at rest` with `--reduced-motion`, its first
-  frame at every width the hero filling the window, its words whole, any picture in an opening
-  readable, its opening widening by similar steps from frame to frame and never across hero words it
-  is not made of, its next section whole in every frame taken between 0.85 of the hold and its end
+  stage filmed with `--scroll-frames 8` at each of the surface's viewports, prints a hold of `1.00
+  screens` or more and no `(STALLS)` (a `(not judged: …)` in its place is no miss, and is named in
+  the report), and `held for 0 px` and `still at rest` with `--reduced-motion`, its first frame at
+  every width the hero filling the window, its words whole, any picture in an opening readable, its
+  opening widening by similar steps from frame to frame and never across hero words it is not made
+  of, its next section whole in every frame taken between 0.85 of the hold and its end
   (`docs/site/graphics.md` → „A hero that opens into the next section"); any other part the scroll
   changes, and a part the visitor moves, as „Motion of any other kind" there checks it. One that
   misses where the build made it is a miss of the fix rounds (`docs/engine/steps.md` → 6, item 4).

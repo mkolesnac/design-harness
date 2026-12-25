@@ -467,7 +467,7 @@ built with the screen that carries it, with no question of its own.
   `docs/site/interactive.md`, read whole here; a step before this one that names its „When it
   runs" reads its opening and that section, and nothing more of it. A fresh agent looks for
   something the product has or makes that a buyer would lean in to read, and, only where there is
-  such a thing, makes one section of the page something to use. „None" is an ordinary answer. A
+  such a thing, makes a section of the page something to use. „None" is an ordinary answer. A
   run that draws no first screen skips it, save for a note that asks for one or a catch-up that
   marks the one there to redraw.
 - **The spec.** The target of each section is the first screen that passed, named with its mock
@@ -663,7 +663,8 @@ Assessment A:
   whole. One that fails either is a miss, as is one its own section there names (a seam, an opening
   hero, a motion of any other kind).
 - **An interactive element is used on the built page** as its mock was, by the mouse, by touch,
-  by the keyboard and with less motion asked for; what does not answer or is not calm is a miss
+  by the keyboard and with less motion asked for; what does not answer, or the check calls a `MISS`,
+  is a miss
   (`docs/site/interactive.md` → „On the page").
 - **A video section, or a clip, is checked on the built page** (`docs/site/pictures.md` → „Video
   sections", „Clips") with `design-harness app-shots --surface <s> --signed-out --base <url>

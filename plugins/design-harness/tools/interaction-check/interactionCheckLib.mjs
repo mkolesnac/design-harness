@@ -10,8 +10,8 @@ export const DEFAULT_PHONE = '390x844';
 
 /**
  * The limits of a calm element, over the judging window: one use changes at most this share
- * of it (past the first figure it is said, past the second it is a miss), moves the
- * section's mean lightness by at most this many of 255, and a finger's target is at least this
+ * of it (past the first figure it is said, past the second it is a `look`, no miss), moves the
+ * section's mean lightness by at most this many of 255 (a `look` too), and a finger's target is at least this
  * wide and high on a phone, in CSS pixels. Read off well-made sites and the elements an owner
  * accepted: those sites mostly change under 3 %, five accepted elements 0.6 to 5.5 %, and one
  * turned down as startling 16 %.
@@ -45,11 +45,13 @@ export const REST_APART_MS = 2500;
 
 /**
  * A step an element plays by itself is told over 500 to 1600 ms (`docs/site/interactive.md` →
- * „A step it plays by itself is told, not switched"); its longest motion under `MIN_LOOP_STEP_MS`
- * is a switch, a miss. A step is waited for `STEP_WATCH_MS` at most.
+ * „A step it plays by itself is told, not switched"), mostly; its longest motion under
+ * `SWITCH_MS` is a switch, a miss, and one between the two a `look`. A step is waited for
+ * `STEP_WATCH_MS` at most.
  */
+export const SWITCH_MS = 250;
 export const MIN_LOOP_STEP_MS = 500;
-/** Past this a step drags: a note, not a miss (a step takes 500 to 1600 ms). */
+/** Past this a step may drag: a `look`, not a miss. */
 export const MAX_LOOP_STEP_MS = 1600;
 /** A visitor scrolling past gives it a second or two: its first step starts within this of its arrival. */
 export const MAX_FIRST_STEP_MS = 1200;
@@ -470,14 +472,15 @@ export function comparisons(passes) {
 }
 
 /**
- * The findings: `{ misses, notes, passed }`, each line naming its pass and its state.
+ * The findings: `{ misses, looks, notes, passed }`, each line naming its pass and its state.
  * `between(a, b)` is `compare` of two pictures; `area` the judging window's, in pixels.
  * `moves`: its use moves the piece itself (a row dragged along), so neither the share of the
- * window a use changes, the lightness it shifts nor a frame as wide as the window is a miss.
+ * window a use changes, the lightness it shifts nor a frame as wide as the window is said.
  */
 export function judge(passes, between, area, { moves = false } = {}) {
   const changed = (a, b) => between(a, b).resized || between(a, b).pixels > CHANGED_PIXELS;
   const misses = [];
+  const looks = [];
   const notes = [];
   const passed = [];
   const { mouse } = passes;
@@ -490,14 +493,15 @@ export function judge(passes, between, area, { moves = false } = {}) {
     const share = (100 * c.weight) / area;
     const said = say(share.toFixed(1));
     const found = [];
+    const past = [];
     if (c.resized) found.push('the section changes its height');
     else {
-      if (!moves && share > MAX_SHARE) found.push(`${said}, over ${MAX_SHARE}`);
-      if (!moves && c.step > MAX_LIGHTNESS_STEP) found.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
+      if (!moves && share > MAX_SHARE) past.push(`${said}, over ${MAX_SHARE}`);
+      if (!moves && c.step > MAX_LIGHTNESS_STEP) past.push(`the section's lightness jumps by ${c.step.toFixed(0)} of 255, over ${MAX_LIGHTNESS_STEP}`);
       const f = firstFrame;
       if (c.box && (c.box.x0 < f.x - 2 || c.box.y0 < f.y - 2 || c.box.x1 > f.x + f.width + 2 || c.box.y1 > f.y + f.height + 2)) found.push('something changes outside its frame');
     }
-    return { found, share, said };
+    return { found, past, share, said };
   };
   const names = { mouse: 'mouse', touch: 'touch', keyboard: 'keyboard', reduced: 'less motion' };
   for (const [key, name] of Object.entries(names)) {
@@ -541,10 +545,12 @@ export function judge(passes, between, area, { moves = false } = {}) {
   if (plays) {
     const loop = calm(between(mouse.rest, mouse.restAgain), (share) => `in 2.5 s it changes ${share} % of the window`);
     if (loop.found.length) misses.push(`calm · playing by itself: ${loop.found.join('; ')}`);
-    else passed.push(`calm · playing by itself: ${loop.said}`);
+    if (loop.past.length) looks.push(`calm · playing by itself: ${loop.past.join('; ')}`);
+    if (!loop.found.length && !loop.past.length) passed.push(`calm · playing by itself: ${loop.said}`);
     if (mouse.loopStep === 0) notes.push(`calm · its loop's step: no CSS or Web Animations motion was seen in ${STEP_WATCH_MS / 1000} s; a step that only switches looks cheap, so watch one`);
-    else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself is told over 500 to 1600 ms, eased in and out`);
-    else if (mouse.loopStep > MAX_LOOP_STEP_MS) notes.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms, past the ${MAX_LOOP_STEP_MS} a step takes at most; watch that it does not drag`);
+    else if (mouse.loopStep > 0 && mouse.loopStep < SWITCH_MS) misses.push(`calm · its loop's step: it switches in ${mouse.loopStep} ms; a step it plays by itself is told, mostly over 500 to 1600 ms, eased in and out`);
+    else if (mouse.loopStep > 0 && mouse.loopStep < MIN_LOOP_STEP_MS) looks.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms, under the ${MIN_LOOP_STEP_MS} a step mostly takes; watch that it can be followed`);
+    else if (mouse.loopStep > MAX_LOOP_STEP_MS) looks.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms, past the ${MAX_LOOP_STEP_MS} a step mostly takes; watch that it does not drag`);
     else if (mouse.loopStep > 0) passed.push(`calm · its loop's step: it moves over ${mouse.loopStep} ms`);
     if (!mouse.held) misses.push('mouse · resting: the pointer was not brought to rest on it');
     else if (!changed(mouse.held, mouse.heldAgain)) misses.push('mouse · resting: it stops under a resting pointer; only a press, a touch or the focus stops it');
@@ -569,18 +575,19 @@ export function judge(passes, between, area, { moves = false } = {}) {
       else passed.push('pause · it stays still once its pause control is pressed');
     }
   }
-  if (!moves && firstFrame.x <= 1 && firstFrame.x + firstFrame.width >= mouse.shots[0].window - 1) misses.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
+  if (!moves && firstFrame.x <= 1 && firstFrame.x + firstFrame.width >= mouse.shots[0].window - 1) looks.push("calm · the frame: it runs the window's full width, so a pointer meets it by accident");
   for (const s of mouse.states) {
     if (!s.file) continue;
-    const { found, share, said } = calm(between(s.before ?? mouse.rest, s.file), (x) => `one use changes ${x} % of the window`);
+    const { found, past, share, said } = calm(between(s.before ?? mouse.rest, s.file), (x) => `one use changes ${x} % of the window`);
     const at = `calm · ${s.label}`;
     if (found.length) misses.push(`${at}: ${found.join('; ')}`);
-    else passed.push(`${at}: ${said}${!moves && share > SAY_SHARE ? `, more than the ${SAY_SHARE} to aim under` : ''}`);
+    if (past.length) looks.push(`${at}: ${past.join('; ')}`);
+    if (!found.length && !past.length) passed.push(`${at}: ${said}${!moves && share > SAY_SHARE ? `, more than the ${SAY_SHARE} to aim under` : ''}`);
   }
   for (const s of passes.touch.states) {
     if (s.target && Math.min(s.target.width, s.target.height) < MIN_TARGET) misses.push(`touch · ${s.label}: its target is ${Math.round(s.target.width)} × ${Math.round(s.target.height)} px on a phone, under ${MIN_TARGET}`);
   }
   if (!(passes.touch.swipe > 40)) misses.push('touch: a swipe begun on it does not scroll the page');
   else passed.push('touch · a swipe begun on it scrolls the page');
-  return { misses, notes, passed };
+  return { misses, looks, notes, passed };
 }

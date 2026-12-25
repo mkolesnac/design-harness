@@ -122,7 +122,7 @@ What the visitor must be able to see, never how a page achieves it:
 - **The page reads as one system:** one palette a visitor could say the meaning of, one
   type pairing through every section.
 - **Not text-heavy:** one idea per module, said in a heading and a line or two, and in fewer
-  words the further down the page; a subject that needs more words gets its own page.
+  words further down, save a section that wins attention back; a longer subject gets its own page.
 - Small text at its accessibility floor on its ground (4.5 : 1).
 
 ### Trust is content

@@ -124,7 +124,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   - **The page reads as one system:** one palette a visitor could say the meaning of, one type
     pairing through every section.
   - **Not text-heavy:** one idea per module, said in a heading and a line or two, and in fewer
-    words the further down the page; a subject that needs more words gets its own page.
+    words further down, save a section that wins attention back; a longer subject gets its own page.
   - Small text at its accessibility floor on its ground (4.5 : 1).
 - **Trust is content** — proof a visitor can check, four slots, each present or absent
   (`docs/site/core.md` → 2b, item 3):
@@ -251,8 +251,7 @@ project's file, and tells every agent it hands the file to:
   gets", „… is one claim …" with no word of a thing shown and „no sentence threatens", and in the
   substance test its six items standing alone, „the how only where it is the proof", a section's
   „the problem" and „it explains how the app behaves …" — as „Voice" and the substance test above;
-- in the perception checks, „a subject that needs more words gets its own module or its own page"
-  — as: it gets its own page;
+- in the perception checks, „Not text-heavy" in other words — as above;
 - in Positioning, „it rests on the benefits of the product facts in their ranking" and „it starts
   from a problem the visitor has today" — as: it promises the one finished thing the visitor comes
   for, then answers what bothers them today, resting on the facts' benefits;

@@ -34,7 +34,7 @@ marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
   section of the page (of the homepage, where it names no page). It stays though its glance
   reading fails, though its maker would not ship it and though the orchestrator finds it weaker
   than the still, the report saying so. Three things still end it, the report naming which: no
-  true material for it, a metaphor, or a miss of the check that its maker could not mend.
+  true material for it, a riddle, or a miss of the check that its maker could not mend.
 - **A note, or a rule of the site's `PRODUCT.md`, against it** („keep it still", „no animation")
   skips it for what it names.
 - **An element already on the page,** known by its component's header comment, which opens on
@@ -82,14 +82,14 @@ message, a file, a result), real inputs, the states of one thing over time, the 
 handles. A real thing the product made is material only where it may be shown, and an example of what is missing always is, as many as the element needs (`docs/site/graphics.md` → „What is real in it"). It opens the files and the pictures, and notes of each what a buyer learns from it, how
 many items it holds and how it looks.
 
-It keeps the one a buyer would lean in to read. That holds at least five items, examples counted, or two or
-more states of one thing with plain differences, and each item tells the buyer something about
-what they would get. If nothing does, the answer is none, with the list as its reason. Where a
+It keeps what a buyer would lean in to read. Each holds at least five items, examples counted, or
+two or more states of one thing with plain differences, and each item tells the buyer something
+about what they would get. If nothing does, the answer is none, with the list as its reason. Where a
 note asks for one, neither the count nor the pull decides: only material that is not true, or
 none at all, makes the answer none.
 
-- **Never a metaphor.** Nothing stands for something else. A picture that
-  has to be worked out is useless, and a symbol inside it is worked out.
+- **Never a riddle.** What has to be worked out is useless. One thing stands for another only where
+  a stranger gets it at once.
 - **True:** what it shows rests on the product facts and, where it shows the app, on the app's
   screen, each state, label and amount checked as a picture's brief is (`docs/site/graphics.md`
   → „Every picture of the app starts as a brief"). Sample data follows from what the product
@@ -116,9 +116,8 @@ maker sketches it and **three other forms of different kinds** at real size with
 one of them on no row of the table, drops any of the three that would suit another product as well,
 and keeps the one that makes the buyer grasp its sentence with the words covered. It then reads the
 craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A
-mark in a field is one server, one file, one order, drawn as such, never a dot standing for an idea.
-The drawing may be handsome — depth, an angle, fine lines, light on the one thing in use — and it is
-still the product's things under the product's names.
+mark in a field is one server, one file, one order, drawn as such, never a dot nobody can name. The
+drawing may be handsome: depth, an angle, fine lines, light on the one thing in use.
 
 ### 3. The place
 
@@ -127,64 +126,58 @@ place of its picture. The heading and the lead stay word for word, but for a lea
 repeats what the element now shows, which goes, taking no copy path since it only leaves
 (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"), the cut named
 in the spec and printed in the report beside the element. Nothing else in that section moves by
-itself. One element a page, and a second only where another section has material of its own and
-of another shape; each is then made, checked and named as the first is.
+itself. Another section gets one too only where it has material of its own that a buyer would lean
+in to as much; each is then made, checked and named as the first is.
 
 ### 4. How it behaves
 
-Limits, which the check measures where it can:
+A figure here is where well-made elements mostly lie. The check prints a `MISS`, which is mended,
+and a `look`, a figure overstepped: the maker watches that moment again, and mends it or says why it
+stays.
 
-- **One frame, inside the page's column.** Nothing leaves the frame, and nothing grows over a
-  neighbour. Where the form is one whose use moves the thing itself (a row pulled along, a viewer
-  turned), the frame may run the window's full width and off both edges, and a use changes as much
-  of it as the form does: it is made and checked as `docs/site/graphics.md` → „Motion of any other
-  kind" says, with `interaction-check --moves`, and the limits on how much a use or a step of its
-  loop changes and in what time (below) are not for it.
+- **It has a frame,** as wide as its form asks, the window's full width too. Nothing leaves the
+  frame, and nothing grows over a neighbour. One whose use moves the thing itself (a row pulled
+  along, a viewer turned) is made and checked as `docs/site/graphics.md` → „Motion of any other
+  kind" says, with `interaction-check --moves`, and may change as much at once as the form does.
 - **Finished at rest.** One item is already chosen, lit or labelled, so it reads as a whole
   picture before anyone touches it and shows that it answers, and so does every moment of its
   loop, where it plays. It needs no instruction.
 - **It plays by itself only what its material does by itself,** and only while it is unused.
   Where the material has its own events (things changing state, one thing on its way), the
-  element may play them, in their own order and at a pace that can be followed: the material's
-  events and nothing else, no drift, glow or pulse added to look alive. Material with no events
-  of its own plays nothing. A visitor always knows which mode it is in: a press, a touch or the
-  keyboard's focus arriving stops it at once on what it shows, and from then it answers the
-  visitor alone; it plays again no sooner than 3 s after the pointer has left the frame or the
-  focus has gone, or, while it stays in view, 3 s after a scroll. A pointer passing over it or
-  resting on it never stops it: the frame is wide, a pointer is on it as often by chance as by
-  choice, and an element that halts under the pointer reads as broken; a page scrolled under a
-  still pointer changes nothing either. It plays only while in view, and it begins at once: a
-  visitor scrolling past gives it a second or two, so its first step comes within half a second
-  of its coming into view, each time it comes into view again too, whatever press or touch held
-  it, or a focus that has gone since, before (never its pause control, which holds it until
-  pressed again), and the next every 2 to 3 s. Where it plays, it stands, until its first step,
-  on the start of what it plays, itself a finished moment (above), so the first step begins the
-  story; the item chosen at rest is the one it stands on where it does not play, and the one the
-  glance and the check's picture without script show. A pause control in its frame, a named
-  button that Tab reaches, stops it until pressed again. Under reduced motion, with data saving
-  asked for or with no script it stands still and whole, on the item chosen at rest (above), not
-  at the start.
+  element may play them, in their own order and at a pace that can be followed, no drift, glow or
+  pulse added to look alive. Material with no events of its own plays nothing. A visitor always
+  knows which mode it is in: a press, a touch or the keyboard's focus arriving stops it at once on
+  what it shows, and from then it answers the visitor alone; it plays again no sooner than 3 s after
+  the pointer has left the frame or the focus has gone, or, while it stays in view, 3 s after a
+  scroll. A pointer passing over it or resting on it never stops it: the frame is wide, a pointer is
+  on it as often by chance as by choice, and an element that halts under it, or under a page
+  scrolled beneath it, reads as broken. It plays only while in view, its first step within half a
+  second of its coming into view, each time it comes into view again too, whatever press or touch
+  held it, or a focus that has gone since, before (never its pause control, which holds it until
+  pressed again), and the next once the last has been taken in, mostly after 2 to 3 s. Until its
+  first step it stands on the start of what it plays, itself a finished moment; the item chosen at
+  rest is where it stands when it does not play, and what the glance and the check's picture without
+  script show. A pause control in its frame, a named button that Tab reaches, stops it until pressed
+  again. Under reduced motion, with data saving asked for or with no script it stands still and
+  whole, on the item chosen at rest.
 - **A step it plays by itself is told, not switched.** A use answers quickly (below), but a step of
-  its loop that only switches, the next item lit and the last one dark in a fifth of a second, reads
-  as a slideshow and looks cheap. The eye is led from the one state to the next, in the way the form
-  asks: a marker travels, a part fills, turns or is drawn, one thing becomes the other. It takes 500
-  to 1600 ms, eased in and out. A loop that comes back to its start draws back or fades, never
-  jumps. Its step is built in CSS or the Web Animations API, so the check can time it, save where
-  the element is drawn in a canvas: then a step is filmed by the capture agent at „The check" item 2
-  (`design-harness mock-shots <a folder in the scratchpad> --surface <s> --base <the mock's URL; on
-  the built page, the dev server's> --pages <the page's path: / on the mock> --element <its frame's
-  selector> --frames 24 --frame-interval 100`, which covers its first 2.3 s, long enough for a first
-  step that begins half a second in and takes 1.6 s) and timed off its frames, 100 ms apart, the
-  step counted from the first frame in which it has begun to the first in which the next state
-  rests; where no frame shows that at rest, the step is named not timed in the capture agent's
-  return and the report says so.
-- **A pointer crossing it by accident startles nobody.** It tints a row or lights the one small
-  mark beneath it, or reads off the point beside it. What changes the content is a press, a
-  drag, or the arrow keys.
+  its loop that only switches, in a fifth of a second, looks cheap. The eye is led from the one
+  state to the next, in the way the form asks: a marker travels, a part fills, turns or is drawn,
+  one thing becomes the other. Eased in and out, it mostly takes 500 to 1600 ms. A loop that comes
+  back to its start draws back or fades, never jumps. Its step is built in CSS or the Web Animations
+  API, so the check can time it, save where the element is drawn in a canvas: then a step is filmed
+  by the capture agent at „The check" item 2 (`design-harness mock-shots <a folder in the
+  scratchpad> --surface <s> --base <the mock's URL; on the built page, the dev server's> --pages
+  <the page's path: / on the mock> --element <its frame's selector> --frames 24 --frame-interval
+  100`) and timed off its frames, from the first in which the step has begun to the first in which
+  the next state rests; where none shows that, the return and the report say it was not timed.
+- **A pointer crossing it by accident startles nobody.** What lies beneath it answers lightly: a
+  tint, a mark lit, a point read off. A larger change waits for a press, a drag or the arrow keys,
+  or comes gently where following the pointer is the point.
 - **What a use changes is the detail, in place,** answering at once and at rest within about 0.3 s,
-  a hand still holding it aside. One use changes a few per cent of the window, and so does a step of
-  its loop.
-- **Quiet.** It is never the brightest or most contrasted thing on the page: a light screenshot
+  a hand still holding it aside. One use, or a step of its loop, mostly changes a few per cent of
+  the window; more only where the point is that large.
+- **It belongs to the page.** It may lead its section, and never looks stuck on: a light screenshot
   on a dark page is toned to it or redrawn in its colours. Its strongest colour lies on the
   chosen item and what it points at.
 - **A label stands in room kept free for it,** beside or above the marks, joined by a fine line
@@ -199,11 +192,9 @@ Limits, which the check measures where it can:
 **It tells one point, in two to four states.** A state is what the element plays by itself or
 what `states.json` lists (6), not an item of its material: where the material holds more items
 or stages, they stay in view, reached by use, and what is played or listed is grouped into the
-two to four that carry the section's point. A visitor gives it the few seconds the section gets
-and a few more only where it holds them, so a material with more stages is grouped into the few
-that carry the section's point, never played one by one: each state read at a glance, from what
-lights and a label of a word or three, its detail one short line, never a paragraph or a second
-column of text per state. The whole loop is over in about ten seconds.
+two to four that carry the section's point. Each state is read at a glance, from what lights and a
+label of a word or three, its detail one short line, never a paragraph or a second column of text.
+The whole loop is over in about ten seconds.
 
 The material is cut down until every word earns its place: the few items a buyer cares about, in
 plain words, a finding reworded only to lose jargon, never to claim more. Of a screen, the part that
@@ -250,8 +241,9 @@ In this order, the maker resumed at most once for the words and once for the res
    interaction-check --surface <s> --url <the mock> --section <its section's selector> --frame <its
    frame's> --states <its states.json> --out <scratchpad>/interactive/<page>-<section>-check`, with
    `--pause <its pause control's>` where it plays and `--moves` where its use moves the thing
-   itself. Exit 3 is a miss. Where its steps are drawn in a canvas, it also films one step and
-   times it, as „4. How it behaves" says.
+   itself. Exit 3 is a miss; each `look` it prints goes to the maker too, and is answered as „4. How
+   it behaves" says. Where its steps are drawn in a canvas, it also films one step and times it, as
+   „4. How it behaves" says.
 3. **The glance.** The element on its item chosen at rest (the check's picture without script,
    `noscript-0-rest.png`, or a capture with `--reduced-motion`), cropped by the capture agent to
    its frame with some of the page's ground around it, is read blind as any piece is
@@ -270,8 +262,8 @@ In this order, the maker resumed at most once for the words and once for the res
    fails once more is dropped, and the still stays.
 4. **The orchestrator opens it**, at rest, in two of its states and without script
    (`noscript-0-rest.png`, which must stand whole), beside the still. It drops an element that
-   is a metaphor, is not whole without script, hides its material's shape, or is weaker than the
-   still it would replace, and says so in the report.
+   is a riddle, is not whole without script, hides its material's shape, or is weaker than the still
+   it would replace, and says so in the report.
 
 ## On the page
 
