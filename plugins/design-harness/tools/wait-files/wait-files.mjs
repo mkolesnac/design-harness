@@ -14,7 +14,7 @@
  * no value computed at run time).
  *
  * Checks every second and returns as soon as one file is there, or when the timeout
- * (default 240 seconds, at most 270) runs out. Prints `done <path>` for each file there,
+ * (default 170 seconds, at most 175: Claude Code moves a call past 180 s to the background) runs out. Prints `done <path>` for each file there,
  * with the file's text under it, then `waiting <path>` for each one not yet there.
  *
  * Exit codes: 0 at least one file is there · 3 none appeared before the timeout (call it
