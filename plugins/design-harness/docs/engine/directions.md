@@ -20,9 +20,9 @@ assets. A missing `DESIGN.md` does not erase a look the code holds: that look is
 **What it is for.** Left to itself, a run draws its favourite structure every time. So the lead
 lists its own five to seven candidate structures for the page, truly different from each other, each
 derived from the content, the task and how the site's visitors behave, ordered by how well each
-carries the task, its favourite first. None stands lower for taking more to build, or because a
-still would show less of it (below, „A working sketch"). A die then picks which of its first three
-is drawn.
+carries the task, its favourite first, the first three mixed as below. None stands lower for taking
+more to build, or because a still would show less of it (below, „A working sketch"). A die then
+picks which of its first three is drawn.
 
 **Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
@@ -43,9 +43,10 @@ product on facts it names; taste is never grounds: `--from <the seed reference> 
 counting up from 1. Every structure dealt earlier is out of the new hand.
 
 **What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never
-the key, with the card; a card without one was written by hand and is redone. Nothing takes the dealt
-structure's place, neither the run's own favourite nor the category's usual page. No rule asks a
-composition to look unlike its category, whose best products set the bar for finish.
+the key, with the card; a card without one was written by hand and is redone. Nothing takes the
+dealt structure's place, the run's own favourite included. On a site, two of the first three are
+arrangements its visitors know, one where `PRODUCT.md` → Positioning says `own`, the list saying what
+in this content each suits; the rest go further.
 
 ## The comp check
 
@@ -118,7 +119,7 @@ did not name.
   that shows the setting and nothing of the subject fails however faithful its atmosphere, and is
   rendered again with the subject's content named.
 - **It is judged as the shipped screen.** The visitor's job, and what kind of page it is, read
-  from the picture alone, with no caption. A render that could hang as a poster, or reads as a
+  from the picture alone, with no caption. A render with no working parts, or that reads as a
   photograph with some text on it, is no comp: it is rendered again with the visitor's job as the
   prompt's spine.
 - **Depth, not performance.** An image model spreads a direction over every region unless told

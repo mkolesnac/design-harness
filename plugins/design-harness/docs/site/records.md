@@ -64,7 +64,7 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
     every brief, comp prompt and design review meets it;
   - the identity's fixed core (`IDENTITY.md` → „Fixed and open"), once a build has written it.
 
-  Everything else about the look is a direction's to choose.
+  Else the look is a direction's to choose, as far and in the tone „Positioning" says.
 - **Users** — the visitor: who they are, what moves them and what does not, how they arrive
   (search terms, a sales call, a colleague's link) and what each arrival already knows, how they
   read (seconds before scrolling, before trusting), why they buy, why they say no, and **what they
@@ -76,7 +76,8 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   visitor more likely to trust the company or to understand what the product does for them? — and
   is cut if neither, however good it is on its own. A free tool, a feed or an article index lives
   on its own page and in the navigation.
-- **Positioning** — what the product is sold as, and what holds for every argument.
+- **Positioning** — what the product is sold as, how far the look goes from what its buyers know
+  (`close` or `own`, the tone, and why), and what holds for every argument.
 - **Operating Context** — what the site is built with (the mechanics: „Design-run instructions",
   below), and any part a visitor works in rather than reads (a tool, a form), judged as walked
   (`design-harness site-walks`).
@@ -231,9 +232,9 @@ the product does and to `DESIGN.md` for the look, and copies the detail of neith
   (older laptops, phones), the body text's generous floor, small text at 4.5 : 1, and every
   surface working at the phone width.
 - **The craft bar** — the sites this one's craft is held to, one URL per bullet, each with who
-  picked it and when, or that it was drawn from the plugin's list, and the owner's reason where the
-  owner gave one (`- https://example.com/ (picked by the owner, <date>)`). Empty, the run looks at
-  no craft bar and says so.
+  picked it and when, or that it is from the plugin's list and why it suits, and the owner's reason
+  where the owner gave one (`- https://example.com/ (picked by the owner, <date>)`). Empty, the run
+  looks at no craft bar and says so.
 - **Design-run instructions** — the project's own rules every design run of the site follows
   beyond this procedure: a rule that binds the whole run as a bullet, one that binds a step under
   a `###` heading naming it (`### 3 — Diagnose`); the site's mechanics or the files that hold

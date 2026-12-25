@@ -83,23 +83,24 @@ export const DEFAULTS = {
     minCrops: 6,
     minCropSites: 2,
     /**
-     * The reference sites a new site's craft bar is drawn from (`design-harness craft-bar
-     * pick`): each looked at whole and approved by the plugin's owner for how well it is
-     * made, on 2026-12-25. They measure finish and are never a style to copy. `quiet` or
-     * `bold` is how strong its colour is; `css` hides a dialog that offers no refusal.
+     * The reference sites a new site's craft bar is taken from (`design-harness craft-bar
+     * list`): each looked at whole, tried as a visitor and approved by the plugin's owner.
+     * They measure finish and are never a style to copy. `tone` is how strong the colour is
+     * (`quiet`, `bold`), `reach` how far the look goes (`close` to what visitors know from
+     * other sites, or its `own`); `css` hides a dialog that offers no refusal.
      * What it takes to change the list: `docs/maintaining.md` → „The list of reference sites".
      */
     collection: [
-      { site: 'linear.app', tone: 'quiet' },
-      { site: 'granola.ai', tone: 'quiet' },
-      { site: 'oxide.computer', tone: 'quiet' },
-      { site: 'contentarchitecture.dev', tone: 'quiet' },
-      { site: 'daylightcomputer.com', tone: 'quiet' },
-      { site: 'stripe.com', tone: 'bold' },
-      { site: 'clay.com', tone: 'bold', css: '#transcend-consent-manager{display:none!important}' },
-      { site: 'play.date', tone: 'bold' },
-      { site: 'graza.co', tone: 'bold' },
-      { site: 'jeskojets.com', tone: 'bold' },
+      { site: 'linear.app', sells: 'planning software', tone: 'quiet', reach: 'close' },
+      { site: 'granola.ai', sells: 'a meeting notes app', tone: 'quiet', reach: 'close' },
+      { site: 'withpanacea.com', sells: 'help with medical approvals', tone: 'quiet', reach: 'close' },
+      { site: 'eightsend.com', sells: 'marketing software', tone: 'quiet', reach: 'close' },
+      { site: 'oxide.computer', sells: 'servers with cloud software', tone: 'quiet', reach: 'own' },
+      { site: 'daylightcomputer.com', sells: 'a paper-like tablet', tone: 'quiet', reach: 'own' },
+      { site: 'stripe.com', sells: 'payments software', tone: 'bold', reach: 'close' },
+      { site: 'clay.com', sells: 'sales software', tone: 'bold', reach: 'own', css: '#transcend-consent-manager{display:none!important}' },
+      { site: 'play.date', sells: 'a handheld game console', tone: 'bold', reach: 'own' },
+      { site: 'graza.co', sells: 'olive oil', tone: 'bold', reach: 'own' },
     ],
   },
   copy: {

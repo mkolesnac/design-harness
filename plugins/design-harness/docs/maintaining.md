@@ -93,9 +93,11 @@ against a loud set produce a dull one. So:
   Either is answered before anything is changed. What is then agreed rewrites the passages that lose
   the idea; one more name on a list of forms mends none of them.
 - **The list of reference sites** (`defaults.craftBar.collection`) changes only on the owner's word:
-  each site is looked at whole in a browser, captured with the plugin's own command, and shown to
-  them with what makes it excellent and what is weak in it. The list stays as varied in what it sells
-  and in how it looks as it is, at least three of each tone; only the addresses are kept, never
+  each site is looked at whole in a browser, used as a visitor would at both widths (what is sold is
+  clear in seconds, the text reads, the page scrolls as others do, the menu and the button work),
+  captured with the plugin's own command, and shown to them with what makes it excellent and what is
+  weak in it. The list stays varied in what it sells and in how it looks, at least three of each
+  tone and of each reach; only the addresses are kept, never
   another company's pictures.
 - **What a change is checked by follows from what it does.** Every change passes the tests, a
   change to the procedure the rules check (1 below), and a design rule the test above. Beyond

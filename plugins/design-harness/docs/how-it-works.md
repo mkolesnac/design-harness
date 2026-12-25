@@ -312,10 +312,11 @@ flowchart TD
 - **The look.** The second picture shows three designs of the same two screens. The three differ
   at a glance, in background, colours, type and pictures. One of them is always built around
   something that happens on the page or that visitors do there, unless you or your notes rule
-  movement out. The pictures are stills, and each option says what will move, or why nothing does,
-  and what the page does on a wide monitor.
-  Where a look's idea only comes across when you use it or see it move, you also get a link to a
-  simple working version of that screen, to try before you choose.
+  movement out. How unusual the three are depends on your product: for most software, two are
+  familiar and one goes further. The pictures are stills, and each option says what will move, or
+  why nothing does, and what the page does on a wide monitor. Where a look's idea only comes across
+  when you use it or see it move, you also get a link to a simple working version of that screen, to
+  try before you choose.
 
 Claude marks the one it recommends in each, or says why it recommends none. You can also type
 under "Other": combine two, ask for a change, or ask for three new ones. Each choice is asked at
@@ -521,10 +522,14 @@ visitors are, what bothers them today and what your product gives them, and mark
 by Claude". Correct these as soon as you can, in your next message, since the pages are built on
 them.
 
-For a site, two well-made sites to measure yours against are drawn at random from a fixed list of
-ten that the plugin carries: one quiet, one bold. The summary names them, and you can name others
-instead. They set how finished your site must be. They are never copied, and a page that looks
-generic or unfinished fails even if it holds up beside them.
+For a site, Claude also judges how unusual its look should be, from what your visitors need to see
+to trust you. Most software gets a look they find familiar. A product that sells design, for
+example, gets a more unusual one. The list you check says which, and why, so you can change it.
+
+Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
+The summary names them, and you can name others instead. They set how finished your site must be.
+They are never copied, and a page that looks unfinished or ready-made, is hard to use or says
+nothing about your product fails even if it holds up beside them.
 
 ## What it keeps in your project
 
@@ -533,7 +538,7 @@ and edit all of them, but for the two marked as the plugin's own.
 
 | File | What it holds | Who changes it |
 |---|---|---|
-| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed. A run replaces a site it drew to match, if that site is gone or no longer well made |
+| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed. A run replaces a well-made site it chose itself, if that site is gone or no longer well made |
 | `DESIGN.md` | The look as built: colours, type, parts | Runs that change what it describes |
 | `IDENTITY.md` | For a site: its pages, and what every page keeps | The build of a new site, and runs that add or remove a page |
 | `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | The catch-up, and the build of a new page |

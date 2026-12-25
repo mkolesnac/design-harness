@@ -34,8 +34,8 @@ hands it show, which stand in for a live inspection of its own (`docs/engine/ste
 3 says the one state it may capture), and reads the relevant source files behind them to
 locate a fault. It weighs:
 
-- **Design specificity** — is the composition, interaction and visual language grounded
-  in this product, or could an unrelated product use it unchanged?
+- **Design specificity** — do its words, pictures and visual language, read together, belong to this
+  product? A usual arrangement that suits it is no fault.
 - **The whole design** — hierarchy, information architecture, emotional fit,
   discoverability, composition, type, colour, accessibility, states, copy, edge cases.
 - **Cognitive load** — by „Cognitive load": the checklist's failures, and each decision
@@ -49,8 +49,8 @@ locate a fault. It weighs:
 **Its return**, in this order, after what the step that starts it puts first:
 
 1. **The specificity verdict** — its own, unanchored: the whole's coherence, structural
-   sameness, choices any product of the category would make, missed chances for the
-   product's character.
+   sameness, choices made without this product in mind (a usual one is none where you can say why it
+   suits), missed chances for the product's character.
 2. **The heuristic table** — number, heuristic, score, key issue; the total over the
    applicable maximum, with its band („The score").
 3. **Cognitive load** — the failed checklist items, their count and rating, the

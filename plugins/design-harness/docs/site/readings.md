@@ -152,11 +152,11 @@ unplaced, printed so, and redraws nothing.
 
 **A first screen the reader places too quiet, or calls a wireframe, a generated template or a
 dashboard, is below the floor** and is drawn again once, by the agent that drew it, keeping its
-copy and the look, before it goes on. Not where the owner's note asks for less („too loud",
-„busy"), where „The craft bar" is empty, or where a screen drawn without the picture maker is
-only called unfinished. Every other screen goes on as drawn, its place and the reader's reason
-printed. (A language pair's floor: `docs/site/look.md` → 3 → „Then the pairs are read against
-the calibration gallery".)
+copy and the look, before it goes on. Not one only too quiet where the owner's note („too loud",
+„busy") or a `calm` tone (`PRODUCT.md` → Positioning) asks for less, nor where „The craft bar" is
+empty, or where a screen drawn without the picture maker is only called unfinished. Every other
+screen goes on as drawn, its place and the reader's reason printed. (A language pair's floor:
+`docs/site/look.md` → 3 → „Then the pairs are read against the calibration gallery".)
 
 **A section of words alone placed so in an improve run gets no picture**: it is drawn again in type,
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a
@@ -180,19 +180,17 @@ every part below is skipped, and step 4 says so.
   opens one slice of each site to see that none covers the page, taking a covered site again
   once, then writes `home/done.md`. A site still covered is read from its uncovered slices and
   its cut-out pictures, and step 4 names it.
-- **A site of the plugin's list that no longer serves** is replaced, where its bullet says it is the
-  quiet or the bold one of that list: it cannot be captured either way, or it has plainly been made
-  over into something poor (stock or template pictures, first screens that would fit any product with
-  the name changed; a sale or a season's dress is no such thing, nor is a taste of the agent's own).
-  The agent runs `design-harness craft-bar pick --tone <the bullet's> --not <every site the section
-  names or named, and the product's own>`, puts the printed bullet in the old one's place in
-  `PRODUCT.md`, deletes the old site's folder in the snapshot, runs `snapshot` again with the parts
-  it was asked for, and `crops` too where the gallery's `references/` holds the old site's, and
-  captures what it lists. Twice at most for one place, which then stays empty, its bullet taken out.
-  Where the gallery's `references/` holds the old site's crops, they and their lines in its
-  `README.md` give way to the new site's, cut for it. Where the run has a worktree, it commits those
-  files alone. The report says in a line which site went, why, and what took its place. A site the
-  owner named is never replaced, nor one an earlier setup searched for.
+- **A site of the plugin's list that no longer serves** is replaced, where its bullet names that
+  list: it cannot be captured either way, or it has plainly been made over into something poor
+  (stock pictures, half built, hard to use; no sale or season's dress). The agent takes the next that suits, as
+  `docs/site/setup.md` → S1 → topic 6 says, none the section names or named, puts its bullet in the
+  old one's place in `PRODUCT.md`, deletes the old site's folder in the snapshot, runs `snapshot`
+  again with the parts it was asked for, and `crops` too where the gallery's `references/` holds the
+  old site's, and captures what it lists. Twice at most for one place, which then stays empty, its
+  bullet taken out. Where the gallery's `references/` holds the old site's crops, they and their
+  lines in its `README.md` give way to the new site's, cut for it. Where the run has a worktree, it
+  commits those files alone. The report says in a line which site went, why, and what took its
+  place. A site the owner named is never replaced, nor one an earlier setup searched for.
 - **Its product pictures and designed graphics** (`crops/<nn>.png`): every one the slices show,
   cropped whole with `design-harness crop`. A graphic its slice shows caught in motion (half
   drawn, partly lit, between two states) is also filmed: its selector, one that matches it
@@ -222,12 +220,12 @@ carry, how finished their pictures are —, in the run's own words, and never wh
 has or their order, nor how such a buyer is convinced (`docs/site/page.md` → 3 → „What convinces a
 buyer of such a thing").
 
-**They are a floor, never an excuse.** A screen that would fit any product with the name changed,
-looks like a template or looks unfinished fails where a reader or a review finds it so, as that
-reading's own passage says and with its exceptions, though it holds beside every site of the craft
-bar; and no finding is answered by pointing at one. What a direction may take: `docs/site/look.md` →
-3a → „The craft bar sets how much, never what". What a composition may take: `docs/site/page.md` → 3
-→ „C".
+**They are a floor, never an excuse.** A screen that looks unfinished or ready-made, is hard to use,
+or whose words and pictures say nothing of this product fails where a reader or a review finds it
+so, as that reading's own passage says and with its exceptions, though it holds beside every site of
+the craft bar; and no finding is answered by pointing at one. What a direction may take:
+`docs/site/look.md` → 3a → „The craft bar sets how much, never what". What a composition may take:
+`docs/site/page.md` → 3 → „C".
 
 ## The craft bar's ambition
 
@@ -246,9 +244,8 @@ bare, and on what ground); what moves and what it tells; and the range of their 
 section-heading and body sizes and of the steps between them, from the type tables. Last, the bar's
 quietest site read as a whole, named by no site and in amounts alone, never what they come from,
 what moves or how: how strong its colour is, how much depth it carries and how finished its pictures
-are — the floor of a round's quiet one and, under a note that asks for less, of every direction
-(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"); with the bar's quiet place
-empty, the file says that instead. Every count of kinds
+are — the floor of a round's quiet one and, where less is asked for, of every direction
+(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). Every count of kinds
 measures how much the sites carry: the directions agent reads it for how much, never for what to
 take, and what moves on the sites for how well it moves, never for how much a direction must.
 

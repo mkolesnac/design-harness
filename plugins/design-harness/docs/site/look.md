@@ -11,13 +11,14 @@ those files under the same numbers.
 
 - **The language sheet** (3 → „B. The language"): „Which look should your site have?", asked in one
   call with the page's message (`docs/site/page.md` → „Where a site run stops"), the directions
-  drawn in the argument the run took. One option per direction, the one the run reads as strongest
-  first and marked „(Recommended)", never one a reading still places below the floor, while another
-  is not so (a pair redrawn for the owner's change, or two combined, is never passed over for a
-  reading). The question's text says that the pictures are still, that each option's description
-  names what will move or why nothing does, that a look with a working screen, where one has one, is
-  best tried at its link in the message, and that all other motion is built once a look is picked.
-  Picking a direction as it stands ends this stop, and it is the site's look from then on.
+  drawn in the argument the run took. One option per direction, the one that suits the product's
+  buyers best first and marked „(Recommended)", never one a reading still places below the floor,
+  while another is not so (a pair redrawn for the owner's change, or two combined, is never passed
+  over for a reading). The question's text says that the pictures are still, that each option's
+  description names what will move or why nothing does, that a look with a working screen, where one
+  has one, is best tried at its link in the message, and that all other motion is built once a look
+  is picked. Picking a direction as it stands ends this stop, and it is the site's look from then
+  on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A direction
   picked with a change, or two combined, comes back as its pair redrawn to their words, at a
@@ -185,8 +186,8 @@ those files under the same numbers.
       the sheet with the reader's words in its caption.
     - **What it does not redraw.** One placed right or too loud, and not called unfinished, goes
       on the sheet as drawn; one too loud that `glare` marks too is opened, and made once more,
-      calmer, only where it tires. Where the owner's words ask for less („too loud", „busy"), or
-      „The craft bar" is empty, a pair placed too quiet is not below the floor.
+      calmer, only where it tires. Where less is asked for (3a → „The craft bar sets how much, never
+      what"), or „The craft bar" is empty, a pair placed too quiet is not below the floor.
   - **What holds for both readings.** A reading that fails, or a gallery with nothing in it,
     redraws nothing, and the sheet says so. A new round's pairs are read like the first three. A
     pair redrawn for the owner's change, or two combined, is read too, but neither written again
@@ -205,8 +206,9 @@ those files under the same numbers.
     made once the readings are back: the three pairs side by side, a column per direction under its
     name, its one sentence the run's read of it, where it moves (3a, „where it moves") as its card
     says, or why it stays still, and what it does in a wide window. The one marked recommended is
-    the run's own read of the strongest after the readings, not the directions agent's pick before
-    anything was drawn, its reason in that option's description.
+    the run's own read, after the readings, of the one that suits this product's buyers best (3a →
+    „How far the three go"), not the directions agent's pick before anything was drawn, its reason
+    in that option's description.
   - **Then the pair is built in code**, by the directions agent, resumed with the owner's words. But
     for a working screen, nothing moves before the pick. HTML and CSS in the scratchpad, every file
     it loads linked by a path relative to its page, in the direction's real faces and colours (each
@@ -317,7 +319,7 @@ those files under the same numbers.
   - **What the visitor can do** is looked for in every section whose material, examples counted,
     holds more than a still shows; a part named here passes the removal test.
   - **It still suits who buys.** Each plan is held against `PRODUCT.md` → Users and Positioning: a
-    page those visitors would take for another kind of product's is no plan.
+    page off its tone, or that seems to sell another thing, is no plan.
   - **The one taken** carries the argument best to a visitor who only scrolls, never the plainest
     for being safest nor the boldest for being bold. The return names it, and in a line each what
     the other two did. The build's closing phase sets the page's thumbnail beside its plan: a turn,
@@ -342,14 +344,23 @@ before anything is rendered. No lead, layout, colour, effect or motion is ruled 
 one nothing here names included: what this procedure says of one is how it is made well and what it
 must add.
 
+**How far the three go is the product's to say.** `PRODUCT.md` → Positioning says how close a look
+stays to what this product's buyers know, and in what tone (missing, it is judged as
+`docs/site/setup.md` → S1 → topic 6 says, and reported). Unless the owner's words ask otherwise,
+`close`: two of the three stand on arrangements those buyers know from well-made sites, and one goes
+further; `own`: two go their own way, and one stays close. A known arrangement is never a fault: its
+words, pictures, type and colours make it this product's. All three keep the tone, and in each a
+visitor finds the offer, the menu and the button at sight, reads without waiting, and keeps the
+scroll their own.
+
 **One of the three is led by what happens in it, or by what the visitor does there**, so that the
 owner has one to try; the run need not recommend it. Each one's lead is found as
 `docs/site/graphics.md` → „How a form is chosen" says. A design that would tell as much standing
-still, with a reveal, a drift, footage or an answer to the pointer laid on it, is not that one: at
-rest its hero says what the page is about, and what then happens tells what no still of it could.
-Its hero has a working screen (3 → „A working screen"). Where that still fails, or the readings
-replace the direction, another led so takes its place, once. The rule falls away where the owner's
-words or `PRODUCT.md` rule motion out. The other two move or stand still as their ideas ask.
+still, with some motion laid on it, is not that one: at rest its hero says what the page is about,
+and what then happens tells what no still of it could. Its hero has a working screen (3 → „A working
+screen"). Where that still fails, or the readings replace the direction, another led so takes its
+place, once. The rule falls away where the owner's words or `PRODUCT.md` rule motion out. The other
+two move or stand still as their ideas ask.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
 a word: the ground (light or dark, warm or cool), the palette and its temperature, the type's voice,
@@ -402,19 +413,18 @@ is no command. The kinds the ambition counts (a gradient, rendered light, a phot
 picture of the product) measure that amount and nothing else: a direction reaches it by the means
 its own idea chooses, and is never written to take a kind, a lead or an arrangement because the
 sites use it. One direction of the three at most stands at the bar's quiet end, less colour, where
-its own idea is a quiet one; it is never quieter than the bar's quietest site (its quiet place
-empty, its floor is finish and the one visual world above), and its card says that it is the quiet
-one. Colour that stands in a direction's pictures is its colour: a white page with black type round
-large pictures full of colour is as strong as they are, and not the quiet one for its plain ground.
-Quiet is an amount of colour, never of finish: the gallery reading holds it to the same floor as the
-other two (3 → „Then the pairs are read against the calibration gallery"). Where a second direction
-would stand there, it is rewritten before anything is rendered, save in the two cases below. Each
-card says in one line how its colour, its depth, its pictures, or its type and space, reach that
-amount. Where the owner's words ask for less („too loud", „busy"), the floor is the bar's quietest
-site (its quiet place empty, finish and the one visual world above): any direction may stand at the
-quiet end, none quieter than that site, and none is the round's quiet one. With „The craft bar"
-empty there is no ambition: the floor is the one visual world above, and none is the quiet one. No
-direction is read as quiet for standing still.
+its own idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
+that it is the quiet one. Colour that stands in a direction's pictures is its colour: a white page
+with black type round large pictures full of colour is as strong as they are, and not the quiet one
+for its plain ground. Quiet is an amount of colour, never of finish: the gallery reading holds it to
+the same floor as the other two (3 → „Then the pairs are read against the calibration gallery").
+Where a second direction would stand there, it is rewritten before anything is rendered, save in the
+two cases below. Each card says in one line how its colour, its depth, its pictures, or its type and
+space, reach that amount. Where the owner's words („too loud", „busy") or a `calm` tone ask for
+less, the floor is the bar's quietest site, or its finish alone where that is bold: any direction
+may stand at the quiet end, and none is the round's quiet one. With „The craft bar" empty there is
+no ambition: the floor is the one visual world above, and none is the quiet one. No direction is
+read as quiet for standing still.
 
 **Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a

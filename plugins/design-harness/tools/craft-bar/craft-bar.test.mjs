@@ -10,11 +10,11 @@ import { craftBarSites } from '../../lib/records.mjs';
 import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 
 import {
+  REACHES,
   TONES,
   cropFloor,
   daysBetween,
   describeParts,
-  drawSites,
   filesToSave,
   filesToSnapshot,
   freshness,
@@ -27,12 +27,11 @@ import {
   prunableFolders,
   parseCraftBarArgs,
   partsOf,
-  siteBullet,
 } from './craftBarLib.mjs';
 
 afterAll(cleanup);
 
-describe("a new site's craft bar is drawn from the plugin's list", () => {
+describe("a new site's craft bar is taken from the plugin's list", () => {
   const list = DEFAULTS.craftBar.collection;
   const run = (args, cwd = tempDir()) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
 
@@ -40,33 +39,22 @@ describe("a new site's craft bar is drawn from the plugin's list", () => {
     expect(new Set(list.map((c) => c.site)).size).toBe(list.length);
     for (const { site } of list) expect(craftBarSites(`## The craft bar\n\n- https://${site}/\n`)).toEqual([site]);
     for (const tone of TONES) expect(list.filter((c) => c.tone === tone).length).toBeGreaterThanOrEqual(3);
-    expect(list.every((c) => TONES.includes(c.tone))).toBe(true);
+    for (const reach of REACHES) expect(list.filter((c) => c.reach === reach).length).toBeGreaterThanOrEqual(3);
+    expect(list.every((c) => TONES.includes(c.tone) && REACHES.includes(c.reach) && c.sells)).toBe(true);
   });
 
-  test('one quiet and one bold site by lot, never one named by --not; every site can come up', () => {
-    const quiet = list.filter((c) => c.tone === 'quiet');
-    expect(drawSites(list, { random: () => 0 }).map((c) => c.tone)).toEqual(['quiet', 'bold']);
-    const drawn = quiet.map((_, i) => drawSites(list, { tones: ['quiet'], random: () => i / quiet.length })[0]);
-    expect(drawn).toEqual(quiet);
-    expect(drawSites(list, { tones: ['quiet'], not: [quiet[0].site], random: () => 0 })).toEqual([quiet[1]]);
-    expect(drawSites(list, { tones: ['quiet'], not: quiet.map((c) => c.site) })).toEqual([]);
-  });
-
-  test('a bullet is one „The craft bar" is read from', () => {
-    const bullet = siteBullet({ site: 'play.date', tone: 'bold' }, '2026-12-25');
-    expect(bullet).toBe("- https://play.date/ (the bold one of the plugin's list, 2026-12-25)");
+  test('a bullet as the setup writes it is one „The craft bar" is read from', () => {
+    const bullet = "- https://play.date/ (from the plugin's list, 2026-12-25: a toy sold by its play)";
     expect(craftBarSites(`## The craft bar\n\n${bullet}\n`)).toEqual(['play.date']);
   });
 
-  test('pick prints the bullets outside any project, one with --tone, and refuses when none is left', () => {
-    const both = run(['pick']);
-    expect(both.status).toBe(0);
-    expect(both.stdout).toMatch(/^- https:\/\/\S+\/ \(the quiet one .*\)\n- https:\/\/\S+\/ \(the bold one .*\)\n$/);
-    expect(run(['pick', '--tone', 'bold']).stdout).toMatch(/^- https:\/\/\S+\/ \(the bold one .*\)\n$/);
-    const none = run(['pick', '--tone', 'bold', '--not', list.map((c) => `https://www.${c.site}/`).join(',')]);
-    expect(none.status).toBe(1);
-    expect(none.stderr).toMatch(/no site left to draw/);
-    expect(run(['pick', '--tone', 'loud']).stderr).toMatch(/--tone takes quiet or bold/);
+  test('list prints every site with what it sells, its tone and its reach, outside any project', () => {
+    const r = run(['list']);
+    expect(r.status).toBe(0);
+    const lines = r.stdout.trimEnd().split('\n');
+    expect(lines).toHaveLength(list.length);
+    expect(lines[0]).toMatch(/^linear\.app +planning software · quiet · close$/);
+    expect(run(['list', '--tone', 'bold']).stderr).toMatch(/unknown option --tone/);
   });
 
   test("snapshot prints the --css of a listed site whose dialog has no refusal", () => {

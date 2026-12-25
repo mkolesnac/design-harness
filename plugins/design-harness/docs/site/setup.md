@@ -37,20 +37,20 @@ options:
 - **A draft** is not asked: a judgement of what sells, which the owner is rarely the one to make —
   the site's language and the country it sells to (topic 2), who arrives, what each visitor does
   today instead, what frustrates them about it, why they say no and how they arrive (topic 3), what
-  the product is sold as (topic 4), the benefits (topic 5) and the sites whose finish the site is to
-  match (topic 6). The language, the market, who arrives and those sites are settled before the found
-  list and stand in it; the rest is written once the interview's answers are in, before S2. Where
-  the brief states one, it is written as the brief says, unmarked (what the product is sold as is
-  stated where the brief names, in a few words, the kind of product it is — „`<name>` is invoicing
-  for freelance translators"); else it is drafted from the description (topic 1), the brief, the
-  repository and the owner's answers, each line carrying the mark „(drafted by Claude, `<today>`)"
-  in every record (the language and the market are codes, written without a mark; the craft bar's
-  sites carry the mark topic 6 gives them). A draft states no fact: no number, price, customer or
-  proof, and no capability the description and the brief do not name. „All correct" at the found
-  list checks that nothing was misread; it confirms no draft, whose mark goes only where the owner
-  names, restates or confirms its line. An argument that leads elsewhere than a draft needs no
-  reason but selling better, and the voice digest may overturn one. With no description and no brief
-  to draft from, it is open.
+  the product is sold as (topic 4), the benefits (topic 5), and how far the look goes and the sites
+  whose finish it is to match (topic 6). The language, the market, who arrives and topic 6 are
+  settled before the found list and stand in it; the rest is written once the interview's answers
+  are in, before S2. Where the brief states one, it is written as the brief says, unmarked (what the
+  product is sold as is stated where the brief names, in a few words, the kind of product it is —
+  „`<name>` is invoicing for freelance translators"); else it is drafted from the description (topic
+  1), the brief, the repository and the owner's answers, each line carrying the mark „(drafted by
+  Claude, `<today>`)" in every record (the language and the market are codes, written without a
+  mark; the craft bar's sites carry the mark topic 6 gives them). A draft states no fact: no number,
+  price, customer or proof, and no capability the description and the brief do not name. „All
+  correct" at the found list checks that nothing was misread; it confirms no draft, whose mark goes
+  only where the owner names, restates or confirms its line. An argument that leads elsewhere than a
+  draft needs no reason but selling better, and the voice digest may overturn one. With no
+  description and no brief to draft from, it is open.
 - **A fact** — the product's name, its plans and price, what it never does, who runs the site,
   every trust slot's content — is never proposed or drafted. Its answer is the one the brief, the
   repository, a page of the existing site or an earlier answer gives (who runs the site and a
@@ -134,7 +134,7 @@ before it lists, numbered:
 - every found answer, each with its question in a few plain words and its mark, and for topic 1's
   drafts what each rests on;
 - for a site, the drafts of topics 2 and 3 — the site's language, the country it sells to and each
-  kind of visitor, each with its mark and in a few words what it rests on — and topic 6's line;
+  kind of visitor, each with its mark and in a few words what it rests on — and topic 6's lines;
 - for a site, topic 7's lines: who runs the site where something named it, each trust slot found
   save quotes its question already answered, and one line naming what was not found (the slots, who
   runs the site, the plans and price, what it never does, and topic 8's real things), so each can be
@@ -152,8 +152,8 @@ nothing found there is no list, and no question asks about one.
 **A correction** is the owner's own words, written unmarked, as if typed at its question, save the
 craft bar's sites, written `(picked by the owner, <today>)`:
 
-- a corrected description has who arrives (topic 3) drafted again from it; a corrected language,
-  market or craft bar is written as topics 2 and 6 say;
+- a corrected description has who arrives (topic 3) and topic 6 drafted again from it; a corrected
+  language, market, reach of the look or craft bar is written as topics 2 and 6 say;
 - one that makes a trust slot or who runs the site real without saying what it is („we do have a
   guarantee") has its question asked straight after the found list, „What is `<it>`, in your own
   words? Type it under Other.", with the options „A fact" gives it (above). One that says what it
@@ -292,20 +292,30 @@ question waits with them, in the call after.
    brief lists benefits, they are the brief's own, in its order and words, unmarked. Which benefits
    a page leads with (the product facts' „Ranking") is never asked: until the homepage is built,
    the benefits' order stands in for it.
-6. **The craft bar.** Sites whose finish the owner wants theirs to match. Not asked: they are a
-   found answer or drawn from the plugin's own list, and the found list has a line for them either
-   way.
+6. **How far the look goes, and the craft bar.** Not asked: each is a line of the found list.
+   - **How far the look goes from the usual** is the product's to say, and a draft where the brief
+     does not. The usual is what this product's buyers know and trust, which need not be how software
+     sites look. It is `close` where they come to judge the product, and a page they can use at sight
+     lets them: most software. It is `own` where the look is itself part of what they buy (whoever
+     sells design is judged by theirs), or where the usual look would hide what the product is. With
+     it goes the tone these buyers need to trust it: `calm` only where strong colour or play would
+     cost that trust, else a word or two of their world. No industry settles either: the line says
+     why, from topics 1 and 3 („close, calm: a clinic's manager is choosing who handles patients'
+     records"). The found list's line: „how unusual the look is: close to what they know, and calm
+     (drafted by Claude: `<why>`)".
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
-     with a page's own path where the owner names one page) and marked as found; none is drawn.
-   - **Else two are drawn by lot, never chosen.** `design-harness craft-bar pick` (with `--not
-     <host>` for the product's own site, where it has one) prints one quiet and one bold site of
-     `defaults.craftBar.collection`, a list looked at and approved for how well its sites are made,
-     as the two bullets „The craft bar" takes. It is run once and its sites stand, however unlike
-     the product: they say how finished this site must be, and one taken for its likeness would pull
-     the site towards its style. The found list's line: „sites to match for finish: `<site>` and
-     `<site>`, from a fixed list of very well-made ones. To use your own instead, type their
-     addresses, or „none""; the owner may name others after the setup's report too.
+     with a page's own path where the owner names one page) and marked as found; none is added.
+   - **Else two are taken from the plugin's own list**, looked at and approved for how well its sites
+     are made and how easily they are used. `design-harness craft-bar list` prints each with what it
+     sells, how strong its colour is (`quiet`, `bold`) and how far it goes (`close`, `own`). Two
+     that suit the line above are taken: both quiet where the tone is calm, else one quiet and one
+     bold, at least one of its reach, never the product's own, nor one for selling the same or for
+     being the best known. Each is a bullet of „The craft bar": `- https://example.com/ (from the
+     plugin's list, <today>: <why it suits>)`. They say how finished this site must be, never how it
+     looks. The found list's line: „sites to match for finish: `<site>` and `<site>`, from a fixed
+     list of very well-made ones. To use your own instead, type their addresses, or „none""; the
+     owner may name others after the setup's report too.
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
    (`docs/site/records.md` → „`PRODUCT.md`": proof from peers, a public record of expertise,
    accountability in writing, a human path) are found, not asked: each is read in the brief, the
@@ -411,31 +421,31 @@ sold worldwide."); `{{date}}` today.
 - **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`. Users from topic 3, and its outcome from
   topic 1's first answer („a convinced visitor asks for early access"); Product Purpose's site's job
   from that answer too (then anything else the owner ranks); Positioning from the brief's own
-  statement of what the product is sold as, else topic 4's draft, open where neither is; today's
-  homepage argument (`{{positioning.today}}`), for a new site „none yet —
-  `/design-harness:create-site` writes it with the homepage it builds.", for a site that exists its
-  homepage's own: „„`<its headline>`" — `<what its lead says, in one sentence>`."; the parts a visitor
-  works in (`{{workedIn}}`), „none yet.", but for a site that exists each tool or form its pages
-  hold, by its page's path and what it is for; who runs the site (`{{operator}}`) and the trust
-  slots from topic 7; Evidence on Hand lists what proof exists and names every absent kind
-  (testimonials, counts, logos, press) as absent so no run invents it. Every draft carries its mark
-  and a found answer its own; a slot with several answers holds a bullet for each, here, in the
-  product facts and on the persona cards alike. `{{stage}}` restates no stage, so it stays true when
-  the stage moves: „the product facts' „Stage" line, the one place it is kept. It says what a
-  visitor can do today, and so what the page's button asks for. A page speaks of the product in the
-  present tense whatever that line says, never mentions that the product is still being built, and
-  never says a visitor can start today where they can only ask for access or join a waitlist."
-  `{{stack}}` is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create-site` on
-  `<today>`." for the scaffold, else the site's own. `{{standingRules}}` and `{{refuseItem}}` are the
-  owner's own standing rules, dated and in the owner's words, or „none yet". `{{captureForm}}` is „,
-  or a composed capture of its screen, still or in motion as an app reel" where the repository holds
-  the product's own app (a folder other than `<folder>` whose `package.json` depends on a web
+  statement of what the product is sold as, else topic 4's draft, open where neither is, with topic
+  6's reach and tone (`{{positioning.reach}}`); today's homepage argument (`{{positioning.today}}`),
+  for a new site „none yet — `/design-harness:create-site` writes it with the homepage it builds.",
+  for a site that exists its homepage's own: „„`<its headline>`" — `<what its lead says, in one
+  sentence>`."; the parts a visitor works in (`{{workedIn}}`), „none yet.", but for a site that
+  exists each tool or form its pages hold, by its page's path and what it is for; who runs the site
+  (`{{operator}}`) and the trust slots from topic 7; Evidence on Hand lists what proof exists and
+  names every absent kind (testimonials, counts, logos, press) as absent so no run invents it. Every
+  draft carries its mark and a found answer its own; a slot with several answers holds a bullet for
+  each, here, in the product facts and on the persona cards alike. `{{stage}}` restates no stage, so
+  it stays true when the stage moves: „the product facts' „Stage" line, the one place it is kept. It
+  says what a visitor can do today, and so what the page's button asks for. A page speaks of the
+  product in the present tense whatever that line says, never mentions that the product is still
+  being built, and never says a visitor can start today where they can only ask for access or join a
+  waitlist." `{{stack}}` is „Astro with Tailwind CSS v4, scaffolded by `/design-harness:create-site`
+  on `<today>`." for the scaffold, else the site's own. `{{standingRules}}` and `{{refuseItem}}` are
+  the owner's own standing rules, dated and in the owner's words, or „none yet". `{{captureForm}}`
+  is „, or a composed capture of its screen, still or in motion as an app reel" where the repository
+  holds the product's own app (a folder other than `<folder>` whose `package.json` depends on a web
   framework: the `ui` surface setup will find), else empty. The three words, the owner's fixed look,
   the principles, the beliefs in order, who reads the site on what, `{{users.whyBuy}}`,
   `{{voice.owner}}` and `{{picturesOwnerFixed}}` are open unless the owner said them. Two sections
   close the file:
-  - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, a drawn one as `pick`
-    printed it, the address written in full (`https://example.com/`) so `design-harness config show`
+  - **„The craft bar"** — `{{craftBar}}`: topic 6's sites, one bullet each, the address
+    written in full (`https://example.com/`) so `design-harness config show`
     reads it; a site the brief or the
     owner's words name, `(from the brief, <today>)` or `(from your answer, <today>)`, and one the
     owner gives at the found list `(picked by the owner, <today>)`; „None: the owner wants no site
