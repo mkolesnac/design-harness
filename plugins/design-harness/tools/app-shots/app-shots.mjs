@@ -6,7 +6,7 @@
  *   design-harness app-shots [--base http://localhost:5173] --out <scratch>/captures \
  *     [--surface NAME] [--signed-out] \
  *     [--viewports 1366x768,1920x1080,390x844] [--kinds first,full] [--session NAME] [--keep-open] \
- *     [--reduced-motion] \
+ *     [--reduced-motion] [--controls [--against <an earlier run's folder>]] \
  *     (--routes /invoices,/invoices/<id> | --states <states.json>)
  *
  * For every route (or state) × viewport it opens the route, scrolls it through
@@ -76,6 +76,12 @@
  * (`prefers-reduced-motion: reduce`) does: a film step then shows what such a
  * user sees after the press.
  *
+ * `--controls` writes beside each capture's pictures the list of the buttons, links and
+ * fields that can be seen when it is taken, `<name>-<width>-controls.txt`: a line each, its
+ * kind, its name and where a link leads. With `--against <folder>`, an earlier such run of
+ * the same states, it prints for each capture what was there then and is gone, and what is
+ * new: how a change of look is held to losing nothing. A difference does not fail the run.
+ *
  * Exit codes: 0 every capture written; 1 bad usage or an invalid settings
  * file; 2 the browser failed or a capture is missing (the
  * playwright-cli output is printed); 3 the surface needs a sign-in it does
@@ -88,7 +94,7 @@ import { devStripForSurface } from '../../lib/browser/devStrip.mjs';
 import { pwSync as pw } from '../../lib/browser/playwright.mjs';
 import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSignIn } from '../../lib/browser/signIn.mjs';
 import { judgingViewport, resolveSurface, runMain, takeSurfaceOption, withSurfaceBase } from '../../lib/browser/surface.mjs';
-import { brokenPageWarnings, buildRunCode, DEFAULT_VIEWPORTS, parseArgs, planCaptures, redirectWarnings, statesFromRoutes, validateStates } from './appShotsLib.mjs';
+import { brokenPageWarnings, buildRunCode, compareControls, controlLines, controlsName, DEFAULT_VIEWPORTS, parseArgs, planCaptures, redirectWarnings, statesFromRoutes, takeControls, validateStates } from './appShotsLib.mjs';
 
 const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--surface <name>] [--signed-out]
   --base defaults to the surface's URL (surfaces.<s>.url); a route that redirects is warned about,
@@ -99,6 +105,9 @@ const USAGE = `usage: design-harness app-shots [--base <url>] --out <dir> [--sur
   [--keep-open]  with --session: leave the session open (on the last captured
                  state) for your own playwright-cli calls; you close it
   [--reduced-motion]  open every page as a browser that asks for reduced motion
+  [--controls]  also write <name>-<width>-controls.txt: the buttons, links and fields in sight
+  [--against <dir>]  with --controls: print what an earlier run's lists in <dir> held and these
+                 do not, and the other way round
   (--routes /a,/b | --states <file.json>)
 states file: [{ "name", "route", "viewports"?, "kinds"?, "steps"? }]; a step is one of
   click {role?,name|text|placeholder,nth?} · hover {…as click} (the pointer stays, so later shots
@@ -151,7 +160,7 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const plan = planCaptures(states, { viewports: opts.viewports, kinds: opts.kinds, outDir, base: opts.base });
   const codeFile = join(outDir, `_app-shots-${process.pid}.js`);
-  writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ hideCss, plan, reducedMotion: opts.reducedMotion }), plan.map((c) => c.url)));
+  writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ hideCss, plan, reducedMotion: opts.reducedMotion, controls: opts.controls }), plan.map((c) => c.url)));
 
   let failed = false;
   try {
@@ -170,8 +179,11 @@ async function main() {
       // The run's return value: per capture, the final URL and the scrollWidth.
       const result = /### Result\s*\n([\s\S]*?)(?:\n###|$)/.exec(run.stdout || '');
       if (result) {
-        console.log(result[1].trim());
-        for (const line of [...redirectWarnings(plan, result[1].trim()), ...brokenPageWarnings(result[1].trim())]) console.error(line);
+        const json = result[1].trim();
+        const { lists, printed } = opts.controls ? takeControls(json) : { lists: [], printed: json };
+        console.log(printed);
+        for (const line of [...redirectWarnings(plan, json), ...brokenPageWarnings(json)]) console.error(line);
+        for (const list of lists) writeControls(list, outDir, opts.against);
       }
     }
   } catch (err) {
@@ -198,6 +210,27 @@ async function main() {
     }
   }
   return failed ? 2 : 0;
+}
+
+/** Writes one capture's list of controls and, with an earlier run to hold it against, prints what differs. */
+function writeControls({ name, width, controls }, outDir, against) {
+  const file = controlsName(name, width);
+  const text = controlLines(controls).join('\n');
+  let before = null;
+  if (against) {
+    try {
+      before = readFileSync(join(resolve(against), file), 'utf8');
+    } catch {
+      console.log(`${name} at ${width}: no list of it in ${against}`);
+    }
+  }
+  writeFileSync(join(outDir, file), `${text}\n`);
+  console.log(join(outDir, file));
+  if (before === null) return;
+  const { gone, more } = compareControls(before, text);
+  if (gone.length === 0 && more.length === 0) console.log(`${name} at ${width}: the same controls as before`);
+  for (const c of gone) console.log(`${name} at ${width}: GONE ${c}`);
+  for (const c of more) console.log(`${name} at ${width}: new ${c}`);
 }
 
 runMain('app-shots', main);

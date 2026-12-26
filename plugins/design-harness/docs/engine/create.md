@@ -3,10 +3,9 @@
 Read by `/design-harness:create-site`, `/design-harness:create-app` and
 `/design-harness:create-readme`, and by each job a creation starts. Each command makes the one thing
 its name says, from nothing to a branch merged into the owner's: a marketing site, an app's look and
-main screens, or the repository's README. **It always works as in an empty
-repository**: new pages, new looks, new layouts, nothing kept of one that was there. Where one
-is there, the owner is asked one thing, whether to discard it or to stop; an app that is there is
-left alone.
+main screens, or the repository's README. **It always works as in an empty repository**: new pages,
+new looks, new layouts, nothing kept of one that was there. Where one is there, the owner is asked
+one thing, whether to discard it or to stop; an app gets a new look instead.
 
 A creation is long and outlives sessions, so it is saved as it goes (`docs/engine/saved-run.md`).
 Its own notes, `run.md` in its folder, hold what a later session or a later job needs: what is being
@@ -30,6 +29,8 @@ begins and ends.
 | `homepage` | the site's pages and their order, the homepage and the site's look | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/structure`, `site/page`, `site/look` |
 | `page <page>` | one other page, in that look | `engine/create`, `engine/saved-run`, `engine/steps`, `site/core`, `site/page` |
 | `app` | the app's main screens and their look | `engine/create`, `engine/saved-run`, `engine/steps`, `ui/create` |
+| `new-look` | another look for an app that exists, on two or three of its screens, for the owner to decide on | `engine/create`, `engine/saved-run`, `engine/steps`, `ui/create`, `ui/new-look` |
+| `screens` | that look on every other screen of the app | `engine/create`, `engine/saved-run`, `engine/steps`, `ui/new-look`, `ui/new-look-screens` |
 | `readme` | the README, whole | `engine/create`, `engine/saved-run`, `engine/steps`, `readme/run`, `readme/core` |
 
 ## What a creation makes
@@ -50,15 +51,30 @@ begins and ends.
 What the project lacks beside it is neither made nor asked about. Words that ask for something the
 command does not make get one line that names the command for it: `/design-harness:create-site`,
 `/design-harness:create-readme`, or for an app's screens `/design-harness:create-app`, or
-`/design-harness:improve-app` where the app exists. Where they ask for nothing else, the creation
-ends there, nothing saved. Every other word is about the product, and is setup's brief.
+`/design-harness:improve-app` where the app exists and they name what is wrong with it. Where they
+ask for nothing else, the creation ends there, nothing saved. Every other word is about the product,
+and is setup's brief.
 
 ## Where one exists already
 
-**An app is never discarded**: behind its screens stands work this plugin cannot make again.
-`create-app` where one exists ends with one line that names `/design-harness:improve-app` with the
-owner's words, nothing asked, saved or changed. Where the words plainly ask for another app beside
-it, that one is made, in a folder of its own.
+**An app is never discarded**: its screens hold work this plugin cannot make again. It gets a new
+look, all it does kept (`docs/ui/new-look.md`). By the owner's words:
+
+- **They plainly ask for a new look** („make it look modern"): it is begun, nothing asked here.
+- **They plainly ask for another app** beside it: that one is made, in a folder of its own.
+- **They name what is wrong with a screen or how it works** („the invoice list is heavy"): one line
+  gives `/design-harness:improve-app` with their words, and the creation ends, nothing saved.
+- **Anything else, or nothing typed:** one `AskUserQuestion`: „You already have an app (`<folder>`).
+  Give it a new look?", what is typed under Other read as above. Neither option is marked
+  „(Recommended)": **„Give it a new look"** — „What the app does stays. You see the new design on
+  two or three screens and decide before the rest is changed." — and **„Stop"** — „Nothing is
+  changed. `/design-harness:improve-app` fixes the screens in the look they have.", which ends the
+  creation, nothing saved.
+
+Which app, where the project has several, is settled as a site is, below. Before a new look is
+begun, `git status --porcelain --untracked-files=all` is read: a file of the app's folder, or one
+its screens use, that is not committed ends the creation with one line that names it, says it is to
+be committed first and gives the command to type then, a record a cut-short setup wrote aside.
 
 **Of a site and a README it is always asked, whatever the owner typed**, before anything is saved.
 Which site is meant, where the project has several, is the one their words name, else asked first
@@ -110,7 +126,7 @@ the site, nothing saved.
    product to visitors, whatever `kind` the detection gives it; where the pages do not settle it,
    the `kind` question of `docs/settings.md` → „Writing the settings" is asked, and it is one only
    on „A marketing site". One that exists is asked about now („Where one exists already"). For
-   `create-app` nothing is asked here: a folder with screens is an app that exists, unless its pages
+   `create-app` a folder with screens is an app that exists, unless its pages
    sell the product or only document it, whatever `kind` the settings give it. A README that holds
    nothing yet, or a framework's starter of the owner's (one that a cut-short setup made is used as
    it is), and is not committed as it stands ends the creation with the line that it is to be
@@ -143,7 +159,9 @@ homepage is picked**, by the homepage's job, that it takes about an hour from he
 longer, with nothing to answer. Where the project has an app that signs in and the session lacks its
 account, the first two add that the job may ask for it. An app's creation says, once setup has what
 the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
-they can leave meanwhile. A README's says none of this.
+they can leave meanwhile. A new look for an app says, before its first job, that the screens to
+decide on take about an hour, sometimes longer; once it is taken, how many are left, and that they
+can leave meanwhile. A README's says none of this.
 
 ## 1 — What was there is discarded
 
@@ -203,6 +221,13 @@ The worktree".
 `create-app`: the `app` job (`docs/ui/create.md`), asked nothing. Then step 7. Saved as „4 — The app",
 its section holding what the job returned.
 
+`create-app` where the app exists: the `new-look` job, which asks one question. Saved as „4 — The
+new look", its section holding what the job returned. On „Use it for the whole app", the `screens`
+job, saved as „4 — The other screens"; then step 7. On „Stop", nothing is merged: the app's server
+is stopped, one line says that the app is as it was and names each correction to a record that goes
+too, the session leaves the worktree (`ExitWorktree` with `keep`), and `design-harness run discard
+<id>` takes it, its branch and the record.
+
 `create-readme`: the `readme` job (`docs/readme/run.md` → „The scope" → „Writing it whole"),
 asking only for the top picture, where its procedure does, and the sign-in a screenshot needs. Then
 step 7. Saved as „4 — The README", its section naming the commits, the preview link, what the report
@@ -259,9 +284,10 @@ When the last page is done, or, for a README or an app, step 4 has reported:
 - **What to publish before it goes live**, right under the link: each capability a page or the README
   states that the published version lacks, and the hosting settings step 2 names.
 - **What was made**, page by page: what it argues in one line; each choice made without asking, with
-  the runner-up; what a visitor can use on it, where there is any such thing; or the
-  README; or the app's screens, its look with the two not taken, the job as it can be tried press by
-  press, and what runs on sample records, with the file where a backend is connected.
+  the runner-up; what a visitor can use on it, where there is any such thing; or the README; or the
+  app's screens, its look with the two not taken, the job as it can be tried press by press, and
+  what runs on sample records, with the file where a backend is connected; or, for an app that
+  existed, all its two jobs returned, what was not looked at and what waits behind a press first.
 - **Examples to replace**, where a page shows any, as the jobs returned them (`docs/site/core.md` → 7).
 - **What was discarded**, where something was: the pages by name, the legal ones called that, since a
   site that sells needs them again, and the command that brings the old one back.
@@ -286,7 +312,12 @@ over. One that judges an app's look as a whole and names no fix („too cold", �
 turns it down, and it is made again, in place of that passage's one changed version, each time they
 say so: a fresh look agent gets their words and the look they turned down, and its look is built
 over the same screens (`docs/ui/create.md` → „3 — The look", „5 — Build", 6, 7), from the plan the
-job left in the creation's folder. When the owner says the work is done:
+job left in the creation's folder; for an app that existed, by the jobs `new-look` and `screens`
+once more, the first on their words and the looks turned down, saved under names of their own („4 —
+The new look: the second"). Nothing is merged until `screens` has ended; cut short, it is gone on
+with when the owner asks (`design-harness run list --all`), as one line tells them at its start; on
+„Stop" the branch goes back to the commit last merged, and the creation stays open. When the owner
+says the work is done:
 
 1. **The lessons**: `/design-harness:lessons`, once, with no surface named, so those on another
    surface the creation touched are filed too (`docs/engine/steps.md` → 8).
@@ -439,9 +470,10 @@ and places, its detector lines and what it fixed go under `FOR THE CALLER:`, fro
 - **Its links.** A link to a page of the queue not built yet stands, listed as waiting for its page
   (`docs/site/core.md` → 6 → „The site's every link is followed").
 - **What it asks**: the setup's questions (what may be shown among them: 2), the homepage's one
-  call, the README's top picture, and a sign-in the session lacks (a `page` or an `app` job not even
-  that). Everything else is taken as recommended and named in its report, with the runner-up; a fix
-  a binding rule blocks is narrowed and named in the creation's `run.md` alone.
+  call, the new look's one question, the README's top picture, and a sign-in the session lacks (a
+  `page` or an `app` job not even that). Everything else is taken as recommended and named in its
+  report, with the runner-up; a fix a binding rule blocks is narrowed and named in the creation's
+  `run.md` alone.
 - **Its end.** It reports as its procedure says, without the lessons line and, in a creation of a
   site, without what its checks found („What the report carries"), closes its record at once
   (`design-harness run finish`), and gives under `FOR THE CALLER:` (`docs/engine/deputy.md`, item 6)

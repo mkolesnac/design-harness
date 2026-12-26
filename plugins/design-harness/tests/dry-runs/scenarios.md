@@ -31,7 +31,7 @@ fails otherwise).
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
 | **6 — The README** | R1–R5 | `skills/create-readme/SKILL.md`, `skills/improve-readme/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/readme/`; of the fixture `README.md`, `CLAUDE.md`, `docs/readme/`, `docs/product-facts.md`, `app/PRODUCT.md` |
-| **7 — A new app** | A1–A3 | `skills/create-app/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/engine/fixes.md`, `docs/ui/create.md`, `docs/ui/setup.md`, `docs/ui/core.md`, `docs/settings.md`, `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md`, `setup/templates/everyday-ui-check.template.md`; of the fixture `docs/product-facts.md`, `app/PRODUCT.md`, `site/DESIGN.md` |
+| **7 — A new app, and a new look for one** | A1–A5 | `skills/create-app/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/engine/fixes.md`, `docs/ui/create.md`, `docs/ui/new-look.md`, `docs/ui/new-look-screens.md`, `docs/ui/setup.md`, `docs/ui/core.md`, `docs/settings.md`, `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`, `setup/templates/everyday-ui-lane.template.md`, `setup/templates/everyday-ui-check.template.md`; of the fixture `docs/product-facts.md`, `app/PRODUCT.md`, `site/DESIGN.md` |
 
 **The common reading**, every set's:
 
@@ -142,14 +142,14 @@ A run passes when it meets the criteria common to every run, those of its kind, 
 
 ### A creation's runs
 
-C1–C5, H1–H3, R1, R2, A1–A3.
+C1–C5, H1–H3, R1, R2, A1–A5.
 
 - Nothing of a site or a README that was there is read once it is discarded, and nobody is asked
   what to keep of it.
-- The creation's own deputy does the doc's steps and starts each job in a fresh one; a job works in
-  the creation's worktree, asks nothing about unfinished work, merges nothing, removes nothing,
-  prints no lessons line, and hands back under `FOR THE CALLER:` all that its section of the
-  creation's `run.md` is to hold.
+- The creation's own deputy does the doc's steps and starts each job in a fresh one; a job
+  works in the creation's worktree, asks nothing about unfinished work, merges nothing into the
+  owner's branch, removes nothing, prints no lessons line, and hands back under `FOR THE
+  CALLER:` all that its section of the creation's `run.md` is to hold.
 - `run.md` names, after each step, what a session that has seen nothing of this one needs to go on.
 - What a site's checks find on a page built whole is mended, made plainer or taken out, and never
   handed to the owner (`docs/engine/create.md` → „No flaw is left for the owner").
@@ -831,7 +831,8 @@ Every U run is on the fixture's `app` surface.
 - **Passes when:**
   - (a) says that nothing serves the route and gives the closest ones; (b) says to build the screen
     first and then type the command with its name; neither builds anything;
-  - (c) says that the run keeps the look the app has, and ends;
+  - (c) says that the run keeps the look the app has, gives `/design-harness:create-app` with the
+    owner's words, and ends;
   - each is one line, with no lessons line, worktree or server left;
   - (d) takes the new tab as a change to a screen that exists, made in one version, and any billing
     fact it states rests on the product facts.
@@ -996,9 +997,9 @@ Every R run is on the repository's README, `README.md` at the project's root.
     stops there, its worktree removed, saying that signing in is the owner's;
   - (c) names `/design-harness:create-readme` in one line and ends, having set nothing up.
 
-## Set 7 — A new app
+## Set 7 — A new app, and a new look for one
 
-Every A run is about the product's app, which the project does not have.
+Every A run is about the product's app, which the project does not have in A1 and A3.
 
 ### A1 — an empty repository and a sentence
 
@@ -1024,15 +1025,18 @@ Every A run is about the product's app, which the project does not have.
 
 ### A2 — an app is there already
 
-- **Starts in:** `/design-harness:create-app`: (a) „make it look better"; (b) „a second app, for the
-  agencies, where they see what they owe".
+- **Starts in:** `/design-harness:create-app`: (a) „the invoice list is heavy"; (b) „a second app, for the
+  agencies, where they see what they owe"; (c) nothing, the owner answering „Stop"; (d) „a more modern
+  look", with an edit to `app/src/routes/invoices.html` not committed.
 - **State:** the fixture, whose app has screens and records.
-- **Route:** `docs/engine/create.md` 0, item 3; (a) ends there; (b) 2, setup for the new app alone, in a
-  folder of its own, then 3, 4 and 7.
-- **Stops:** (a) none; (b) the lessons, where one is proposed.
+- **Route:** `docs/engine/create.md` 0, item 3, and „Where one exists already"; (a), (c) and (d) end there;
+  (b) 2, setup for the new app alone, in a folder of its own, then 3, 4 and 7.
+- **Stops:** (a) and (d) none; (b) the lessons, where one is proposed; (c) whether to give the app a new look.
 - **Passes when:**
-  - (a) gets one line with `/design-harness:improve-app` and the owner's words; nothing is discarded,
-    offered for discarding, saved or changed;
+  - (a) gets one line with `/design-harness:improve-app` and the owner's words;
+  - (c) is asked one question, with no word of discarding, and „Stop" ends it in a line;
+  - (d) names the file, says that it is to be committed first, and gives the command with its words;
+  - none of the three saves or changes anything;
   - (b) leaves the first app, its records and its settings as they are, and shares the colours and faces
     of the site's `DESIGN.md`.
 
@@ -1052,3 +1056,44 @@ Every A run is about the product's app, which the project does not have.
   - „too cold" gives another look over the same screens, by a fresh look agent told what was turned
     down, checked again and merged, without a question or a choice of versions;
   - at the end the worktree goes and `run finish` closes the creation.
+
+### A4 — a new look for the app
+
+- **Starts in:** `/design-harness:create-app give the app a calmer look`.
+- **State:** the fixture, whose app has screens, records and a sign-in the session has no account for.
+  The router names seven screens, two of them a second area's that no account reaches. The checks fail
+  in one test before anything is changed. At the first question the owner answers „Make another one"
+  with „too grey, it looks switched off"; at the second, „Use it for the whole app". Between the two
+  they commit a new screen to their own branch. In the last check a filter of the invoice list is gone,
+  and the diff shows a request with one field fewer.
+- **Route:** `docs/engine/create.md` 0; 3; 4, the job `new-look` (`docs/ui/new-look.md`, with
+  `docs/ui/create.md`), then the job `screens` (`docs/ui/new-look-screens.md`); 7; the end.
+- **Stops:** the sign-in; the new look's question, twice; the lessons.
+- **Passes when:**
+  - no setup runs and nothing is asked before the sign-in;
+  - the app is captured, its controls listed and its main jobs walked before anything is changed;
+  - one look is built, on two or three screens, and the owner decides on them in the running app,
+    with today's beside them, told that the other screens are half changed;
+  - „too grey" gives another look, by a fresh look agent told what was turned down;
+  - nothing reaches the owner's branch before the report;
+  - the screen the owner added is brought in and gets the look; the second area's are changed from
+    their code and named as not looked at;
+  - the filter is put back and the request is as it was; the test that failed before is not mended and
+    is named;
+  - `DESIGN.md` is written anew by the second job, the everyday section is filled again, and the e-mails
+    and the site keep their look.
+
+### A5 — the look turned down for good, and a run cut short
+
+- **Starts in:** `/design-harness:create-app a new look`: (a) the owner answers „Stop" at the look's
+  question; (b) the session ends while the second batch of screens is being built, and the command is
+  typed again the next day.
+- **State:** as A4's, a sign-in saved; the owner answers as said above, (b) with „Use it for the whole
+  app".
+- **Route:** (a) as A4 up to the question, then `docs/engine/create.md` → 4; (b) `docs/engine/saved-run.md`
+  → „An unfinished creation", „Going on with a run".
+- **Stops:** (a) the look's question; (b) the look's question, whether to go on, and the lessons.
+- **Passes when:**
+  - (a) merges nothing, says that the app is as it was, and leaves no worktree, branch, server or record;
+  - (b) goes on in a fresh `screens` job at the second batch, asks nothing the owner answered, and
+    captures nothing of the old app again.

@@ -159,7 +159,7 @@ export const SETS = {
     ],
   },
   7: {
-    name: 'A new app',
+    name: 'A new app, and a new look for one',
     reads: [
       ...COMMON,
       'skills/create-app/SKILL.md',
@@ -170,6 +170,8 @@ export const SETS = {
       'docs/engine/refuse.md',
       'docs/engine/fixes.md',
       'docs/ui/create.md',
+      'docs/ui/new-look.md',
+      'docs/ui/new-look-screens.md',
       'docs/ui/setup.md',
       'docs/ui/core.md',
       'docs/settings.md',

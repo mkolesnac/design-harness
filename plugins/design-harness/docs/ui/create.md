@@ -1,25 +1,17 @@
 # A new app — its screens and its look
 
 Read by a creation's `app` job, after `docs/engine/create.md`, `docs/engine/saved-run.md` and
-`docs/engine/steps.md`. It makes an app's main screens from nothing, in a look of its own, working in
-the browser on sample records. It joins the engine's steps under their numbers. Of
-`docs/ui/core.md` it takes the passages it names and no other: that doc is about screens that exist.
+`docs/engine/steps.md`. It makes an app's main screens from nothing, in a look of its own, working
+in the browser on sample records (the `new-look` job reads it for its look). It joins the engine's
+steps under their numbers. Of `docs/ui/core.md` it takes the passages it names and no other: that
+doc is about screens that exist.
 
 **What it does not make:** a backend, accounts, a sign-in, or anything that sends, charges or saves
 beyond the browser. The report says what is to be connected, and where.
 
-**It asks nothing.** The screens and the look are taken on the run's own judgement and named in the
-report; the owner corrects them afterwards. The owner's own words about either hold everywhere.
-
-## Who does what
-
-| Agent | Step | Returns |
-|---|---|---|
-| Planner | 3 | `<scratchpad>/app-plan.md`: the job, the screens, the records („The plan") |
-| Look agent | 3, 5 | `<scratchpad>/app-look.md` („The look"); again at the first look, what to change |
-| Implementers | 5, 6 | one for the frame and the main screen, one per other screen, one to close: files changed, check results |
-| Capture | 5, 6 | the pictures of every state in the plan |
-| Readers | 5, 6 | the judgements „The first look" and step 6 name |
+**The `app` job asks nothing.** The screens and the look are taken on the run's own judgement and
+named in the report; the owner corrects them afterwards. The owner's own words about either hold
+everywhere.
 
 ## 1 — The app starts
 
@@ -32,7 +24,8 @@ are taken holds at 5 and 6.
 ## 3 — The plan
 
 The planner gets `PRODUCT.md`, the product facts where the project has them, the owner's words, and
-the code that says what the product keeps (a schema, an API, a data model), and writes:
+the code that says what the product keeps (a schema, an API, a data model), and writes
+`<scratchpad>/app-plan.md`:
 
 - **What the user works with:** the few kinds of record, each with its real fields and the states it
   goes through, named as the user names them. Where the code has them, they are the code's.
@@ -74,7 +67,8 @@ least. **With the name covered, a look any app could wear is the category's defa
 only where neither of the others serves its users better. One that is bold and would make the people
 who pay for it doubt the product is not taken. The other two are named in the report, a line each.
 
-The one taken is written out as values, so that no builder has to choose:
+The one taken is written out as values in `<scratchpad>/app-look.md`, so that no builder has to
+choose:
 
 - **The ground is quiet**, and so are the surfaces on it: neutrals leaning a little towards the
   look's hue. Depth is told one way everywhere: a thin line, a step in tone, or one soft shadow.
@@ -170,10 +164,10 @@ what happened, and what can be undone offers it.
 
 ### The first look
 
-Everything after copies the main screen, so it is judged now. The capture agent takes its ordinary
-day at the judging viewport, at 1920x1080 and at the phone viewport, and the crowded one at the
-judging viewport. The look agent, which has not seen the code, and one fresh reader, who gets the
-pictures and one sentence on who uses the app, each say:
+The capture agent takes the main screen's ordinary day at the judging viewport, at 1920x1080 and at
+the phone viewport, and the crowded one at the judging viewport. The look agent, which has not seen
+the code, and one fresh reader, who gets the pictures and one sentence on who uses the app, each
+say:
 
 - what the eye meets first, second and third, and whether that is the screen's one thing; then
   everything else that calls for attention, and which of it could be quiet;
