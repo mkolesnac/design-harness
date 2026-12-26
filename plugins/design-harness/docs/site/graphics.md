@@ -221,10 +221,13 @@ page. Where there is more of the thing than can be filled so, the picture shows 
 goes closer, until all it shows is finished and the part that carries the claim is large enough to
 read where the section stands.
 
-**A thing made of text** (a page, a document, a sheet of versions) is there to be seen: it stands
-cropped and large, so that its design shows and not its lines, and the one part that carries the
-claim stands large in it. It stands whole and small only where the claim is how it looks as a whole
-or how many there are, and several are then each a finished one. Its small lines are real words, its
+**A thing made of text** (a page, a document, a sheet of versions) is there to be seen, and is taken
+at once for the one thing it is: it stands in a frame of its own, from its top, cut once at its foot
+where it is longer, small enough that the window holds it with its section's heading and some rest
+round it, and its design shows, not its lines. Two are two frames with a gap between them, never
+joined in one. It is cropped closer only where one part of it carries the claim, which then stands
+large in it, and shown whole and small only where the claim is how it looks as a whole or how many
+there are, several then each a finished one. Its small lines are real words, its
 design and not its lettering: no reader's word that they cannot be read, no lettering check (but for
 garbled letters) and no 14 px floor fails the piece for them, while the part that stands large
 answers to all three. Cropped, it shows no more lines than its claim takes, whatever the visitor

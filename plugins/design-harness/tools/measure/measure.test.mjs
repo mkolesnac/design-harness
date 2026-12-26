@@ -540,10 +540,10 @@ describe('--hold: how a page takes a wider window', () => {
     expect(kinds(oneEdge)).toContain('short 1');
   });
 
-  test('running text that grew too large with the window is marked, a lead that was always large and a display quote are not', () => {
+  test('text that grew with the window is marked, a headline too; text that was always large, stayed small or grew by a tenth is not', () => {
     const at = (f) => ({ k: 'text', c: 60, f });
-    const r = holdReport({ narrow: read(1920, [['1', 60, 900, at(25)], ['2', 60, 900, at(32)], ['3', 60, 900, at(18)], ['4', 60, 900, at(58)]]), wide: read(3840, [['1', 120, 1800, at(50)], ['2', 120, 1800, at(32)], ['3', 120, 1800, at(24)], ['4', 120, 1800, at(77)]]) });
-    expect(kinds(r)).toEqual(['zoomed 1']);
+    const r = holdReport({ narrow: read(1920, [['1', 60, 900, at(25)], ['2', 60, 900, at(32)], ['3', 60, 900, at(18)], ['4', 60, 900, at(58)], ['5', 60, 900, at(60)]]), wide: read(3840, [['1', 120, 1800, at(50)], ['2', 120, 1800, at(32)], ['3', 120, 1800, at(24)], ['4', 120, 1800, at(77)], ['5', 120, 1800, at(66)]]) });
+    expect(kinds(r).sort()).toEqual(['zoomed 1', 'zoomed 4']);
   });
 
   test('things in a row wider than the window may show more of it, or grow with the page', () => {

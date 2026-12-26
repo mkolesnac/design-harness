@@ -59,8 +59,8 @@
  *              a `gap` between two things side by side that takes a larger share
  *              of the window than before (25 % of it or more); a thing left `to
  *              one side`, with whatever stands beside it; a `long line` of running text
- *              (over 90 characters); running text that grew past 28 px, so the
- *              page looks `zoomed in`; a ground or a picture that `stops short` of
+ *              (over 90 characters); text, a headline's too, that grew past 28 px and by
+ *              more than a tenth, so the page looks `zoomed in`; a ground or a picture that `stops short` of
  *              the edge it reached before. No way is a fault, and a mark may be
  *              meant: the picture and the page's design say. The page's own
  *              header, footer and navigation are not read for gaps and sides,
