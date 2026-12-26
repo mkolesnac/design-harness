@@ -136,11 +136,11 @@ with a run"), its server or preview started again on the port its `run.md` names
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told, as
 rough lengths and never a promise: **at the start**, that setup's questions come at once, that
 Claude then works alone for about an hour, sometimes longer, before it asks which of three homepages
-to keep, that the homepage then takes about two hours, sometimes longer, and each other page about as
-long after it, by itself, and that they can leave meanwhile, since the question waits;
-**once setup has reported**, that nothing is asked for about an hour; **once the homepage is
-picked**, by the homepage's job, that it takes about two hours from here, sometimes longer,
-with nothing to answer. Where the project has an app that signs in and the session lacks its
+to keep, that the one picked is then finished in about an hour, sometimes longer, and that each
+other page takes about an hour after it, by itself, and that they can leave meanwhile, since the
+question waits; **once setup has reported**, that nothing is asked for about an hour; **once the
+homepage is picked**, by the homepage's job, that it takes about an hour from here, sometimes
+longer, with nothing to answer. Where the project has an app that signs in and the session lacks its
 account, the first two add that the job may ask for it. An app's creation says, once setup has what
 the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
 they can leave meanwhile. A README's says none of this.
@@ -214,8 +214,8 @@ says to publish first and what needs the owner.
 site's structure and takes it unasked (`docs/site/structure.md`), then asks **one
 question**, which of three homepages, each built whole in a look of its own, the site should have
 (`docs/site/look.md` → „Where a site run stops"), and besides only the sign-in where it captures the
-app. It builds the homepage and every other page's frame, and writes the look into `IDENTITY.md`,
-which every page after it and every later run keeps.
+app. It moves the picked one in, checks and mends it once, builds every other page's frame, and
+writes the look into `IDENTITY.md`, which every page after it and every later run keeps.
 
 Its section in the creation's `run.md`, saved as „5 — The homepage", holds what the job returned:
 the homepage the owner picked, its idea, its headline and its look, with their words; the structure
@@ -223,8 +223,8 @@ taken; each choice taken on recommendation with its runner-up; what a visitor ca
 the preview link; each capability the owner left out and each visitor whose frustration they struck;
 what is to be published before the site goes live; the examples to replace; what only the owner can
 give; a craft-bar site replaced, with why and by which; the findings left open and the detector's
-lines; **„Turned down"**, one line for each thing a reader turned down on the page's comps or on the
-page: what was shown, the reader's words, what took its place; and **the page queue**
+lines; **„Turned down"**, one line for each thing a reader turned down on the page: what was shown,
+the reader's words, what took its place; and **the page queue**
 (`docs/site/structure.md` → „7 — The page queue"), each entry its page and its note.
 
 ## 6 — Every other page
@@ -310,10 +310,7 @@ failure, a floor or a target a tool marks missed, an acceptance criterion missed
 issue or a „recompose" or „rework" verdict of Assessment A, a detector finding left unfixed, a
 slip of language, a link of the site's that leads nowhere. These are none:
 
-- a comparison: the gallery reader's place, what a comp dared that its screen did not, the type
-  table, the scores. Where the passage that makes one asks for a redraw or calls it a miss (a
-  screen the gallery reader places below the floor, a comp's check), that passage's redraw or
-  the round answers it, and what is left after it stands;
+- a comparison: with the craft bar's sites, with the picture a page started from, the scores;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
   „Assessment B"), or what a tool says it could not judge;
 - words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
@@ -325,28 +322,27 @@ slip of language, a link of the site's that leads nowhere. These are none:
 - a link waiting for a page of the queue („A job's start and end" → „Its links"), and another
   site's page that refuses automatic visits.
 
-**1 — Before the page is drawn.** A fault found on a comp is answered on the card, and the section
-built from it unread (`docs/site/page.md` → 3 → „C"). Where the hero's words are at fault its lead
-changes, not its plain form (below), and its headline only where the lead cannot mend it; a proof no
-heading says gets a section of its own where „How much is said" has room for one, and is left out
-where it has none.
+**1 — As the page is built.** Its builder tries, measures and mends it once before it hands it on
+(`docs/site/look.md` → 3 → „B. Three homepages, built"; `docs/site/page.md` → 5), so the round
+starts from a page that works.
 
 **2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
 reported only, and all are fixed together in one round. **Only the part that failed changes**: a
 section that passed is not touched but for a flaw of the page as a whole, and none is drawn again
 for a fault in one of its parts. Where a picture or an arrangement must change, the new one is
-another, never the failed one adjusted, comped before it is built. The run then opens each changed
-part and holds it against the words it was changed for; no reader and no review runs again. The
-measured checks that failed run again on the whole page. A fix that
-would change a picked screen's ground, picture or staging is built like any other, neither drawn as
-variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
-what it leads with. **A part changed under this section is judged from then on by what its fix was
-to do**, and no longer against its picked screen, its mock or the spec's line for it: that it now
-differs from them is no miss. A P3 issue that is nothing else on the list above is no flaw and opens
-no round. One whose finding names its fix (a line that ends in a single word, a gap a few pixels
-off) is built with the page's misses in the round, where there is one and the fix changes nothing
-the owner picked. Where there is none it is left; where its fix breaks something the fix is undone
-and it is left. Either is named only in `run.md`.
+another, never the failed one adjusted. A proof no heading says gets a section of its own where the
+page's idea gives it a place, and is left out where it gives none. The run
+then opens each changed part and holds it against the words it was changed for; no reader and no
+review runs again. The measured checks that failed run again on the whole page. A fix that would
+change the ground, a picture or the staging of the page the owner picked is built like any other,
+neither drawn as variants nor asked. It keeps the look the owner picked — its palette, its type, its
+shape and depth, what it leads with. **A part changed under this section is judged from then on by
+what its fix was to do**, and no longer against its card's line: that it now differs from it is no
+miss. A P3 issue that is nothing else on the list above is no flaw and opens no round. One whose
+finding names its fix (a line that ends in a single word, a gap a few pixels off) is built with the
+page's misses in the round, where there is one and the fix changes nothing the owner picked. Where
+there is none it is left; where its fix breaks something the fix is undone and it is left. Either is
+named only in `run.md`.
 
 **3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
 pass them all and still be one that people admire and leave. So each page a run builds whole is also
@@ -372,7 +368,7 @@ form, and the run opens it, and the measured check it failed is run, once more; 
 flaw then is taken out, with no gap and no anchor or link left to it, its point left out with it,
 but for a section whose picture alone fails, which stands as words (one that simply shows goes).
 Where the flaw is what the product does or the next step, nothing is taken out: the hero's headline
-gives way to its runner-up (below), or the button is put right. The surface's checks are run a last
+is written again (below), or the button is put right. The surface's checks are run a last
 time, and the shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
 the site is checked") is taken after this.
 
@@ -387,8 +383,8 @@ A customer's quote that stood in a part taken out or left out is placed again (`
 3 → „Proof from peers always has a place"). The customers named keep their place; in a part of words
 alone their names stand in place of their logos.
 
-One implementer builds all of it. A new picture is made by the
-builder that drew its section (a fresh one with its brief); a new line comes from the copy path.
+The page's builder makes all of it, the new pictures and the new lines too (`docs/site/page.md` →
+6).
 
 | What has the flaw | Its plain form |
 |---|---|
@@ -407,7 +403,7 @@ once more here, after the plain forms are built.
 
 **The hero's headline** on the homepage is the one the owner picked, so it is the last thing to
 change. Where the run, opening the changed hero, still cannot tell from it what the product does, or
-a check fails the headline itself, the next of its runners-up on the same page takes its place.
+a check fails the headline itself, the next of the two runners-up on its card (`docs/site/look.md` → 3) that answers the check takes its place, and where neither does it is written again from the check's words.
 On another page the run chose the headline, and it changes like any other line.
 
 **What the report carries.** What was found and what became of it stay in the runs' records and in

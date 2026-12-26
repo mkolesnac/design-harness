@@ -46,15 +46,16 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
 
 - to the **directions agent**, which thinks of the homepage for the pages the site will have and
   takes the header's items from the navigation (`docs/site/page.md` → 3);
-- to the **lines of the frame**: once the owner has picked, the same agent writes the head and the
-  lead of every page but the homepage, as `docs/site/page.md` → 3 → „How a line is said" says, and
-  they are read with the picked page's last reading. Step 4 prints them;
+- to the **lines of the frame**: the first thing after the pick, the same agent writes the head and
+  the lead of every page but the homepage, as `docs/site/page.md` → 3 → „How a line is said" says.
+  They go to the homepage's builder, who makes those pages, and are read with the homepage's words
+  (`docs/site/page.md` → 6);
 - to the **build** (below).
 
 ## 5 — What the homepage's build makes of the structure
 
-The homepage, the site's look and its structure are built in the phases of `docs/site/page.md` → 5,
-the frame and the other pages in the first, so that the site is in one look from the first commit:
+Made as the picked homepage moves in (`docs/site/page.md` → 5), so that the site is in one look
+before any other page is built:
 
 - **The look on every page's frame.** The tokens, the header, the footer and the close carry the
   picked look, on the homepage and on every other page of the structure.
@@ -64,9 +65,6 @@ the frame and the other pages in the first, so that the site is in one look from
   one body template and one frame.
 - **`IDENTITY.md` → „Pages"** gets a row per page: the page, its path, what it argues or, where
   its job has yet to argue it, what the structure has it carry.
-
-The surface's checks (`surfaces.<s>.checks`) run after each phase, or each group of phases built
-side by side.
 
 **At step 6** the state list holds each of these pages whole, at the judging and the phone
 viewport, so the checks of every built page read it too, and the implementer's detector run takes

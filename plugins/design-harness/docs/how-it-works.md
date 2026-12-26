@@ -294,7 +294,7 @@ to discard it (see "Starting over").
 flowchart TD
   setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Thinks of three different homepages<br>and builds each in a look of its own"]
   prep --> pick(["You pick one<br>of the three"])
-  pick --> home["Builds that homepage"]
+  pick --> home["Checks that homepage<br>and finishes it"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
   pages --> review(["You look at the whole site<br>and ask for changes"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
@@ -303,24 +303,26 @@ flowchart TD
 
 **The big choice comes once.** Claude thinks of three homepages that show your product in different
 ways, and builds all three. It first looks at how a few well-made sites that sell a similar result
-are laid out. Each page must be laid out in its own way and be easy to follow: a visitor sees at
-once what they are looking at and where to look next. Each has its own text and a look of its own,
-so you pick a page and its look together. You get a link to each one, to scroll and try in your
-browser, and one picture with all three side by side.
+are laid out. Each of the three must be laid out in its own way and be easy to follow: a visitor
+sees at once what they are looking at and where to look next. Each has its own text and a look of
+its own, so you pick a page and its look together. You get a link to each one, to scroll and try in
+your browser, and one picture with all three side by side.
 
-Most start from a picture that an image model draws of the whole page, told only what your product
-is and what the page is about. Claude builds the page from it and may go further. One at least starts
-straight in code and is built around something that happens on the page or that visitors do there,
-unless you or your notes rule movement out. The three differ at a glance, in background, colours,
-type and pictures. How unusual they are depends on your product: for most software, two are familiar
-and one goes further.
+Most of the three start from a picture of the whole page that an image model (an AI that draws)
+makes, told only what your product is and what the page is about. Claude builds the page from it
+and may go further. One at least starts straight in code and is built around something that happens
+on the page or that visitors do there, unless you or your notes rule movement out. Without an image
+key all three start in code. The three differ at a glance, in background, colours, type and
+pictures. How unusual they are depends on your product: for most software, two are familiar and one
+goes further.
 
 They are real pages, but not checked in full yet: Claude does that once, on the one you pick.
 Where your product has no pictures of its own to show yet, Claude makes examples. The report lists
 them, so you can replace them with real ones.
 
-Claude marks the one it recommends. You can also type under "Other": combine two, ask for a
-change, or ask for three new ones. The choice is asked at most three times. The look you pick is your site's look from then on, for every page and every
+Claude marks the one it recommends. You can also type under "Other": combine two, ask for a change,
+or ask for three new ones. The choice is asked at most three times, and the third time what you type
+is built as you say it. The look you pick is your site's look from then on, for every page and every
 later improve run.
 
 The question also names what Claude guessed about your visitors, and any feature that customers
@@ -328,10 +330,9 @@ can't get yet. If a guess is wrong, or a feature should stay off the site, type 
 pick.
 
 **What Claude decides without asking.** It decides which pages the site has, each other page's
-text and layout, and every picture. Each other page is written and drawn once, then checked and
-mended, without versions to choose from. The homepage is planned as a whole once you have picked its
-look: whether it keeps one background or turns light or dark on the way down, how one section leads
-into the next and what visitors can try. The report says what it chose for each page and what else
+text and layout, and every picture. The homepage you picked becomes your site's, and the other two
+are deleted. Each other page is built once, straight in the look you picked, then checked and
+mended, without versions to choose from. The report says what it chose for each page and what else
 it thought of, so you can ask for that instead. If you want to decide the pages yourself, name them
 in the words after the command.
 
@@ -342,20 +343,20 @@ in the words after the command.
 | Setup's questions | the first minutes | yes |
 | Setup's notes are written, then three homepages are built | about an hour, sometimes longer | no |
 | You pick one of the three | a few minutes | yes |
-| The homepage is finished | about two hours, sometimes longer | no |
-| Each other page | about as long as the homepage's build, one page after another, so a site of many pages takes longer | no |
+| The homepage you picked is checked and finished | about an hour, sometimes longer | no |
+| Each other page | about an hour, sometimes longer, one page after another | no |
 
 If your app has a sign-in, Claude may also ask for an account when it first needs a picture of a
 screen.
 
-**No list of flaws to correct.** What Claude's checks find on a page is fixed before you see it.
-Test readers first judge a quick sketch of every section, so a weak idea is changed before the page
-is made. The page is then made once, and then checked. One reviewer judges its design. Two fresh
-test readers go through it and say what the product does, where they got lost and which pictures
-told them nothing. Claude measures the rest: links, contrast, loading, and how the page holds on a
-phone and on a wide screen. After that only a part that failed is changed. If one fix doesn't solve
-it, that part gets a simpler version, such as a still picture in place of an animation, or is taken
-out.
+**No list of flaws to correct.** What Claude's checks find on a page is fixed before the site
+is handed to you. Each page is checked once, when it is built. One test reader (a Claude that knows
+nothing of your product) reads its words, and a second Claude compares them with what is true of
+your product. One reviewer judges its design. Two more test readers go through the page and say what
+the product does, where they got lost and which pictures told them nothing. Claude measures the
+rest: links, contrast, loading, and how the page holds on a phone and on a wide screen. After that
+only a part that failed is changed. If one fix doesn't solve it, that part gets a simpler version,
+such as a still picture in place of an animation, or is taken out.
 
 **At the end** you get one preview link to the whole site. The report says what to publish
 before the site goes live, and lists what only you can give, such as a real customer's quote.
@@ -487,10 +488,10 @@ project can't tell it.
    takes photographs with) and the `claude` command-line tool, signed in. README runs also need
    GitHub's tool, `gh`, signed in.
 2. **Image keys**, asked for once in a project. A key lets Claude use a paid picture service on
-   your account. With an OpenAI key Claude draws design sketches, and with a fal.ai key it makes
-   paintings, photographs and short clips. You paste them into one file on your computer,
-   `~/.config/design-harness/keys.env`. Claude never reads that file and never asks for a key in
-   the chat. Without keys, pictures are drawn in code.
+   your account. With an OpenAI key Claude draws ideas for new homepages and pictures for the pages,
+   and with a fal.ai key it makes paintings, photographs and short clips. You paste them into one
+   file on your computer, `~/.config/design-harness/keys.env`. Claude never reads that file and
+   never asks for a key in the chat. Without keys, pictures are drawn in code.
 3. **Your product.** You are asked what only you can know, all at once. A second question comes only
    if the site can't be written without it. The rest Claude finds in your files or drafts.
 4. **The files are written and committed**, and Claude shows you one numbered list of what it
@@ -606,14 +607,15 @@ chat does the work itself.
 This is how the homepage of a new site gets its text, and any page made from nothing:
 
 1. **Claude thinks of the whole page first.** It asks who comes, what they judge such a product by,
-   and what they would have to see or try to want it. It writes down several ideas for the page
-   and keeps the best: three for the homepage, one for any other page. Most of what your product
-   does is left off, so the page doesn't become a list of features.
+   and what they would have to see or try to want it. It writes down several ideas for the page. For
+   the homepage it keeps the best three, which you choose from, and for any other page the best one.
+   Most of what your product does is left off, so the page doesn't become a list of features.
 2. **It writes the page from top to bottom**, the words and what is seen together, so that each
-   picture and its text say one thing. On the homepage it does this while it builds the page.
-3. **Test readers read the page that is used.** One says what the product is and why they would want
-   it, then says what the company sells from the pictures alone. Another checks every line against
-   your product facts. Claude mends what they mark, once.
+   picture and its text say one thing. It does this while it builds the page.
+3. **Test readers read the built page**, but of the three homepages only the one you pick. One reads
+   the words alone and says what the product is and why they would want it, then says what the
+   company sells from a list of what the pictures show. Another checks every line against your
+   product facts. Claude mends what they mark, once.
 4. **It gets one last check**, which marks sentences that sound translated or written by an AI.
 
 A test reader is a guess at a visitor, not evidence. What your real customers said counts for more,

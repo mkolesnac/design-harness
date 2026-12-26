@@ -43,9 +43,8 @@ report says so); „the judging width", „the phone width" and „the wide widt
 
 A run asks the owner only this, each where the session lacks the answer, and stops nowhere else:
 
-- **The message and the look**, in one call, in the homepage job alone (`docs/engine/create.md`;
-  the question's two sheets: `docs/site/page.md` → 4 and `docs/site/look.md` → „Where a site run
-  stops").
+- **The homepage**, its page and its look together, in the homepage job alone
+  (`docs/site/look.md` → „Where a site run stops").
 - **A fix a binding rule blocks**, in an improve run (`docs/engine/steps.md` → 3 → „A P1 or P2
   finding whose recommended fix a binding rule blocks"): asked alone right after the synthesis,
   before anything is drawn for that finding. „Allow the fix here" sends the finding to the
@@ -58,13 +57,13 @@ A run asks the owner only this, each where the session lacks the answer, and sto
   the lessons at the end.
 
 Everything else the run decides, and its report says. No argument, look, layout, screen, picture
-or photograph is put before the owner to choose from outside the homepage job's one call.
+or photograph is put before the owner to choose from outside the homepage job's one question.
 
 **In a creation no flaw is left for the owner** (`docs/engine/create.md` → „No flaw is left for
 the owner"): on each page the run builds whole, and in what it changes on another, a flaw a
 passage of the site's docs lets go on marked, stand or be only reported is fixed or replaced
-instead, before the build at C and after it at step 6. The orchestrator reads that section
-before C and gives it to the agents that draw the screens and build the page.
+instead, at step 6. The orchestrator reads that section before the build and gives it to the page's
+builder.
 
 **In an improve run one version is made of each thing.** Where its checks fail it is mended once
 with their words; failing again, today's stays and the report says so (`docs/site/improve.md`).
@@ -79,16 +78,16 @@ The shared table's rows, extended for the site:
   job and files the bar's crops after the build's commit (7).
 - **Design review (Assessment A)** — in an improve run, resumed for the copy-fit pass; a page built
   whole it reviews once, as built (6).
-- **Directions** — on a page built whole, finds its idea, writes it and draws it, as
+- **Directions** — on a page built whole, finds its idea and lays it out, as
   `docs/site/look.md` and `docs/site/page.md` say; in
   an improve run, draws the sections' first screens (3 → „C"), once the synthesis has set which
   and the copy path is done.
 
 | Agent | Step | Starts when | Its prompt names | Returns |
 |---|---|---|---|---|
-| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, once the page is written, for its check alone | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
+| Argument and copy | 3 | in an improve run, beside Assessment A; on a page built whole, in its one round (6), for its check alone | `docs/site/copy.md` → „The argument agent", „The copy evaluator" | the argument and what is wrong with how the page makes it, a note per section, the lines that change; later its check of the writer's page |
 | Writer | 3 | the argument agent's notes name a line to change; never on a page built whole | `docs/site/copy.md` → „The writer", „The copy evaluator" | the lines with their runners-up; then one fix round, and the evaluator's reading of the final text |
-| Copy reader | 3 | the writer's page is back, or, when no writer ran, the argument agent's return | no doc: only its files and questions | what the first screen and each heading say alone; per section, what it understood and what it flags |
+| Copy reader | 3 | the writer's page is back, or, when no writer ran, the argument agent's return; on a page built whole, its one round (6) | no doc: only its files and questions | what the first screen and each heading say alone; per section, what it understood and what it flags |
 | Picture | 3 | an improve run's synthesis marks a picture in a section no first screen is drawn for | `docs/site/graphics.md` → „A picture redrawn in an improve run", with the sections it names; `docs/site/pictures.md` | one version of each picture, in its section's mock |
 | Interaction maker | 5 | in an improve run, the first screens are done | `docs/site/interactive.md` | an element, or none |
 
@@ -230,8 +229,8 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   to judge, the site's starter page and a page that carries only its frame included. The page's
   agents start as their docs say, and only what reads the craft bar waits for its captures. Step 4
   prints that it is a new page. Step 6 runs Assessment A on the built page once, with no
-  before captures and no before findings, by the spec's acceptance criteria: it scores nothing, no
-  score is recorded, and step 7 prints none.
+  before captures and no before findings, by its card, the page's idea and what each section shows
+  and does: it scores nothing, no score is recorded, and step 7 prints none.
 - **Assessment A** (an improve run's diagnosis) also gets the product facts (what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), `IDENTITY.md`, whose fixed core binds its proposals, the section and header crops
@@ -275,8 +274,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   judges each section by its tests.
 - **The copy path — from notes to lines.** It runs in every run but one whose note names only
   pictures, where only the words inside the pictures are checked. Its order in an improve run
-  (a page built whole is read and mended as `docs/site/page.md` → 3 → „Each page is read once and
-  mended once" says):
+  (the words of a page built whole are read and mended as `docs/site/page.md` → 6 says):
   1. **The argument agent** returns its notes and the lines that change. Where no line changes, no
      writer starts, save for what 3 or 5 marks.
   2. **The writer** writes them as one piece.
@@ -298,10 +296,9 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   change"). The orchestrator passes on what one agent returned to the next, by its file, and
   never rewords it. The copy examples a language lacks are filled first (`docs/site/copy.md` →
   „A language without examples").
-- **A page built whole has a description.** Once its lines are final it is written, or
-  keeps the page's own where it is still true (`docs/site/copy.md` → „A page's description"). It
-  is printed, never asked, in the first message the run prints after it, and before the build. A
-  run that builds no page whole writes none.
+- **A page built whole has a description**, never asked: its builder writes it with the page, and
+  again where the one round changed what it rests on (`docs/site/copy.md` → „A page's description").
+  A run that builds no page whole writes none.
 - **The copy-fit pass — Assessment A on the new lines, before the synthesis**, in an improve run
   whose copy path changed or cut a line. A judged how today's lines sit in the design; the
   synthesis decides on the lines the writer returned. It runs once, when the copy path is done
@@ -353,9 +350,8 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
 - **Before a page is drawn or a picture redrawn the run looks at the craft bar**, from its
   snapshot: what the drawing agents take from it is ambition and finish (`docs/site/readings.md`
   → „The craft bar, looked at").
-- **C. The page's first screens.** On a page built whole C ends with a comp of every section,
-  each read once and changed where it failed, and the page is drawn once, at step 5, in the site's
-  code (`docs/site/page.md` → 3 → „C", 5). **In an improve run** each is one screen at the judging
+- **C. The page's first screens**, in an improve run alone: a page built whole is drawn once, in the
+  site's code (`docs/site/page.md` → 5). Each is one screen at the judging
   viewport per section, in an HTML mock in the scratchpad, with its real copy in the page's language
   and its pictures from their briefs (`docs/site/graphics.md` → „Every picture of the app starts as
   a brief", „A picture of the app on a first screen"), and C draws only the sections
@@ -379,13 +375,12 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
 
   | Reading | Read when | What follows |
   |---|---|---|
-  | Pictures of the app, one by one (`--question piece`) | the diagnosis; each piece at C, but of a comp, or from the picture agent; in an improve run, the built page | a failing piece is marked to redraw, is redrawn once by the agent that drew it, or is a miss (6) |
-  | Sections (`--question section`) | every screen at C, after its pictures' reading; on a page built whole, every comp, once, and no more; in an improve run, every section of the built page; the section of a photograph the picture agent made | at C the agent that drew it recomposes it once, keeping its copy, with another picture or none (one of the app or another business's first drawn again from its brief) where its picture has a stock idea, reads as another business's or misses the heading (`docs/site/readings.md` → „A section fails"); where it fails only for what its heading does not say, for a heading that says something else than a picture with an idea of its own shows, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed. A photograph its section fails for is made once more, of another thing where its idea is stock or it misses the heading |
+  | Pictures of the app, one by one (`--question piece`) | the diagnosis; in an improve run alone: each piece at C or from the picture agent, and the built page | a failing piece is marked to redraw, is redrawn once by the agent that drew it, or is a miss (6) |
+  | Sections (`--question section`) | in an improve run alone: every screen at C, after its pictures' reading; every section of the built page; the section of a photograph the picture agent made | at C the agent that drew it recomposes it once, keeping its copy, with another picture or none (one of the app or another business's first drawn again from its brief) where its picture has a stock idea, reads as another business's or misses the heading (`docs/site/readings.md` → „A section fails"); where it fails only for what its heading does not say, for a heading that says something else than a picture with an idea of its own shows, or for the length of its heading and lead, the cure is the copy path's, a changed line or a heading of its own. A lead the reader's three seconds show only repeating the heading and the picture is cut before the spec, and the cut printed. A photograph its section fails for is made once more, of another thing where its idea is stock or it misses the heading |
   | The gallery (`--question gallery`) | the screens at C | a screen below the floor is drawn again once; everything else is printed |
 
   A reading of a picture nobody can prepare, or whose call fails twice, is named as not taken.
-  On a page built whole, what follows a failed comp is `docs/site/page.md` → 3 → „C", and a flaw
-  of the built page `docs/engine/create.md` → „No flaw is left for the owner".
+  A page built whole gets none of the three: its readers are `docs/site/page.md` → 6's.
 - **The identity's open layer** (`IDENTITY.md` → „Fixed and open"): the fixed core binds every page
   of the site and every improve run, with what `PRODUCT.md` → „What binds every design direction"
   fixes. Above it everything is open: the rest of the palette, the type's weights and scale, shape
@@ -393,7 +388,7 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   header, the heads and the close are arranged, the stagings and the pictures, what moves and how
   sections meet, whatever `DESIGN.md` says today's pages never do, the owner's own decisions aside;
   the atmosphere, stagings, graphics and picture style it records are examples. A page built whole
-  may use them or bring new ones, named on its card as new and read blind like everything else; an
+  may use them or bring new ones, named on its card as new; an
   improve run changes what its findings name. A new colour, ground or depth a page brings for its
   own sections is a new treatment with one job, and a new colour keeps its one job on every page
   that carries it; a value every page shares — a type step, the pieces' shadow, a corner — changes
@@ -411,17 +406,17 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
   and in an improve run what the site's stylesheet as built does is the incumbent's, though the list
   names some of them (soft rounded cards, icon-heading-text cards) among its defaults
   (`docs/engine/refuse.md` → „Earning an item"). Every other item the project's „Design-run
-  instructions" do not name as earned stays open to a direction or a composition that names it in
-  its card, with why it uses it, or shows it in its comps or drawn screens. An item the
+  instructions" do not name as earned stays open to a page that names it on
+  its card, with why it uses it, or a first screen that shows it. An item the
   project bans is earned by nothing: one the instructions ban, or the one `PRODUCT.md` → „What binds
   every design direction" holds. **A detector finding is the look as picked** where it is on an
   earned item, or on a treatment of the look being built or kept (a colour, a gradient, a glow, a
   blur, a face, a ground) where what it faults is that treatment being there and not a reading it
   fails (contrast, in every state the element can stand in and not only at rest; size; overflow).
-  That look's treatments are those of the build's design record: a picked direction's card and
-  renders, the homepage's plan and comps, a composition's card and comps, a redrawn piece's brief,
-  comp and mock, and what `IDENTITY.md` records. Such a finding is left unfixed and named in the
-  report, and is never a miss. A finding on an item the project bans is a defect.
+  That look's treatments are those of the build's design record: the card of a page built whole,
+  a first screen, a redrawn piece's brief, comp and mock, and what `IDENTITY.md` records. Such a
+  finding is left unfixed and named in the report, and is never a miss. A finding on an item the
+  project bans is a defect.
 
 ## 4 — The recommendation
 
@@ -467,16 +462,14 @@ built with the screen that carries it, with no question of its own.
   such a thing, makes a section of the page something to use. „None" is an ordinary answer. A run
   that draws no first screen skips it, save for a note that asks for one or a catch-up that marks
   the one there to redraw. **A page built whole has no such step**: what moves on it or answers the
-  visitor is what the look's card, the homepage's plan or the composition's card names, built with
-  its section.
-- **The spec.** The target of each section is the first screen that passed, named with its mock
-  file, or, on a page built whole, its comp and its row of the card or the plan; of a redrawn
-  picture, its section's mock; of an interactive element that stays, the element in place of either
-  (`docs/site/interactive.md` → „On the page"). Every other section of an improve run is today's,
-  with its fixes. The spec holds (on a page built whole from the card and the briefs: its builders
-  make the pictures, cuts and motions below and return each with its record and its line, which join
-  the spec for step 6):
-  - **the lines** as they last stood: step 4's, or, of a page built whole, as its file holds them;
+  visitor is what its card names, built with its section.
+- **The spec.** On a page built whole it is the page's card (`docs/site/page.md` → 5): its builder
+  makes the pictures, cuts and motions below and writes the records at the list's end, each as its
+  item says, and nobody writes a spec first. In an improve run the target of each section is the
+  first screen that passed, named with its mock file; of a redrawn picture, its section's mock; of
+  an interactive element that stays, the element in place of either (`docs/site/interactive.md` →
+  „On the page"). Every other section of an improve run is today's, with its fixes. The spec holds:
+  - **the lines** as they last stood at step 4;
   - **each seam** between two sections, with its form, colours and depth, as one part of the page's own;
   - **each motion** those screens carry, by the line the agent that built it returned, standing
     at its final frame under reduced motion;
@@ -512,7 +505,7 @@ built with the screen that carries it, with no question of its own.
 - **What stands for a page outside the site** — in a search result, a browser tab, a shared
   link. The spec gives each page built whole three things in its head, the last two read first
   with `design-harness page-text` (its `TAB ICON` and `SHARE PICTURE` lines):
-  - **its description**, as printed;
+  - **its description**, as its builder wrote it;
   - **a tab icon**, where the site has none: one SVG in the site's served public folder, linked
     by the frame every page shares. It is the product's mark, drawn as the site's „Design-run
     instructions" (or a file they name) say a build draws it, else as the site's layout sets it;
@@ -552,7 +545,7 @@ built with the screen that carries it, with no question of its own.
     left unfixed and named in the report; any other is fixed, save one whose fix would change
     the ground, picture or staging that was drawn: that one is left unfixed and named, for step 6.
     The prompt names the treatments and items that are earned (3 → „The „Refuse" list on this
-    site") and gives the cards, comps, screens, briefs and mocks the look is read by.
+    site") and gives the card, screens, briefs and mocks the look is read by.
   - It runs the surface's checks, `surfaces.<s>.checks`, in order, before it reports, save one
     building a phase side by side with others, whose checks the next phase's implementer runs.
     It measures a ground's or a gradient's strength with `design-harness lightest-pixel …
@@ -576,15 +569,16 @@ rounds (`docs/engine/steps.md` → 6, item 4). Everything else is reported under
 nothing is changed for it — but on a page made whole, where every flaw is a miss
 (`docs/engine/create.md` → „No flaw is left for the owner").
 
-**A page made whole is checked once, by these and nothing else**: the words, what stands for it
-outside the site, and the links (below); its one design review, the count of its sections from the
+**A page made whole is checked once, by these and nothing else**: its words
+(`docs/site/page.md` → 6), their slips of language, what stands for it outside the site, and the
+links (below); its one design review, the count of its sections from the
 thumbnail in it; the two visitors who go through it
 whole; a video section or a clip; and, of what is measured, its colour pairs, its loud colour, its
 wide windows, its loading, any composed capture's scale and the phone width's sideways scroll
-(`docs/site/verification.md`). Its comps were read before it was built, and its builder checks each
+(`docs/site/verification.md`). Its builder has looked at it window by window and checks each
 motion and each picture's lettering as it makes it, so no reader reads its sections or its pictures
-again, no motion is filmed, nothing is scored, and the passages below marked „(improve runs)" are
-passed over.
+one by one, no motion is filmed, nothing is scored, and the passages below marked „(improve runs)"
+are passed over.
 
 **What the page says and where it leads:**
 
@@ -608,7 +602,7 @@ passed over.
 - **What stands for each page outside the site is checked**, in the files `page-text` wrote:
   their `DESCRIPTION`, `TAB ICON` and `SHARE PICTURE` lines. On a page built whole a `(none)` is
   a miss, `SHARE PICTURE`'s only where the site's public address is stated, and so is a
-  description other than the one printed. On any other page it is reported (7 → „Outside the
+  description that says what the page does not. On any other page it is reported (7 → „Outside the
   site"). **The shared link's picture is taken last**, once the fix rounds are over, of each
   page whose tags name `share/<stem>.jpg` and which the run built whole or whose first screen it
   changed, the frame included: the capture agent runs `design-harness mock-shots
@@ -666,7 +660,7 @@ Assessment A:
   this product: a miss, however well the page holds beside them. An arrangement visitors know from
   other sites is none, nor is a finished part alike on every site (a form, a price table, the
   footer). The argument is settled: what it would change in it, it lists apart, marking nothing.
-- **Where the run drew first screens or comps, Assessment A also says, of each, what it dared that the
+- **Where the run drew first screens, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed
   beside the before list; a drawn body that comes back as one pattern in more than half its sections
@@ -723,9 +717,10 @@ Assessment A:
   page, `design-harness glare` on the same captures, a full-page one read screen by screen
   (`--screen`, the judging viewport's height in the capture's pixels); and `design-harness contrast`
   on every colour pair the build added or set on a new ground, read from the build's diff of the
-  stylesheet — each custom property resolved to its value — and of the changed markup, a colour
-  there that is no one solid hex (a translucent value, a gradient, a photograph under words or under
-  the header) read where the text contrasts least with it, in the windows and captures
+  stylesheet — each custom property resolved to its value — and of the changed markup, (on a page
+  made whole every pair the page shows, each ground against its parent among them), a colour there
+  that is no one solid hex (a translucent value, a gradient, a photograph under words or under the
+  header) read where the text contrasts least with it, in the windows and captures
   `docs/site/verification.md` → „Grounds and text, measured" names, each pair labelled
   (`label=#hex`) with what it is and where — text, a thin line, or a field that meets another, with
   its section, a text of more than two lines labelled as running text. Assessment A gets the sheets

@@ -1,12 +1,12 @@
 # The site's blind readings and the craft bar
 
 Read by the agent that prepares a reading — the capture agent on today's page, a page's first
-screens and an improve run's built page; the picture agent on its own piece; the directions agent on
-the looks' renders and a page's comps — for the sections its prompt names, and by Assessment A for
-the section tests. The orchestrator reads „Every picture of the app is read blind", „Every section
-is read blind, whole" and „Judged against the calibration gallery, not counted" once, before the
-first reading whose answers it acts on; when each reading runs and what follows from it is
-`docs/site/core.md` → 3 → „The readings, and who acts on them". `<s>` is the run's surface.
+screens and an improve run's built page; the picture agent on its own piece — for the sections its
+prompt names, and by Assessment A for the section tests. The orchestrator reads „Every picture of
+the app is read blind", „Every section is read blind, whole" and „Judged against the calibration
+gallery, not counted" once, before the first reading whose answers it acts on; when each reading
+runs and what follows from it is `docs/site/core.md` → 3 → „The readings, and who acts on them".
+`<s>` is the run's surface.
 
 ## How a reading is made
 
@@ -15,8 +15,7 @@ fills in what a visitor cannot. Each is a separate call of `design-harness blind
 <name>`, which reads no CLAUDE.md and no file but its pictures: it has not seen the brief, the
 first screens, the spec, a component's header comment, the product facts, the page's words (but
 a product result's heading and lead, where a reading below names them) or another reader's answer.
-The agent that captured the pictures prepares them; the orchestrator runs the reading, but where
-a passage gives it to the directions agent.
+The agent that captured the pictures prepares them; the orchestrator runs the reading.
 
 - **Each picture reaches the reader as its own file at its own size**, never shrunk onto a
   sheet, where a reader judges the shrinking and the cut edges instead of the finish.
@@ -132,16 +131,11 @@ folder named candidates inside the reading's folder (`design-harness mock-shots`
 there, the mock pages named neutrally) and names the files. The orchestrator starts
 `design-harness blind-read --question gallery --out-dir <the reading's folder> "gallery=<the
 candidates>,<the gallery's pictures>"`, every path written out: the candidates' files, then the
-gallery's pictures where they lie in the repo, every folder but `anchors/`, less those left out
-below. The reader says where each candidate sits — too quiet, right, too loud — which reference
-it is closest to in how much it carries, what kind of company made it, in a few words of its
-own, and whether it reads as a finished product site. A reading that fails leaves its candidates
-unplaced, printed so, and redraws nothing.
+gallery's pictures where they lie in the repo, every folder but `anchors/`. The reader says where
+each candidate sits — too quiet, right, too loud — which reference it is closest to in how much it
+carries, what kind of company made it, in a few words of its own, and whether it reads as a finished
+product site. A reading that fails leaves its candidates unplaced, printed so, and redraws nothing.
 
-- **Left out,** on a page the run builds whole: the site's own pages in `approved/`, so the page
-  is placed by the page it is and not by its distance from them. What the directions agent
-  leaves out besides, until the language is set: `docs/site/look.md` → 3a → „The craft bar is
-  the measure of a direction, never its source".
 - **The craft bar's pictures not cut yet:** where the gallery's `README.md` says so
   (`docs/site/setup.md` → S5), the crops of the run's craft-bar snapshot, each
   `<site>/crops/<nn>.png` and never its frames, stand for `references/`, given by their paths in
@@ -223,8 +217,8 @@ made of (`docs/site/page.md` → 3).
 an object, is hard to use, or whose words and pictures say nothing of this product fails where a
 reader or a review finds it so, as that reading's own passage says and with its exceptions, though
 it holds beside every site of the craft bar; and no finding is answered by pointing at one. What a
-direction may take: `docs/site/look.md` → 3a → „The craft bar sets how much, never what". What a
-composition may take: `docs/site/page.md` → 3 → „C".
+direction may take: `docs/site/look.md` → 3a → „The craft bar sets how much, never what". What any
+other page's builder takes from it: `docs/site/page.md` → 5.
 
 ## The craft bar's ambition
 

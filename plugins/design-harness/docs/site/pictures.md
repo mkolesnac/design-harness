@@ -49,11 +49,11 @@ matches the first.
   scratchpad until what it made is built; committing it is copying its file and its folder of
   reference images into the image styles with `cp` (`cp -R` for the folder), both paths written
   out (`docs/engine/steps.md` → „Who does what"). A run falls back to one when a direction
-  proposes paintings and has no comp to make them from (no image generation for comps), or when
+  proposes paintings and the picture maker is missing, or when
   a picture agent makes the site's first photograph (`docs/site/graphics.md` → „A generated
   picture on the page", „Without image generation").
 - **A style recorded from finished pictures.** A direction's pictures are usually made
-  from its comp with the picture maker (`design-harness generate-image`), not with the
+  with the picture maker (`design-harness generate-image`), not with the
   image tool. When such a direction ships, its style is
   recorded anyway: a style file written from the pictures' prompts and the brief's
   pictures rule, with the approved pictures as its reference images (PNG, through
@@ -183,8 +183,7 @@ its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs n
   failed), a wide and a tall cut under their budgets, like a video section's (below, „Video
   sections" → „Prepared with"), and the words over it are measured on its frames (below, „Words over
   the loop are measured on every frame"). It is made once for each picture, where the picture is
-  first built in code (a working sketch that plays it, else its first screen,
-  else the built page), and carried from there.
+  first built in code (its first screen, else the built page), and carried from there.
 - **Its depth map** is made from what the canvas draws: the wide cut's poster
   (`<outBase>.wide.poster.webp`), whose frame the loop's wide cut keeps pixel for pixel, or,
   with no loop, the still prepared with `design-harness prepare-web`. `design-harness depth
@@ -396,10 +395,9 @@ the page, and their motion".
 - **When a run proposes one.** Where the product has a real place, thing or people a visitor would
   want to see moving — where it is made, grown, served or used, the thing itself in use, the people
   who do the work — and footage of it is at hand or can honestly be had (below). A direction may
-  lead with it as with a photograph (`docs/site/look.md` → 3a, „what it leads with"), and a
-  composition's card may give a section it as its ground (`docs/site/page.md` → 3 → „C", „What
-  carries each section's finish is on the card"); no stop asks for it, and it is judged with the
-  rest of the direction or the composition. A product that is software has two subjects worth seeing
+  lead with it as with a photograph (`docs/site/look.md` → 3a, „what it leads with"), and any
+  page's builder may give a section it as its ground; no stop asks for it, and it is judged with the
+  rest of the page. A product that is software has two subjects worth seeing
   move. One is the app at work, its literal footage: the owner's own recording of the app, else an
   app reel recorded from its `ui` surface (below, „App reels"), each where `PRODUCT.md`'s pictures'
   rules let the app be shown so. The other is its visitors' own world: the place where they do the
@@ -421,8 +419,8 @@ the page, and their motion".
      its visitors' world or the scenery its card names — under the stock photograph's rule (below,
      „Photographs" → „A stock photograph"): one that earned its place on a rendered screenshot,
      fetched under its licence, its source, author and licence recorded, credited where the licence
-     asks. It is found and fetched so, and cut with the footage tool, when the working sketch that
-     plays it, or the first screen or section that carries it, is built, its poster standing in
+     asks. It is found and fetched so, and cut with the footage tool, when
+     the first screen or section that carries it is built, its poster standing in
      that screen. A video section is proposed only on a screen the run draws, so a section the run
      does not draw keeps the ground it has: what it stands on is layout.
   3. **A generated loop of a general scene**, or, for software, of its visitors' world or the
@@ -477,8 +475,8 @@ the page, and their motion".
   exit 2 (a file over its budget) with a shorter `--length` or a smaller cut (after `--find-loop`,
   its found `--start` with a shorter `--length`, no less than nine seconds, and no `--find-loop`;
   where the stretch found is nine already, a smaller cut). `<outBase>` lies in the run's folder in
-  the scratchpad, where the cut is made when the working sketch that plays it, or the first screen
-  or section that carries it, is built, and where the frame sheet, the frames and the tool's JSON
+  the scratchpad, where the cut is made when the first screen
+  or section that carries it is built, and where the frame sheet, the frames and the tool's JSON
   stay for step 6 (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into
   the served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does what"),
   and nothing else of it. The source, the stretch, the command and, for stock, the licence go into
