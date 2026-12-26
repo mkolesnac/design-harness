@@ -173,102 +173,32 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 6.x
+## Upgrading from 7.x
 
-7.0.0 has one command for each thing you can improve, and fewer choices in each. The
-settings file stays as it is, and the records need no change. To upgrade:
+8.0.0 takes away one of the `design-harness` tools, which no run used any more. The seven
+commands you type, the settings file and the records stay as they are. To upgrade:
 
-1. **Finish the runs that are still going**, before you update. 7.0.0 does not go on with an
-   improve run that 6.x left unfinished: its branch stays in git, and the work starts over.
-   It still offers to continue an unfinished new site or README, but the steps of making one
-   have changed, so finish that first too.
-2. **Move the pin**, if your project has one ("Pin a version", below), and fetch the new
-   version ("Update", below).
-3. **Replace the old names** in your project's own files: its commands, skills, agents,
-   hooks and scripts, and the "Design-run instructions" in its records. The tables below
-   give each old name and its new one. Leave the plugin's own section in `CLAUDE.md` alone:
-   the next run that builds something writes it anew.
+1. **Take the tool out** of your project's own files if they call it: its commands, skills,
+   agents, hooks and scripts. A project whose files never name it has nothing to change.
 
-### The commands
+   | Gone | Use instead |
+   |---|---|
+   | `design-harness copy-sheet`, which drew versions of a page's text side by side as wireframes | nothing. (`option-sheet` stays. It puts pictures side by side) |
 
-`/design-harness:improve` is gone. Three commands take its place:
+2. **Move the pin** to `8.0.0`, if your project has one ("Pin a version", below), and fetch
+   the new version ("Update", below).
 
-| What you typed after `/design-harness:improve` | What you type now |
-|---|---|
-| nothing, to catch the site and the README up with the product | `/design-harness:improve-site` for the site, and `/design-harness:improve-readme` for the README. Each now also reviews the whole of it, so it takes longer |
-| `the yearly price is now $130`, or other news of the product | `/design-harness:improve-site the yearly price is now $130`, which only catches the site up. The README needs its own command |
-| `refresh the facts` | nothing of its own: the site's catch-up brings the product facts up to date with the pages |
-| `web/pricing the text is too small`, or the words alone | `/design-harness:improve-site pricing the text is too small` |
-| `web review the whole design` | `/design-harness:improve-site review the whole site` |
-| `web voice <export>` | `/design-harness:improve-site <export>`, with the path of the file |
-| `app/invoices it is heavy`, or the words alone | `/design-harness:improve-app /invoices it is heavy` |
-| `app`, for the whole app | `/design-harness:improve-app` |
-| `readme`, with or without words | `/design-harness:improve-readme`, with the same words or none |
+### From 6.x or earlier
 
-These are gone, and nothing takes their place:
-
-- **Options.** What follows a command is only words now. `--spec`, `--verify` and `auto`
-  are gone, from `lessons` too, and so are the spec file, the list of fixes and the unmerged
-  branch they gave back. A script, a hook or a command of yours that called the plugin with
-  one of them must stop doing so. There is no unattended run any more: a run may ask a
-  question and wait for the answer, and it merges what it built.
-- **Choosing a look for a site you have.** `settle` is gone, and an improve run no longer
-  offers directions to pick from. It keeps the look the site has. For a new look, make a
-  new site with `/design-harness:create-site`, which discards the old one.
-- **Adding a screen to an app you have.** Ask Claude for the screen as ordinary
-  work, then improve it with `/design-harness:improve-app`.
-
-**`create-site` and `create-readme` offer two answers where one exists already**: stop, or
-discard it and make a new one. They no longer offer to keep it or to carry its content
-over. A discard deletes every page and text, the legal pages included, and the new site
-takes nothing from them. Git still has them, and the question lists what would go before you
-answer.
-
-An improve command that finds no site, no app or no README names the create command and
-stops, where `improve` used to offer to make one.
-
-### The records
-
-- **`IDENTITY.md`**: a first line that starts with `look:` (`open`, or settled) and the lines
-  that start with `composition:` mean nothing any more. Runs pass over them. You may delete them
-  or leave them.
-- **The calibration folder `liked/`** is read as `approved/`. You need not move its pictures.
-
-### The `design-harness` tools
-
-| Gone | Use instead |
-|---|---|
-| `composite-edit` | nothing. (`composite-masked` stays. It is for clips, not for still pictures) |
-| `pw-walk` | nothing. A script of yours that clicked through a page with it can call `playwright-cli` itself |
-| `concept-seed --mode operate` and `--mode read` | nothing: it deals layouts for a site's pages only, with `--mode persuade` or `--mode experience` |
-| `run start --command improve`, `setup` or `sync` | nothing: only the create commands are saved to go on with. `setup`, `homepage`, `page`, `app` and `readme` are the jobs of one, started with `--part-of <id>` |
-| `run start --auto` | nothing |
-
-### The docs
-
-These names no longer work in `design-harness docs path <name>`:
-
-| Gone | Read instead |
-|---|---|
-| `engine/sync` | `engine/improve`, and `site/sync` for the site's catch-up |
-| `site/run`, `site/maintain` | `site/improve` |
-| `site/whole-site` | `site/improve` for a review, `site/structure` for a new site's pages |
-| `site/settle` | nothing |
-| `ui/new-screen` | nothing |
-| `ui/operate` | `ui/core` |
-| `readme/sync` | `readme/run` |
-| `readme/read` | nothing |
-
-### From 5.x or earlier
-
-Each older step up has its own section in the README of the last 6.x version. On the
-repository's GitHub page, open "Tags", pick the newest tag that starts with `6.` and read its
-README, then come back here.
+The step from 6.x to 7.x is described in the README of the last 7.x version. On the
+repository's GitHub page, open "Tags", pick the newest tag that starts with `7.` and follow
+"Upgrading from 6.x" in its README, then come back here. That section also says where the
+steps before it are.
 
 ## Choose how your project gets new versions
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
-tag, such as `7.1.0`, on the newest commit it brings. Nobody makes these tags by hand: a
+tag, such as `8.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a
 GitHub workflow (`.github/workflows/tag-version.yml`) runs the plugin's tests on every
 push and adds the tag once they pass, and no tag is ever moved once made. The versions are
 listed on the repository's GitHub page, under "Tags".
@@ -279,8 +209,8 @@ The numbers work like this:
 - **The first number** goes up when a push breaks something a project may rely on, which
   is the list "Pin a version" (below) points to. The person who makes such a change
   also writes a section in this README, named after the version it replaces, like
-  "Upgrading from 6.x" above. That new section is what tells the workflow to raise the first
-  number. The middle number then starts again at 0, as in `7.0.0`.
+  "Upgrading from 7.x" above. That new section is what tells the workflow to raise the first
+  number. The middle number then starts again at 0, as in `8.0.0`.
 - **The last number** is always 0.
 
 A project chooses one of three ways to take the plugin:
@@ -308,7 +238,7 @@ here) or to a full commit ID:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "7.1.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "8.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }

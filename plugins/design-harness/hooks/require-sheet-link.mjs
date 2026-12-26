@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // PreToolUse on AskUserQuestion: refuses the question about a sheet made for the owner this
-// session (`option-sheet --numbered`, `copy-sheet`), the one that carries the sheet's title,
+// session (`option-sheet --numbered`), the one that carries the sheet's title,
 // while the sheet has not been opened with `design-harness show`. What counts and why:
 // `lib/hooks/sheetLinkLib.mjs`, tested in `sheetLink.test.mjs` beside it; the session's
 // record of sheets: `lib/sheets.mjs`.

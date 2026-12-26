@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { argumentPages, assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict, wireframePage } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -32,7 +32,7 @@ describe('parseArgs', () => {
     expect(parseArgs(['prepare', '--kind', 'page', '--base', 'main', '--intent', 'improves', '--out', 'd']).samples).toBe(2);
     expect(parseArgs(['prepare', '--kind', 'picture', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
     expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('readme');
-    expect(parseArgs(['prepare', '--kind', 'arguments', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('arguments');
+    expect(() => parseArgs(['prepare', '--kind', 'arguments', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(/--kind is one of/);
   });
   test('prepare refuses an unknown kind or intent, a missing base or folder', () => {
     expect(() => parseArgs(['prepare', '--kind', 'ui', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(/--kind is one of/);
@@ -84,17 +84,15 @@ describe('the scratch project', () => {
     expect(out).not.toContain('0a1b2c3d4');
     expect(() => restamp('# Facts\n', '2026-12-11', 'abc')).toThrow(/stamp/);
   });
-  test('identityFor empties the identity of its pages and its look for a look or an arguments trial, and leaves it as built for a page trial', () => {
+  test('identityFor empties the identity of its pages and its look for a look trial, and leaves it as built for a page trial', () => {
     const identity = readFileSync(join(FIXTURE_PROFILE, 'site', 'IDENTITY.md'), 'utf8');
     const headings = (t) => t.split('\n').filter((l) => /^#{1,2} /.test(l));
     expect(identity).toContain('| Homepage | `/` |');
-    for (const kind of ['look', 'arguments']) {
-      const opened = identityFor(kind, identity);
-      expect(headings(opened)).toEqual(headings(identity));
-      expect(opened).not.toContain('| Homepage |');
-      expect(opened).toMatch(/^- \*\*Fixed\*\* — nothing yet\.$/m);
-      expect(opened).toMatch(/## Built so far\n\nNothing built in a look yet\.\n$/);
-    }
+    const opened = identityFor('look', identity);
+    expect(headings(opened)).toEqual(headings(identity));
+    expect(opened).not.toContain('| Homepage |');
+    expect(opened).toMatch(/^- \*\*Fixed\*\* — nothing yet\.$/m);
+    expect(opened).toMatch(/## Built so far\n\nNothing built in a look yet\.\n$/);
     expect(identityFor('page', identity)).toBe(identity);
     expect(() => identityFor('look', '# The site\n')).toThrow(/no „Pages" section/);
   });
@@ -183,12 +181,12 @@ fs.writeFileSync(s + '/seen.json', JSON.stringify({ args: process.argv.slice(2),
 fs.writeFileSync(s + '/work/notes.txt', 'x');
 fs.writeFileSync('left.txt', 'x');
 const fails = /s2\\/project$/.test(process.cwd()) && fs.existsSync(${JSON.stringify(join(dir, 'fail'))});
-fs.writeFileSync(s + '/sheet/arguments.md', 'words');
+fs.writeFileSync(s + '/sheet/page.md', 'words');
 console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks' : 'done', total_cost_usd: 1 }));
 `);
     chmodSync(join(bin, 'claude'), 0o755);
     const trial = (...args) => spawnSync('node', [SCRIPT, ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } });
-    const prepared = trial('prepare', '--kind', 'arguments', '--base', 'HEAD', '--intent', 'no-harm', '--samples', '1', '--out', out);
+    const prepared = trial('prepare', '--kind', 'look', '--base', 'HEAD', '--intent', 'no-harm', '--out', out);
     expect(prepared.stderr).toBe('');
     for (const copy of ['plugin-1', 'plugin-2']) {
       expect(existsSync(join(out, copy, 'bin', 'design-harness'))).toBe(true);
@@ -208,7 +206,7 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     const seen = JSON.parse(readFileSync(join(out, 's1', 'seen.json'), 'utf8'));
     expect(seen.memory).toBe('1');
     expect(seen.args).toEqual(sessionArgs({ dir: join(out, 's1'), pluginRoot: join(out, 'plugin-1'), inputDir: join(out, 'input'), model: 'm', effort: 'high' }));
-    expect(seen.prompt).toContain(kindEntry(maintaining, 'arguments'));
+    expect(seen.prompt).toContain(kindEntry(maintaining, 'look'));
     expect(trial('blind', out).stderr).toContain('s2 did not finish');
 
     rmSync(join(out, 's1', 'seen.json'));
@@ -347,8 +345,8 @@ describe('the blind pick', () => {
 
 describe('the page two texts are judged on', () => {
   test('textToHtml draws headings, lists, rules, tables and paragraphs, and shows HTML as text', () => {
-    expect(textToHtml('# The arguments\n\n**Headline:** Bill a *whole* job\n\n- one\n- two\n  goes on\n\n1. first\n\n---\n')).toBe(
-      '<h2>The arguments</h2>\n<p><strong>Headline:</strong> Bill a <em>whole</em> job</p>\n<ul><li>one</li><li>two goes on</li></ul>\n<ol><li>first</li></ol>\n<hr>',
+    expect(textToHtml('# The verdicts\n\n**Headline:** Bill a *whole* job\n\n- one\n- two\n  goes on\n\n1. first\n\n---\n')).toBe(
+      '<h2>The verdicts</h2>\n<p><strong>Headline:</strong> Bill a <em>whole</em> job</p>\n<ul><li>one</li><li>two goes on</li></ul>\n<ol><li>first</li></ol>\n<hr>',
     );
     expect(textToHtml('| a | b |\n|---|---|')).toBe('<pre>| a | b |\n|---|---|</pre>');
     expect(textToHtml('<script>x</script> & `a < b`')).toBe('<p>&lt;script&gt;x&lt;/script&gt; &amp; <code>a &lt; b</code></p>');
@@ -358,56 +356,6 @@ describe('the page two texts are judged on', () => {
     const at = ['Version X</h1>', 'Version Y</h1>', 'x one', 'y one', 'x two', 'y two'].map((t) => page.indexOf(t));
     expect(at.every((i) => i > 0)).toBe(true);
     expect(at).toEqual([...at].sort((a, b) => a - b));
-  });
-
-  const version = (n, headline, ...sections) =>
-    [`## Version ${n}`, `**${headline}**`, 'Other headlines: One / Two', 'The lead.', 'Button: Try it', 'Free for a month', ...sections.flatMap((h) => [`**${h}**`, `About ${h}.`])].join('\n\n');
-  test('argumentPages reads each version as the page a visitor would read', () => {
-    const text = `# Arguments\n\n${version('1 (Recommended)', 'Bill a job', 'The end')}\n\n\`/add it\`\n\n\`/run it\`\n\n---\n\n## Version 2\n\nKeep today's argument\n`;
-    const [first, second] = argumentPages(text);
-    expect(first).toEqual({
-      title: 'Version 1 (Recommended)', other: 'One / Two', keep: [],
-      sections: [
-        { heading: 'Bill a job', parts: [{ kind: 'text', text: 'The lead.' }, { kind: 'button', text: 'Try it' }, { kind: 'note', text: 'Free for a month' }] },
-        { heading: 'The end', parts: [{ kind: 'text', text: 'About The end.' }, { kind: 'code', text: '/add it\n/run it' }] },
-      ],
-    });
-    expect(argumentPages("## Version 1 (Recommended)\n\nKeep today's argument")).toHaveLength(1);
-    expect(argumentPages(version(1, 'A').replace('Button:', '**Button:**'))).toEqual(argumentPages(version(1, 'A')));
-    expect(second).toMatchObject({ keep: ["Keep today's argument"], sections: [] });
-    expect(argumentPages(`${version(1, 'A')}\n\n\`\`\`\n# one\ntwo\n\`\`\``)[0].sections[0].parts.at(-1)).toEqual({ kind: 'code', text: '# one\ntwo' });
-  });
-  test('argumentPages refuses a text whose lines a wireframe would lose', () => {
-    expect(argumentPages('words')).toBeNull();
-    expect(argumentPages('')).toBeNull();
-    expect(argumentPages('## Hero\n**Headline:** Bill a job\n**Lead:** At once.')).toBeNull();
-    expect(argumentPages(`${version(1, 'A')}\n## Version 2\nA stray line\n**B**`)).toBeNull();
-  });
-  /** The cells of each version's pair, as [label, kind, heading], X's before Y's in each row. */
-  const cellsIn = (html) =>
-    html.split('<div class="pair">').slice(1).map((pair) => [...pair.matchAll(/<div class="cell (\w+)" data-l="([XY])">(.*?)(?=<div class="cell|<\/section>)/gs)].map(([, kind, l, body]) => [l, kind, /<h3>(.*?)<\/h3>/.exec(body)?.[1] ?? '']));
-  test('wireframePage draws X and Y alike, each section beside the one in its place, the closing ones level', () => {
-    const html = wireframePage({ X: [version(1, 'X top', 'X pain', 'X end')], Y: [version(1, 'Y top', 'Y pain', 'Y third', 'Y fourth', 'Y end')] });
-    expect(cellsIn(html)).toEqual([[
-      ['X', 'about', ''], ['Y', 'about', ''],
-      ['X', 'top', 'X top'], ['Y', 'top', 'Y top'],
-      ['X', 'plain', 'X pain'], ['Y', 'plain', 'Y pain'],
-      ['X', 'none', ''], ['Y', 'right', 'Y third'],
-      ['X', 'none', ''], ['Y', 'left', 'Y fourth'],
-      ['X', 'closing', 'X end'], ['Y', 'closing', 'Y end'],
-    ]]);
-  });
-  test('wireframePage pairs the versions of each sample, first screens alone and a kept argument too', () => {
-    const html = wireframePage({ X: [`${version(1, 'X1')}\n## Version 2\nKeep today's argument`, version(1, 'X2')], Y: [version(1, 'Y1'), version(1, 'Y2 <b>')] });
-    expect(cellsIn(html).map((cells) => cells.slice(2))).toEqual([
-      [['X', 'top', 'X1'], ['Y', 'top', 'Y1']],
-      [['X', 'plain', "Keep today's argument"], ['Y', 'none', '']],
-      [['X', 'top', 'X2'], ['Y', 'top', 'Y2 &lt;b&gt;']],
-    ]);
-    const ids = [...html.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]);
-    expect(ids).toEqual(['s1v1', 's1v2', 's2v1']);
-    expect([...html.matchAll(/href="#(\w+)"/g)].map((m) => m[1])).toEqual(ids);
-    expect(wireframePage({ X: [version(1, 'X1')], Y: ['words'] })).toBeNull();
   });
 
   /** A trial of two samples per arm, each sheet holding `files` (a path with a folder makes that folder). */
@@ -430,31 +378,9 @@ describe('the page two texts are judged on', () => {
     const printed = execFileSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' }).trim().split('\n');
     return { dir, printed };
   };
-  test('blind draws a trial of arguments as wireframes, and says so where a text cannot be drawn', () => {
-    const { dir } = blindTrial('arguments.md');
-    const page = join(dir, 'blind', 'compare.html');
-    const again = (words) => {
-      rmSync(join(dir, 'blind'), { recursive: true });
-      rmSync(join(dir, '.key.json'));
-      const trial = JSON.parse(readFileSync(join(dir, 'trial.json'), 'utf8'));
-      writeFileSync(join(dir, 'trial.json'), JSON.stringify({ ...trial, kind: 'arguments' }));
-      for (const s of trial.samples) writeFileSync(join(s.dir, 'sheet', 'arguments.md'), words);
-      const { stdout, stderr } = spawnSync('node', [SCRIPT, 'blind', dir], { encoding: 'utf8' });
-      expect(stdout.trim().split('\n').at(-1)).toBe(page);
-      return { stderr, html: readFileSync(page, 'utf8') };
-    };
-    const drawn = again(version(1, 'Bill a job', 'The end'));
-    expect(drawn.stderr).toBe('');
-    expect(cellsIn(drawn.html)).toHaveLength(2);
-    expect(drawn.html).not.toMatch(/base|change/);
-    const asText = again('words');
-    expect(asText.stderr).toContain('not wireframes');
-    expect(asText.html).toContain('<p>words</p>');
-    rmSync(dir, { recursive: true });
-  });
   const shownIn = (html) => JSON.parse(/const shown = (.*);/.exec(html)[1]);
   test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {
-    const { dir, printed } = blindTrial('arguments.md');
+    const { dir, printed } = blindTrial('verdicts.md');
     const page = join(dir, 'blind', 'compare.html');
     expect(printed).toHaveLength(5);
     expect(printed.at(-1)).toBe(page);

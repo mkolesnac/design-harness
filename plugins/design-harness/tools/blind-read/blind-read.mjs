@@ -8,7 +8,7 @@
  * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
  * one label, `--out-dir` in the scratchpad). The questions rank, section-rank (a set made by
  * `blind-set`), likeness (folders named candidates and references) and headline are used by no
- * design run any more, and kept until the next major release. The reader is given each picture's full
+ * design run any more, and kept until a later major release. The reader is given each picture's full
  * path, so the caller keeps folder and file names neutral — no site, no side, no verdict
  * in them, but for the gallery's own folders, whose names are the verdicts a gallery
  * reading places against — at a fraction of a subagent's cost: a subagent carries the

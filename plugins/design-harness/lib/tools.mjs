@@ -143,12 +143,6 @@ export const TOOLS = [
     summary: "put a choice's pictures on one image, each option under its own head, each screen in proportion to the others, for the owner",
   },
   {
-    name: 'copy-sheet',
-    run: 'node',
-    path: 'tools/copy-sheet/copy-sheet.mjs',
-    summary: "versions of a page's text side by side on one image, each a wireframe of the whole page, for the owner",
-  },
-  {
     name: 'show',
     run: 'node',
     path: 'tools/show/show.mjs',

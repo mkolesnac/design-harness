@@ -4,9 +4,7 @@
  */
 
 /** The kinds of change a trial is for (docs/maintaining.md → „A blind comparison is made only when the owner asks for one"). */
-export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'arguments', 'readme'];
-/** The kinds whose stage is a creation's before its site has a look: the scratch project then holds none. */
-export const NEW_SITE_KINDS = ['look', 'arguments'];
+export const KINDS = ['look', 'page', 'picture', 'interactive', 'sections', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
 export const PICKS = ['X', 'Y', 'same', 'bad'];
 /** Whether the side the owner picked is good enough to use as it is, or only the less bad of the two. */
@@ -110,11 +108,11 @@ export function restamp(text, date, sha) {
 }
 
 /**
- * `IDENTITY.md` as the kind's stage finds it: with no page and no look built for a stage that
- * comes before the look (`NEW_SITE_KINDS`), and as the fixture holds it otherwise.
+ * `IDENTITY.md` as the kind's stage finds it: with no page and no look built for `look`, a
+ * stage before the site has one, and as the fixture holds it otherwise.
  */
 export function identityFor(kind, text) {
-  if (!NEW_SITE_KINDS.includes(kind)) return text;
+  if (kind !== 'look') return text;
   const body = {
     Pages: '| Page | Path | What it argues |\n|---|---|---|',
     'Fixed and open': '- **Fixed** — nothing yet.\n- **Open** — everything.',
@@ -440,173 +438,8 @@ export function compareSheets(shown) {
 }
 
 /**
- * The versions a sample's `arguments.md` holds, each as the page a visitor would read:
- * `{ title, other, keep, sections: [{ heading, parts: [{ kind, text }] }] }`, the parts being
- * text, a button, a note under a button, or lines of code, and `keep` the one line of a version
- * that has no page, „Keep today's argument". Null where the text is not in the form
- * docs/maintaining.md → `arguments` gives, so no line a visitor reads goes missing
- * from a wireframe unseen; a `# ` title, a rule and an argument's name are left off.
- */
-export function argumentPages(text) {
-  const pages = [];
-  let code = false;
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.trim().replace(/^\*\*(button|other headlines):\*\*/i, '$1:');
-    const page = pages.at(-1);
-    const section = page?.sections.at(-1);
-    const add = (kind, t) => {
-      const last = section?.parts.at(-1);
-      if (kind === 'code' && last?.kind === 'code') last.text += `\n${t}`;
-      else if (section) section.parts.push({ kind, text: t });
-      else page.keep.push(t);
-    };
-    if (/^```/.test(line)) code = !code;
-    else if (!line || (!code && (/^#\s/.test(line) || /^([-*_])(\s*\1){2,}$/.test(line)))) continue;
-    else if (code) page && add('code', line);
-    else if (/^##\s/.test(line)) pages.push({ title: line.slice(2).trim(), other: '', keep: [], sections: [] });
-    else if (!page) return null;
-    else if (/^#{3,}\s/.test(line) || /^\*\*[^*]+\*\*$/.test(line)) page.sections.push({ heading: line.replace(/^#+\s+|^\*\*|\*\*$/g, ''), parts: [] });
-    else if (/^other headlines:/i.test(line)) page.other = [page.other, line.replace(/^[^:]*:\s*/, '')].filter(Boolean).join(' / ');
-    else if (/^button:/i.test(line)) add('button', line.replace(/^[^:]*:\s*/, ''));
-    else if (/^`[^`]+`$/.test(line)) add('code', line.slice(1, -1));
-    else add(section?.parts.some((p) => p.kind === 'button' || p.kind === 'code') && !/[.:!?]$/.test(line) ? 'note' : 'text', line);
-  }
-  const whole = (p) => /^version\b/i.test(p.title) && (p.keep.length === 0 || (p.sections.length === 0 && p.keep.length === 1));
-  return pages.length && pages.every(whole) ? pages : null;
-}
-
-const partHtml = ({ kind, text }) => ({
-  text: `<p>${inline(text)}</p>`,
-  note: `<p class="note">${inline(text)}</p>`,
-  button: `<p><span class="button">${inline(text)}</span></p>`,
-  code: `<pre>${escapeHtml(text)}</pre>`,
-})[kind];
-
-const NAV = '<div class="nav"><i></i><i></i><i></i><i></i><b></b></div>';
-const PICTURE = '<div class="picture"></div>';
-
-/**
- * The page the owner judges a trial of arguments on: every version a sample wrote drawn as a
- * plain wireframe of the page it would be, X's in the left column and Y's in the right. Both
- * are drawn by the same rules, from a section's place alone, so only the words differ, and
- * the sections of one place share a row, so they stand level. `texts` is as `comparePage`
- * takes it; null where any of them is not in the form `argumentPages` reads. It names the
- * labels and nothing else.
- */
-export function wireframePage(texts) {
-  const labels = ['X', 'Y'];
-  const pages = Object.fromEntries(labels.map((l) => [l, texts[l].map(argumentPages)]));
-  if (labels.some((l) => pages[l].includes(null))) return null;
-  const samples = Math.max(...labels.map((l) => texts[l].length));
-  const jumps = [];
-  const pairs = [];
-  for (let s = 0; s < samples; s++) {
-    const versions = Math.max(...labels.map((l) => pages[l][s]?.length ?? 0));
-    const links = [];
-    for (let v = 0; v < versions; v++) {
-      const id = `s${s + 1}v${v + 1}`;
-      links.push(`<a href="#${id}">${v + 1}</a>`);
-      const pair = labels.map((l) => pages[l][s]?.[v]);
-      // The first section is the top of the page and the last its closing one, whatever lies between; a page with fewer sections is blank before its closing one.
-      const rows = Math.max(...pair.map((p) => p?.sections.length ?? 0));
-      const at = (p, r) => {
-        const n = p.sections.length;
-        if (r === rows - 1 && n > 1) return p.sections[n - 1];
-        return r < Math.max(n - 1, 1) ? p.sections[r] : undefined;
-      };
-      const kind = (r) => (r === 0 ? 'top' : r === rows - 1 ? 'closing' : r === 1 ? 'plain' : r % 2 ? 'left' : 'right');
-      const cell = (l, cls, html) => `<div class="cell ${cls}" data-l="${l}"><div class="in">${html}</div></div>`;
-      const out = pair.map((p, i) => {
-        const mark = p && /recommended/i.test(p.title) ? '<strong>Recommended.</strong> ' : '';
-        return cell(labels[i], 'about', p ? `<p>${mark}${p.other ? `Other headlines: ${inline(p.other)}` : ''}</p>` : '');
-      });
-      for (let r = 0; r < Math.max(rows, 1); r++) {
-        pair.forEach((p, i) => {
-          const section = p && at(p, r);
-          if (p && !p.sections.length && r === 0) out.push(cell(labels[i], 'plain', `<div class="row"><div class="words"><h3>${inline(p.keep[0] ?? p.title)}</h3></div></div>`));
-          else if (!section) out.push(cell(labels[i], 'none', `<p>${p ? 'No section here' : 'No such version'}</p>`));
-          else {
-            const k = kind(r);
-            const words = `<div class="words"><h3>${inline(section.heading)}</h3>${section.parts.map(partHtml).join('')}</div>`;
-            const picture = k === 'plain' || k === 'closing' ? '' : PICTURE;
-            out.push(cell(labels[i], k, `${k === 'top' ? NAV : ''}<div class="row">${words}${picture}</div>`));
-          }
-        });
-      }
-      pairs.push(`<section id="${id}"><h2>Version ${v + 1}${samples > 1 ? `, sample ${s + 1} of ${samples}` : ''}</h2>\n<div class="pair">${out.join('\n')}</div></section>`);
-    }
-    jumps.push(`<span>${samples > 1 ? `Sample ${s + 1}, version` : 'Version'} ${links.join('')}</span>`);
-  }
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X and Y as wireframes</title>
-<style>
-  :root { color-scheme: light dark; --ground: light-dark(#dededb, #0f0f0f); --page: light-dark(#fff, #232323); --band: light-dark(#f2f2f0, #2b2b2b); --ink: light-dark(#161616, #f0f0f0); --quiet: light-dark(#585858, #b4b4b4); --line: light-dark(#c4c4c0, #484848); --box: light-dark(#e4e4e1, #363636); }
-  :root[data-theme=light] { color-scheme: light; }
-  :root[data-theme=dark] { color-scheme: dark; }
-  * { box-sizing: border-box; min-width: 0; }
-  html { scroll-padding-top: 104px; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-  header { position: sticky; top: 0; z-index: 1; background: var(--ground); border-bottom: 1px solid var(--line); }
-  nav { display: flex; flex-wrap: wrap; gap: 0 28px; padding-top: 6px; font-size: 14px; }
-  nav a { display: inline-block; padding: 6px 11px; color: inherit; font-weight: 600; text-underline-offset: 3px; }
-  header, main { padding-inline: max(20px, (100vw - 1760px) / 2); }
-  .labels, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
-  .labels b { font-size: 24px; line-height: 1.6; }
-  h2 { margin: 40px 0 4px; font-size: 20px; line-height: 1.3; }
-  .cell { container-type: inline-size; background: var(--page); border-inline: 1px solid var(--line); overflow-wrap: anywhere; }
-  .cell.about { background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--quiet); font-size: 14px; }
-  .about p { margin: 0 0 12px; }
-  .cell:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
-  .in { height: 100%; display: flex; flex-direction: column; }
-  .row { flex: 1; display: grid; align-items: start; gap: 6cqi; padding: 5cqi 7cqi; }
-  .top .row, .right .row { grid-template-columns: 1.15fr 1fr; }
-  .left .row { grid-template-columns: 1fr 1.15fr; }
-  .left .words { order: 1; }
-  .plain, .closing { background: var(--band); text-align: center; }
-  .plain .words, .closing .words { max-width: 76cqi; margin-inline: auto; }
-  h3 { margin: 0; font-size: clamp(18px, 3.7cqi, 30px); line-height: 1.2; text-wrap: balance; }
-  .top h3 { font-size: clamp(25px, 5.6cqi, 46px); line-height: 1.08; letter-spacing: -0.015em; }
-  .words p { margin: 12px 0 0; font-size: clamp(14px, 2.2cqi, 18px); }
-  .words .note { color: var(--quiet); font-size: 14px; }
-  .button { display: inline-block; padding: 9px 20px; border-radius: 6px; background: var(--ink); color: var(--page); font-weight: 600; }
-  pre { margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); text-align: left; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
-  .picture { aspect-ratio: 4 / 3; border: 1px solid var(--line); background: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--line) 50%, transparent calc(50% + 0.6px)), linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--line) 50%, transparent calc(50% + 0.6px)), var(--box); }
-  .left .picture, .right .picture { aspect-ratio: 16 / 10; }
-  .nav { display: flex; align-items: center; gap: 3cqi; padding: 2.4cqi 7cqi; border-bottom: 1px solid var(--line); }
-  .nav i, .nav b { height: 8px; width: 7cqi; border-radius: 4px; background: var(--box); }
-  .nav i:first-child { width: 14cqi; height: 14px; margin-right: auto; background: var(--line); }
-  .nav b { width: 11cqi; height: 22px; background: var(--line); }
-  .cell.none { background: none; border: 1px dashed var(--line); }
-  .none .in { align-items: center; justify-content: center; padding: 24px; color: var(--quiet); font-size: 14px; }
-  @media (max-width: 760px) {
-    .labels { display: none; }
-    nav { padding-bottom: 6px; }
-    .pair { grid-template-columns: minmax(0, 1fr); }
-    .cell { border: 1px solid var(--line); border-bottom: 0; }
-    .cell[data-l=X]:not(.about) { margin-top: 20px; }
-    .cell.about { padding-top: 10px; }
-    .cell::before { content: attr(data-l); display: block; padding: 8px 7cqi 0; font-size: 14px; font-weight: 700; }
-    .cell.about::before { padding: 0; color: var(--ink); }
-  }
-</style>
-</head>
-<body>
-<header><nav aria-label="Versions">${jumps.join('')}</nav><div class="labels"><b>X</b><b>Y</b></div></header>
-<main>
-${pairs.join('\n')}
-</main>
-</body>
-</html>
-`;
-}
-
-/**
- * The page the owner judges a trial of texts on, but for arguments in their form (`wireframePage`): version X in the left column, Y in the
- * right, a row per sample. `texts` is `{ X: [text, …], Y: [text, …] }`, a text per sample.
+ * The page the owner judges a trial of texts on: version X in the left column, Y in the right,
+ * a row per sample. `texts` is `{ X: [text, …], Y: [text, …] }`, a text per sample.
  * It names the labels and nothing else: no arm, no path, no kind.
  */
 export function comparePage(texts) {

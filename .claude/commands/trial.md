@@ -18,11 +18,11 @@ How the two sides are made and what each kind runs and judges is in
 asks for one". Before anything runs, tell the owner in one line about how long it will take (a
 sample that draws a page has taken 30 to 90 minutes, and the sides run at the same time).
 
-**Which kind the change is.** Read its diff against that passage's seven kinds:
-`look` (what a direction must be or keep, or how the three homepages are built and checked before the pick), `page`
-(what a new page must be or keep, or how one is laid out, built, checked and mended, or what becomes of a flaw found on a finished page), `picture` (what a picture drawn alone must be or keep), `interactive` (what
+**Which kind the change is.** Read its diff against that passage's six kinds:
+`look` (what a direction must be or keep, or how the three homepages are thought of, written, built and checked before the pick), `page`
+(what a new page must be or keep, or how one is laid out, built, checked and mended, or what becomes of a flaw found on a finished page, or the Voice rules a page's lines answer to), `picture` (what a picture drawn alone must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
-section reader, Assessment A's section or header verdicts), `arguments` (how a new homepage's three pages are thought of and written, or the Voice rules a page's lines answer to) and `readme` (what the two first screens
+section reader, Assessment A's section or header verdicts) and `readme` (what the two first screens
 of a README written whole or its pictures must be or keep, or how the recommended one is
 picked). Where it is none
 of them, say so: the script has nothing to run it on, and a showcase
@@ -34,11 +34,9 @@ of them, say so: the script has nothing to run it on, and a showcase
    `no-harm` where it closes a gap and must not make the output worse. Then check the
    machine, `plugins/design-harness/bin/design-harness doctor`. Where it reports a
    missing tool, or a missing image key for a kind that draws (every kind but
-   `interactive`, `sections` and `arguments`), stop and say what is missing. Ask the owner with
+   `interactive` and `sections`), stop and say what is missing. Ask the owner with
    `AskUserQuestion` whether to fix it and make the comparison, or do without.
-2. For `arguments`, where the change is to what a headline or the hero's lead says, run the
-   first-screens trial first, as the kind's entry in maintaining.md says. Then prepare the arms
-   against the text the change replaces: `HEAD` for a change not yet committed, the commit it left
+2. Prepare the arms against the text the change replaces: `HEAD` for a change not yet committed, the commit it left
    `main` at for a branch's (`git merge-base origin/main HEAD`), the commit before it for one that has landed (from a tree that holds the
    change and nothing newer that moves the same text):
 
@@ -77,8 +75,8 @@ of them, say so: the script has nothing to run it on, and a showcase
    is kept at all, in `<folder>/server.log`) and opened by its address; else, for a
    kind that draws, one sheet per label (`plugins/design-harness/bin/design-harness
    option-sheet`, one option per sample, its files in their numbered order), both opened with
-   one `open <png> <png>`; for `sections`
-   and `arguments`, the page `blind` prints last, `<folder>/blind/compare.html`, opened
+   one `open <png> <png>`; for `sections`,
+   the page `blind` prints last, `<folder>/blind/compare.html`, opened
    with `open`. Never open the text files themselves: they land in whichever editor window
    is in front.
 
@@ -105,9 +103,7 @@ of them, say so: the script has nothing to run it on, and a showcase
      browser or the private page: X on the left and Y on the right, or, on `compare.html`'s
      live pages, one at a time with a button for each version) and the full path of what was opened, so the
      owner can open it again: in a cloud session, the private page's address, or that the
-     sheets are attached above. For `arguments` it adds that each side holds several proposals
-     for the page, judged together, drawn as the same wireframe so that only the words differ (or,
-     where `blind` said a text could not be drawn, that the page shows the texts alone). Its options are „X is better", „Y is better", „No difference"
+     sheets are attached above. Its options are „X is better", „Y is better", „No difference"
      and „Both are bad".
    - The second asks whether the better one is good enough to use as it is, or only less bad
      than the other: „X is better" alone passes for „solved" where X is the better of two bad

@@ -809,12 +809,12 @@ list here and the plugin disagree.
   `concept-seed`, `critique-storage`, `generate-image`, `static-server`, `md-preview`,
   `doc-rules`, `readme-pictures`, `mock-shots`, `login`, `app-shots`, `app-reel`,
   `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`,
-  `link-check`, `page-set`, `option-sheet`, `copy-sheet`, `show`, `lightest-pixel`,
+  `link-check`, `page-set`, `option-sheet`, `show`, `lightest-pixel`,
   `contrast`, `glare`, `vision`, `detect-overlay`, `site-walks`, `blind-read`, `find-path`,
   `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `depth`, `composite-masked`, `nbsp-diff`, `sync-check`, `run`, `discard`,
   `wait-files`.
-- **Kept, and used by no run of the plugin any more**, for a project that calls them, until the next
+- **Kept, and used by no run of the plugin any more**, for a project that calls them, until a later
   major release: the command `blind-set`, the questions `rank`, `section-rank`, `likeness` and
   `headline` of `blind-read` with the paragraph `## headline` of `reader.md`, the parts `sections`,
   `section-crops` and `page:<kind>` of `craft-bar`, and the gallery's `anchors/`.

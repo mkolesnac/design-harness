@@ -634,7 +634,7 @@ save what a stop has two of them say, since the question may be all the owner se
   absolute path>`, which opens the sheet on the owner's screen and prints its link line, then that
   line pasted as the reply's own text (in a cloud session, the sheet attached to that message
   instead, as `show` says there). The `require-sheet-link` hook refuses the question about a sheet
-  `option-sheet --numbered` or `copy-sheet` made, the one that carries its title, until the sheet
+  `option-sheet --numbered` made, the one that carries its title, until the sheet
   has been through `show`; a sheet a redraw under another name replaced is forgotten with
   `design-harness show --drop <path>`. Beside it stands, a line each, only what holds whichever
   option is picked and is on neither the sheet nor the question (an example that is made up). It
