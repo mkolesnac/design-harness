@@ -244,32 +244,12 @@ against a loud set produce a dull one. So:
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change that alters what a direction must be or keep, or how a sheet is
-      judged or filtered before the owner sees it, or how its screens are built from
-      their renders: stage B alone (`docs/site/look.md` → 3 → „B. Three homepages, built"), from the
-      directions' brief to the language sheet the owner would pick from, and no further: no
-      pick, no second round. Where this entry narrows the stage, it holds over
-      the arm's text. What the owner judges is what they would pick from, so each direction
-      is drawn on its hero alone, its feature section neither written nor rendered, and every
-      reading of the renders the arm's text makes before the sheet reads the heroes alone. Its
-      `sheet/` holds one entry per direction, the recommended one first: the live first screen
-      the arm's text builds for that direction before the sheet, where it builds one, else its
-      generated hero, never both, and no feature section or sheet of them combined. The question
-      tells the owner which entries move. A change to what becomes of a direction the readings fault
-      before the sheet is tried from a round already drawn and read, since a fresh round may hold no
-      such direction: the input holds that round's three cards, its pairs with how often each screen
-      was rendered and why, and its readings, and the stage runs from those readings to the sheet,
-      its feature screens included and no live first screen built. A change to what a direction's
-      feature screen must be, or to how much its screens ask to be read, is tried on a fresh round
-      with its feature screens included, again with no live first screen. For both, the `sheet/`
-      holds each direction's hero and then its feature screen, as pictures, the recommended
-      direction first. A change to how a direction's screen is built (`docs/site/look.md` → 3 → „A
-      screen built from its render"), or to where a direction moves or what its motion must be where
-      the base's text first builds the motion there, is tried on one direction instead: its card and
-      its generated pair, drawn once by a fresh agent as the base's text has B draw them, in the
-      input, and the build of those two screens alone, its checks made as the arm's text says and no
-      message sent. Its `sheet/` holds the built hero and then the built feature section at the
-      judging width, each a live page where the direction moves.
+    - `look`, a change that alters what a new homepage's idea or direction must be or keep, how its
+      picture is briefed, or how it is built before the owner sees it: stage B alone
+      (`docs/site/look.md` → 3 → „B. Three homepages, built"), from the directions' brief to the
+      sheet the owner would pick from, and no further: no pick, no second round. Its `sheet/` holds
+      one entry per homepage, the recommended one first: the page as it stands built, live, and no
+      sheet of them combined. The question tells the owner which entries move.
     - `page`, a change to what the compositions of a page made in the site's look must be or
       keep: that stage alone, for the page the input names, by the arm's own way of dealing and
       comping it (`docs/site/page.md` → 3 → „C"). Where the change is also to how such a page
