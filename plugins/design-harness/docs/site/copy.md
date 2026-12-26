@@ -37,13 +37,14 @@ examples where they are missing (below, „A language without examples").
     client and what a report holds — are one proof with one section, kept where the
     higher-ranked of them stands (the hero, where it is one of them), the other's point becoming
     that section's one fact, or left out: split, they show that thing in two sections.
-- **A message note per section.** For each section the page keeps or adds, what the visitor
-  should take away from its heading and lead: one or two plain English sentences naming the
-  claim and the fact behind it in the product facts — or, for a proof the company holds, its
-  slot of `PRODUCT.md` → „Trust is content", by its number; for a section that opens visitor's pain, the pain and the line of the facts it rests on, too — and no wording: no phrase in
-  the page's language and no candidate line; and, where the proof's carrier is a picture, its sentence on what a
-  visitor sees in it, a description for the owner and never a line of the page. Every later step
-  checks a line against its note.
+- **A message note per section.** For each section the page keeps or adds, what the visitor should
+  take away from its heading and lead: one or two plain English sentences naming the claim and the
+  fact behind it in the product facts — or, for a proof the company holds, its slot of `PRODUCT.md`
+  → „Trust is content", by its number; for a section that opens on the visitor's pain, the pain and
+  the line of the facts it rests on, too — and no wording: no phrase in the page's language and no
+  candidate line; and, where the proof's carrier is a picture, its sentence on what a visitor sees
+  in it, a description for the owner and never a line of the page. Every later step checks a line
+  against its note.
 - **Which lines change.** The headline, the hero's lead and each section's heading and lead are
   kept by default. A line changes only when it fails a named test — the substance test (vague,
   unbacked, nothing new, swappable, a repeat, inside), a Voice rule of `PRODUCT.md` for its
@@ -153,7 +154,7 @@ run flags, so a majority decides every flag.
 beside it and its note (on a page built whole, what is seen there) as
 the section's `>` line, so no sentence is judged beside its rivals. Several pages go in one
 command, with an `--out` for each in their order:
-`<scratchpad>/copy-<page>-<argument>-<round>.json`, which is the handoff. A file whose worst
+`<scratchpad>/copy-<page>-<round>.json`, which is the handoff. A file whose worst
 case would pass the request cap (`defaults.copy.maxRequests`, counted per file) stops the
 command before anything is sent; it is split rather than the cap raised (its parts' `--out`
 names ending `-a`, `-b`), and the command is sent again.

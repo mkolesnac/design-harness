@@ -48,35 +48,41 @@ the same screens.
     visitors, and takes no site's order, words or look. What they share and the usual page of a
     product like this lacks is the first thing to weigh.
   - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
-    product. It is told in parts anyone knows from other websites, never by a rule a visitor has to
-    learn before the page makes sense. Two that differ in their wording, their order or their
-    colours are one. For the homepage the agent writes down five or six and takes the three that
-    would make this visitor want the product most, one for each look; for any other page three, and
-    takes one. The facts are what a page must not contradict. They are no list to get through: most
-    of what the product does is left off, and a visitor finds it later.
+    product. It is understood at sight, as the parts anyone knows from other websites are, never by
+    a rule a visitor has to learn before the page makes sense. Two that differ in their wording,
+    their order or their colours are one. One that would suit any other product as well is dropped;
+    a plain one that is taken says in `page-ideas.md` what it does better here. For the homepage the
+    agent writes down five or six and takes the three that would make this visitor want the product
+    most, one for each look; for any other page three, and takes one. The facts are what a page must
+    not contradict. They are no list to get through: most of what the product does is left off, and
+    a visitor finds it later.
   - **Each one taken passes four tests**, its answers beside it in `<scratchpad>/page-ideas.md`; one
     that fails any gives way to another idea, never to the same one mended with words:
     - *easy to follow*, before the other three and before anything `docs/site/look.md` → 3a asks
       for: a page is used first and admired second. A stranger who scrolls in at any point says at a
       glance what they are looking at, what it has to do with the product, and where to look first.
-      A window may hold one thing or many, where it is seen at once what the many are together: they
-      stand in line and to a size, each in a frame of its own and whole, or cut where a visitor sees
-      that more follows and moves it into view, with a mouse as well as a finger
-      (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can change or pull is
-      one whole thing until they touch it, and nothing lies over what is read. An arrangement that
-      fails is put in order, never flattened into one thing after another;
+      A window may hold one thing or many, where it is seen at once what the many are together and
+      where to look first: each is told from the next, most simply in line and to a size, and
+      nothing is covered or cut that a visitor would want whole, save where their disorder is itself
+      what is told. A row that goes on past the window shows that more follows, and the visitor
+      moves it into view, with a mouse as well as a finger (`docs/site/graphics.md` → „Motion of any
+      other kind"). What the visitor can change or pull is understood before they touch it, and
+      nothing keeps what is read from being read. An arrangement that fails is put in order, never
+      flattened into one thing after another;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them and by how it is laid out: no two share their first screen's arrangement,
       or the way they go on from part to part;
-    - *this product's:* with every word covered, a stranger takes the whole page for that of someone
-      who sells this, and never for the page of a business its examples show. Where one example
-      business comes back in part after part, each part is held to this alone, the rest of the page
-      covered too: a first screen that passes does not answer for the parts under it. Where the
-      examples belong to many unlike businesses, the run of them answers;
+    - *this product's:* with every word covered, save lettering that is itself what a part shows, a
+      stranger takes the whole page for that of someone who sells this, and never for the page of a
+      business its examples show. Where one example business comes back in part after part, each
+      part is held to this alone, the rest of the page covered too: a first screen that passes does
+      not answer for the parts under it. Where the examples belong to many unlike businesses, the
+      run of them answers;
     - *no list:* its parts, one after another, are not what the product does, one each, unless this
       buyer chooses by such a list; its line then says why. The parts are written down and read in
-      their order: where each could be headed with the name of a capability, a command or another page
-      of the site, it is a list, whatever holds them together.
+      their order: where each could be headed with the name of a capability, a command or another
+      page of the site, it is a list, whatever holds them together, unless one taken out breaks what
+      the rest tell.
 
     They are asked twice: of the idea, and of the page once it stands, since a page can lose on its
     way down what its idea had. The first is then asked of one window after another, each at its
@@ -89,7 +95,8 @@ the same screens.
   - **Each part does a job of its own and is laid out for that job.** Things of one kind stand
     together in one part, however many there are, and are never dealt out one to a part. So
     neighbours are not built alike, and a page whose parts are each a heading over a picture is not
-    laid out yet.
+    laid out yet. Things a visitor chooses between, or that each have something of their own to say,
+    may take a window each, as one run; examples of one point never do.
   - **A picture and the words beside it say one thing:** with either one covered, a stranger would
     guess the other.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
@@ -127,8 +134,8 @@ the same screens.
     told so. One that is switched off for customers is not used at all.
   - **What the owner's words ask a page to carry** is on it, wherever its idea gives it a place.
   - **What a visitor needs and no other page of the site holds** is on the homepage: the price where
-    the facts state one, the questions they are sure to ask, and the way to start. It stands near
-    the end, unless the idea is about it.
+    the facts state one, the questions they are sure to ask, and the way to start. Each stands where
+    this visitor looks for it or decides by it, and breaks into nothing the page is showing.
   - **Proof from peers always has a place.** Where the first slot of „Trust is content" holds a
     quote or customers named, every idea of the homepage carries it, and another page does where the
     quote speaks of what that page is about. A quote is in the customer's own words, cut only at a
@@ -316,8 +323,9 @@ the same screens.
   it makes believable, as a changed line on the copy path (the neighbour's heading kept). A section
   keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
   marks a section that fails either test; the section reader, reading one crop, marks neither.
-- **Length is judged.** A page is as long as its idea needs and no longer; the report states the
-  built page's height.
+- **Length is judged.** A page is as long as its idea needs and no longer: a part goes where the
+  visitor would want the product as much without it and miss nothing they decide by, whatever pages
+  usually have. The report states the built page's height.
 
 ## 4 — The recommendation
 

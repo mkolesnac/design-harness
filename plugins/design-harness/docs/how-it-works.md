@@ -50,14 +50,14 @@ flowchart LR
   of its sections all stay. It fixes what is wrong, fills in what is missing and takes out what
   is no longer true. It makes one version of each change and never asks you to pick between
   designs.
-- **Create starts from nothing.** It writes new text and draws a new look. For a site you pick
-  the look from three; for an app Claude picks it. It takes nothing over from an older site or
-  README.
+- **Create starts from nothing.** It writes new text and draws a new look. For a site you pick from
+  three homepages, each in its own look; for an app Claude picks the look. It takes nothing over
+  from an older site or README.
 
-You choose from three looks only when you make a new site. If you have a site and want a different
-look, `/design-harness:create-site` makes a new site in place of the old one, and the old one is
-discarded with all its text. There is no command that keeps the text and changes only the look.
-If you ask `/design-harness:improve-site` for a new look, it says so in one line and changes
+You choose from three homepages only when you make a new site. If you have a site and want a
+different look, `/design-harness:create-site` makes a new site in place of the old one, and the old
+one is discarded with all its text. There is no command that keeps the text and changes only the
+look. If you ask `/design-harness:improve-site` for a new look, it says so in one line and changes
 nothing.
 
 An app you have is never discarded, because its screens hold work that Claude could not make
@@ -583,7 +583,7 @@ the numbers of those to leave. Only what you approve is written, in your words.
 | A reaction to a picture or a screen of your app: "too loud" | `calibration/`, as the picture itself |
 | A section or picture of your site you called cheap or unfinished | `calibration/wireframe-like/`, as the picture itself. Later runs use it as an example of what is not good enough |
 
-Picking one of the looks never becomes a rule about design in general. If you go on changing the
+Picking one of the homepages never becomes a rule about design in general. If you go on changing the
 design after the report and end the session without saying that the work is done, type
 `/design-harness:lessons` first. It does the same for the whole session.
 

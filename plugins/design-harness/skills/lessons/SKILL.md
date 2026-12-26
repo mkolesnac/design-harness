@@ -71,12 +71,11 @@ session is in one:
 
 From the session's first message to this one, in order:
 
-- **Every design run of the session** — an improve run, or a creation with its jobs: its
-  surface and scope, its branch, and everything the owner said or chose in it — the notes, with how
-  the run read each; each pick and each rejection at a stop (a message, a look, a
-  README's top picture), with any words typed under „Other"; every
-  finding the owner rejected or corrected; every correction to the build; and the
-  answers to the learnings step 8 proposed in it.
+- **Every design run of the session** — an improve run, or a creation with its jobs: its surface and
+  scope, its branch, and everything the owner said or chose in it — the notes, with how the run read
+  each; each pick and each rejection at a stop (a homepage, a README's top picture), with any words
+  typed under „Other"; every finding the owner rejected or corrected; every correction to the build;
+  and the answers to the learnings step 8 proposed in it.
 - **Every change the owner asked for after a run** — or in a session with no run — on a
   surface's files or records: a file under `surfaces.<s>.root`, or a record of the
   surface (`surfaces.<s>.records.*`); a `readme` surface's are its README and its
@@ -133,7 +132,7 @@ Then each candidate has one standing:
   and its passage on a procedure that files the owner's reactions at steps of its own, but for
   what that passage hands to this skill, which is proposed; and a reaction on a surface that
   keeps no gallery, a README), with that passage; and a choice that fits no item of step 8's
-  routing (an argument picked as text; a recommended option taken at a stop whose options are
+  routing (a recommended option taken at a stop whose options are
   not pictures or compositions, such as a blocked finding's narrower fix where the rule it
   kept is no record's — a ruling in a comment), with that reason. A direction or a picture
   picked is a reaction (step 8's first item) whether or not it was the recommended option;

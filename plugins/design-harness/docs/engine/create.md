@@ -218,13 +218,13 @@ app. It builds the homepage and every other page's frame, and writes the look in
 which every page after it and every later run keeps.
 
 Its section in the creation's `run.md`, saved as „5 — The homepage", holds what the job returned:
-the message and the look the owner picked, with their words; the structure taken; each choice taken
-on recommendation with its runner-up; what a visitor can use on the page; the preview link; each
-capability the owner left out and each visitor whose frustration they struck; what is to be
-published before the site goes live; the examples to replace; what only the owner can give; a
-craft-bar site replaced, with why and by which; the findings left open and the detector's lines;
-**„Turned down"**, one line for each thing a reader turned down on the page's comps or on the page:
-what was shown, the reader's words, what took its place; and **the page queue**
+the homepage the owner picked, its idea, its headline and its look, with their words; the structure
+taken; each choice taken on recommendation with its runner-up; what a visitor can use on the page;
+the preview link; each capability the owner left out and each visitor whose frustration they struck;
+what is to be published before the site goes live; the examples to replace; what only the owner can
+give; a craft-bar site replaced, with why and by which; the findings left open and the detector's
+lines; **„Turned down"**, one line for each thing a reader turned down on the page's comps or on the
+page: what was shown, the reader's words, what took its place; and **the page queue**
 (`docs/site/structure.md` → „7 — The page queue"), each entry its page and its note.
 
 ## 6 — Every other page
@@ -383,9 +383,9 @@ section that holds a customer's quote alone. It is never taken out. Where its pl
 the hero, the problem and the close stand as their words alone on the look's quietest ground, and
 the others in their plain form.
 
-A customer's quote that stood in a part taken out or left out is placed again
-(`docs/site/page.md` → 3 → „Proof from peers always has a place"). The row of customers named keeps
-its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
+A customer's quote that stood in a part taken out or left out is placed again (`docs/site/page.md` →
+3 → „Proof from peers always has a place"). The customers named keep their place; in a part of words
+alone their names stand in place of their logos.
 
 One implementer builds all of it. A new picture is made by the
 builder that drew its section (a fresh one with its brief); a new line comes from the copy path.

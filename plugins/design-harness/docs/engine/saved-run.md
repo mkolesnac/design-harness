@@ -108,7 +108,7 @@ design-harness run save --step "<the step's number and heading: 2 — Capture>"
 ```
 
 It refuses a step `run.md` has no section for. A step with parts is saved part by part, each named
-after the step („3 — Diagnose: the arguments", „5 — Build: phase 2"), wherever a later session could
+after the step („3 — Diagnose: the page", „5 — Build: phase 2"), wherever a later session could
 begin after it: the diagnosis, each question once answered, each set of drawings finished, each
 slice or phase of a build (phases built side by side as one step, once all of them are back: „5 —
 Build: phases 2 and 3"), each fix round. Where `save` says the run is held by another session, the

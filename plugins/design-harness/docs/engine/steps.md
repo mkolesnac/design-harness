@@ -616,9 +616,9 @@ reads when they like, not a question the run waits on:
 Every one of these is the owner's to undo after seeing the result.
 
 **A choice between pictures is made on one sheet.** It holds for a creation's two choices of
-pictures: a site's looks (`docs/site/look.md`) and a README's top picture (`docs/readme/core.md`).
-The sheet, the message and the question each say what the other two do not, save what a stop has two
-of them say, since the question may be all the owner sees:
+pictures: a site's three homepages (`docs/site/look.md`) and a README's top picture
+(`docs/readme/core.md`). The sheet, the message and the question each say what the other two do not,
+save what a stop has two of them say, since the question may be all the owner sees:
 
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out
   <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what a column is, and
