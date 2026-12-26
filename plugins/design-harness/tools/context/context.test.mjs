@@ -53,7 +53,7 @@ describe('the records and the blocks', () => {
   test('an OpenAI key adds IMAGE_GEN_AVAILABLE naming the plugin\'s command; no line ever names an update', async () => {
     const root = project({ '.git/': '', 'PRODUCT.md': `# P\n\n${STAMP}\n` });
     const r = await context(root, [], { OPENAI_API_KEY: 'sk-test' });
-    expect(r.out).toContain('`design-harness generate-image --prompt "..." --out <file>` (gpt-image-2.5-flare');
+    expect(r.out).toContain('`design-harness generate-image --prompt "..." --out <file>` (gpt-image-2.6-flare');
     expect(r.out).toContain('NO_LOOK_YET: PRODUCT.md exists, but there is no DESIGN.md and no look in code yet');
     expect(r.out).not.toMatch(/reference\/|BUILD_PATH|buildPath/);
     expect(r.out).not.toContain('UPDATE_AVAILABLE');

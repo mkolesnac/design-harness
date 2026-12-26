@@ -177,7 +177,7 @@ export function summarizeLedger(text) {
 }
 
 /**
- * `gpt-image-2.5-flare 1536x1024 high, 2 refs` — what one image line was, the unit OpenAI
+ * `gpt-image-2.6-flare 1536x1024 high, 2 refs` — what one image line was, the unit OpenAI
  * prices an image by. A backfilled line whose references could not be read says „refs ?".
  */
 export function imageKind(e) {
