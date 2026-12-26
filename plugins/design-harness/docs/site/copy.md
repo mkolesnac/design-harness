@@ -293,12 +293,12 @@ In an improve run it reads every heading and lead of the page, kept and changed 
 
 Every string a designed piece or a generated picture of the app shows — a label, a row, a
 heading inside it, a message's subject and lines, a title lettered on a sheet — goes through the
-copy checks before the piece is built, placed on a first screen, or built into a coded language
-pair. A document drawn in a piece is the exception: its body keeps its template's wording, and
-only what a visitor reads of it at a glance — its title, the name it is made out to, the date, a
-heading lettered on it — is checked; a
-title lettered on a document is its template's title, or the app's own name for the document
-where the printed one carries no title line, declared in the brief.
+copy checks before the piece is built, placed on a first screen, or built into a working
+screen or the page. A document drawn in a piece is the exception: its body keeps its template's
+wording, and only what a visitor reads of it at a glance — its title, the name it is made out to,
+the date, a heading lettered on it — is checked; a title lettered on a document is its template's
+title, or the app's own name for the document where the printed one carries no title line, declared
+in the brief.
 
 The agent that drew the piece writes one section per piece into a copy file, the brief's claim
 as its `>` note, and runs `design-harness evaluate-copy --surface <s>` on it, before it films or

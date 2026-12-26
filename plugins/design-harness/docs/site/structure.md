@@ -89,8 +89,8 @@ the structure but the homepage, in the order a visitor needs them, the pages the
 them to first. Each entry is:
 
 - the page, by its file's name under `surfaces.<s>.pagesDir`, and what the structure has it carry;
-- the owner's words about that page, where they said any (something to use on it among them:
-  `docs/site/interactive.md` → „When it runs"), verbatim.
+- the owner's words about that page, where they said any (something to use on it among them,
+  which its card then names), verbatim.
 
 Pages that share one body template are one entry. The queue stands in no other record: the
 creation writes it into its `run.md` and starts one `page` job per entry

@@ -187,8 +187,9 @@ screens' crops, once every reader's redraws are done.
 A picture that draws another's records (another part of one business followed on aside) or the same thing, the hero's included, is redrawn with
 another thing or another part of it, or goes, its section standing as words; on a page the run
 builds whole the section is cut where the other already carries that proof, its lines leaving with it
-(in an improve run the finding goes to the report). A piece redrawn here goes to the picture reader
-once more and its screen to the section reader once more (`docs/site/readings.md`).
+(in an improve run the finding goes to the report). In an improve run a piece redrawn here goes to
+the picture reader once more and its screen to the section reader once more
+(`docs/site/readings.md`).
 
 ## How much a screen asks the visitor to read
 
@@ -236,14 +237,14 @@ line instead.
 
 ## A picture of the app on a first screen
 
-In the coded language pair and on a first screen the picture is built from its brief in its
-form: a designed piece in HTML; a generated picture of the app's output, that render the asset
-(next section); a real thing the product made, cropped from its file or a capture of it; or,
-where the project has a `ui` surface, a composed capture. Its words and
-states are the brief's, checked against the app (`PRODUCT.md`'s pictures' rules). A generated
-image of a whole section draws its interface as small, approximate fragments, so no comp's piece
-is ever cut out and placed. On a generated language pair, or in a comp of a whole screen:
-`docs/site/page.md` → 3 → „A picture of the app on a language pair".
+On a working screen, on a first screen and in a section built from its comp the picture is built
+from its brief in its form: a designed piece in HTML; a generated picture of the app's output, that
+render the asset (next section); a real thing the product made, cropped from its file or a capture
+of it; or, where the project has a `ui` surface, a composed capture. Its words and states are the
+brief's, checked against the app (`PRODUCT.md`'s pictures' rules). A generated image of a whole
+section draws its interface as small, approximate fragments, so no comp's piece is ever cut out and
+placed. On a generated language pair, or in a comp of a whole screen: `docs/site/page.md` → 3 → „A
+picture of the app on a language pair".
 
 ## A generated picture of the app
 
@@ -351,14 +352,14 @@ repo before step 5.
 What the **picture agent** follows. It redraws the marked pictures of the app and the marked
 photographs of the sections it was given, and makes **one version of each**: the pictures of one
 section are drawn by one agent. Before the briefs it reads the calibration gallery's
-(`surfaces.<s>.records.calibration`) `approved/` for the finish the owner kept — not its surface
-or arrangement —, its `too-loud/` for the noise the owner turned down and its `too-quiet/` for
-the flatness they turned down; a folder that holds nothing yet is skipped, and the agent says
-so. Today's piece's grammar binds no redraw: how it is staged is open, true to the app in what
-it claims and free in how it looks (`PRODUCT.md`'s pictures' rules). What binds it is
-`IDENTITY.md`'s fixed core, `PRODUCT.md` → „What binds every design direction", and the ground
-its section stands on, which counts as layout. Where the section's heading makes the point alone
-and a picture adds nothing, its version is the words alone.
+(`surfaces.<s>.records.calibration`) `approved/` and the captures of the site's built pages for the
+finish the owner kept — not its surface or arrangement —, its `too-loud/` for the noise the owner
+turned down and its `too-quiet/` for the flatness they turned down; a folder that holds nothing yet
+is skipped, and the agent says so. Today's piece's grammar binds no redraw: how it is staged is
+open, true to the app in what it claims and free in how it looks (`PRODUCT.md`'s pictures' rules).
+What binds it is `IDENTITY.md`'s fixed core, `PRODUCT.md` → „What binds every design direction", and
+the ground its section stands on, which counts as layout. Where the section's heading makes the
+point alone and a picture adds nothing, its version is the words alone.
 
 1. **The brief** (above), every state checked against the app's code, or as „The screen" says.
 2. **The comp:** a generated image of the piece standing in its section at the judging viewport,
@@ -425,8 +426,8 @@ name any other („Motion of any other kind", below). Such a part, named by a di
 composition's card, a picture's brief or the homepage's plan (`docs/site/look.md` → 3 → „The
 homepage is planned whole"; „its card" below is whichever names it), is built with its screen. One
 that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary control, no
-tool worked through to a result, and was named by none is an interactive element, made once the
-screens are done (`docs/site/interactive.md`).
+tool worked through to a result, and was named by none is an interactive element, which only an
+improve run makes, once its screens are done (`docs/site/interactive.md`).
 
 **Forms may be joined:** a film with a drawing that grows over it, type standing inside a depth
 picture, a thing of the product's set in a field. They are joined where together they tell, or make
@@ -677,7 +678,15 @@ the animations the press started, none where it stands still. On a scratchpad mo
 URL `design-harness static-server <the mock's folder>` prints, started in the background by the
 agent that films and stopped before it returns; on the built page it is this tree's dev server's.
 
-In a mock, a motion whose frames do not show what its line says it tells, or whose reduced-motion
-film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped, or built as its
-own section above says; on the built page it is a miss of the fix rounds. Each motion built is
-named in the report by its line, with a link to the page so the owner can watch it.
+**On a page made whole**, in the site's build, nothing is filmed for a reviewer. The builder of a
+motion checks it once, as it builds it: a seam that moves, an opening hero and a part the visitor
+moves or the scroll changes by the command its section above gives; any other by a capture once it
+has played and one with `--reduced-motion`, both of which must show it whole; a field that
+moves is still taken as a filmstrip with its words hidden, for the contrast of the text on it („A
+field drawn in code"). A miss is mended once,
+then the part is built in its plain form or stands still.
+
+Elsewhere, in a mock, a motion whose frames do not show what its line says it tells, or whose
+reduced-motion film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped,
+or built as its own section above says; on the built page it is a miss of the fix rounds. Each
+motion built is named in the report by its line, with a link to the page so the owner can watch it.

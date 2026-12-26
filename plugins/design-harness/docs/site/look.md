@@ -3,9 +3,9 @@
 Read by a creation's `homepage` job after `docs/engine/steps.md`, `docs/site/core.md`,
 `docs/site/structure.md` and `docs/site/page.md`. It holds how the new site's look is found: three
 design directions, each a design language of its own, rendered on the homepage's hero and one
-feature section, and the one the owner picks built in code. What the homepage argues, its first
-screens after the look, its build and its report are `docs/site/page.md`'s. It joins the steps of
-those files under the same numbers.
+feature section, and the one the owner picks built straight in the site. What the homepage argues,
+its first screens after the look, its build and its report are `docs/site/page.md`'s. It joins the
+steps of those files under the same numbers.
 
 ## Where a site run stops
 
@@ -50,11 +50,11 @@ those files under the same numbers.
     mends whatever in a card or a brief rested on a line that changed or was left out, and only
     then writes the prompts and renders, so no prompt holds a line the round may still change. It
     returns the three cards, each pair's renders, what the readings below found, each direction it
-    wrote again or replaced, and what is still wrong in a render. It is resumed to build the
-    picked pair in code, then to plan the homepage whole and make its comps, while its last
-    completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
-    its first prompt, the picked card, the pair's folder, the
-    homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
+    wrote again or replaced, and what is still wrong in a render. It is resumed to plan the homepage
+    whole and make its comps, while its last completion notice reports under ~250k
+    `subagent_tokens`; past that a fresh one takes over with its first prompt, the picked card, the
+    pair's folder, the homepage's plan once it is written, the owner's words at the pick and the
+    passages it was given for the pair, and is the one resumed from then on.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
     what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch" and
     „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md`'s and the
@@ -115,8 +115,7 @@ those files under the same numbers.
     gradient it stands on — is never a fault under that passage, though the prompt asked for
     another, unless the owner's words asked for that other — save the app drawn as a small card,
     which is rendered again: a render that dares one its prompt did not name has drawn the
-    direction's look, the owner picks it as drawn, and the coded pair, the first screens and the
-    build keep it.
+    direction's look, the owner picks it as drawn, and the comps and the build keep it.
 
     A render that breaks a rule where the owner's words did not ask for it is made once more, its
     prompt put right. No screen is rendered more than twice in one language for a broken rule, one
@@ -126,23 +125,23 @@ those files under the same numbers.
     caption („Built, it differs: …"), which the directions agent returns beside the render, and
     the option's description in the question says it too, in plain words, so the owner picks
     knowing what the build will not keep: the owner picks the look, not its fault. Where that pair
-    is picked, it is put right when the pair is built in code, and what the render shows wrong is
+    is picked, it is put right when that screen is built, and what the render shows wrong is
     from then on neither the reference a picture is made from (`--ref`) nor the target a screen is
     checked against, unless the owner's words ask to keep it.
   - **A working screen** is made for each of a direction's two screens whose idea a still leaves out
     (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
-    agent, from its render (without the picture maker, its HTML sketch): the HTML and CSS „Then the
-    pair is built in code" (below) asks for, that idea's motion whole, any footage in it had as „Its
-    motion" there says, judged by what its card says it adds and beside no craft-bar piece, and the
-    defect check, and none of that passage's other steps. It returns each with what to try there in
-    a line. Where the render is made again, it is mended to match. One whose motion still fails is
-    replaced as 3a says, or not linked: the render is read and shown, its caption saying that motion
-    did not work, and another direction is recommended while one passes. The run uses each before it
-    recommends one, each link in the message before the question with its line. They stand in one
-    folder, served until the stop ends (`docs/engine/deputy.md` → „A server"): `design-harness
-    static-server <the folder> --port <a free port>`, waited for with `curl -sI --retry 20
-    --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A picked direction's is
-    where that screen of its coded pair starts, finished as that passage says.
+    agent, from its render (without the picture maker, its HTML sketch): HTML and CSS as „A screen
+    built from its render" (below) asks, in the scratchpad, every file it loads linked by a path
+    relative to its page, that idea's motion whole and nothing else that moves, judged by what its
+    card says it adds and beside no craft-bar piece, and the defect check. It returns each with what
+    to try there in a line. Where the render is made again, it is mended to match. One whose motion
+    still fails is replaced as 3a says, or not linked: the render is read and shown, its caption
+    saying that motion did not work, and another direction is recommended while one passes. The run
+    uses each before it recommends one, each link in the message before the question with its line.
+    They stand in one folder, served until the stop ends (`docs/engine/deputy.md` → „A server"):
+    `design-harness static-server <the folder> --port <a free port>`, waited for with `curl -sI
+    --retry 20 --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A picked
+    direction's goes to the builder of its section with the render.
   - **Then each render is read for how much it asks the visitor to read**, before the reading below.
     The directions agent runs `design-harness blind-read --question section --out-dir
     <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render (a working screen's
@@ -209,54 +208,39 @@ those files under the same numbers.
     the run's own read, after the readings, of the one that suits this product's buyers best (3a →
     „How far the three go"), not the directions agent's pick before anything was drawn, its reason
     in that option's description.
-  - **Then the pair is built in code**, by the directions agent, resumed with the owner's words. But
-    for a working screen, nothing moves before the pick. HTML and CSS in the scratchpad, every file
-    it loads linked by a path relative to its page, in the direction's real faces and colours (each
-    colour its sketches' check deepened at that deeper step), any picture of the app made from the
-    same brief in its form, with data an account of the app could hold in it (the demo account the
-    owner named for the captures, where the project has a `ui` surface). **It translates the renders
-    and never recomposes them**: the builder holds its screenshots beside them as
-    `docs/engine/directions.md` → „The comp check" says, closes what a render dared that the page
-    did not where it can, puts right what the directions agent returned as still wrong, and returns
-    the rest. The hero's words and its picture hold together (3a → „its composition and spacing"): a
-    field that runs under both is calmed where the words need it, or set under one panel that holds
-    both. A piece's words pass the copy checks before it is filmed or its picture rendered
-    (`docs/site/copy.md` → „The words inside a designed piece are copy").
-    - **Its motion** is built here, whole: what its card's „where it moves" names moving and
-      answering the visitor. Where the hero opens into the next section, that section's first
-      screen stands behind it, its heading, lead and the picture the opening carries. A hero led by
-      a painting, an illustration or a photograph of the visitor's world is built in the form its
-      card names (`docs/site/pictures.md` → „Depth pictures"). Footage is placed as
-      `docs/site/pictures.md` → „Video sections" says, that passage, „App reels" and „Photographs"
-      → „A stock photograph" given to the agent for it: the owner's footage, else, for software
-      where the footage is its app at work, an app reel recorded and composed there, else a stock
-      clip, else a loop generated there, cut with `design-harness footage`, else its still. Every
-      motion is filmed and judged as `docs/site/graphics.md` → „Graphics built in the page, and
-      their motion" says, a field by the atmosphere its direction names, a seam between two sections
-      by what its card says it adds; one that fails is rebuilt once, then dropped, or built plain
-      where its section there says so, and named so on the pair's sheet.
-    - **The defect check**, before anything is filmed (below).
-    - **Its type is measured** at the judging width and at the owner's (the first of
-      `surfaces.<s>.viewports.owner`; the judging width alone where that list is empty) as the
-      craft bar's was. While the product is not open yet and nothing of it is at hand
-      (`docs/site/graphics.md` → „The screen"), each picture of the app is also read blind on its
-      own (`design-harness blind-read --question piece`, one call per crop): one the reader calls
-      a real app piece, or says holds a stand-in or looks like a placeholder, a template or
-      something made by AI, is redrawn once from its brief, and one still so read is marked.
-    - **The coded pair's sheet** holds both screens at both widths and at the widest wide viewport,
-      and what is still wrong; it is linked in a message and not asked, with each motion named in
-      one line (what moves, what starts it and what it tells the visitor) beside a link the owner
-      can open where it plays, and the headline's and the body's size at the owner's width beside
-      the craft bar's. The run goes on to C without a stop, and the homepage's build carries the
-      same files.
-  - **The defect check — the coded pair is checked before it is filmed**, and a sketch before it
-    is read: the slips that sink a direction for its build and not its idea. Its sizes, colours
+  - **Then the look is built straight in the site**, never first on a page of its own. The picked
+    pair's renders stand as the comps of their two sections; the homepage's build makes both in its
+    first phase (`docs/site/page.md` → 5). The run goes on to the homepage's plan (below) without a
+    stop and without a message of its own.
+  - **A screen built from its render**, a working screen before the pick or a section in the site
+    after it, has the direction's real faces and colours (each colour its sketches' check deepened
+    at that deeper step), and any picture of the app made from the same brief in its form, with data
+    an account of the app could hold in it (the demo account the owner named for the captures, where
+    the project has a `ui` surface). **It translates the render and never recomposes it**: the
+    builder holds its screenshots beside it as `docs/engine/directions.md` → „The comp check" says,
+    closes what the render dared that the page did not, and puts right what the directions agent
+    returned as still wrong in it. The hero's words and its picture hold together (3a → „its
+    composition and spacing"): a field that runs under both is calmed where the words need it, or
+    set under one panel that holds both. A piece's words pass the copy checks before its picture is
+    rendered (`docs/site/copy.md` → „The words inside a designed piece are copy").
+
+    **Its motion** is built with it, whole: what its card's „where it moves" names moving and
+    answering the visitor, made and checked as `docs/site/graphics.md` → „Graphics built in the
+    page, and their motion" says. A hero led by a painting, an illustration or a photograph of the
+    visitor's world is built in the form its card names (`docs/site/pictures.md` → „Depth
+    pictures"). Footage is placed as `docs/site/pictures.md` → „Video sections" says, that passage,
+    „App reels" and „Photographs" → „A stock photograph" given to the agent for it: the owner's
+    footage, else, for software where the footage is its app at work, an app reel recorded and
+    composed there, else a stock clip, else a loop generated there, cut with `design-harness
+    footage`, else its still.
+  - **The defect check**, of a working screen before it is filmed and of a sketch before it is
+    read: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
     starts `design-harness static-server <the pages' folder>` in the background, stopped once the
     folder is done with, and runs `design-harness measure <the folder> --pages <its pages>
     --viewports <the judging viewport> --census --overflow`; the detector in one call,
     `design-harness detect-overlay --base <the server's address> --pages </each page> --viewports
-    <the judging viewport> --out <scratchpad>/pair-checks/<n>`, with the `--rules-off` list as
+    <the judging viewport> --out <scratchpad>/screen-checks/<n>`, with the `--rules-off` list as
     `docs/engine/steps.md` → 3 → „Assessment B — detector and browser evidence" builds it;
     `design-harness glare` on a shot of each screen taken from that server, never the detector's,
     whose overlay skews it; and `design-harness measure <the folder> --pages <its pages>
@@ -325,14 +309,13 @@ those files under the same numbers.
     the other two did. The build's closing phase sets the page's thumbnail beside its plan: a turn,
     a seam or a part the plan names and the page lacks is put in, and a turn it does not name taken
     out, before the page is read.
-- **The homepage's comps.** The coded pair stands as the comps of the hero and the feature section
-  and is read with the others; where another argument was picked, each is comped anew in its words,
-  the coded screen as `--ref`. What a render shows wrong („Built, it differs", above) is no target.
-  The same agent comps every other section from the plan (`docs/site/page.md` → 3 → „C"). At step 5
-  the first phase takes the coded pair's CSS into the site's stylesheet and its two screens into
-  their sections. Whatever is changed later on those two sections keeps the render's scale, staging
-  and strongest move, unless the staging itself is what fails, and moves only what its reader's or
-  check's words name.
+- **The homepage's comps.** The picked renders stand as the comps of the hero and the feature
+  section, read before the pick and not again; where another argument was picked, each is comped
+  anew in its words, its render as `--ref`, and read with the others. What a render shows wrong
+  („Built, it differs", above) is no target. The same agent comps every other section from the plan
+  (`docs/site/page.md` → 3 → „C"). Whatever is changed later on those two sections keeps the
+  render's scale, staging and strongest move, unless the staging itself is what fails, and moves
+  only what its reader's or check's words name.
 
 ## 3a — A design language per direction
 
@@ -392,7 +375,7 @@ the sheet (a direction picked as it stands, or the stop's last answer, once draw
 agent sees no picture of the craft bar's sites: it may read which sites they are and the owner's
 reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/readings.md` → „The craft
 bar's ambition"), which names no site, colour or face, but never their captures, their crops or the
-gallery's `references/`. Once the language is set, the coded pair and C read the craft bar as their
+gallery's `references/`. Once the language is set, C reads the craft bar as their
 own passages say. Each direction is as committed as those sites are — one visual world carried
 through its two screens, more than an accent on a neutral template — and its parts read as one
 polished site. Type and palette follow from each direction's own idea of how this page sells to this
@@ -512,9 +495,9 @@ A direction is written one sentence per part, and the parts hold together as one
   alone, never a thing put there only to have something move. **The removal test:** each part is
   weighed against the page without it; where the page would tell the same, read as easily and hold
   together as well, the part is left out. A part named here that answers the visitor is built with
-  the direction, not later as an interactive element. But for the one led by movement, no direction
-  that gives its reason is rewritten to move. Proved in code (3 → „B. The language"); a direction
-  that leads with footage is drawn as its poster frame on the pairs, and the coded pair plays it.
+  the direction, never added later. But for the one led by movement, no direction
+  that gives its reason is rewritten to move. A direction
+  that leads with footage is drawn as its poster frame on the pairs, and the build plays it.
 
 **A direction's pictures are understood at once.** Where one shows the product, or what the product
 makes, a stranger sees in a few seconds what the thing is and what it has to do with this product.
@@ -564,7 +547,4 @@ visualization or purposeful motion is modern design, and an art piece fails that
   under one line saying that the owner picked it at `/design-harness:create-site`, `<today>`, with
   any words they typed with the pick; and the pages that carry it in „Built so far". The generated
   pictures' style, where the look carries any, goes into the image styles
-  (`surfaces.<s>.records.imageStyles`; `docs/site/pictures.md` → „Styles"), and the
-  built page into the calibration gallery's `approved/` folder, a row in its
-  `README.md`, committed as `docs/site/core.md` → 7 → „What the run files after the build's
-  commit" says.
+  (`surfaces.<s>.records.imageStyles`; `docs/site/pictures.md` → „Styles").

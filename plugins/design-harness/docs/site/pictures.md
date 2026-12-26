@@ -183,7 +183,7 @@ its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs n
   failed), a wide and a tall cut under their budgets, like a video section's (below, „Video
   sections" → „Prepared with"), and the words over it are measured on its frames (below, „Words over
   the loop are measured on every frame"). It is made once for each picture, where the picture is
-  first built in code (a working sketch that plays it, else the coded pair, else its first screen,
+  first built in code (a working sketch that plays it, else its first screen,
   else the built page), and carried from there.
 - **Its depth map** is made from what the canvas draws: the wide cut's poster
   (`<outBase>.wide.poster.webp`), whose frame the loop's wide cut keeps pixel for pixel, or,
@@ -422,7 +422,7 @@ the page, and their motion".
      „Photographs" → „A stock photograph"): one that earned its place on a rendered screenshot,
      fetched under its licence, its source, author and licence recorded, credited where the licence
      asks. It is found and fetched so, and cut with the footage tool, when the working sketch that
-     plays it, the coded pair or the first screen that carries it is built, its poster standing in
+     plays it, or the first screen or section that carries it, is built, its poster standing in
      that screen. A video section is proposed only on a screen the run draws, so a section the run
      does not draw keeps the ground it has: what it stands on is layout.
   3. **A generated loop of a general scene**, or, for software, of its visitors' world or the
@@ -477,8 +477,8 @@ the page, and their motion".
   exit 2 (a file over its budget) with a shorter `--length` or a smaller cut (after `--find-loop`,
   its found `--start` with a shorter `--length`, no less than nine seconds, and no `--find-loop`;
   where the stretch found is nine already, a smaller cut). `<outBase>` lies in the run's folder in
-  the scratchpad, where the cut is made when the working sketch that plays it, the coded pair or the
-  first screen that carries it is built, and where the frame sheet, the frames and the tool's JSON
+  the scratchpad, where the cut is made when the working sketch that plays it, or the first screen
+  or section that carries it, is built, and where the frame sheet, the frames and the tool's JSON
   stay for step 6 (`docs/site/core.md` → 6); the build copies each cut's WebM, MP4 and poster into
   the served folder with `cp`, both paths written out (`docs/engine/steps.md` → „Who does what"),
   and nothing else of it. The source, the stretch, the command and, for stock, the licence go into

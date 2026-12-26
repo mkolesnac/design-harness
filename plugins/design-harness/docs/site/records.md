@@ -48,7 +48,9 @@ rule enters `PRODUCT.md` only when the owner explicitly asks for one, or answers
 The product truth a design run on the site is judged against (marker `<!--
 design-harness:product-schema 1 -->`; one set up by an earlier version may carry `<!--
 impeccable:product-schema 1 -->` and is read the same). It points to the product facts for what
-the product does and to `DESIGN.md` for the look, and copies the detail of neither. Its sections:
+the product does and to `DESIGN.md` for the look, and copies the detail of neither. A line a setup
+had no answer for is left out, not listed as open, a trust slot aside, which is written absent. Its
+sections:
 
 - **What this file binds, and what it never holds** — as above; which pages exist is today's site,
   not fixed here.

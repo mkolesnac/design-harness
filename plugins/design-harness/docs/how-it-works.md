@@ -292,7 +292,7 @@ to discard it (see "Starting over").
 
 ```mermaid
 flowchart TD
-  setup(["Setup<br>you say what<br>your product is<br>and check one list"]) --> prep["Writes three or four versions of the<br>homepage's text and draws three looks"]
+  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Writes three or four versions of the<br>homepage's text and draws three looks"]
   prep --> pick(["You pick the message<br>and the look, in one<br>question box"])
   pick --> home["Builds the homepage in that look"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
@@ -339,22 +339,23 @@ in the words after the command.
 
 | When | How long | Are you needed? |
 |---|---|---|
-| Setup's questions | the first quarter of an hour | yes |
-| Texts and looks are prepared | about an hour, sometimes longer | no |
+| Setup's questions | the first minutes | yes |
+| Setup's notes are written, then texts and looks are prepared | about an hour, sometimes longer | no |
 | You pick the message and the look | a few minutes | yes |
-| The homepage is built | two to three hours | no |
-| Each other page | after the homepage, one by one, so a site of many pages takes longer | no |
+| The homepage is built | about two hours, sometimes longer | no |
+| Each other page | about as long as the homepage's build, one page after another, so a site of many pages takes longer | no |
 
 If your app has a sign-in, Claude may also ask for an account when it first needs a picture of a
 screen.
 
 **No list of flaws to correct.** What Claude's checks find on a page is fixed before you see it.
 Test readers first judge a quick sketch of every section, so a weak idea is changed before the page
-is made. The page is then made once. After that only a part that fails a check is changed. If one
-fix doesn't solve it, that part gets a simpler version, such as a still
-picture in place of an animation, or is taken out. Two fresh test readers also go through each
-finished page and say what the product does, where they got lost and which pictures told them
-nothing, and Claude fixes that too.
+is made. The page is then made once, and then checked. One reviewer judges its design. Two fresh
+test readers go through it and say what the product does, where they got lost and which pictures
+told them nothing. Claude measures the rest: links, contrast, loading, and how the page holds on a
+phone and on a wide screen. After that only a part that failed is changed. If one fix doesn't solve
+it, that part gets a simpler version, such as a still picture in place of an animation, or is taken
+out.
 
 **At the end** you get one preview link to the whole site. The report says what to publish
 before the site goes live, and lists what only you can give, such as a real customer's quote.
@@ -490,21 +491,26 @@ project can't tell it.
    paintings, photographs and short clips. You paste them into one file on your computer,
    `~/.config/design-harness/keys.env`. Claude never reads that file and never asks for a key in
    the chat. Without keys, pictures are drawn in code.
-3. **Your product.** What Claude finds in your files goes into one numbered list. You answer
-   once: all correct, or the numbers to correct.
-4. **The files are written and committed**, and Claude tells you what it wrote, what it guessed
-   and what is still open.
+3. **Your product.** You are asked what only you can know, all at once. A second question comes only
+   if the site can't be written without it. The rest Claude finds in your files or drafts.
+4. **The files are written and committed**, and Claude shows you one numbered list of what it
+   understood, with what it guessed and what only you can give. If a line is wrong, type its number
+   and the right answer. Claude goes on meanwhile and works your answer in. For a site you confirm
+   nothing. For an app or a README that exists, you confirm the list before the files are written.
 
 What you are asked depends on what is set up:
 
 - **A site that exists** is read first: its language, product, price and contact details.
-  Usually the one list is the whole interview.
-- **A new site**: where Claude can read about your product (a folder, a file or a link), what a
-  visitor can do today (start using it, ask for early access, join a waitlist or book a demo),
-  and a sentence or two on what the product is, if no file says so. If you have quotes from
-  customers, you can paste them.
-- **What the site may show**, once: if Claude finds real things your product made, such as a
-  finished document, it asks whether the site's pictures may show them. You never have to provide
+  Usually you are asked only about quotes from customers: whether the people quoted agreed, or
+  whether you have any.
+- **A new site**: where Claude can read about your product (a folder, a file or a link), and any
+  quotes from customers who agreed to be on the site. If what you gave doesn't say it, you are
+  asked once more for the product's name, what it is and what a visitor can do today (start using
+  it, ask for early access, join a waitlist or book a demo).
+- **What the site may show**: if Claude finds real things your product made, such as a
+  finished document, it asks whether the site's pictures may show them. If it finds them only after
+  you have answered its questions, it leaves them out and the list says so: one word from you puts
+  them in. You never have to provide
   any. Where there are none, or too few, Claude makes pictures of invented examples to stand in
   their place, such as an image of a finished screen. The report lists each example and recommends putting real ones in before
   the site goes live. That is your decision.
@@ -524,10 +530,10 @@ them.
 
 For a site, Claude also judges how unusual its look should be, from what your visitors need to see
 to trust you. Most software gets a look they find familiar. A product that sells design, for
-example, gets a more unusual one. The list you check says which, and why, so you can change it.
+example, gets a more unusual one. The list you are shown says which, and why, so you can change it.
 
 Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
-The summary names them, and you can name others instead. They set how finished your site must be.
+The same list names them, and you can name others instead. They set how finished your site must be.
 They are never copied, and a page fails even if it holds up beside them where it looks unfinished or
 ready-made, is dressed up as an object, is hard to use or says nothing about your product.
 
@@ -543,7 +549,7 @@ and edit all of them, but for the two marked as the plugin's own.
 | `IDENTITY.md` | For a site: its pages, and what every page keeps | The build of a new site, and runs that add or remove a page |
 | `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | The catch-up, and the build of a new page |
 | `audience/` | For a site: short portraits of typical visitors, and the summary of what customers said, if you gave any | Setup, and a run you give a file to |
-| `calibration/` | Pictures of the design as built, and of what you turned down | The build of a new site, and Learn |
+| `calibration/` | Pictures from the well-made sites yours is measured against, and of what you turned down | The build of a new site, and Learn |
 | `copy-examples/` | Real headings and labels written in your language by others, so new text doesn't sound translated | The first run that needs them |
 | `image-styles/` | A saved style for each kind of generated picture | Runs that make pictures |
 | `design-harness.json` | Where your site and app are and how to start them. **The plugin's own:** if something is wrong in it, tell Claude | The plugin |
@@ -655,11 +661,11 @@ Before a site's page is handed over, Claude also checks:
 - **Speed**, as a phone on a slow connection loads the page. This needs a `build` script in your
   project. Without one the report says that speed wasn't measured, which doesn't mean anything
   is wrong.
-- **Wide windows, contrast and colour-blind eyes.** Each look says what the page does in a wide
-  window: it can stay in the middle, grow with the window or spread to its edges. The page is looked
-  at up to the full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there.
-  Text, links and buttons that stand on a picture or a film are checked in windows of several sizes,
-  because the picture shifts behind them.
+- **Wide windows and contrast**, and, in an improve run, how the page looks to colour-blind eyes.
+  Each look says what the page does in a wide window: it can stay in the middle, grow with the
+  window or spread to its edges. The page is looked at up to the full width of a 4K monitor, so that
+  nothing drifts apart or looks zoomed in there. Text, links and buttons that stand on a picture or
+  a film are checked in windows of several sizes, because the picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
   picture of a shared link. A page made from nothing gets all three, the picture only where your
   site says what its public address is.

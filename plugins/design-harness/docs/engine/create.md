@@ -134,16 +134,16 @@ creation is gone on with as any other, even by this session (`docs/engine/saved-
 with a run"), its server or preview started again on the port its `run.md` names.
 
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told, as
-rough lengths and never a promise: **at the start**, that setup's questions come in the first
-quarter of an hour, that Claude then works alone for about an hour, sometimes longer, before it asks
-for the message and the look, that the homepage then takes another two to three hours, and each
-other page comes after it by itself, and that they can leave meanwhile, since the question waits;
+rough lengths and never a promise: **at the start**, that setup's questions come at once, that
+Claude then works alone for about an hour, sometimes longer, before it asks for the message and the
+look, that the homepage then takes about two hours, sometimes longer, and each other page about as
+long after it, by itself, and that they can leave meanwhile, since the question waits;
 **once setup has reported**, that nothing is asked for about an hour; **once the message and the
-look are picked**, by the homepage's job, that it takes two to three hours from here with nothing to
-answer. Where the project has an app that signs in and the session lacks its account, the first two
-add that the job may ask for it. An app's creation says, once setup has what the app is for,
-that Claude works alone from here, for about an hour, sometimes longer, and that they can leave
-meanwhile. A README's says none of this.
+look are picked**, by the homepage's job, that it takes about two hours from here, sometimes longer,
+with nothing to answer. Where the project has an app that signs in and the session lacks its
+account, the first two add that the job may ask for it. An app's creation says, once setup has what
+the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
+they can leave meanwhile. A README's says none of this.
 
 ## 1 — What was there is discarded
 
@@ -219,9 +219,9 @@ which every page after it and every later run keeps.
 
 Its section in the creation's `run.md`, saved as „5 — The homepage", holds what the job returned:
 the message and the look the owner picked, with their words; the structure taken; each choice taken
-on recommendation with its runner-up; the preview link; the interactive element, or why there is
-none; each capability the owner left out and each visitor whose frustration they struck; what is to
-be published before the site goes live; the examples to replace; what only the owner can give; a
+on recommendation with its runner-up; what a visitor can use on the page; the preview link; each
+capability the owner left out and each visitor whose frustration they struck; what is to be
+published before the site goes live; the examples to replace; what only the owner can give; a
 craft-bar site replaced, with why and by which; the findings left open and the detector's lines;
 **„Turned down"**, one line for each thing a reader turned down on the page's comps or on the page:
 what was shown, the reader's words, what took its place; and **the page queue**
@@ -232,13 +232,13 @@ what was shown, the reader's words, what took its place; and **the page queue**
 One `page` job per entry of the queue, in its order, none asked anything. Each finds in the
 creation's `run.md` the entry's note, the homepage's message, and what the owner left out or struck
 at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
-built, what it chose at each choice with the runner-up, the interactive element, what needs the
-owner, a craft-bar site replaced, the findings left open, the detector's lines and its own „Turned
-down", which every later page's job reads, and is saved by that name. One line tells the owner which
-page is done and which is next. A word of theirs about the pages to come changes the queue: a page
-they drop („no pricing page yet") is left unbuilt, and one they add („add one about security") is
-queued with their words as its note, its job also doing what `docs/site/improve.md` → „A page that
-does not exist yet" says joins it to the site.
+built, what it chose at each choice with the runner-up, what a visitor can use on the page, what
+needs the owner, a craft-bar site replaced, the findings left open, the detector's lines and its own
+„Turned down", which every later page's job reads, and is saved by that name. One line tells the
+owner which page is done and which is next. A word of theirs about the pages to come changes the
+queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add one about
+security") is queued with their words as its note, its job also doing what `docs/site/improve.md` →
+„A page that does not exist yet" says joins it to the site.
 
 A page left unbuilt is run once more, at once, in a fresh job, what stopped the first written into
 its section before. One unbuilt after that is named in the report with the reason, and the next page
@@ -259,7 +259,7 @@ When the last page is done, or, for a README or an app, step 4 has reported:
 - **What to publish before it goes live**, right under the link: each capability a page or the README
   states that the published version lacks, and the hosting settings step 2 names.
 - **What was made**, page by page: what it argues in one line; each choice made without asking, with
-  the runner-up; what a visitor can use on it, or in a few words why there is nothing; or the
+  the runner-up; what a visitor can use on it, where there is any such thing; or the
   README; or the app's screens, its look with the two not taken, the job as it can be tried press by
   press, and what runs on sample records, with the file where a backend is connected.
 - **Examples to replace**, where a page shows any, as the jobs returned them (`docs/site/core.md` → 7).
@@ -315,8 +315,7 @@ slip of language, a link of the site's that leads nowhere. These are none:
   screen the gallery reader places below the floor, a comp's check), that passage's redraw or
   the round answers it, and what is left after it stands;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
-  „Assessment B"), what a tool says it could not judge, and an interactive element's blind
-  readings (`docs/site/interactive.md` → „On the page");
+  „Assessment B"), or what a tool says it could not judge;
 - words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
   label a picture shows as the app has it;
 - that a customer's quote, the person's photograph with it or the row of customers named is on the
@@ -326,17 +325,19 @@ slip of language, a link of the site's that leads nowhere. These are none:
 - a link waiting for a page of the queue („A job's start and end" → „Its links"), and another
   site's page that refuses automatic visits.
 
-**1 — Before the page is drawn.** A fault found on a comp is answered there (`docs/site/page.md` → 3
-→ „C"). Where the hero's words are at fault its lead changes first and, failing again, its headline,
-not its plain form (below); a proof no heading says gets a section of its own where „How much is
-said" has room for one, and is left out where it has none.
+**1 — Before the page is drawn.** A fault found on a comp is answered on the card, and the section
+built from it unread (`docs/site/page.md` → 3 → „C"). Where the hero's words are at fault its lead
+changes, not its plain form (below), and its headline only where the lead cannot mend it; a proof no
+heading says gets a section of its own where „How much is said" has room for one, and is left out
+where it has none.
 
 **2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
 reported only, and all are fixed together in one round. **Only the part that failed changes**: a
 section that passed is not touched but for a flaw of the page as a whole, and none is drawn again
 for a fault in one of its parts. Where a picture or an arrangement must change, the new one is
-another, never the failed one adjusted, comped and read as at C before it is built. The checks that
-failed then read the changed parts alone; the measured checks run on the whole page. A fix that
+another, never the failed one adjusted, comped before it is built. The run then opens each changed
+part and holds it against the words it was changed for; no reader and no review runs again. The
+measured checks that failed run again on the whole page. A fix that
 would change a picked screen's ground, picture or staging is built like any other, neither drawn as
 variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
 what it leads with. **A part changed under this section is judged from then on by what its fix was
@@ -349,7 +350,7 @@ and it is left. Either is named only in `run.md`.
 
 **3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
 pass them all and still be one that people admire and leave. So each page a run builds whole is also
-read whole, beside step 6's other blind readers. The capture agent runs `design-harness page-set
+read whole, beside the design review. The capture agent runs `design-harness page-set
 --page <the page's full after capture at the judging viewport> --out <scratchpad>/visit-<n> --key
 <scratchpad>/visit-<n>-key.json`, which cuts it into screens for two readers; the orchestrator runs
 them with `design-harness blind-read --question visit`. Each of these is a miss of the round:
@@ -359,26 +360,23 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to another such thing, or goes, and its section stands as
-  words (`docs/site/copy.md` → „The argument agent"). An interactive element is judged by its own
-  check instead. The ground, the light and the texture the picked look leads with stay: they are
-  quieted where a reader calls them `in the way`, and never taken out; a motion it leads with at
-  worst stands still. A page stripped to plain text is not what this asks for.
+  words (`docs/site/copy.md` → „The argument agent"). The ground, the light and the texture the
+  picked look leads with stay: they are quieted where a reader calls them `in the way`, and never
+  taken out; a motion it leads with at worst stands still. A page stripped to plain text is not what
+  this asks for.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 
-**4 — After the round**, where it left a flaw or changed what the visitor readers named, in this
-order: each part that still has a flaw is built in its plain form; the surface's checks are run and
-the page is captured again; the checks that failed read it once more, and, where anything on the
-page changed since the first reading, two fresh visitor readers go through it whole; what still has
-a flaw then, or gets one from those two, is taken out, with no gap and no anchor or link left to it,
-its point left out with it, but for a section whose picture alone fails, which stands as words (one
-that simply shows goes); and the surface's checks are run a last time. Where what those two find is
-what the product does or the next step, nothing is taken out: the hero's headline gives way to its
-runner-up (below), or the button is put right, as this last change. The shared link's picture
-(`docs/site/core.md` → 6 → „What stands for each page outside the site is checked") is taken after
-this.
+**4 — After the round**, where it left a flaw: each part that still has one is built in its plain
+form, and the run opens it, and the measured check it failed is run, once more; what still has a
+flaw then is taken out, with no gap and no anchor or link left to it, its point left out with it,
+but for a section whose picture alone fails, which stands as words (one that simply shows goes).
+Where the flaw is what the product does or the next step, nothing is taken out: the hero's headline
+gives way to its runner-up (below), or the button is put right. The surface's checks are run a last
+time, and the shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
+the site is checked") is taken after this.
 
-**What always stands**, on the comps and on the page: the header, the footer, the hero, the
+**What always stands** on the page: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor
 came to use or to read (a form, a tool, a price table, questions and answers, a legal text), and a
 section that holds a customer's quote alone. It is never taken out. Where its plain form fails too,
@@ -389,14 +387,12 @@ A customer's quote that stood in a part taken out or left out is placed again
 (`docs/site/page.md` → 3 → „Proof from peers always has a place"). The row of customers named keeps
 its place under the hero's button; in a hero of words alone it gives their names in place of their logos.
 
-One implementer builds all of it. A new picture is made and read before it is given one, by the
-builder that drew its section (a fresh one with its brief) and the picture reader; a new
-line comes from the copy path.
+One implementer builds all of it. A new picture is made by the
+builder that drew its section (a fresh one with its brief); a new line comes from the copy path.
 
 | What has the flaw | Its plain form |
 |---|---|
-| A motion, a seam, an opening hero | Its plain form where `docs/site/graphics.md` gives it one (a seam's is a straight edge), else its still |
-| An interactive element | The still it stands in for (`docs/site/interactive.md` → „On the page") |
+| A motion, a part the visitor uses, a seam, an opening hero | Its plain form where `docs/site/graphics.md` gives it one (a seam's is a straight edge), else its still |
 | A picture | The same thing, cropped large on a quiet ground; where that fails, or where its fault is a stock idea, a missed heading or another business taken for this one, none, and the section stands as words, one that simply shows then headed by its gain |
 | A ground, a glow, a texture or another effect | The look's quietest ground |
 | A colour only hue tells apart, or a pair that flickers or is under its floor | Another colour of the palette that clears it, or a word, a shape or a step in lightness beside the hue |
@@ -410,10 +406,9 @@ repeated against its card) has no plain form: it is mended as its own check says
 once more here, after the plain forms are built.
 
 **The hero's headline** on the homepage is the one the owner picked, so it is the last thing to
-change. Where a reader still cannot tell from the hero what the product does once its lead and its
-picture have changed, or a check fails the headline itself, the next of its runners-up in the same
-argument takes its place. On another page the run chose the headline, and it changes like any other
-line.
+change. Where the run, opening the changed hero, still cannot tell from it what the product does, or
+a check fails the headline itself, the next of its runners-up in the same argument takes its place.
+On another page the run chose the headline, and it changes like any other line.
 
 **What the report carries.** What was found and what became of it stay in the runs' records and in
 the creation's `run.md`, for whoever works on the site next. The owner's report names none of it,

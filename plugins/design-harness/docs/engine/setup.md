@@ -7,12 +7,12 @@ never starts a setup by itself: they ask for what they want, and the command tha
 writes them first, then does what they asked.
 
 It asks as few questions as possible: everything the machine, the repository and the code can
-answer is answered by them, and the owner is asked only what nobody else knows, and confirms
-in one answer, as one list, what the repository, the code or their own words already say. It
-writes what the owner, the code or the brief said, and what it drafted or picked where the
-owner is rarely the one to know, marked as drafted or picked, and nothing else: **a question
-nobody answers becomes an `Open — needs the owner: <what>` line, never an invented answer.** It
-never rewrites a record that exists.
+answer is answered by them, the owner is asked only what nobody else knows, all at once, and what
+the repository, the code or their own words already say is shown to them as one list. It writes what
+the owner, the code or the brief said, and what it drafted or picked where the owner is rarely the
+one to know, marked as drafted or picked, and nothing else: **a question it asked and nobody
+answered becomes an `Open — needs the owner: <what>` line, never an invented answer.** It never
+rewrites a record that exists.
 
 **Where things are.** The templates are `setup/templates/` and the starter site
 `setup/scaffold/`, both under the plugin root (the last line of `design-harness help`);
@@ -115,11 +115,12 @@ project needs one (`git init` and a first commit are the owner's).
 
 **Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's
 records folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`"
-lists — are kept as they are and named in the report; setup records the path of one outside the
-layout. Only a missing record is written, and only the „May be shown" line is added to product
-facts already there (`docs/site/setup.md` → „S2 — The records"). A surface's `<root>/CLAUDE.md`, kept so, takes the
-everyday section (below) and, for a new site, what `docs/site/setup.md` → „S4 — The site's own files,
-once the settings name it", item 2, writes, added after what it holds; nothing else of it changes.
+lists — are kept as they are and named under `FOR THE CALLER:`; setup records the path of one
+outside the layout. Only a missing record is written, and only the „May be shown" line is added to
+product facts already there (`docs/site/setup.md` → „S2 — The records"). A surface's
+`<root>/CLAUDE.md`, kept so, takes the everyday section (below) and, for a new site, what
+`docs/site/setup.md` → „S4 — The site's own files, once the settings name it", item 2, writes, added
+after what it holds; nothing else of it changes.
 
 ## Step 4 — The records
 
@@ -194,7 +195,7 @@ Nothing is asked for it.
      replaced by the section, so a surface set up by an older plugin takes today's text;
      where the section already holds that text, the file is unchanged;
    - **a file with one of the two lines only** — it is left as it is, and the report
-     names it under „Open — needs the owner" with the line that is missing.
+     names it under „What only the owner can give" with the line that is missing.
 
    Two surfaces with one root each take their own section in the same file, the site's
    first and the README's last.
@@ -310,7 +311,7 @@ expected and printed as they stand.
 
 **Commit what the setup wrote**, unasked: a design run's worktree starts from a commit. One
 commit, `design-harness: set up <the surfaces' names>`, on the branch the session sits on, of the
-files the report lists as written or changed, each staged by its path, with the settings file and
+files the setup wrote or changed, each staged by its path, with the settings file and
 every record of those surfaces that git does not hold as it stands (one a setup cut short had
 written). A file that already held uncommitted changes of the owner's before the setup changed it
 (a `CLAUDE.md`, the `.gitignore`) is left out, and the report names it: its edits are theirs to
@@ -318,42 +319,31 @@ commit. Where the project's own commit checks refuse the commit, what they name 
 files is fixed; where they still refuse it, the setup stops, and the command with it, printing
 what they said. Nothing is pushed.
 
-Then the report, short, in this order:
+Then the report, short enough to read in a minute, its lines numbered on through it so that the
+owner corrects one by its number in their next message, and in this order:
 
-- **Set up:** one line per surface — its name, kind, folder and how it is served — and the
-  commit, its hash and branch.
-- **Written:** every file and folder the setup created, as a tree from the project root (paths git
-  ignores left out), and every existing file it changed, with what changed (the root `.gitignore`:
-  the lines added; a surface's `CLAUDE.md`: its everyday section appended or rewritten).
-- **Kept:** every existing file it kept unchanged.
-- **The machine:** what step 1 fixed, and the `degraded` lines left, each with what a
-  run loses; the image keys, set or not (step 2). For a README, where `doctor`'s `gh` line is
-  degraded, that README runs need the GitHub CLI signed in (`gh auth login`, the owner's).
-- **The craft bar:** where the sites are from the plugin's list (`docs/site/setup.md` → S1 →
-  topic 6), each site's address as a link and why it suits, and one line saying that they set how
-  finished the site must be and never how it looks, and that the owner may name others, or none, in
-  their next message; one replaced since is named with why. Then, per site, the crops filed in
-  `references/` (or why none) and the crops against the floor; in a creation's setup, the sites, and
-  that the homepage's build cuts their pictures.
-- **The checks:** `config show`'s warnings, as above; a scaffold's build result.
-- **Open — needs the owner:** every Open line, each with the record it stands in. The runs
-  treat each as an open slot, never filled with a stand-in.
-- **Drafted for you:** for a site, every line written with the mark „(drafted by
-  Claude, `<today>`)", grouped by record, each in full, with one sentence saying these
-  are Claude's guesses at what sells, which design runs test on real pages, and that
-  the owner corrects any of them in their next message; a corrected line is written as
-  the owner's words, unmarked.
-- **Drafted from the code:** for a product UI, the lines of its `PRODUCT.md` marked
-  „(from the code)" and the agent's assumptions behind its `DESIGN.md`, as for a site that was
-  built already; for a README, the lines of its `PRODUCT.md` so marked and the accent its
-  `DESIGN.md` took, with where it came from; for the owner to correct in their next message.
+- **What Claude understood:** for a site, the found list (`docs/site/setup.md` → S1), its craft-bar
+  line giving each site as a link; then one sentence saying that what bothers the visitors today,
+  why they say no and the benefits are Claude's guesses at what sells, and in which two files they
+  stand, linked. For a product UI, who uses it and what it is for; for a README, its first reader
+  and what they must be able to do; and, for either, what else its records took from the code. For a
+  `DESIGN.md` written from the code, its agent's assumptions, in as few lines.
+- **What only the owner can give**, where there is any: every Open line; of the machine, what is
+  still `degraded` and an image key not set, each with what a run loses, and for a README where
+  `doctor`'s `gh` line is degraded, that README runs need the GitHub CLI signed in (`gh auth
+  login`); a file left out of the commit.
+- **One line** naming the surfaces set up, the folder their records are in and the commit; a check
+  that did not pass or a craft-bar site replaced is named with it.
+
+The files written, those kept, `config show`'s expected warnings and the crops' count go under `FOR
+THE CALLER:`, or, with no caller, unsaid.
 
 Then a creation's setup closes its record (`design-harness run finish`), and one line says what
 goes on now: the owner's request, in their words, or the creation. **The command goes on at
 once**, asking nothing between, save where the note asked for the setup alone: there the run ends.
 
-**A correction the owner sends afterwards**, to a line „Drafted for you" or „Drafted from the code"
-lists or to the sites of „The craft bar", is written as those items say (sites the owner names,
+**A correction the owner sends afterwards** to any line is written as their own words, unmarked, as
+`docs/site/setup.md` → S1 → „A correction" says for a site (sites the owner names,
 `(picked by the owner, <today>)`; crops in `references/` of a site no longer listed go, with their
 lines in the gallery's `README.md`, which holds S5's „None: …" line where no site is listed any
 more; outside a creation, S5's agent files the new sites' crops) and committed in a commit of its

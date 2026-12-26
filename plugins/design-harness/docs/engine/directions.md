@@ -74,9 +74,8 @@ idea is judged on a working sketch too.
 - **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
   judging viewport, made from its comp, which draws its most telling state: its real words, that
   idea's motion whole, each part of it where it joins several, and nothing else that moves. It has
-  no phone width and no polish. It is there to be judged, never a mock the page is rebuilt from (a
-  picked look's goes into its coded pair); the screen's builder gets it beside the comp and may
-  reuse its code.
+  no phone width and no polish. It is there to be judged, never a mock the page is
+  rebuilt from; the screen's builder gets it beside the comp and may reuse its code.
 - **How it is judged.** It first passes its motion's own check (`docs/site/graphics.md` → „Graphics
   built in the page, and their motion") at the judging viewport alone, mended once. The owner and
   the run use it. A blind reader, who sees pictures alone, is given two shots of it as two labels,

@@ -1,13 +1,12 @@
 # The site's blind readings and the craft bar
 
 Read by the agent that prepares a reading — the capture agent on today's page, a page's first
-screens and the built page; the picture agent on its own piece; the directions agent on the
-looks' renders, the coded pair's pictures and a page's comps — for the sections its prompt names, and by
-Assessment A for the section tests. The orchestrator reads „Every picture of the app is read
-blind", „Every section is read blind, whole" and „Judged against the calibration gallery, not
-counted" once, before the first reading whose answers it acts on; when each reading runs and
-what follows from it is `docs/site/core.md` → 3 → „The readings, and who acts on them". `<s>` is
-the run's surface.
+screens and an improve run's built page; the picture agent on its own piece; the directions agent on
+the looks' renders and a page's comps — for the sections its prompt names, and by Assessment A for
+the section tests. The orchestrator reads „Every picture of the app is read blind", „Every section
+is read blind, whole" and „Judged against the calibration gallery, not counted" once, before the
+first reading whose answers it acts on; when each reading runs and what follows from it is
+`docs/site/core.md` → 3 → „The readings, and who acts on them". `<s>` is the run's surface.
 
 ## How a reading is made
 
@@ -120,8 +119,8 @@ enough to be read, not how few things it holds.
 
 ## Judged against the calibration gallery, not counted
 
-The calibration gallery (`surfaces.<s>.records.calibration`) holds pictures: the look as built,
-the craft bar's pictures, and what the owner turned down, each in the verdict
+The calibration gallery (`surfaces.<s>.records.calibration`) holds pictures: the craft bar's, a
+look the owner kept, and what they turned down, each in the verdict
 folder that names the reaction (`defaults.calibration.verdictFolders` names the usual ones),
 with a line on why (its `README.md`). They say how much a page carries, and are never a layout
 to describe.
