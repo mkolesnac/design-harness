@@ -347,9 +347,9 @@ page the run builds whole, items 2 and 6 are left out: there is nothing on it ye
      (`docs/site/improve.md` → „A picture, redrawn once").
 
   A version that passes is built, and printed at step 4 with its reader's words.
-- **Before a page is drawn or a picture redrawn the run looks at the craft bar**, from its
-  snapshot: what the drawing agents take from it is ambition and finish (`docs/site/readings.md`
-  → „The craft bar, looked at").
+- **Before an improve run draws a screen or redraws a picture it looks at the craft bar**, from its
+  snapshot (the builder of a page made whole: `docs/site/page.md` → 5): what the drawing agents take
+  from it is ambition and finish (`docs/site/readings.md` → „The craft bar, looked at").
 - **C. The page's first screens**, in an improve run alone: a page built whole is drawn once, in the
   site's code (`docs/site/page.md` → 5). Each is one screen at the judging
   viewport per section, in an HTML mock in the scratchpad, with its real copy in the page's language
@@ -653,13 +653,16 @@ Assessment A:
   selector>{visibility:hidden!important}"`), and says, with the logo covered, whether the page reads
   as an established company's, and whether, held beside the craft bar, it looks as finished as those
   sites, naming exactly what makes it less so (the ground, the object, the type, the spacing, the
-  amount of text, how the pieces are staged). It says too, those sites set aside, which of its
-  screens looks unfinished or ready-made, wears a costume (`docs/site/look.md` → 3a), is hard to
-  use, shows the app as a working screen while the product is not open and nothing of it is at hand
-  (`docs/site/graphics.md` → „The screen"), or, words and pictures read together, says nothing of
-  this product: a miss, however well the page holds beside them. An arrangement visitors know from
-  other sites is none, nor is a finished part alike on every site (a form, a price table, the
-  footer). The argument is settled: what it would change in it, it lists apart, marking nothing.
+  amount of text, how the pieces are staged), where on the page, and what in the page's own look
+  would mend it: each is a miss, gravest first, but for what is only unlike theirs and no worse made
+  (a layout, a lead, a kind of picture, an amount of colour or depth, how closely things stand). It
+  says too, those sites set aside, which of its screens looks unfinished or ready-made, wears a
+  costume (`docs/site/look.md` → 3a), is hard to use, shows the app as a working screen while the
+  product is not open and nothing of it is at hand (`docs/site/graphics.md` → „The screen"), or,
+  words and pictures read together, says nothing of this product: a miss, however well the page
+  holds beside them. An arrangement visitors know from other sites is none, nor is a finished part
+  alike on every site (a form, a price table, the footer). The argument is settled: what it would
+  change in it, it lists apart, marking nothing.
 - **Where the run drew first screens, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed

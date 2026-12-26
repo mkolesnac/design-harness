@@ -12,10 +12,10 @@ those files under the same numbers.
 - **The homepage** (3 → „B. Three homepages, built"): „Which homepage should your site have?", one
   question for the page and its look together. One option per homepage, by its name, the one that
   would make this product's visitors want it most first and marked „(Recommended)". The question's
-  text says that each is best chosen at its link in the message, that the one picked is checked and
-  finished afterwards, that the examples in it are made up and can be replaced, and each capability
-  that is not published yet (`docs/site/page.md` → 3 → „Nothing is left out without asking"). Picking
-  one as it stands ends this stop, and its look is the site's from then on.
+  text says that each is best chosen at its link in the message, that the one picked is checked in
+  full and mended afterwards, that the examples in it are made up and can be replaced, and each
+  capability that is not published yet (`docs/site/page.md` → 3 → „Nothing is left out without
+  asking"). Picking one as it stands ends this stop, and its look is the site's from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A page picked
   with a change, or two combined, is changed by its builder, in the page itself, and shown again
@@ -87,7 +87,8 @@ those files under the same numbers.
   - **Three builders, started in one message**, one for each homepage. Each is given its direction,
     its picture where it has one, the product facts, `PRODUCT.md`, the persona cards, the
     navigation's items, `docs/site/page.md` → 3, 3a below, `docs/site/graphics.md`, what of
-    `docs/site/pictures.md` its pictures need, the craft bar's ambition, the site's mechanics
+    `docs/site/pictures.md` its pictures need, the craft bar's ambition and, to be opened only once
+    its page stands, the path of the craft bar's captures, the site's mechanics
     („Design-run instructions") and, where the project has a `ui` surface, how to capture the app
     (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
     - **It starts from the picture and may go beyond it.** The picture gives the mood, the colours,
@@ -116,11 +117,19 @@ those files under the same numbers.
       by the builder to the product facts and to words any visitor knows, since the copy checks wait
       for the pick, and what moves or answers the visitor does. It holds at the judging, the phone
       and the wide viewports. A link to a page not built yet stands.
-    - **It looks at its page once and mends it once**: window by window at the judging viewport, at
-      the first of the wide ones and on the phone, each window's answer to *easy to follow* written
-      in a line, each picture and each thing that moves or is used tried, and what the defect check
-      (below) names put right. Nothing is polished beyond that: the one round of checks comes after
-      the pick.
+    - **It finishes its page before it hands it on.** It looks at it window by window at the judging
+      viewport, at the first of the wide ones and on the phone, each window's answer to *easy to
+      follow* written in a line, tries each picture and each thing that moves or is used, and puts
+      right what the defect check (below) names. Then, its card written, it opens the craft bar's
+      captures for the first time and answers for its own page what the design review will be asked
+      (`docs/site/core.md` → 6 → „A page built whole gets its one design review here"): held beside
+      those sites, what makes it look less finished, window by window, and, those sites set aside,
+      which window looks unfinished or ready-made, is hard to use or says nothing of this product,
+      each answer written in a line. It mends the gravest first, by its own look's means: the sites
+      say how finished a page is, and none of their layouts, leads, colours or faces comes in. Each
+      thing mended is looked at beside those like it on the page. It goes round again until it would
+      call nothing left serious, three times at most, measures again what it changed after the
+      defect check and puts that right, and names in its return what is still serious.
     - **It writes the look down** before it looks at its page, and brings it in line after, in
       `<scratchpad>/look-<name>.md`, the page's **card**: 3a's parts, a sentence or two each, as
       built, with the values used (faces, sizes, colours with their jobs, spacing), what happens in
@@ -260,11 +269,13 @@ picked (a direction picked as it stands, or the stop's last answer, once drawn),
 agent sees no picture of the craft bar's sites: it may read which sites they are and the owner's
 reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/readings.md` → „The craft
 bar's ambition"), which names no site, colour or face, but never their captures, their crops or the
-gallery's `references/`. Once the language is set, the pages after it are held beside the craft bar
-as their own passages say. Each direction is as committed as those sites are — one visual world
-carried through the whole page, more than an accent on a neutral template — and its parts read as
-one polished site. Type and palette follow from each direction's own idea of how this page sells to
-this audience, drawn from the product, what it makes and who it is for.
+gallery's `references/`. A builder opens the captures once its own page stands, to finish it, taking
+none of their layouts (3 → „It finishes its page before it hands it on"). Once the language is set,
+the pages after it are held beside the craft bar as their own passages say. Each direction is as
+committed as those sites are — one visual world carried through the whole page, more than an accent
+on a neutral template — and its parts read as one polished site. Type and palette follow from each
+direction's own idea of how this page sells to this audience, drawn from the product, what it makes
+and who it is for.
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
 colour is, how much depth they carry and how finished their pictures are, and a direction carries as
@@ -369,7 +380,10 @@ A direction is written one sentence per part, and the parts hold together as one
   them, the way into the product (`PRODUCT.md` → Positioning), and how it changes once the page
   scrolls;
 - **its components** — the few panels, cards, buttons, labels and lists every section is built
-  from;
+  from, and what makes the ones that hold its pictures this look's own: their ground, light, texture
+  or edge, how a picture sits in them, crosses them or fills them, or another means. A plain one may
+  win, or none, the picture standing on the page itself. Whichever is taken, the card says what it
+  does for what stands in it, a reason any product could give being none;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what as a section
   comes into view, what as the page scrolls, and what answers the pointer, a press or a drag, each
   with what it adds. Any form is open, and made as `docs/site/graphics.md` → „Graphics built in the

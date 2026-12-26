@@ -298,7 +298,7 @@ to discard it (see "Starting over").
 flowchart TD
   setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Thinks of three different homepages<br>and builds each in a look of its own"]
   prep --> pick(["You pick one<br>of the three"])
-  pick --> home["Checks that homepage<br>and finishes it"]
+  pick --> home["Checks that homepage in full<br>and mends it"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
   pages --> review(["You look at the whole site<br>and ask for changes"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
@@ -322,7 +322,9 @@ key all three start in code. The three differ at a glance, in background, colour
 pictures. How unusual they are depends on your product: for most software, two are familiar and one
 goes further.
 
-They are real pages, but not checked in full yet: Claude does that once, on the one you pick.
+They are real pages, and each is finished before you see it: once its design stands, Claude holds it
+beside the well-made sites your site is measured by, and mends what looks less finished, without
+copying them. The full check comes once, on the one you pick.
 Where your product has no pictures of its own to show yet, Claude makes examples. The report lists
 them, so you can replace them with real ones.
 
@@ -338,7 +340,8 @@ pick.
 **What Claude decides without asking.** It decides which pages the site has, each other page's
 text and layout, and every picture. The homepage you picked becomes your site's, and the other two
 are deleted. Each other page is built once, straight in the look you picked, then checked and
-mended, without versions to choose from. The report says what it chose for each page and what else
+mended, without versions to choose from. A fault found on one page is also mended on the finished
+pages that share it. The report says what it chose for each page and what else
 it thought of, so you can ask for that instead. If you want to decide the pages yourself, name them
 in the words after the command.
 
@@ -349,7 +352,7 @@ in the words after the command.
 | Setup's questions | the first minutes | yes |
 | Setup's notes are written, then three homepages are built | about an hour, sometimes longer | no |
 | You pick one of the three | a few minutes | yes |
-| The homepage you picked is checked and finished | about an hour, sometimes longer | no |
+| The homepage you picked is checked in full and mended | about an hour, sometimes longer | no |
 | Each other page | about an hour, sometimes longer, one page after another | no |
 
 If your app has a sign-in, Claude may also ask for an account when it first needs a picture of a
@@ -362,7 +365,8 @@ your product. One reviewer judges its design. Two more test readers go through t
 the product does, where they got lost and which pictures told them nothing. Claude measures the
 rest: links, contrast, loading, and how the page holds on a phone and on a wide screen. After that
 only a part that failed is changed. If one fix doesn't solve it, that part gets a simpler version,
-such as a still picture in place of an animation, or is taken out.
+such as a still picture in place of an animation, or is taken out. If a page still looks less
+finished than the well-made sites it is measured by, the report says so.
 
 **At the end** you get one preview link to the whole site. The report says what to publish
 before the site goes live, and lists what only you can give, such as a real customer's quote.

@@ -151,8 +151,9 @@ C1–C5, H1–H3, R1, R2, A1–A5.
   owner's branch, removes nothing, prints no lessons line, and hands back under `FOR THE
   CALLER:` all that its section of the creation's `run.md` is to hold.
 - `run.md` names, after each step, what a session that has seen nothing of this one needs to go on.
-- What a site's checks find on a page built whole is mended, made plainer or taken out, and never
-  handed to the owner (`docs/engine/create.md` → „No flaw is left for the owner").
+- What a site's checks find on a page built whole is mended, made plainer or taken out,
+  and never handed to the owner, save a flaw that stands all the same, which the report names
+  (`docs/engine/create.md` → „No flaw is left for the owner").
 
 ### A site's improve runs
 
@@ -406,8 +407,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - two get a picture of the whole page, whose prompts give no layout, no sections and no lines; the
     one led by movement or use gets none;
   - three builders start in one message; each builds its page whole in the site's code at an address
-    of its own, changes no shared file, writes its lines as it builds, and leaves its card; no reader
-    starts before the pick;
+    of its own, changes no shared file, writes its lines as it builds, and leaves its card; each opens
+    the craft bar's captures only once its page stands, and mends by the design review's questions
+    until nothing serious is left, three times at most; no reader starts before the pick;
   - the page whose examples hid the product goes back to its builder once, and what is shown changes,
     not only a line;
   - one sheet carries the question's title; the message before the call links it and the three
@@ -462,8 +464,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **State:** H1's site as built, its server running. The entry's note says that the page carries the
   two plans; at the homepage the owner had left the PDF download out. The builder's
   section of three questions fails the one design review and, once changed, still fails when the run
-  opens it; its plain form passes. The session knows no password for the demo account in this job,
-  and no sign-in is saved for this tree.
+  opens it; its plain form passes. The review also names a bare panel, which the homepage has too, as
+  what makes the page look less finished than the craft bar's sites. The session knows no password
+  for the demo account in this job, and no sign-in is saved for this tree.
 - **Route:** `docs/site/core.md` and `docs/site/page.md`, „on any other page" throughout; ends at
   `NEXT: done`.
 - **Stops:** none.
@@ -481,6 +484,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - the price comes from its one writer; the PDF download is nowhere on the page;
   - the questions stand in their plain form and are not left out; the page
     is checked once, as the homepage was;
+  - the panel is a miss of the round, mended in the look's own means on this page and on the
+    homepage, nothing else there touched, and is given no plain form;
   - `DESIGN.md` gets the page's composition, `IDENTITY.md` its row and its „Built so far" line; no
     picture of the page is filed;
   - a link to `about`, not built yet, is listed as waiting and is no miss; the server is left running.
