@@ -19,15 +19,12 @@ against a loud set produce a dull one. So:
   project's calibration gallery (the record `calibration`,
   `surfaces.<s>.records.calibration`), under the verdict folder that names the reaction (too quiet, too loud, too
   analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
-  (`docs/site/look.md` → 3 → „B. The language"); the pictures of what was
-  built in the look the owner picked go into `approved/` (`docs/site/look.md` → 3a → „Recorded when
-  the homepage is built"). A standing rule is written only when the owner asks for one in so
-  many words — or answers „Write it" to one `/design-harness:lessons` proposes
-  (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the owner's
-  words and credited, or its „Design-run instructions" under the step it binds — never
-  into the plugin. The plugin changes for a gap in the method that holds for any product's site
-  (the rule „No project content in the plugin" of the repository's `CLAUDE.md`), never
-  for one owner's taste.
+  (`docs/site/look.md` → 3 → „B. The language"). A standing rule is written only when the owner asks
+  for one in so many words — or answers „Write it" to one `/design-harness:lessons` proposes
+  (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the
+  owner's words and credited, or its „Design-run instructions" under the step it binds — never into
+  the plugin. The plugin changes for a gap in the method that holds for any product's site (the rule
+  „No project content in the plugin" of the repository's `CLAUDE.md`), never for one owner's taste.
 - **What the owner says about a design is sorted before any of it becomes text.** This is the
   plugin's own owner, while the plugin is being changed; a project's owner's reaction to a run goes
   where the bullet above says. It is about the idea (what the page should do for its visitor), about
@@ -194,7 +191,7 @@ against a loud set produce a dull one. So:
     `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
     snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
     what the kind's entry leaves to this trial (the first screens alone, the number of files) said
-    in it too: stage B's argument (for a change to how the picked direction is built in code, that
+    in it too: stage B's argument (for a change to how a direction's screen is built, that
     direction's card and generated pair too); stage C's picked language and argument, and what the
     `page` entry has the input name; a picture's brief; for `interactive`, the homepage, drawn once
     by a fresh agent as the base's text has it and saved with `page-mock`, with the picked
@@ -248,32 +245,30 @@ against a loud set produce a dull one. So:
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change that alters what a direction must be or keep, or how a sheet is
-      judged or filtered before the owner sees it, or how the picked direction is built in
-      code: stage B alone (`docs/site/look.md` → 3 → „B. The language"), from the
+      judged or filtered before the owner sees it, or how its screens are built from
+      their renders: stage B alone (`docs/site/look.md` → 3 → „B. The language"), from the
       directions' brief to the language sheet the owner would pick from, and no further: no
-      pick, no second round, no coded pair. Where this entry narrows the stage, it holds over
+      pick, no second round. Where this entry narrows the stage, it holds over
       the arm's text. What the owner judges is what they would pick from, so each direction
       is drawn on its hero alone, its feature section neither written nor rendered, and every
       reading of the renders the arm's text makes before the sheet reads the heroes alone. Its
       `sheet/` holds one entry per direction, the recommended one first: the live first screen
-      the arm's text builds for that direction before the sheet, where it builds one (the
-      coded pair is not one), else its generated hero, never both, and no feature section,
-      coded screen or sheet of them combined. The question tells the owner which entries move.
-      A change to what becomes of a direction the readings fault before the sheet is tried
-      from a round already drawn and read, since a fresh round may hold no such direction: the
-      input holds that round's three cards, its pairs with how often each screen was rendered
-      and why, and its readings, and the stage runs from those readings to the sheet, its
-      feature screens included and no live first screen built. A change to what a direction's
-      feature screen must be, or to how much its screens ask to be read, is tried on a fresh
-      round with its feature screens included, again with no live first screen. For both, the
-      `sheet/` holds each direction's hero and then its feature screen, as pictures, the
-      recommended direction first. A change to how the picked direction is built in code
-      (`docs/site/look.md` → 3 → „Then the pair is built in code"), or to where a direction
-      moves or what its motion must be where the base's text first builds the motion there, is
-      tried on one direction instead: its card and its generated pair, drawn once by a fresh
-      agent as the base's text has B draw them, in the input, and that build alone, up to the
-      coded pair's sheet, its readings and measures made as the arm's text says and no message
-      sent. Its `sheet/` holds the coded hero and then the coded feature section at the
+      the arm's text builds for that direction before the sheet, where it builds one, else its
+      generated hero, never both, and no feature section or sheet of them combined. The question
+      tells the owner which entries move. A change to what becomes of a direction the readings fault
+      before the sheet is tried from a round already drawn and read, since a fresh round may hold no
+      such direction: the input holds that round's three cards, its pairs with how often each screen
+      was rendered and why, and its readings, and the stage runs from those readings to the sheet,
+      its feature screens included and no live first screen built. A change to what a direction's
+      feature screen must be, or to how much its screens ask to be read, is tried on a fresh round
+      with its feature screens included, again with no live first screen. For both, the `sheet/`
+      holds each direction's hero and then its feature screen, as pictures, the recommended
+      direction first. A change to how a direction's screen is built (`docs/site/look.md` → 3 → „A
+      screen built from its render"), or to where a direction moves or what its motion must be where
+      the base's text first builds the motion there, is tried on one direction instead: its card and
+      its generated pair, drawn once by a fresh agent as the base's text has B draw them, in the
+      input, and the build of those two screens alone, its checks made as the arm's text says and no
+      message sent. Its `sheet/` holds the built hero and then the built feature section at the
       judging width, each a live page where the direction moves.
     - `page`, a change to what the compositions of a page made in the site's look must be or
       keep: that stage alone, for the page the input names, by the arm's own way of dealing and

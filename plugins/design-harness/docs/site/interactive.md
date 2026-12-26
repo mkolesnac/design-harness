@@ -1,6 +1,6 @@
 # The site procedure — interactive elements
 
-Read by a site run at step 5 (`docs/site/core.md` → 5 → „Interactive
+Read by a site's improve run at step 5 (`docs/site/core.md` → 5 → „Interactive
 elements"), by the agent this doc starts, and by the implementer of a build that places an
 element („On the page"). It says when a section of a page gets something the visitor can use,
 how it is found and made, and what it must pass to stand in place of the section as a still.
@@ -19,11 +19,10 @@ the page gets none, and that is an ordinary result; a weak one is the worst.
 
 ## When it runs
 
-Once the run's first screens are done and before the spec is written, for the sections those
-screens draw and the run builds; another page's head, or the homepage's hero, drawn to show the
-frame is none of them. On a page built whole the maker starts with the builders of the page's
-sections, once the first phase is built (`docs/site/page.md` → 5), and the closing phase places the
-element once it has passed „The check" (below); where it does not, the section stands as built.
+In an improve run alone, once its first screens are done and before the spec is written, for the
+sections those screens draw and the run builds. A page built whole gets none: what a visitor can use
+on it is named by its look's card, the homepage's plan or its composition's card, and built with its
+section (`docs/site/graphics.md` → „Motion of any other kind").
 Nothing is asked: the run decides, and the report says what it decided
 and why. A run that builds no first screen skips it, save for a note that asks for one, or a catch-up that
 marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
@@ -47,9 +46,7 @@ marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
 ## The still
 
 What an element replaces, and stands down for, is **the still**: the section as the run would build
-it without the element. That is its first screen; on a page built whole its comp and, once built,
-the section itself: the capture agent saves the page as the first phase left it, before the builders
-start, with `design-harness page-mock`, and the maker sets its section's lines in it; else its
+it without the element. That is its first screen; else its
 redrawn picture, in its mock; else today's section, which the capture agent saves with
 `design-harness page-mock`, the lines the copy path changed and the fixes the run builds in that
 section put in; where today's element shows what is gone, that section with its words alone
@@ -288,8 +285,7 @@ In this order, the maker resumed at most once for the words and once for the res
   element that still misses one of those two, its use or its mock, after the fix rounds does
   not ship: the implementer builds the still in its place as one last step outside the rounds,
   the surface's checks are run and the section is captured again, and what that shows is
-  reported, not fixed (on a page made whole, fixed: `docs/engine/create.md` → „No flaw is left
-  for the owner").
+  reported, not fixed.
 - **The report** says in a line or two what the element is, the material it shows and where that
   came from, with the link to the page where the owner can try it (the check's pictures where
   the report carries no link), the lead it cut, where it cut one, and the weakest thing left;

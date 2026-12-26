@@ -385,11 +385,11 @@ records".
     Written by the owner, and by `/design-harness:lessons` when a lesson of the session is
     a project-specific procedural rule the owner approves. **Absent:** where the procedure
     leaves a choice to the project's rules, its default applies.
-- **Written by:** setup — on a `site` surface from the owner's interview (open slots as
-  `Open — needs the owner`), on a `ui` surface drafted from the app's code and what the
-  owner answers (a new app's from the owner's words); then the owner;
-  `/design-harness:lessons`, only on the owner's „Write it", in the owner's words; and
-  on a site the catch-up, where a customer's quote goes or the product's stage changed
+- **Written by:** setup — on a `site` surface from what it found, drafted and asked the owner (a
+  line with no answer left out, a question left open as `Open — needs the owner`), on a `ui` surface
+  drafted from the app's code and what the owner answers (a new app's from the owner's words); then
+  the owner; `/design-harness:lessons`, only on the owner's „Write it", in the owner's words; and on
+  a site the catch-up, where a customer's quote goes or the product's stage changed
   (`docs/site/sync.md` → „Step 6 — Build"), and any run that captures, where a craft-bar site taken
   from the plugin's list is gone (`docs/site/readings.md`).
 - **Read by:** every run of the surface (the user or visitor, the honesty rules, the
@@ -509,10 +509,10 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
 ### The calibration gallery, `calibration/` (`calibration`)
 
 - **Holds:** `README.md` (a line per picture on why it is there, grouped by verdict) and one folder
-  per verdict, `defaults.calibration.verdictFolders`: `approved/`, the site's look as it was built;
-  `references/`, crops of the craft bar's sites; one folder per reaction that turned a page, a
-  section or a picture down; `anchors/`, which an earlier version filed and no run reads; and any
-  folder a run or `/design-harness:lessons` names for a reaction none of them names
+  per verdict, `defaults.calibration.verdictFolders`: `approved/`, a look the owner kept, which no
+  run files by itself; `references/`, crops of the craft bar's sites; one folder per reaction that
+  turned a page, a section or a picture down; `anchors/`, which an earlier version filed and no run
+  reads; and any folder a run or `/design-harness:lessons` names for a reaction none of them names
   (`docs/engine/steps.md` → 8). A `liked/` folder an earlier version made is read as `approved/`.
 - **Written by:** setup (on a `site` surface the folders, the README and the craft bar's
   crops, which in a creation the homepage's build files; on a `ui` surface the README

@@ -39,9 +39,9 @@ every visual change before landing"); a site run's step 6 does it with its reade
   series) still read and are told apart in every view; a ground's edge against what it sits on is
   „Sections and text"'s, held to its floor as on any build. One that only hue carries is fixed where
   the run itself drew the thing, and otherwise reported with the view that shows it
-  (`docs/site/core.md` → 6, which runs this check and the next two) — on a page made whole a miss of
-  the fix rounds, as are the misses of the next two (`docs/engine/create.md` → „No flaw is left for
-  the owner").
+  (`docs/site/core.md` → 6, which runs this check in an improve run, and the next two on every page:
+  on a page made whole their misses are the fix round's, `docs/engine/create.md` → „No flaw is left
+  for the owner").
 - **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or more) are
   never a second strong hue, whose edge flickers whatever the ratio, and two strong fields that
   meet side by side clear the ground floor against each other, so they differ in lightness and

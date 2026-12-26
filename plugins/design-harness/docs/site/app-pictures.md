@@ -112,9 +112,9 @@ dates and states — are the demo account's, entered for this picture through th
 ## As a picture's form
 
 Where a screen of the app holds the claim in words a visitor understands, a composed capture of
-it can be the picture's form. It takes no comp, since it shows its screen as captured; in a
-coded language pair, on a first screen and in a picture agent's mock it is built from the brief
-as captured.
+it can be the picture's form. It takes no comp, since it shows its screen as captured; on a
+working screen, on a first screen, in a section built from its comp and in a picture agent's mock it
+is built from the brief as captured.
 
 **Its words** are neither reworded nor sent through the copy checks of the words inside a
 designed piece (`docs/site/copy.md` → „The words inside a designed piece are copy"):

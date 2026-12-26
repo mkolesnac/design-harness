@@ -2,11 +2,11 @@
 
 Pictures, one folder per verdict (the folders below), each with a line here
 on why it is there. A design run reads them for how much a page carries, never as a
-layout to describe. Only the look as built, a sheet the owner supplies or names, and a section
+layout to describe. Only a sheet the owner supplies or names, and a section
 or a picture the owner turns down (at the learnings, on the owner's yes) are filed; no other
 draft of the run's is.
 
-- `approved/` — the site's look as it was built.
+- `approved/` — a look the owner kept.
 - `references/` — pictures of the craft bar's sites.
 - `too-quiet/`, `too-loud/`, `too-analogue/`, `wireframe-like/` — pages, sections and pictures the
   owner rejected, by the reaction; `wireframe-like/` holds what looked unfinished or cheap.

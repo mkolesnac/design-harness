@@ -33,7 +33,7 @@ reading.
 One `AskUserQuestion` call. A question the code has a reading for
 (items 1 and 2) is not asked: its reading, marked „(from the code)", goes into a found
 list, numbered, printed before the call and confirmed by one question of the call, as `docs/site/setup.md`
-→ S1 → „What was found is listed, not asked" says. The other questions offer „Leave it open"
+→ S1 → „In a setup of another kind" says. The other questions offer „Leave it open"
 last. Typing goes under „Other", as `docs/site/setup.md` → S1 → „Typing goes under
 Other" says: each question's text says what to type there, and a question with no
 reading and no other option offers „I'll type it under Other" before „Leave it open".
@@ -108,7 +108,7 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   notes on the token source, the stylesheet and the components; it writes `DESIGN.md`
   and nothing else and returns its assumptions. The setup waits for it: a surface's everyday
   section is filled once its `DESIGN.md` is written, so `{{designAbsent}}` finds it, and the
-  report's „Drafted from the code" lists the assumptions it returned. Where the app has no
+  report's „What Claude understood" lists the assumptions it returned. Where the app has no
   look built yet, no `DESIGN.md` is written.
 - **The calibration gallery**, at `surfaces.<u>.records.calibration`: its `README.md`
   only — „# Calibration gallery", then one line saying the owner's reactions are filed
@@ -155,6 +155,6 @@ app is understood from the owner's words, and what they leave out is drafted, ne
    <s>.start=<its own serve command, with {port}>`, and the language of item 2 where the detection
    differs, so nothing is asked.
 
-The report prints what was drafted under „Drafted for you", in three or four lines, for the owner to
-correct while the work goes on; a correction reaches the job as `docs/engine/create.md` → „2 —
-Setup" says.
+The report prints what was drafted under „What Claude understood", in three or four lines, for the
+owner to correct while the work goes on; a correction reaches the job as `docs/engine/create.md` →
+„2 — Setup" says.
