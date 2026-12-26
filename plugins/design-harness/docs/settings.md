@@ -441,12 +441,11 @@ records".
   never does", „What the visitor has today, and what they believe", the benefits `B1`…`Bn`,
   „Ranking" (per page), „Checkable numbers", „Open — needs the owner".
 - **Written by:** setup on a site (minimal, an owner-dated stamp); then the catch-up of
-  `/design-harness:improve-site` (`docs/site/sync.md`), together with the pages that state
-  them, which also writes under the stamp the line that says what its site was last checked
-  against (`defaults.facts.sitePattern`). A creation adds two things with its builds, the second of which an improve run that adds a page adds too: the
-  homepage's „Ranking" line where none is set (`docs/site/facts.md` → „The ranking of the
-  homepage"), and what a run that makes a page whole found the facts to lack
-  (`docs/site/page.md` → 5).
+  `/design-harness:improve-site` (`docs/site/sync.md`), together with the pages that state them,
+  which also writes under the stamp the line that says what its site was last checked against
+  (`defaults.facts.sitePattern`). A creation adds two things with its builds: the homepage's
+  „Ranking" line where none is set (`docs/site/facts.md` → „The ranking of the homepage"), and what
+  the owner corrected at the homepage's question (`docs/site/page.md` → 5).
 - **Read by:** the facts check (`docs/site/core.md` → 1), by which a run that is not the
   catch-up reports the facts' staleness and goes on: their stamp's commit is older than
   commits touching a `ui` surface's root, or, with no `ui` surface, the stamp is older than
@@ -462,7 +461,7 @@ records".
 - **Holds:** one card per visitor: a `## <visitor>` heading, `Market: <market>.` (a
   lower-case country code, or `worldwide`: a card for every market), who
   they are, what they do today instead, their objection, how they arrive, several
-  answers to one of them a bullet each. „A lens, not „A lens, not evidence": no page cites a card as
+  answers to one of them a bullet each. „A lens, not evidence": no page cites a card as
   evidence.
 - **Written by:** setup; the owner.
 - **Read by:** the directions agent of a new page (`docs/site/page.md` → 3: the cards of the

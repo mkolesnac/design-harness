@@ -85,7 +85,9 @@ for ten seconds, answers the eight items of its question file, which the tests b
   words of an app's own screen aside): the cure is the same;
 - a picture in it shows a page, a screen, an advertisement or another thing made for another
   business, and going by the pictures alone the reader has the company selling what that business
-  sells, or calls it `another's`, whatever the words say (the row of customers named aside);
+  sells, or calls it `another's`, whatever the words say (the row of customers named aside; one of a
+  run of unlike businesses' examples is read with the others of the run in the picture, and the run
+  answers);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
 - a picture in it looks to the reader like a placeholder, a ready-made template or
@@ -105,12 +107,12 @@ misses the heading.
 
 **A picture with a stock idea, or one that misses its heading, is not mended**, dimmed, cropped or
 cleared of words: the redraw takes another picture, of another thing, or none, the section then
-standing as words on no such picture (`docs/site/copy.md` → „The argument agent"). A picture of the
-app, or one taken for another business's, is arranged anew from its brief so that it shows what the
-reader missed (the product's part in it: `docs/site/graphics.md` → „Whose it is must be seen"), and
-gives way likewise where it fails again. Where the picture has an idea of its own and it is the
-heading that says something else, the heading is changed to what the section shows, on the copy
-path, and the picture stays.
+standing as words on no such picture (`docs/site/page.md` → 3 → „Each section makes its point to a
+visitor who skims"). A picture of the app, or one taken for another business's, is arranged anew
+from its brief so that it shows what the reader missed (the product's part in it:
+`docs/site/graphics.md` → „Whose it is must be seen"), and gives way likewise where it fails again.
+Where the picture has an idea of its own and it is the heading that says something else, the heading
+is changed to what the section shows, on the copy path, and the picture stays.
 
 The eye's path is evidence for these, not a test of its own: a path that turns from text to picture and
 back is how a two-column section is read. How plain or how bold a composition is stays the direction's:
@@ -158,7 +160,7 @@ screen goes on as drawn, its place and the reader's reason printed.
 
 **A section of words alone placed so in an improve run gets no picture**: it is drawn again in type,
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a
-neighbour (`docs/site/copy.md` → „The argument agent").
+neighbour (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims").
 
 ## The craft bar, looked at
 

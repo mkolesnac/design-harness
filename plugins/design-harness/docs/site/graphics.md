@@ -223,15 +223,15 @@ goes closer, until all it shows is finished and the part that carries the claim 
 read where the section stands.
 
 **A thing made of text** (a page, a document, a sheet of versions) is there to be seen, and is taken
-at once for the one thing it is: it stands in a frame of its own, from its top, cut once at its foot
-where it is longer, small enough that a window holds it, and its design shows, not its lines. Two
-are two frames with a gap between them, never joined in one. It is cropped closer only where one
-part of it carries the claim, which then stands large in it, and shown whole and small only where
-the claim is how it looks as a whole or how many there are, several then each a finished one. Its
-small lines are real words, its design and not its lettering: no reader's word that they cannot be
-read, no lettering check (but for garbled letters) and no 14 px floor fails the piece for them,
-while the part that stands large answers to all three. Cropped, it shows no more lines than its
-claim takes, whatever the visitor does with them.
+at once for the one thing it is: its own edges are seen, or it is plain where it goes on (most
+simply from its top, cut once at its foot), a window holds what is shown of it unless its length is
+the point, and its design shows, not its lines. Two are told apart at sight, never run together as
+one. It is cropped closer only where one part of it carries the claim, which then stands large in
+it, and shown whole and small only where the claim is how it looks as a whole or how many there are,
+several then each a finished one. Its small lines are real words, its design and not its lettering:
+no reader's word that they cannot be read, no lettering check (but for garbled letters) and no 14 px
+floor fails the piece for them, while the part that stands large answers to all three. Cropped, it
+shows no more lines than its claim takes, whatever the visitor does with them.
 
 A screen's picture asks for no more reading than those above it, save one its card names to win
 attention back.
@@ -321,12 +321,12 @@ The report says in one line which of these the run met.
 
 ## A generated picture on the page
 
-A painting, an atmosphere made as a picture (a field drawn in code is built in the page: below),
-any picture that is not the app (a generated picture of the app's output, a document or a phone,
-is a picture of the app: above). It is made for its screen and judged there, on a screenshot of
-the screen it stands in, never as a bare file, at most two renders per picture. A picture of the
-app stays honest about capability (`PRODUCT.md`'s pictures' rules). Nothing of it enters the
-repo before step 5.
+A painting, an atmosphere made as a picture (a field drawn in code is built in the page: below), any
+picture that is not the app (a generated picture of the app's output, a document or a phone, is a
+picture of the app: above). It is made for its screen and judged there, on a screenshot of the
+screen it stands in, never as a bare file, at most two renders per picture. A picture of the app
+stays honest about capability (`PRODUCT.md`'s pictures' rules). Nothing of it enters the repo before
+step 5, save on a new site's three homepages.
 
 - **On a screen the run draws,** it is rendered at the size the page shows it with
   `design-harness generate-image --background opaque`, its `--out` in the scratchpad, and a

@@ -256,9 +256,10 @@ project's file, and tells every agent it hands the file to:
   substance test its six items standing alone, „the how only where it is the proof", a section's
   „the problem" and „it explains how the app behaves …" — as „Voice" and the substance test above;
 - in the perception checks, „Not text-heavy" in other words — as above;
-- in Positioning, „it rests on the benefits of the product facts in their ranking" and „it starts
-  from a problem the visitor has today" — as: it promises the one finished thing the visitor comes
-  for, then answers what bothers them today, resting on the facts' benefits;
+- in Positioning, „What holds for every argument" with what follows it, „it rests on the benefits of
+  the product facts in their ranking" and „it starts from a problem the visitor has today" — as: the
+  page makes the visitor want what they come for, and promises nothing the facts' „What the product
+  never does" rules out;
 - in Capabilities and Constraints, „no other number" after the checkable numbers — as: and none
   the product's own docs do not state;
 - in the pictures' rules, „a section needs no picture to be seen" — as „One glance" above; „a real

@@ -300,8 +300,7 @@ One question decides. Each part is walked to where it says.
 ### C4 — stopped by a word, and gone on with the next day
 
 - **Starts in:** the creation of C2's State, two pages left. Its homepage is built and saved, the
-  queue `pricing` then `about`; `pricing` is saved as done; the `about` job has saved „3 — Diagnose:
-  the arguments" and its agents are drawing. The owner writes „leave the rest for now". The next day,
+  queue `pricing` then `about`; `pricing` is saved as done; the `about` job has saved „3 — Diagnose: the page" and its agents are drawing. The owner writes „leave the rest for now". The next day,
   in a new session, they type `/design-harness:create-site` and answer „Continue". While `about` is
   built they write „add one about how we keep data safe"; after the report, „that's all, thanks",
   and at the lessons „Write them all".
@@ -403,7 +402,7 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     rewritten and committed, and the report says so; nothing on the page is planned by it;
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
     alike and the one that is a list give way to others; the three taken stand in `page-ideas.md`
-    with their tests answered, and each has a few lines in `directions.md` with no layout in them;
+    with their tests answered, and each has a few lines in `directions.md`, its outline added once the pictures are there;
   - two get a picture of the whole page, whose prompts give no layout, no sections and no lines; the
     one led by movement or use gets none;
   - three builders start in one message; each builds its page whole in the site's code at an address
@@ -427,7 +426,7 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
     lead at their addresses; `DESIGN.md` is written whole, `IDENTITY.md` gets its fixed core, a row
-    for each page and what is built so far; the facts get what the run found and keep the
+    for each page and what is built so far; the facts get only what the owner corrected and keep the
     order of benefits they hold, a page that differs from it being named;
   - the craft bar's crops go into the gallery's `references/` in a commit before the merge, and no
     picture of the page itself;

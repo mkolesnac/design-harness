@@ -808,14 +808,15 @@ Beside the shared report:
 
 ## Constraints
 
-- **Before step 5** the run makes no edit of the project but three: the copy examples a language
-  without them is given (`docs/site/copy.md` → „A language without examples"), a sheet the
-  owner turned down put into the calibration gallery (`docs/site/look.md` → 3 → „A round turned
-  down"), both written in the run's tree and committed with its work, and a craft-bar site of the
-  plugin's list replaced (`docs/site/readings.md` → „The craft bar, looked at"), committed at once.
-  The copy-fit pass's lines are put in and taken out again. Everything else — mocks, comps, renders,
-  scratch styles, the craft-bar snapshot — lives in the scratchpad, and the craft-bar store under
-  `<main tree>/.design-harness/`, which git ignores.
+- **Before step 5** the run makes no edit of the project but four: a new site's three homepages
+  (`docs/site/look.md` → 3 → „B. Three homepages, built"), committed together before the pick; the
+  copy examples a language without them is given (`docs/site/copy.md` → „A language without
+  examples"), a sheet the owner turned down put into the calibration gallery (`docs/site/look.md` →
+  3 → „A round turned down"), these two written in the run's tree and committed with its work, and a
+  craft-bar site of the plugin's list replaced (`docs/site/readings.md` → „The craft bar, looked
+  at"), committed at once. The copy-fit pass's lines are put in and taken out again. Everything else
+  — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, and the
+  craft-bar store under `<main tree>/.design-harness/`, which git ignores.
 - **Every `design-harness generate-image` call** names its `--out` in the scratchpad; no comp
   folder is kept in the project.
 - **The owner is asked** only at the stops of „Where a site run stops".
