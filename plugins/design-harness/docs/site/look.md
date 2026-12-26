@@ -91,8 +91,8 @@ under the same numbers.
       section, what is seen there.
   - **The run looks at the three pages before the owner does**, captured whole and set side by side,
     and opens each in the browser. It writes the three tests' answers for each page as built into
-    `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, and what a stranger
-    who sees that section alone, its words covered, would say is sold there. A page goes back to its
+    `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, whose
+    example it shows, and what a stranger who sees it with its words covered would say is sold there. A page goes back to its
     builder once, with what is wrong in plain words, where the answers fail a test, and the builder
     then changes what the sections are and show, not their headings; where two would be taken for one
     site in other colours; where a line is untrue (`docs/site/page.md` → 3 → „True, and not hedged"); or where something is
