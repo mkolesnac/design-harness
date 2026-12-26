@@ -301,8 +301,9 @@ flowchart TD
   class setup,pick,review you
 ```
 
-**The big choice comes once.** Claude thinks of three homepages that differ in what the whole page
-is made of, and builds all three. Each has its own text and a look of its own, so you pick a page
+**The big choice comes once.** Claude thinks of three homepages that show your product in different
+ways, and builds all three. Each must first be easy to follow: a visitor sees at once what they are
+looking at and where to look next. Each has its own text and a look of its own, so you pick a page
 and its look together. You get a link to each one, to scroll and try in your browser, and one
 picture with all three side by side.
 
@@ -658,10 +659,11 @@ Before a site's page is handed over, Claude also checks:
   project. Without one the report says that speed wasn't measured, which doesn't mean anything
   is wrong.
 - **Wide windows and contrast**, and, in an improve run, how the page looks to colour-blind eyes.
-  Each look says what the page does in a wide window: it can stay in the middle, grow with the
-  window or spread to its edges. The page is looked at up to the full width of a 4K monitor, so that
-  nothing drifts apart or looks zoomed in there. Text, links and buttons that stand on a picture or
-  a film are checked in windows of several sizes, because the picture shifts behind them.
+  Each look says what the page does in a wide window: it can stay in the middle, spread to its edges
+  or give its pictures more room. Its letters stay the same size. The page is looked at up to the
+  full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there. Text, links and
+  buttons that stand on a picture or a film are checked in windows of several sizes, because the
+  picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
   picture of a shared link. A page made from nothing gets all three, the picture only where your
   site says what its public address is.

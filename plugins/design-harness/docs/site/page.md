@@ -40,29 +40,38 @@ the same screens.
     what they would have to see, try or feel to want it: from the digest, where visitors said so
     themselves, before any guess. The agent thinks of how those who sell such a result for a living
     present themselves, people as well as products.
-  - **An idea says what the whole page is made of**: what a visitor sees, tries or follows from its
-    top to its end. Two that differ in their wording, their order or their colours are one. For the
-    homepage the agent writes down five or six and takes the three that would make this visitor want
-    the product most, one for each look; for any other page three, and takes one. The facts are what
-    a page must not contradict. They are no list to get through: most of what the product does is
-    left off, and a visitor finds it later.
-  - **Each one taken passes three tests**, its answers beside it in `<scratchpad>/page-ideas.md`; one
+  - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
+    product. It is told in parts anyone knows from other websites, never by a rule a visitor has to
+    learn before the page makes sense. Two that differ in their wording, their order or their
+    colours are one. For the homepage the agent writes down five or six and takes the three that
+    would make this visitor want the product most, one for each look; for any other page three, and
+    takes one. The facts are what a page must not contradict. They are no list to get through: most
+    of what the product does is left off, and a visitor finds it later.
+  - **Each one taken passes four tests**, its answers beside it in `<scratchpad>/page-ideas.md`; one
     that fails any gives way to another idea, never to the same one mended with words:
+    - *easy to follow*, before the other three and before anything `docs/site/look.md` → 3a asks
+      for: a page is used first and admired second. A stranger who scrolls in at any point says at a
+      glance what they are looking at, what it has to do with the product, and where to look first.
+      Each part is one thing with its heading, and ends before the next begins. The parts keep to
+      the same few edges, so the eye knows where the next one starts; like things stand in line,
+      alike in size; each thing shown is seen whole, in a frame of its own. Where a striking
+      arrangement is harder to follow than a plain one, the plain one is built, and what strikes is
+      its pictures, type and colour;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them;
     - *this product's:* with every word covered, a stranger takes the whole page for that of someone
       who sells this, and never for the page of a business its examples show. Where one example
       business comes back in part after part, each part is held to this alone, the rest of the page
       covered too: a first screen that passes does not answer for the parts under it. Where the
-      examples belong to many unlike businesses, the run of them answers, however large each one
-      stands;
+      examples belong to many unlike businesses, the run of them answers;
     - *no list:* its parts, one after another, are not what the product does, one each, unless this
       buyer chooses by such a list; its line then says why. The parts are written down and read in
       their order: where each could be headed with the name of a capability, a command or another page
       of the site, it is a list, whatever holds them together.
 
     They are asked twice: of the idea, and of the page once it stands, since a page can lose on its
-    way down what its idea had.
+    way down what its idea had. The first is then asked of one window after another, each at its
+    real size: a whole page made small hides both a muddle and letters that are too large.
 - **Then the page is written from top to bottom**, on the homepage by each one's builder as it builds
   it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the directions
   agent before it is drawn: for each part, what is seen,

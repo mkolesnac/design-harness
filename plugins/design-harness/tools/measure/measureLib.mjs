@@ -50,10 +50,10 @@ export const HOLD_GAP_SHARE = 0.25;
 export const HOLD_GROWN = 0.05;
 /** A line of running text longer than this many characters is marked. */
 export const HOLD_LINE_CHARS = 90;
-/** Running text that grew with the window past this many px is marked: the page looks zoomed in. */
+/** Text of more than this many px that grew with the window is marked: the page looks zoomed in. */
 export const HOLD_TEXT_PX = 28;
-/** From this size in the narrower window up, long text (a quote, a statement) is display type and may grow. */
-export const HOLD_DISPLAY_PX = 40;
+/** Up to this many times its size in the narrower window, text counts as having kept it. */
+export const HOLD_TEXT_GROWN = 1.1;
 /** At most this many elements are read on a page for `--hold`. */
 export const HOLD_MAX_ELEMENTS = 6000;
 /** The wait between `--hold`'s two reads of a page: an element whose box moved between them is moving. */
@@ -508,10 +508,11 @@ export function formatCensus(census, { tokens = null } = {}) {
  * the body down, the same on every load of the page), `k` `box` (a picture, a
  * control, or an element that paints a fill, a border or a shadow) or `text`
  * (the element's own text, its glyphs' extent), `l` a label, `x0`/`x1` its left
- * and right edge and `y0`/`y1` its top and bottom in page pixels, `c` on a text
- * of more than `lineChars` characters those on its longest line and `f` its font size, `row: true` on what stands in a row wider than
- * the window (three things or more side by side in one element), `frame: true` on what stands in the page's own
- * header, footer or navigation. Hidden elements, and the inside of an svg, are
+ * and right edge and `y0`/`y1` its top and bottom in page pixels, `f` a text's
+ * font size, `c` on one of more than `lineChars` characters those on its longest line,
+ * `row: true` on what stands in a row wider than the window (three things or more side
+ * by side in one element), `frame: true` on what stands in the page's own header,
+ * footer or navigation. Hidden elements, and the inside of an svg, are
  * skipped. Returns `{ vw, items }`, `vw` the viewport's width without a scrollbar.
  */
 export function holdInPage({ maxElements, lineChars }) {
@@ -627,7 +628,7 @@ export function holdInPage({ maxElements, lineChars }) {
     if (x1 <= x0) continue;
     // A block's lines are read with the inline elements in them; one that holds other blocks is no one text.
     const c = cs.display !== 'inline' && [...el.children].every((k) => getComputedStyle(k).display.startsWith('inline')) ? longestLine(el) : 0;
-    items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1), ...(c ? { c, f: Math.round(parseFloat(cs.fontSize)) } : {}), ...marks });
+    items.push({ p, k: 'text', l: labelOf(el), x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1), f: Math.round(parseFloat(cs.fontSize)), ...(c ? { c } : {}), ...marks });
   }
   return { vw, items };
 }
@@ -956,7 +957,7 @@ function besideOf(item, read) {
  *   share of the wider window than it took of the narrower one;
  * - `side`: a thing outside any card, with whatever stands beside it, left further to one side;
  * - `line`: running text on a line of more than `HOLD_LINE_CHARS` characters;
- * - `zoomed`: running text that grew with the window past `HOLD_TEXT_PX`;
+ * - `zoomed`: text, a headline's too, that grew with the window past `HOLD_TEXT_PX`, by more than `HOLD_TEXT_GROWN`;
  * - `short`: a ground or a picture that ran to an edge of the window and stops short of that edge of the wider one.
  *
  * The page's own header, footer and navigation, which may well stand at both ends of a
@@ -984,7 +985,7 @@ export function holdReport({ narrow, wide }, { list = HOLD_LIST } = {}) {
     }
     if (w.c > HOLD_LINE_CHARS) marks.line.push({ p: w.p, label: w.l, size: w.c, chars: w.c });
     if (!n) continue;
-    if (w.f > HOLD_TEXT_PX && w.f > n.f && n.f < HOLD_DISPLAY_PX) marks.zoomed.push({ p: w.p, label: w.l, size: w.f, was: n.f });
+    if (w.f > HOLD_TEXT_PX && w.f > n.f * HOLD_TEXT_GROWN) marks.zoomed.push({ p: w.p, label: w.l, size: w.f, was: n.f });
     const nEdge = atEdge(n, narrow.vw);
     const wEdge = atEdge(w, wide.vw);
     const short = (n.x0 <= 0 && w.x0 > 0) || (n.x1 >= narrow.vw && w.x1 < wide.vw);
@@ -1046,7 +1047,7 @@ function markLine(m) {
   if (m.kind === 'gap') return `gap · ${m.label} | ${m.next} · ${m.size} px between them, ${percent(m.was)} → ${percent(m.share)} of the window`;
   if (m.kind === 'side') return `to one side · ${m.label} · ${m.alone ? 'nothing beside it' : 'with what stands beside it'}, margins ${m.from.join(' | ')} → ${m.to.join(' | ')}`;
   if (m.kind === 'line') return `long line · ${m.label} · about ${m.chars} characters on a line`;
-  if (m.kind === 'zoomed') return `zoomed in · ${m.label} · running text of ${m.was} px grew to ${m.size} px`;
+  if (m.kind === 'zoomed') return `zoomed in · ${m.label} · text of ${m.was} px grew to ${m.size} px`;
   return `stops short · ${m.label} · at the window's edge before, now margins ${m.left} | ${m.right}`;
 }
 
