@@ -51,9 +51,11 @@ the same screens.
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them;
     - *this product's:* with every word covered, a stranger takes the whole page for that of someone
-      who sells this, and never for the page of a business its examples show. Each part that shows
-      something is held to it alone, the rest of the page covered too: a first screen that passes
-      does not answer for the parts under it;
+      who sells this, and never for the page of a business its examples show. Where one example
+      business comes back in part after part, each part is held to this alone, the rest of the page
+      covered too: a first screen that passes does not answer for the parts under it. Where the
+      examples belong to many unlike businesses, the run of them answers, however large each one
+      stands;
     - *no list:* its parts, one after another, are not what the product does, one each, unless this
       buyer chooses by such a list; its line then says why. The parts are written down and read in
       their order: where each could be headed with the name of a capability, a command or another page
