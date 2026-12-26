@@ -29,8 +29,8 @@ the same screens.
 - **The page is thought of whole, before any part of it.** A page put together from what the product
   does turns into a list of its features with a picture beside each, and a text settled before its
   pictures leaves them only to decorate it. So nobody lists the product's points first, and one
-  agent thinks of the page, writes it and draws it: the **directions agent** (`docs/site/look.md` →
-  3 → „B. The language"), started once the site's structure is taken. For this it is given
+  agent thinks of the page whole: the **directions agent** (`docs/site/look.md` →
+  3 → „B. Three homepages, built"), started once the site's structure is taken. For this it is given
   `PRODUCT.md`, the product facts (`surfaces.<s>.records.facts`), the persona cards
   (`surfaces.<s>.records.personas`) whose `Market:` line names the site's market or reads
   `worldwide`, the voice digest (`surfaces.<s>.records.voice`) where there is one, the site map
@@ -54,7 +54,9 @@ the same screens.
       who sells this, and never for the page of a business its examples show;
     - *no list:* its parts, one after another, are not what the product does, one each, unless this
       buyer chooses by such a list; its line then says why.
-- **Then the page is written from top to bottom**, by the same agent: for each part, what is seen,
+- **Then the page is written from top to bottom**, on the homepage by each one's builder as it builds
+  it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the directions
+  agent before it is drawn: for each part, what is seen,
   what the visitor can do there, and its words, if it needs any. What opens the page, how many parts
   it has and what each one is follow from the idea, and no part is there because pages have one.
   - **A picture and the words beside it say one thing:** with either one covered, a stranger would
@@ -62,13 +64,16 @@ the same screens.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
     there is none yet, it is an example (`docs/site/graphics.md` → „What is real in it"), as many
     and as varied ones as the idea needs.
-  - **The page's file** is `<scratchpad>/copy/<name>.md`, in the form `design-harness copy-sheet
+  - **The page's file**, which a page that is drawn before it is built has, is
+    `<scratchpad>/copy/<name>.md`, in the form `design-harness copy-sheet
     --help` gives: a section for each part, with every line a visitor would read, a headline's two
     runners-up under it, and a `Picture` line that says, in the language the run speaks with the
-    owner, what a visitor sees there and what they can do with it. `<name>` is the page's name, in
-    lower case with hyphens: two to six plain words that say what the page is made of and need
-    nothing of the run to be understood, in the same language. Every later change is put into this
-    file, and what is drawn and built takes its lines from it.
+    owner, what a visitor sees there and what they can do with it. Every later change is put into
+    this file, and what is drawn and built takes its lines from it. On the homepage the text stands in
+    the page's own code, and nowhere else.
+  - **The page's name**, `<name>`, is two to six plain words that say what the page is made of and need
+    nothing of the run to be understood, in the language the run speaks with the owner; as a file's
+    or an address's, in lower case with hyphens.
 - **What every page holds to:**
   - **True, and not hedged.** A line is true where an ordinary customer who reads it and then uses
     the product for what it is for gets what it says. A case it does not cover, a setting it needs
@@ -127,10 +132,11 @@ the same screens.
     few words, never the mechanism.
   - **A section may simply show**, where the thing shown is itself the proof: its heading then only
     names what is seen, or it has none, and no sentence need follow.
-- **Each page is read once and mended once**, before anything is drawn from it.
-  - **The readings start in one message**, once the agent has returned its pages: one fresh argument
-    agent for all of them, for its check alone (`docs/site/copy.md` → „The argument agent" → „Its
-    check of the writer's page"), and a copy reader for each (`docs/site/copy.md` → „The copy
+- **Each page is read once and mended once.** The homepage is, after the pick, as it stands built
+  (6); the two not picked never are. Any other page is before anything is drawn from it:
+  - **The readings start in one message**, once the agent has returned its page: a fresh argument
+    agent, for its check alone (`docs/site/copy.md` → „The argument agent" → „Its
+    check of the writer's page"), and a copy reader (`docs/site/copy.md` → „The copy
     reader").
   - **The directions agent, resumed, answers every mark** in one round, with the checks' words: it
     writes the line again, shows another thing, or takes the part out, whichever serves the page's
@@ -140,15 +146,13 @@ the same screens.
     the content to make (step 4).
   - **The new lines are checked against the facts** by the argument agent, once. One it finds untrue
     is left out, or the earlier line stands where that was true. A mark that stands is printed.
-  - **The page that ships gets the last reading:** once it is picked, or on any other page at once,
-    the directions agent runs its headings, leads and captions through the evaluator
+  - **The page then gets its last reading:** the directions agent runs its headings, leads and captions through the evaluator
     (`docs/site/copy.md` → „The copy evaluator").
-- **What the owner's words change.** A page the owner changes, or two they combine, is written again
-  by the directions agent in the lines and parts their words reach, and those are read and mended as
-  above before a screen is drawn in them. A line the owner dictates is used as given, its marks only
+- **What the owner's words change.** A page the owner changes, or two they combine, is changed by its
+  builder in the lines and parts their words reach. A line the owner dictates is used as given, its marks only
   reported. A capability or a guess they strike goes with every line that rests on it.
-- **The stages.** Each is settled before the next is drawn: the homepage's structure, its three pages,
-  their looks on two screens each, the picked one's plan, its comps; any other page's idea and text,
+- **The stages.** Each is settled before the next is made: the site's structure, three ideas of the
+  homepage, the three homepages, the pick; any other page's idea and text,
   then its composition, inside the site's look, on its comps.
 
   **C. The page on comps**, one per section, of the picked page. The page itself is drawn once,
@@ -285,19 +289,10 @@ the same screens.
 
 ## 4 — The recommendation
 
-**On the homepage** the owner chooses between whole pages, each in its look
-(`docs/site/look.md` → 3 → „B. The language"), on two pictures of the same three options, in the same
-order and by the same names:
+**On the homepage** the owner chooses between three pages that stand built (`docs/site/look.md` → 3
+→ „B. Three homepages, built" → „One sheet").
 
-- **the looks**, on their sheet (`docs/site/look.md` → 3 → „One sheet");
-- **the pages whole**, so that the owner sees what stands below the two screens: `design-harness
-  copy-sheet --out <scratchpad>/pages.png --title "<the question's first sentence>" --note "Each page
-  from top to bottom, as a sketch: a grey box says what is seen there."`, one `--option` per page
-  with its file, `--for` its idea in one plain sentence and, on the marked one, `--recommended`. Look
-  at it before it is linked. Before the question is asked again it is drawn again from the files as
-  they then stand, under a new name.
-
-The message before the call links both and adds, only where there is any: each line marked „(drafted
+The message before the call adds, only where there is any: each line marked „(drafted
 by Claude, `<date>`)" in the product facts that a page rests on, in full and called a guess, for the
 owner to correct; and, where there was no voice digest, or its export day is more than
 `defaults.voice.maxAgeMonths` months back, that the pages rest on no customer's words, and that

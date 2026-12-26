@@ -65,9 +65,9 @@ CALLER:`, what only that deputy reads.
    leave-worktree remove`; `remove` discards what the tree holds, so return it only once the
    procedure's own check before a removal has passed. You then work in the main tree again.
 4. **A server.** Where the procedure starts a server in the background for the run (the surface's
-   dev server, a README's preview, the looks' working screens), write `{"name": …, "folder": …,
+   dev server, a README's preview), write `{"name": …, "folder": …,
    "command": …, "wait": …}` to `stops/server-<name>.json` — the name the surface's (`<s>`; a
-   README's preview `<s>-preview`, the working screens `<s>-looks`), so that every deputy of the
+   README's preview `<s>-preview`), so that every deputy of the
    session names it alike; the folder and the start command as the procedure gives them; and the
    command it waits for the server with — and return `NEXT: start-server <that file's path>`. The
    answer is the wait command's output and exit code. A start again is the same return; a stop is

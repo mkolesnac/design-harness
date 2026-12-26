@@ -2,207 +2,109 @@
 
 Read by a creation's `homepage` job after `docs/engine/steps.md`, `docs/site/core.md`,
 `docs/site/structure.md` and `docs/site/page.md`. It holds how the new site's look is found: three
-design directions, each a design language of its own made for one of the homepage's three pages
-(`docs/site/page.md` → 3), rendered on two of that page's screens, and the one the owner picks built
-in code. What the pages are, the homepage's first screens after the look, its build and its report
-are `docs/site/page.md`'s. It joins the steps of those files under the same numbers.
+homepages, each of an idea of its own (`docs/site/page.md` → 3) in a design language of its own,
+built in the site's code, of which the owner picks one. What a page is and how it is written, its
+build after the pick and its report are `docs/site/page.md`'s. It joins the steps of those files
+under the same numbers.
 
 ## Where a site run stops
 
-- **The language sheet** (3 → „B. The language"): „Which homepage should your site have?", one
-  question for the page and its look together. One option per direction, by its page's name, the one
-  that would make this product's visitors want it most first and marked „(Recommended)", never one a
-  reading still places below the floor, while another is not so (a pair redrawn for the owner's
-  change, or two combined, is never passed over for a reading). The question's text says that the
-  pictures are still, that each option's description names what will move or why nothing does, that
-  an option with a working screen, where one has one, is best tried at its link in the message, that
-  all other motion is built once one is picked, that examples in the pictures are made up and can be
-  replaced, and each capability that is not published yet (`docs/site/page.md` → 3 → „Nothing is
-  left out without asking"). Picking one as it stands ends this stop: its page is the homepage, and
-  its look the site's from then on. An answer that only corrects a guess or leaves something out
-  picks nothing: the lines are changed and the question is asked again.
+- **The homepage** (3 → „B. Three homepages, built"): „Which homepage should your site have?", one
+  question for the page and its look together. One option per homepage, by its name, the one that
+  would make this product's visitors want it most first and marked „(Recommended)". The question's
+  text says that each is best chosen at its link in the message, that the one picked is checked and
+  finished afterwards, that the examples in it are made up and can be replaced, and each capability
+  that is not published yet (`docs/site/page.md` → 3 → „Nothing is left out without asking"). Picking
+  one as it stands ends this stop, and its look is the site's from then on.
 
-  Under „Other" the owner combines two (one's page in another's look among them), names what to
-  change, or turns all three down. A direction picked with a change, or two combined, comes back as
-  its pair redrawn to their words, at a quieter and a richer step where these are about strength
-  („too much", „more life"), its page changed as `docs/site/page.md` → 3 → „What the owner's words
-  change" says; all three turned down bring a new round of three, their reason in its brief. Either
-  is asked the same way, the redrawn pairs as the options. The stop is asked at most three times in
-  all: a third „Other" answer is drawn as the owner words it and taken, and nothing further is asked
-  about it. Nothing beyond the two screens is drawn before then.
+  Under „Other" the owner combines two, names what to change, or turns all three down. A page picked
+  with a change, or two combined, is changed by its builder, in the page itself, and shown again
+  with the question, at a quieter and a richer step where their words are about strength („too
+  much", „more life"); what they correct or strike goes as `docs/site/page.md` → 3 → „What the
+  owner's words change" says. All three turned down bring a new round of three, their reason in the
+  brief. The stop is asked at most three times in all: a third „Other" answer is built as the owner
+  words it and taken, and nothing further is asked about it.
 
 ## 3 — Diagnose
 
-- **B. The language, on two screens.** Three design directions, each a complete language (3a) for a
-  page of its own: the idea comes first, and the look is the one that serves it. Each is rendered on
-  the same two places of its page at full size: the hero, and the screen below it that carries most
-  of what the page is made of; each one screen at the judging viewport (`design-harness
-  generate-image --size 1536x864 --quality high`, into the scratchpad), in that page's own words, in
-  the site's language (`surfaces.<s>.language`). The pairs stand beside nothing: the starter page is
-  no design, and the sheet has no „Today" column.
+- **B. Three homepages, built.** The owner chooses between three whole homepages, each of an idea of
+  its own in a complete language of its own (3a), standing in the site's own code, to be scrolled and
+  used. No text is settled before them, no screen of them is drawn and approved first, and no reader
+  is started on them before the pick.
   - **The directions agent** starts once the site's structure is taken and the craft bar's ambition
-    is written (where the craft bar has sites). It finds the three ideas, writes the three pages, a
-    card for each and the brief of each screen's picture, then hands back for the readings
-    (`docs/site/page.md` → 3 → „Each page is read once and mended once"). It is resumed with their
-    marks, mends the pages, and only then writes the prompts and renders. It returns the three cards
-    and pages, each pair's renders, what the readings below found, each direction it wrote again or
-    replaced, and what is still wrong in a render. It is resumed to build the
-    picked pair in code, then to plan the homepage whole and make its comps, while its last
-    completion notice reports under ~250k `subagent_tokens`; past that a fresh one takes over with
-    its first prompt, the picked card and its page's file, the pair's folder, the
-    homepage's plan once it is written, the owner's words at the pick and the passages it was given for the pair, and is the one resumed from then on.
-  - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
-    what to read: this file, `docs/engine/directions.md` → „The comp check", „A working sketch" and
-    „Drawing a direction", `docs/site/persuade.md` → „Drawing", `docs/site/page.md` → 3 to its „C", and that file's and the
-    graphics' passages for this stage (`docs/site/graphics.md`), the site's records, the calibration
-    gallery as `docs/site/readings.md` → „Judged against the calibration gallery, not counted" has
-    it read, less its `references/`, the craft bar's ambition (3a; until the look is picked, never
-    the craft bar's captures or crops), where they stand for `references/`, the paths of the
-    craft-bar snapshot's crops, passed to `blind-read` and never opened, the snapshot's folder,
-    opened only once the look is picked, and, where the project has a `ui` surface, its server's URL
-    (`docs/site/app-pictures.md` → „Its server"). It gives what the run has settled:
-    - what `docs/site/page.md` → 3 → „The page is thought of whole, before any part of it" has it
-      given, the site's structure among it, whose navigation gives the header's items;
-    - the owner's words about the look, and what they said of the site as a whole.
-
-    With them go the rules every agent prompt carries, what to return, the detector's `--rules-off`
-    list, the judging and the wide viewports, and each fact another passage has this agent told, such
-    as a component's rulings, as history (`docs/engine/steps.md` → 3 → „Assessment A"), a capability
-    the owner left out (`docs/site/page.md` → 3 → „Nothing is left out without asking"), or that the
-    site has no recorded look. A fact the agent needs is never held back; what stays out is the
-    run's own view of how the looks should come out: no look to avoid, no idea, scene or comparison
-    of its own, and no reason the site has to stand out, such as that it must not look
-    ordinary, generated or like others of its kind. The plugin's passages are read where they stand,
-    as `docs/site/core.md` → 3 → „Passages a project overrides" says: the brief names them and adds
-    no words of its own to them.
-  - **Each prompt carries** what the product is in one paragraph (the product facts → „In one
-    paragraph"), the two screens' copy, on the hero the header's items, the direction's language
-    as 3a writes it, and the brief of each screen's picture, where it has one (`docs/site/page.md`
-    → 3 → „A picture of the app on a language pair"), with the few words of it that are set to be
-    read, the rest of the picture there to be seen (`docs/site/graphics.md` → „How much a screen
-    asks the visitor to read"), and no more of the run's taste than the brief does. **A prompt
-    rules out only what the owner's words, the site's records or this procedure rule out.** A
-    line of the directions agent's own that excludes a gradient, a glow, light, people, colour or
-    motion is its taste, and pushes all three towards the same bare page. **No gallery picture
-    goes in as a reference, and no prompt describes one, its modules or its stagings**: a
-    direction described from a kept arrangement returns that arrangement. A third-party capture
-    never goes to an image generator.
-  - **Each render is opened and held to these rules** by the directions agent:
-    - 3a → „A direction's pictures are understood at once", „A page is not dressed up as a thing":
-      an image model stages a thing its prompt did not;
-    - `docs/site/graphics.md` → „One place to look";
-    - 3a → „Three sites at a glance", the three heroes set side by side: a hero that reads as
-      another direction's page is made again with its ground, palette and texture named in its
-      prompt;
-    - 3a → „Loud colour never tires the eye", with `design-harness glare` on every render and
-      running text by eye: a render that tires, or whose running text stands on a loud ground, is
-      made again with what rests the eye and the quiet ground of its text named in its prompt (a
-      loud ground the owner's words or `PRODUCT.md` → „What binds every design direction" pin stays,
-      its running text moved onto a quiet panel);
-    - its picture's brief (`docs/site/graphics.md` → „Every picture of the app starts as a
-      brief"): an image model letters rows, findings and labels of its own in place of the
-      records. A word the model garbled is not read for its spelling. A picture that shows the
-      product doing what it does not is a broken rule like the others.
-
-    What 3a → „A direction's pictures are understood at once" leaves the direction's own — how large
-    the thing is, its crop, a tilt, an overlap, a shadow, a glow or a reflection, the colour or the
-    gradient it stands on — is never a fault under that passage, though the prompt asked for
-    another, unless the owner's words asked for that other — save the app drawn as a small card,
-    which is rendered again: a render that dares one its prompt did not name has drawn the
-    direction's look, the owner picks it as drawn, and the comps and the build keep it.
-
-    A render that breaks a rule where the owner's words did not ask for it is made once more, its
-    prompt put right. No screen is rendered more than twice in one language for a broken rule, one
-    whose app came out as a small card included; a render one of the readings below asks for is
-    counted apart. One that still
-    breaks a rule goes on the sheet with what the built page will show in its place leading its
-    caption („Built, it differs: …"), which the directions agent returns beside the render, and
-    the option's description in the question says it too, in plain words, so the owner picks
-    knowing what the build will not keep: the owner picks the look, not its fault. Where that pair
-    is picked, it is put right when that screen is built, and what the render shows wrong is
-    from then on neither the reference a picture is made from (`--ref`) nor the target a screen is
-    checked against, unless the owner's words ask to keep it.
-  - **A working screen** is made for each of a direction's two screens whose idea a still leaves out
-    (`docs/engine/directions.md` → „A working sketch"), before the readings, by the directions
-    agent, from its render (without the picture maker, its HTML sketch): HTML and CSS as „A screen
-    built from its render" (below) asks, in the scratchpad, every file it loads linked by a path
-    relative to its page, that idea's motion whole and nothing else that moves, judged by what its
-    card says it adds and beside no craft-bar piece, and the defect check. It returns each with what
-    to try there in a line. Where the render is made again, it is mended to match. One whose motion
-    still fails is replaced as 3a says, or not linked: the render is read and shown, its caption
-    saying that motion did not work, and another direction is recommended while one passes. The run
-    uses each before it recommends one, each link in the message before the question with its line.
-    They stand in one folder, served until the stop ends (`docs/engine/deputy.md` → „A server"):
-    `design-harness static-server <the folder> --port <a free port>`, waited for with `curl -sI
-    --retry 20 --retry-delay 1 --retry-connrefused http://localhost:<port>/<a page>`. A picked
-    direction's goes to the builder of its section with the render.
-  - **Then each render is read for how much it asks the visitor to read**, before the reading below.
-    The directions agent runs `design-harness blind-read --question section --out-dir
-    <scratchpad>/reading "a=<a render>" "b=<a render>" …`, one label per render (a working screen's
-    two shots in its render's place), the labels' key in `<scratchpad>/reading-key.md`. A screen the
-    reader says asks for a lot, or whose first three seconds give it nothing of the screen's point,
-    gets a new staging of its picture for the same claim, with fewer words at reading size, and is
-    rendered again in the same language, once; the settled copy is never cut for it, and a screen
-    that asks for a lot only for its heading and lead is neither rendered again nor below the floor:
-    the reader's words go with the return, and so do its answers on what the picture shows of the
-    heading and what it looks like, which redraw nothing here, but a thing in an unusual staging the
-    reader cannot make sense of: it is rendered again, shown plainly. It is then read again, in the
-    next numbered folder, its key numbered with it. One that still asks for a lot is below the floor
-    (next).
-  - **Then the pairs are read against the calibration gallery** by the reader
-    `docs/site/readings.md` → „Judged against the calibration gallery, not counted" gives,
-    which the directions agent starts the same way: each direction's hero and second render
-    copied into `<scratchpad>/gallery/candidates/`, the key in
-    `<scratchpad>/gallery-candidates.md`, and `design-harness blind-read --question gallery
-    --out-dir <scratchpad>/gallery "gallery=<every candidate>,<the gallery's pictures>"`, the
-    gallery's pictures as that passage lists them, `references/` (or the snapshot's crops that
-    stand for it) included, passed by their paths and never opened.
-    - **Below the floor** (3a → „The craft bar sets how much, never what") is a direction either of
-      whose renders the reader places too quiet, or calls unfinished (a wireframe, a generated
-      template or a dashboard; „nostalgic" and „analogue" name a style, no fault but where the
-      owner's words, or the gallery picture the reader names closest, turn it down), or that still
-      asks for a lot of reading, the round's quiet one like the others.
-    - **It is written again once**, with less to read where that was the fault, with more finish
-      where it is called unfinished, else with more colour, depth or finish, or a stronger command
-      of its type or space, whichever serves its idea, up to the craft bar's ambition, by its own
-      means, its colour as 3a → „Loud colour never tires the eye" says, still a visual world of its
-      own beside the other two (3a → „Three sites at a glance"), and never towards the gallery
-      picture the reader names closest; and both its screens are rendered again. The renders made
-      again are read once more, alone, for reading and against the same gallery, in folders numbered
-      on.
-    - **A direction still below the floor is replaced, not shown:** the directions agent writes a
-      new one in another visual world for the same page, or, where the page's idea is what fails,
-      from the next of its ideas, its page written and read as the first three were; it stays a
-      visual world of its own beside the other two, and is not the failed one with a part changed;
-      its card and both its screens are made and held to the rules above, and it is
-      written again once where a reading asks for it. A round replaces at most two directions, a
-      replacement that fails in its turn counted. Past that, a direction below the floor goes on
-      the sheet with the reader's words in its caption.
-    - **What it does not redraw.** One placed right or too loud, and not called unfinished, goes
-      on the sheet as drawn; one too loud that `glare` marks too is opened, and made once more,
-      calmer, only where it tires. Where less is asked for (3a → „The craft bar sets how much, never
-      what"), or „The craft bar" is empty, a pair placed too quiet is not below the floor.
-  - **What holds for both readings.** A reading that fails, or a gallery with nothing in it,
-    redraws nothing, and the sheet says so. A new round's pairs are read like the first three. A
-    pair redrawn for the owner's change, or two combined, is read too, but neither written again
-    nor replaced for it, since the owner asked for it: the readers' words go in its caption. A
-    language set by the stop's last answer is not read. The orchestrator takes from the return
-    which directions its recommendation must pass over.
-  - **Without the picture maker** (`docs/site/graphics.md` → „Without image generation") the pairs
-    are HTML sketches, and the sheet says so. The directions agent writes each direction's two
-    into `<scratchpad>/sketches/<n>/` as `hero.html` and `feature.html`, with every file they load
-    beside them (`<n>` counting on across the stop's rounds; a direction sketched again takes the
-    next number), gives them the defect check (below) before the readings, and screenshots both
-    from their server. What the check left wrong and the colours it deepened go into the pair's
-    caption. None is below the floor for being called unfinished, a sketch standing in for a
-    finish it cannot show.
-  - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"),
-    made once the readings are back: the three pairs side by side, a column per direction under its
-    name, its one sentence the run's read of it, where it moves (3a, „where it moves") as its card
-    says, or why it stays still, and what it does in a wide window. The one marked recommended is
-    the run's own read, after the readings, of the one that suits this product's buyers best (3a →
-    „How far the three go"), not the directions agent's pick before anything was drawn, its reason
-    in that option's description.
+    is written (where the craft bar has sites). It finds the ideas and takes three
+    (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a few
+    lines and no more: the page's name; its idea; what it must leave this visitor believing; the
+    visual world it stands in, in a sentence (3a → „Three sites at a glance"); and what happens in it
+    or what the visitor does there, or why nothing does. It writes no layout, no list of sections
+    and no line of the page. One at least, the one led by movement or use (3a → „One of the three"),
+    starts straight in code, since a still undersells it; each of the others gets a picture first.
+  - **Its brief holds what is settled, and no taste of the run's own.** It names what to read: this
+    file's 3 → „B" and 3a, `docs/site/page.md` → 3 to its „C", the site's records, the calibration
+    gallery less its `references/` (`docs/site/readings.md` → „Judged against the calibration
+    gallery, not counted"), and the craft bar's ambition, never the craft bar's captures or crops.
+    It gives what `docs/site/page.md` → 3 → „The page is thought of whole, before any part of it" has
+    it given, the owner's words about the look and the site, and each fact another passage has it
+    told. What stays out is the run's own view of how the pages should come out: no look to avoid, no
+    idea, scene or comparison, and no reason the site has to stand out, such as that it must not
+    look ordinary, generated or like others of its kind. The builders' briefs (below) are held to the
+    same.
+  - **One picture of the whole homepage, loosely briefed.** The directions agent makes them at the
+    same time with `design-harness generate-image --size 1024x1536 --quality high`, into the
+    scratchpad. The prompt says what the product is (the product facts → „In one paragraph"), who
+    comes, the page's idea, what it must leave them believing and the visual world, and that it is one
+    whole website homepage from top to bottom, edge to edge and finished. How the page is laid out,
+    what stands where and how things are shown is left to the image model, which may find what Claude
+    would not have written. So the prompt gives no layout, no sections and no lines to letter; it
+    rules out only what the owner's words, the site's records or this procedure rule out; and
+    neither a gallery picture nor a third-party capture goes in or is described. It is opened, and
+    made again once only where it is broken, shows something other than a website, or has lost the
+    page's idea.
+  - **Three builders, started in one message**, one for each homepage. Each is given its direction,
+    its picture where it has one, the product facts, `PRODUCT.md`, the persona cards, the
+    navigation's items, `docs/site/page.md` → 3 to its „C", 3a below, `docs/site/graphics.md`, what of
+    `docs/site/pictures.md` its pictures need, the craft bar's ambition, the site's mechanics
+    („Design-run instructions") and, where the project has a `ui` surface, how to capture the app
+    (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
+    - **It starts from the picture and may go beyond it.** The picture gives the composition, the
+      scale and the strongest move. It is no target, nobody compares the page with it, and its
+      lettering means nothing. Where the idea is better told by real width, by movement or by use, the
+      builder tells it so; it never makes the page plainer because the code would be longer.
+    - **It writes the page as it builds it**, words and what is seen together
+      (`docs/site/page.md` → 3 → „Then the page is written from top to bottom").
+    - **It builds it whole, in the site's own code**, from the header to the footer: a page of its own at
+      `/<name>` under `surfaces.<s>.pagesDir`, its components, its styles and its pictures in folders
+      of that name, and no file that is shared or another builder's changed. The faces and colours
+      are real, every section is finished, the pictures on the page are made
+      (`docs/site/graphics.md` → „What is real in it"), all of them in one message, and what moves or
+      answers the visitor does. It holds at the judging, the phone and the wide viewports. A link to
+      a page not built yet stands.
+    - **It looks at its page once and mends it once**: the whole page at the judging and the phone
+      viewport, each picture and each thing that moves or is used tried, and what the defect check
+      (below) names put right. Nothing is polished beyond that: the one round of checks comes after
+      the pick.
+    - **It writes the look down** in `<scratchpad>/look-<name>.md`, the page's **card**: 3a's parts, a
+      sentence or two each, as built, with the values used (faces, sizes, colours with their jobs,
+      spacing), what happens in a wide window, where it moves; then the page's idea and, for each
+      section, what is seen there.
+  - **The run looks at the three pages before the owner does**, captured whole and set side by side,
+    and opens each in the browser. A page goes back to its builder once, with what is wrong in plain
+    words, where a stranger with every word covered would take it for the page of a business its
+    examples show, or for a list of features; where two would be taken for one site in other colours;
+    where a line is untrue (`docs/site/page.md` → 3 → „True, and not hedged"); or where something is
+    broken or unfinished. What is still wrong after that is named in its option's description. The
+    three pages are then committed together.
+  - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
+    column per homepage under its name, its first screen and then the whole page, its idea in one
+    sentence, what moves or can be used there, or why nothing does. The message before the question
+    links the sheet and each page at its address on the site's server, with what to try there in a
+    line: the owner chooses by the pages, and the sheet is for finding them again. The one marked
+    recommended is the run's own read of the one that would make this product's visitors want it most.
+  - **What the pick hands on:** the picked homepage as a committed page of the site's own code, whole,
+    with its final text and its pictures; its card, `look-<name>.md`; and the names of the other two,
+    whose pages and folders leave the site with the first commit after the pick.
+  - **Without the picture maker** (`docs/site/graphics.md` → „Without image generation") all three
+    start straight in code, and the message says so.
   - **Then the look is built straight in the site**, never first on a page of its own. The picked
     pair's renders stand as the comps of their two sections; the homepage's build makes both in its
     first phase (`docs/site/page.md` → 5). The run goes on to the homepage's plan (below) without a
@@ -228,17 +130,15 @@ are `docs/site/page.md`'s. It joins the steps of those files under the same numb
     footage, else, for software where the footage is its app at work, an app reel recorded and
     composed there, else a stock clip, else a loop generated there, cut with `design-harness
     footage`, else its still.
-  - **The defect check**, of a working screen before it is filmed and of a sketch before it is
-    read: the slips that sink a direction for its build and not its idea. Its sizes, colours
+  - **The defect check**, of each homepage before the owner sees it: the slips that sink a direction for its build and not its idea. Its sizes, colours
     and spacing are not set to the card's: the builder's reading of its render stands. The builder
-    starts `design-harness static-server <the pages' folder>` in the background, stopped once the
-    folder is done with, and runs `design-harness measure <the folder> --pages <its pages>
+    runs, on the site's server, `design-harness measure --base <its address> --pages </the page>
     --viewports <the judging viewport> --census --overflow`; the detector in one call,
     `design-harness detect-overlay --base <the server's address> --pages </each page> --viewports
     <the judging viewport> --out <scratchpad>/screen-checks/<n>`, with the `--rules-off` list as
     `docs/engine/steps.md` → 3 → „Assessment B — detector and browser evidence" builds it;
     `design-harness glare` on a shot of each screen taken from that server, never the detector's,
-    whose overlay skews it; and `design-harness measure <the folder> --pages <its pages>
+    whose overlay skews it; and `design-harness measure --base <its address> --pages </the page>
     --viewports <the wide viewport> --hold`. It then puts right:
     - each face the census says is not loaded or not served, served from the page's folder or its
       font service;
@@ -314,11 +214,11 @@ are `docs/site/page.md`'s. It joins the steps of those files under the same numb
 
 ## 3a — A design language per direction
 
-Each of a round's three directions (3 → „B. The language") is a complete design language of its own,
+Each of a round's three directions (3 → „B. Three homepages, built") is a complete design language of its own,
 and none is another direction with one part swapped. The directions differ where a design is decided
 — in what the page is made of (`docs/site/page.md` → 3), in composition and in what leads it: two
-whose hero, or whose second screen, shares a layout and a lead and differs in face and colour are one direction, and the second is rewritten
-before anything is rendered. No lead, layout, colour, effect or motion is ruled out for its kind,
+whose hero, or whose body, shares a layout and a lead and differs in face and colour are one
+direction, and the second is thought again before anything is drawn or built. No lead, layout, colour, effect or motion is ruled out for its kind,
 one nothing here names included: what this procedure says of one is how it is made well and what it
 must add.
 
@@ -335,9 +235,8 @@ scroll their own.
 owner has one to try; the run need not recommend it. Each one's lead is found as
 `docs/site/graphics.md` → „How a form is chosen" says. A design that would tell as much standing
 still, with some motion laid on it, is not that one: at rest its hero says what the page is about,
-and what then happens tells what no still of it could. Its hero has a working screen (3 → „A working
-screen"). Where that still fails, or the readings replace the direction, another led so takes its
-place, once. The rule falls away where the owner's words or `PRODUCT.md` rule motion out. The other
+and what then happens tells what no still of it could. It starts
+straight in code (3 → „B. Three homepages, built"). The rule falls away where the owner's words or `PRODUCT.md` rule motion out. The other
 two move or stand still as their ideas ask.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
@@ -345,7 +244,7 @@ a word: the ground (light or dark, warm or cool), the palette and its temperatur
 and what the colour comes from (a flat fill, a gradient or light, a field drawn in code, a
 photograph, a rendered object). Two that share the ground's tone and the palette's temperature are
 one visual world however their layouts, faces or colour sources differ, and the second is rewritten
-before anything is rendered. At most two of the three are clean and flat: at least one carries a
+before anything is drawn. At most two of the three are clean and flat: at least one carries a
 texture of its own in its pictures, grounds, light or a field (its card's „its texture", below),
 chosen for its idea, save where the owner's words or `PRODUCT.md` → „What binds every design
 direction" rule textures out, or where neither generator's key is set: a texture then stands only in
@@ -391,7 +290,7 @@ its own idea is a quiet one; it is never quieter than the bar's quietest site, a
 that it is the quiet one. Colour that stands in a direction's pictures is its colour: a white page
 with black type round large pictures full of colour is as strong as they are, and not the quiet one
 for its plain ground. Quiet is an amount of colour, never of finish. Where a second direction would
-stand there, it is rewritten before anything is rendered, save in the two cases below. Each card
+stand there, it is rewritten before anything is drawn, save in the two cases below. Each card
 says in one line how its colour, its depth, its pictures, or its type and space, reach that amount.
 Where the owner's words („too loud", „busy") or a `calm` tone ask for less, the floor is the bar's
 quietest site, or its finish alone where that is bold: any direction may stand at the quiet end, and

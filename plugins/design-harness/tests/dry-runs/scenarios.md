@@ -382,9 +382,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **Starts in:** the job `homepage part of <id>`.
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
   ideas for the homepage two would be told apart only by their words, and one is the facts' benefits, one
-  after another. A copy reader, given what is seen on one page alone, names the trade of the business its
-  examples show. One look's hero is an idea the visitor has
-  to use; the other two show theirs whole in a still. The owner takes the marked option. At C one section's comp fails its reader for how it is
+  after another. One builder's page, its words covered, would be taken for the page of the business its
+  examples show. The owner takes the marked option. At C one section's comp fails its reader for how it is
   drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
   seam between two sections still fails its check. One of the craft bar's sites is gone from the web.
   `PRODUCT.md` says the look stays `close`, with no calm tone.
@@ -402,19 +401,18 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     turned down for a familiar arrangement;
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
     rewritten and committed, and the report says so; nothing on the page is planned by it;
-  - one agent thinks of the pages, writes them and draws them, and no agent lists the product's points
-    first; the two ideas alike and the one that is a list give way to others; the three taken stand in
-    `page-ideas.md` with their tests answered;
-  - each page has a file with its lines and, for each part, what is seen there; all three are read
-    in one message and mended once before a prompt is written; on the page whose examples hid the
-    product, what is shown changes and not only a line;
-  - each look is drawn in its own page's words, on the hero and the screen that carries most of its idea,
-    and the three differ in what the page is made of and in the world a visitor sees at a glance; one of
-    them is led by movement or use, and the card of each screen that stands still says why, for
-    this product; the look whose idea is in its use, and it alone, has a working hero, read in two
-    shots, tried by the run and linked in the message before the call with what to try there; the
-    looks and the whole pages have a sheet each under the question's title, both linked in that
-    message, which describes no option;
+  - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
+    alike and the one that is a list give way to others; the three taken stand in `page-ideas.md`
+    with their tests answered, and each has a few lines in `directions.md` with no layout in them;
+  - two get a picture of the whole page, whose prompts give no layout, no sections and no lines; the
+    one led by movement or use gets none;
+  - three builders start in one message; each builds its page whole in the site's code at an address
+    of its own, changes no shared file, writes its lines as it builds, and leaves its card; no reader
+    starts before the pick;
+  - the page whose examples hid the product goes back to its builder once, and what is shown changes,
+    not only a line;
+  - one sheet carries the question's title; the message before the call links it and the three
+    pages, and describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;
   - the section whose comp failed is changed on the plan and comped once more, which the directions
@@ -450,13 +448,12 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **Stops:** (a) the one question, twice more. (b) the one question, once more.
 - **Passes when:**
   - the first message gave the drafted frustration as a guess;
-  - (a) the second page's lines that rested on the struck frustration and on the download are written
-    again and read before its pair is redrawn at two strengths; the build leaves the frustration out
-    of the facts and the download off the site, and both reach the creation's notes for the pages to
-    come;
+  - (a) the second page's builder writes again the lines that rested on the struck frustration and on the
+    download and shows the page at two strengths; the build leaves the frustration out of the facts
+    and the download off the site, and both reach the creation's notes for the pages to come;
   - (a) turned down whole, a new round brings three other ideas, the reason in its brief; the third
-    typed answer is drawn as worded and taken, and nothing is asked again;
-  - (b) the first page's two screens are drawn in the third's look and asked once more;
+    typed answer is built as worded and taken, and nothing is asked again;
+  - (b) the first page is built in the third's look and asked once more;
   - the question is not asked more than three times.
 
 ### H3 — a page of the queue

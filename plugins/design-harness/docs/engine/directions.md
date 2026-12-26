@@ -69,8 +69,7 @@ idea is judged on a working sketch too.
   else. What only enlivens the still gets none; the test is what it tells, never its kind: a loop or
   an answer to the pointer may be either. Footage stands as its poster frame, but where what happens
   in it, alone or with a thing joined to it, is the idea. Many a page has no sketch, and no screen
-  is given movement to have one; one look of a round is led by movement and has one
-  (`docs/site/look.md` → 3a).
+  is given movement to have one.
 - **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
   judging viewport, made from its comp, which draws its most telling state: its real words, that
   idea's motion whole, each part of it where it joins several, and nothing else that moves. It has
@@ -83,7 +82,7 @@ idea is judged on a working sketch too.
   and where at rest it does not say what it is about or asks for a lot of reading. Its finish is
   judged on the comp alone, the only one the gallery reader gets.
 - **One that still does not work** is not shown as if it did: the idea is told in a form that
-  works, or gives way to another (a look's: `docs/site/look.md` → 3 → „A working screen").
+  works, or gives way to another.
 
 ## Drawing a direction
 

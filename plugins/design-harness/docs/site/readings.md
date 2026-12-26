@@ -154,8 +154,7 @@ dashboard, is below the floor** and is drawn again once, by the agent that drew 
 copy and the look, before it goes on. Not one only too quiet where the owner's note („too loud",
 „busy") or a `calm` tone (`PRODUCT.md` → Positioning) asks for less, nor where „The craft bar" is
 empty, or where a screen drawn without the picture maker is only called unfinished. Every other
-screen goes on as drawn, its place and the reader's reason printed. (A language pair's floor:
-`docs/site/look.md` → 3 → „Then the pairs are read against the calibration gallery".)
+screen goes on as drawn, its place and the reader's reason printed.
 
 **A section of words alone placed so in an improve run gets no picture**: it is drawn again in type,
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a

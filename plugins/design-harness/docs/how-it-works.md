@@ -302,20 +302,18 @@ flowchart TD
 ```
 
 **The big choice comes once.** Claude thinks of three homepages that differ in what the whole page
-is made of. Each has its own text and a look of its own, so you pick a page and its look
-together. Two pictures are linked just above the question:
+is made of, and builds all three. Each has its own text and a look of its own, so you pick a page
+and its look together. You get a link to each one, to scroll and try in your browser, and one
+picture with all three side by side.
 
-- **The looks.** The first picture shows two screens of each homepage: its top, and the part
-  below that matters most. The three differ at a glance, in background, colours, type and pictures. One
-  of them is always built around something that happens on the page or that visitors do there,
-  unless you or your notes rule movement out. How unusual the three are depends on your product:
-  for most software, two are familiar and one goes further. The pictures are stills, and each
-  option says what will move, or why nothing does, and what the page does on a wide monitor. Where
-  a look's idea only comes across when you use it or see it move, you also get a link to a
-  simple working version of that screen, to try before you choose.
-- **The whole pages.** The second picture shows each homepage from top to bottom as a grey sketch,
-  with all its text and a line in each grey box that says what you will see there.
+Most start from a picture that an image model draws of the whole page, told only what your product
+is and what the page is about. Claude builds the page from it and may go further. One at least starts
+straight in code and is built around something that happens on the page or that visitors do there,
+unless you or your notes rule movement out. The three differ at a glance, in background, colours,
+type and pictures. How unusual they are depends on your product: for most software, two are familiar
+and one goes further.
 
+They are real pages, but not checked in full yet: Claude does that once, on the one you pick.
 Where your product has no pictures of its own to show yet, Claude makes examples. The report lists
 them, so you can replace them with real ones.
 
@@ -610,12 +608,11 @@ This is how the homepage of a new site gets its text, and any page made from not
    and keeps the best: three for the homepage, one for any other page. Most of what your product
    does is left off, so the page doesn't become a list of features.
 2. **It writes the page from top to bottom**, the words and what is seen together, so that each
-   picture and its text say one thing.
-3. **Test readers read it.** One says what the product is and why they would want it, then says
-   what the company sells from the pictures alone. Another checks every line against your
-   product facts. Claude mends what they mark, once.
-4. **The page that is used gets one last check**, which marks sentences that sound translated or
-   written by an AI.
+   picture and its text say one thing. On the homepage it does this while it builds the page.
+3. **Test readers read the page that is used.** One says what the product is and why they would want
+   it, then says what the company sells from the pictures alone. Another checks every line against
+   your product facts. Claude mends what they mark, once.
+4. **It gets one last check**, which marks sentences that sound translated or written by an AI.
 
 A test reader is a guess at a visitor, not evidence. What your real customers said counts for more,
 where you give any.
