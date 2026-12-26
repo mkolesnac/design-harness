@@ -35,10 +35,15 @@ under the same numbers.
     is written (where the craft bar has sites). It finds the ideas and takes three
     (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a few
     lines and no more: the page's name; its idea; what it must leave this visitor believing; the
-    visual world it stands in, in a sentence (3a → „Three sites at a glance"); and what happens in it
-    or what the visitor does there, or why nothing does. It writes no layout, no list of sections
-    and no line of the page. One at least, the one led by movement or use (3a → „One of the three"),
-    starts straight in code, since a still undersells it; each of the others gets a picture first.
+    visual world it stands in, in a sentence (3a → „Three sites at a glance"); and what happens in
+    it or what the visitor does there, or why nothing does. It writes no line of the page. One at
+    least, the one led by movement or use (3a → „One of the three"), starts straight in code, since
+    a still undersells it; each of the others gets a picture first. Once the pictures are there it
+    adds each page's **outline**: a line for each part, saying what the part is for and how what is
+    in it stands. A picture-led page's is read off its picture; the other's is the agent's own, from
+    its idea and from how the pages it looked at work. The three outlines are set side by side and
+    held to *unlike the others* and to „Each part does a job of its own" (`docs/site/page.md` → 3);
+    one that fails is laid out again, its picture with it.
   - **Its brief holds what is settled, and no taste of the run's own.** It names what to read: this
     file's 3 → „B" and 3a, `docs/site/page.md` → 3 to its „C", the site's records, the calibration
     gallery less its `references/` (`docs/site/readings.md` → „Judged against the calibration
@@ -53,33 +58,32 @@ under the same numbers.
     same time with `design-harness generate-image --size 1024x1536 --quality high`, into the
     scratchpad. The prompt says what the product is (the product facts → „In one paragraph"), who
     comes, the page's idea, what it must leave them believing and the visual world, and that it is
-    one whole website homepage from top to bottom, edge to edge, finished, and followed at first
-    sight. How the page is laid out, what stands where and how things are shown is left to the image
-    model, which may find what Claude would not have written. So the prompt gives no layout, no
-    sections and no lines to letter; it rules out only what the owner's words, the site's records or
-    this procedure rule out; and neither a gallery picture nor a third-party capture goes in or is
-    described. It is opened, and made again once only where it is broken, shows something other than
-    a website, or has lost the page's idea.
+    one whole website homepage from top to bottom, edge to edge, and finished. How the page is laid
+    out, what stands where and how things are shown is left to the image model, which may find what
+    Claude would not have written. So the prompt gives no layout, no sections and no lines to
+    letter; it rules out only what the owner's words, the site's records or this procedure rule out;
+    and neither a gallery picture nor a third-party capture goes in or is described. It is opened,
+    and made again once only where it is broken, shows something other than a website, or has lost
+    the page's idea.
   - **Three builders, started in one message**, one for each homepage. Each is given its direction,
     its picture where it has one, the product facts, `PRODUCT.md`, the persona cards, the
     navigation's items, `docs/site/page.md` → 3 to its „C", 3a below, `docs/site/graphics.md`, what of
     `docs/site/pictures.md` its pictures need, the craft bar's ambition, the site's mechanics
     („Design-run instructions") and, where the project has a `ui` surface, how to capture the app
     (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
-    - **It starts from the picture and may go beyond it.** The picture gives the atmosphere, the
-      kind of pictures and the strongest move. Its sizes are no guide, since a whole page drawn on
-      one small sheet has a poster's letters, nor is an arrangement in it that a visitor could not
-      follow. It is no target, nobody compares the page with it, and its lettering means nothing.
-      Where the idea is better told by real width, by movement or by use, the builder tells it so;
-      it never makes the page plainer because the code would be longer.
+    - **It starts from the picture and may go beyond it.** The picture gives the composition and the
+      strongest move. Its letters are no guide to size, since a whole page drawn on one small sheet
+      has a poster's. It is no target, nobody compares the page with it, and its lettering means
+      nothing. Where the idea is better told by real width, by movement or by use, the builder tells
+      it so; it never makes the page plainer because the code would be longer.
     - **It writes the page as it builds it**, words and what is seen together (`docs/site/page.md` →
       3 → „Then the page is written from top to bottom"). Before it builds, it writes down the
       page's parts and holds them to the four tests there. The navigation's items and the facts are
       given so that nothing on the page contradicts them, never as its sections.
-    - **It lays the page out before it dresses it:** the parts in their order, plain, their headings
-      in one place and on the same few edges, until the page is *easy to follow*
-      (`docs/site/page.md` → 3 → „Each one taken passes four tests"). The look goes onto that layout
-      and undoes none of it.
+    - **It lays the page out before it dresses it**, plain, by its outline: what stands together
+      there stays together, and what a visitor could not follow is put in order (`docs/site/page.md`
+      → 3 → „Each one taken passes four tests"). The look goes onto that layout and undoes none of
+      it.
     - **It builds it whole, in the site's own code**, from the header to the footer: a page of its own at
       `/<name>` under `surfaces.<s>.pagesDir`, its components, its styles and its pictures in folders
       of that name, and no file that is shared or another builder's changed. The faces and colours
@@ -100,15 +104,20 @@ under the same numbers.
     judging viewport and at the first of the wide ones, and opens each in the browser, where it also
     scrolls with the pointer resting on the page. For each window it writes what a stranger would
     say they are looking at, where they would look first, what is cut off there or lies over
-    something else, and what could go unmissed; it writes the other tests' answers for each page as
-    built into `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, whose
+    something else, and what could go unmissed. It captures the three whole once more in grey, with
+    `design-harness mock-shots --css
+    '*{color:#777!important;background:#fff!important;box-shadow:none!important;text-shadow:none!important}img,video,canvas,svg{filter:brightness(0)
+    opacity(.35)!important}'`, sets them side by side, and says of each how its first screen is
+    arranged and how it goes on from part to part. It writes the other tests' answers for each page
+    as built into `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, whose
     example it shows, and what a stranger who sees it with its words covered would say is sold
     there. A page goes back to its builder once, with what is wrong in plain words, where a window
     needs explaining or holds what fails *easy to follow*, or the answers fail another test, and the
-    builder then changes what the sections are and show, not their headings; where two would be
-    taken for one site in other colours; where a line is untrue (`docs/site/page.md` → 3 → „True,
-    and not hedged"); or where something is broken or unfinished. What is still wrong after that is
-    named in its option's description. The three pages are then committed together.
+    builder then changes what the sections are and show, not their headings; where the grey captures
+    show two laid out alike, or one page's neighbours built alike; where a line is untrue
+    (`docs/site/page.md` → 3 → „True, and not hedged"); or where something is broken or unfinished.
+    What is still wrong after that is named in its option's description. The three pages are then
+    committed together.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
     column per homepage under its name, its first screen and then the whole page, its idea in one
     sentence, what moves or can be used there, or why nothing does. The message before the question
@@ -363,7 +372,7 @@ A direction is written one sentence per part, and the parts hold together as one
   say. **What a wide window does to it is chosen as well:** a monitor may be three times as wide as
   the judging viewport, its window short. The page may stay its size in the middle, on more ground;
   spread to an inset from the window's edges, its parts wider or further apart; give its pictures
-  more room, while the window still holds each whole with its heading; or take another way, one
+  more room, while a window still holds each whole; or take another way, one
   section unlike the next. Its letters keep the judging viewport's size on every way, the headline's
   too, at most a tenth larger: a wider window gives a section room, never larger letters nor more to
   read, and no page looks like a small one zoomed in. None is the usual one: the card thinks two

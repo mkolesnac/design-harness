@@ -38,8 +38,15 @@ the same screens.
   no idea, section or example of the run's own.
   - **What kind of page it is comes first.** Who comes, what they judge a thing like this by, and
     what they would have to see, try or feel to want it: from the digest, where visitors said so
-    themselves, before any guess. The agent thinks of how those who sell such a result for a living
-    present themselves, people as well as products.
+    themselves, before any guess. Then the agent names who sells such a result for a living, people
+    as well as products, and looks at the homepages of four or five of them known for good work,
+    found by a web search and captured from top to bottom (`design-harness mock-shots --surface <s>
+    --base <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent`). It
+    writes down how each is put together, and nothing of its look: what each part is for, how what
+    is in it stands, where its heading is or that it has none, how much one window holds, and how a
+    part differs from the one above it. A page learns from them how such a page works for these
+    visitors, and takes no site's order, words or look. What they share and the usual page of a
+    product like this lacks is the first thing to weigh.
   - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
     product. It is told in parts anyone knows from other websites, never by a rule a visitor has to
     learn before the page makes sense. Two that differ in their wording, their order or their
@@ -52,15 +59,14 @@ the same screens.
     - *easy to follow*, before the other three and before anything `docs/site/look.md` → 3a asks
       for: a page is used first and admired second. A stranger who scrolls in at any point says at a
       glance what they are looking at, what it has to do with the product, and where to look first.
-      Each part is one thing with its heading, and ends before the next begins. The parts keep to
-      the same few edges, so the eye knows where the next one starts; like things stand in line,
-      alike in size. Each thing shown is seen whole, in a frame of its own, in one window with its
-      heading, and what the visitor can change or pull is one whole thing until they touch it. A
-      window holds few things: what a visitor would not miss is not on it, however good it looks.
-      Where a striking arrangement is harder to follow than a plain one, the plain one is built, and
-      what strikes is its pictures, type and colour;
+      A window may hold one thing or many, where it is seen at once what the many are together: they
+      stand in line and to a size, each in a frame of its own and whole, or cut where a visitor sees
+      that more follows. What the visitor can change or pull is one whole thing until they touch it,
+      and nothing lies over what is read. An arrangement that fails is put in order, never flattened
+      into one thing after another;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
-      by what is on them;
+      by what is on them and by how it is laid out: no two share their first screen's arrangement,
+      or the way they go on from part to part;
     - *this product's:* with every word covered, a stranger takes the whole page for that of someone
       who sells this, and never for the page of a business its examples show. Where one example
       business comes back in part after part, each part is held to this alone, the rest of the page
@@ -74,11 +80,15 @@ the same screens.
     They are asked twice: of the idea, and of the page once it stands, since a page can lose on its
     way down what its idea had. The first is then asked of one window after another, each at its
     real size: a whole page made small hides both a muddle and letters that are too large.
-- **Then the page is written from top to bottom**, on the homepage by each one's builder as it builds
-  it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the directions
-  agent before it is drawn: for each part, what is seen,
-  what the visitor can do there, and its words, if it needs any. What opens the page, how many parts
-  it has and what each one is follow from the idea, and no part is there because pages have one.
+- **Then the page is written from top to bottom**, on the homepage by each one's builder as it
+  builds it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the
+  directions agent before it is drawn: for each part, what is seen, what the visitor can do there,
+  and its words, if it needs any. What opens the page, how many parts it has and what each one is
+  follow from the idea, and no part is there because pages have one.
+  - **Each part does a job of its own and is laid out for that job.** Things of one kind stand
+    together in one part, however many there are, and are never dealt out one to a part. So
+    neighbours are not built alike, and a page whose parts are each a heading over a picture is not
+    laid out yet.
   - **A picture and the words beside it say one thing:** with either one covered, a stranger would
     guess the other.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
@@ -128,10 +138,11 @@ the same screens.
 - **How a line is said:**
   - **Who reads it.** Someone who has never heard of the product, is not technical, is a little
     bored, and gives the page a few seconds. They scroll fast, read headings and work nothing out.
-  - **How much is said.** Below the first screen a part is a heading and at most one sentence, the
-    first two may take two, and what is shown does the rest. Not counted are the commands of a close,
-    a price, a link, a guarantee or a testimonial in its own words, questions and their answers, and
-    words that are part of the thing shown.
+  - **How much is said.** Below the first screen a part says as little as its job needs, some of
+    them nothing: a heading takes at most one sentence with it, in the first two parts two, and what
+    is shown does the rest. Not counted are the commands of a close, a price, a link, a guarantee or
+    a testimonial in its own words, questions and their answers, and words that are part of the
+    thing shown.
   - **Speech, not copy.** A sentence holds one idea in at most fourteen words, its subject first, in
     words a twelve-year-old uses, with nothing hung on at the end to add, limit or contrast. It is a
     confident company talking to an adult in a hurry: it does not plead („finally"), joke, chat, or
