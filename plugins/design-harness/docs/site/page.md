@@ -54,9 +54,11 @@ the same screens.
       glance what they are looking at, what it has to do with the product, and where to look first.
       Each part is one thing with its heading, and ends before the next begins. The parts keep to
       the same few edges, so the eye knows where the next one starts; like things stand in line,
-      alike in size; each thing shown is seen whole, in a frame of its own. Where a striking
-      arrangement is harder to follow than a plain one, the plain one is built, and what strikes is
-      its pictures, type and colour;
+      alike in size. Each thing shown is seen whole, in a frame of its own, in one window with its
+      heading, and what the visitor can change or pull is one whole thing until they touch it. A
+      window holds few things: what a visitor would not miss is not on it, however good it looks.
+      Where a striking arrangement is harder to follow than a plain one, the plain one is built, and
+      what strikes is its pictures, type and colour;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them;
     - *this product's:* with every word covered, a stranger takes the whole page for that of someone

@@ -99,15 +99,16 @@ under the same numbers.
   - **The run looks at the three pages before the owner does**, captured window by window at the
     judging viewport and at the first of the wide ones, and opens each in the browser, where it also
     scrolls with the pointer resting on the page. For each window it writes what a stranger would
-    say they are looking at and where they would look first; it writes the other tests' answers for
-    each page as built into `page-ideas.md` (`docs/site/page.md` → 3), section by section: its
-    heading, whose example it shows, and what a stranger who sees it with its words covered would
-    say is sold there. A page goes back to its builder once, with what is wrong in plain words,
-    where a window needs explaining or the answers fail another test, and the builder then changes
-    what the sections are and show, not their headings; where two would be taken for one site in
-    other colours; where a line is untrue (`docs/site/page.md` → 3 → „True, and not hedged"); or
-    where something is broken or unfinished. What is still wrong after that is named in its option's
-    description. The three pages are then committed together.
+    say they are looking at, where they would look first, what is cut off there or lies over
+    something else, and what could go unmissed; it writes the other tests' answers for each page as
+    built into `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, whose
+    example it shows, and what a stranger who sees it with its words covered would say is sold
+    there. A page goes back to its builder once, with what is wrong in plain words, where a window
+    needs explaining or holds what fails *easy to follow*, or the answers fail another test, and the
+    builder then changes what the sections are and show, not their headings; where two would be
+    taken for one site in other colours; where a line is untrue (`docs/site/page.md` → 3 → „True,
+    and not hedged"); or where something is broken or unfinished. What is still wrong after that is
+    named in its option's description. The three pages are then committed together.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
     column per homepage under its name, its first screen and then the whole page, its idea in one
     sentence, what moves or can be used there, or why nothing does. The message before the question
@@ -362,16 +363,16 @@ A direction is written one sentence per part, and the parts hold together as one
   say. **What a wide window does to it is chosen as well:** a monitor may be three times as wide as
   the judging viewport, its window short. The page may stay its size in the middle, on more ground;
   spread to an inset from the window's edges, its parts wider or further apart; give its pictures
-  more room; or take another way, one section unlike the next. Its letters keep the judging
-  viewport's size on every way, the headline's too, at most a tenth larger: a wider window gives a
-  section room, never larger letters nor more to read, and no page looks like a small one zoomed in.
-  None is the usual one: the card thinks two unlike ways through on its two screens at 3840 px and
-  names the one taken, up to which width, and what this content gains by it over the other; a gain
-  any page could name is none. Either way a screen stays one composition there
-  (`docs/site/verification.md` → „Wide windows"). The hero is one composed whole, its words and its
-  picture on one ground, or on several whose meeting is itself designed (a light and a dark half,
-  one running into the other), never on a scrim or a panel under the words alone that fades out
-  before a picture set beside them and leaves field showing between;
+  more room, while the window still holds each whole with its heading; or take another way, one
+  section unlike the next. Its letters keep the judging viewport's size on every way, the headline's
+  too, at most a tenth larger: a wider window gives a section room, never larger letters nor more to
+  read, and no page looks like a small one zoomed in. None is the usual one: the card thinks two
+  unlike ways through on its two screens at 3840 px and names the one taken, up to which width, and
+  what this content gains by it over the other; a gain any page could name is none. Either way a
+  screen stays one composition there (`docs/site/verification.md` → „Wide windows"). The hero is one
+  composed whole, its words and its picture on one ground, or on several whose meeting is itself
+  designed (a light and a dark half, one running into the other), never on a scrim or a panel under
+  the words alone that fades out before a picture set beside them and leaves field showing between;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
