@@ -9,12 +9,16 @@ import {
   brokenPageWarnings,
   buildRunCode,
   captureName,
+  compareControls,
+  controlLines,
+  controlsName,
   filmFrameName,
   parseArgs,
   planCaptures,
   redirectWarnings,
   routeStem,
   statesFromRoutes,
+  takeControls,
   validateStates,
 } from './appShotsLib.mjs';
 
@@ -451,5 +455,40 @@ describe('a field by its role and name, and among fields that share one', () => 
     expect(code).toContain('await fieldOf(step.fill).fill(step.fill.value);');
     // eslint-disable-next-line no-new-func
     expect(() => new Function(`return (${code});`)).not.toThrow();
+  });
+});
+
+describe('--controls', () => {
+  const plan = planCaptures(statesFromRoutes(['/invoices']), { viewports: ['1366x768'], kinds: ['first'], outDir: '/o', base: 'http://localhost:1' });
+
+  test('is off unless asked for, and --against needs it', () => {
+    expect(parseArgs([...REQUIRED, '--routes', '/a'])).toMatchObject({ controls: false, against: null });
+    expect(parseArgs([...REQUIRED, '--routes', '/a', '--controls', '--against', '/before'])).toMatchObject({ controls: true, against: '/before' });
+    expect(parseArgs([...REQUIRED, '--routes', '/a', '--against', '/before']).error).toContain('needs --controls');
+    expect(parseArgs([...REQUIRED, '--routes', '/a', '--controls', '--against']).error).toContain('--against needs');
+  });
+
+  test('the generated code reads them only then, and is valid JavaScript', () => {
+    expect(buildRunCode({ plan })).not.toContain('entry.controls');
+    const code = buildRunCode({ plan, controls: true });
+    expect(code).toContain('entry.controls');
+    expect(() => new Function(`return (${code})`)).not.toThrow();
+  });
+
+  test('a list names each control once, with its count, in one order', () => {
+    expect(controlLines(['link „Clients" → /clients', 'button „Send"', 'button „Send"'])).toEqual(['button „Send" ×2', 'link „Clients" → /clients']);
+    expect(controlsName('invoices', 1366)).toBe('invoices-1366-controls.txt');
+  });
+
+  test('what is gone and what is new, counted', () => {
+    const before = 'button „Send" ×3\nfield „Search"\nlink „Clients" → /clients\n';
+    expect(compareControls(before, before)).toEqual({ gone: [], more: [] });
+    expect(compareControls(before, 'button „Send"\nbutton „Filter"\nlink „Clients" → /clients')).toEqual({ gone: ['button „Send" ×2', 'field „Search"'], more: ['button „Filter"'] });
+  });
+
+  test('the lists go into files, and the printed line keeps their length', () => {
+    const { lists, printed } = takeControls(JSON.stringify(JSON.stringify([{ name: 'a', width: 1366, url: 'u', controls: ['button „Send"'] }, { name: 'b', width: 1366, url: 'u' }])));
+    expect(lists).toEqual([{ name: 'a', width: 1366, controls: ['button „Send"'] }]);
+    expect(JSON.parse(printed)).toEqual([{ name: 'a', width: 1366, url: 'u', controls: 1 }, { name: 'b', width: 1366, url: 'u' }]);
   });
 });

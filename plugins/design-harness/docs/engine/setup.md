@@ -26,14 +26,14 @@ surface.
   surfaces stay as they are: each is set up by the first command that is about it. It is not saved:
   cut short, the command is typed again and the setup starts over, with the records it had written
   kept and the missing ones written.
-- **A creation's**: the README alone (`/design-harness:create-readme`), the new app alone
-  (`/design-harness:create-app`), or the new site and every `ui` surface the settings name that has
-  no records yet, since a new site shows the app's screens as the app's records say
-  (`/design-harness:create-site`). It starts from nothing on the site's side. The new site goes in
-  the folder a discarded one stood in, where the brief's last line names it, beside the files that
-  stayed there; else in `site`, unless the owner's words name another, or, where that one holds
-  anything but what a setup wrote, in the first free one of `website`, `website-2` and so on: the
-  owner's files are never written over.
+- **A creation's**: the README alone (`/design-harness:create-readme`), the new app or the app that
+  gets a new look alone (`/design-harness:create-app`), or the new site and every `ui` surface the
+  settings name that has no records yet, since a new site shows the app's screens as the app's
+  records say (`/design-harness:create-site`). It starts from nothing on the site's side. The new
+  site goes in the folder a discarded one stood in, where the brief's last line names it, beside the
+  files that stayed there; else in `site`, unless the owner's words name another, or, where that one
+  holds anything but what a setup wrote, in the first free one of `website`, `website-2` and so on:
+  the owner's files are never written over.
 
 A setup works in the tree the session sits in, a creation's worktree included, and enters none.
 
@@ -210,7 +210,7 @@ the section would point at records that are not there.
 
 The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as built,
 and how it is written from the code: by the setup of an app or a site that is built, by a creation's
-homepage build, by a new app's `app` job, and by a build that changes the look
+homepage build, by a creation's `app` and `screens` jobs, and by a build that changes the look
 (`docs/engine/steps.md` → 5 → „Named deviations"). A README's is its template's. It follows the
 DESIGN.md format (github.com/google-labs-code/design.md): YAML frontmatter holding the tokens, then
 the body. **The frontmatter is normative; the body says where and why each token is used.** What a

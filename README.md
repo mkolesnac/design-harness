@@ -145,7 +145,7 @@ You type these in a Claude Code session in the project. There are no others:
 | Command | What it does |
 |---|---|
 | `/design-harness:create-site` | makes a new marketing site from nothing, every page, on one branch |
-| `/design-harness:create-app` | makes a new app's main screens, in a look of their own, working in the browser on sample records. It makes no backend. It leaves an app you have alone |
+| `/design-harness:create-app` | makes a new app's main screens, in a look of their own, working in the browser on sample records. It makes no backend. If you have an app, it gives it a new look and keeps what it does |
 | `/design-harness:create-readme` | writes a new README for the repository from nothing |
 | `/design-harness:improve-site` | typed alone: brings the site back in step with the product, then reviews the whole site and fixes what it finds. With words: does what they ask |
 | `/design-harness:improve-app` | typed alone: reviews the whole app and fixes what its screens share. With words: improves the screen they name or describe |
@@ -162,8 +162,8 @@ several sites or apps, name the one you mean.
 - **A create command** draws a new look. For a site you pick it from three; for an app
   Claude picks it. If there is a site or a README already, it asks whether to stop or to
   discard the old one, and says what would be deleted. An app is never discarded:
-  `create-app` stops and names `improve-app`. It saves its work as it goes: type it
-  again to go on.
+  `create-app` gives it a new look, which you see on two or three screens before the rest is
+  changed. A create command saves its work as it goes: type it again to go on.
 
 Each run merges its work into your branch once it is finished and checked, just before it
 reports. The report says so and gives you a preview link. If the merge can't be made, for
@@ -173,32 +173,31 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 7.x
+## Upgrading from 8.x
 
-8.0.0 takes away one of the `design-harness` tools, which no run used any more. The seven
-commands you type, the settings file and the records stay as they are. To upgrade:
+9.0.0 changes what one command does. The settings file and the records stay as they are.
 
-1. **Take the tool out** of your project's own files if they call it: its commands, skills,
-   agents, hooks and scripts. A project whose files never name it has nothing to change.
+- **What is different:** `/design-harness:create-app`, typed in a project that has an app, used to
+  stop and leave the app alone. It now gives that app a new look: another design for the same
+  screens, with everything they do kept. If your words leave that open, it asks first. If they name
+  a problem with one screen, it points you to `/design-harness:improve-app` and stops. It shows you
+  two or three finished screens before it changes the rest. No change to the app reaches your branch
+  until all of it is done.
+- **What to change:** a command, a hook or a script of yours that counted on `create-app` doing
+  nothing where an app exists must check for the app itself. Nothing else needs a change.
+- **To upgrade:** move the pin to `9.0.0`, if your project has one ("Pin a version", below), and
+  fetch the new version ("Update", below).
 
-   | Gone | Use instead |
-   |---|---|
-   | `design-harness copy-sheet`, which drew versions of a page's text side by side as wireframes | nothing. (`option-sheet` stays. It puts pictures side by side) |
+### From 7.x or earlier
 
-2. **Move the pin** to `8.0.0`, if your project has one ("Pin a version", below), and fetch
-   the new version ("Update", below).
-
-### From 6.x or earlier
-
-The step from 6.x to 7.x is described in the README of the last 7.x version. On the
-repository's GitHub page, open "Tags", pick the newest tag that starts with `7.` and follow
-"Upgrading from 6.x" in its README, then come back here. That section also says where the
-steps before it are.
+The step from 7.x to 8.x is described in the README of the last 8.x version. On the repository's
+GitHub page, open "Tags", pick the newest tag that starts with `8.` and follow "Upgrading from 7.x"
+in its README, then come back here. That section also says where the steps before it are.
 
 ## Choose how your project gets new versions
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
-tag, such as `8.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a
+tag, such as `9.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a
 GitHub workflow (`.github/workflows/tag-version.yml`) runs the plugin's tests on every
 push and adds the tag once they pass, and no tag is ever moved once made. The versions are
 listed on the repository's GitHub page, under "Tags".
@@ -209,8 +208,8 @@ The numbers work like this:
 - **The first number** goes up when a push breaks something a project may rely on, which
   is the list "Pin a version" (below) points to. The person who makes such a change
   also writes a section in this README, named after the version it replaces, like
-  "Upgrading from 7.x" above. That new section is what tells the workflow to raise the first
-  number. The middle number then starts again at 0, as in `8.0.0`.
+  "Upgrading from 8.x" above. That new section is what tells the workflow to raise the first
+  number. The middle number then starts again at 0, as in `9.0.0`.
 - **The last number** is always 0.
 
 A project chooses one of three ways to take the plugin:
@@ -238,7 +237,7 @@ here) or to a full commit ID:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "8.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "9.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }

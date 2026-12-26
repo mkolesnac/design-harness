@@ -1,11 +1,12 @@
 # The product-UI procedure — the core
 
-Read by every product-UI run (`/design-harness:improve-app`, on a surface of kind `ui`),
-after `docs/engine/steps.md` and `docs/ui/run.md`; a new app's job reads only the passages
-`docs/ui/create.md` names. It holds what every product-UI run adds to the engine's steps,
-under their numbers and section names. A whole-surface run also
-reads `docs/ui/whole-surface.md`, and a run on a second area `docs/ui/second-area.md` after
-that; they replace a sentence of this file or of the engine only where they say so.
+Read by every product-UI run (`/design-harness:improve-app`, on a surface of kind `ui`), after
+`docs/engine/steps.md` and `docs/ui/run.md`; a creation's job on an app reads only the passages
+`docs/ui/create.md`, `docs/ui/new-look.md` and `docs/ui/new-look-screens.md` name. It holds what
+every product-UI run adds to the engine's steps, under their numbers and section names. A
+whole-surface run also reads `docs/ui/whole-surface.md`, and a run on a second area
+`docs/ui/second-area.md` after that; they replace a sentence of this file or of the engine only
+where they say so.
 
 Settings, records and defaults are named by their path in the output of `design-harness
 config show`, `<s>` being the run's surface; every `design-harness` tool that takes

@@ -786,8 +786,8 @@ list here and the plugin disagree.
 - **The skills, with their arguments** as each skill's `argument-hint` gives them:
   - `/design-harness:create-site` `[note…]` and `/design-harness:create-readme` `[note…]`:
     a new one from nothing; where one exists, it is discarded first, on the owner's yes
-  - `/design-harness:create-app` `[note…]`: a new app's main screens and look; an app
-    that exists is left as it is
+  - `/design-harness:create-app` `[note…]`: a new app's main screens and look; where an app
+    exists, a new look for its screens, on the owner's yes, what it does kept
   - `/design-harness:improve-site` `[note…]`, `/design-harness:improve-app` `[note…]` and
     `/design-harness:improve-readme` `[note…]`: with a note, what it asks; without one, the
     whole of it reviewed, a site and a README also brought back in step with the product
@@ -826,8 +826,8 @@ list here and the plugin disagree.
   `site/app-pictures`, `site/copy`, `site/core`, `site/facts`, `site/graphics`,
   `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/persuade`,
   `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/structure`,
-  `site/sync`, `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/run`,
-  `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a
+  `site/sync`, `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
+  `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a
   step number inside the doc is not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
   a project reads it through `design-harness config show`, whose output this doc

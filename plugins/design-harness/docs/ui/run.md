@@ -44,8 +44,9 @@ Read from the owner's note:
   there, unless the note also holds a problem on a screen that exists. A new overlay or tab
   on a screen that exists is a change to that screen, and the run takes it.
 - **A note that asks for a new look for the app** — one line says that the run keeps the
-  look the app has; it goes on with the problem the note holds, where it holds one, and ends
-  otherwise.
+  look the app has and gives `/design-harness:create-app` with the owner's words, which makes
+  another one for the same screens; it goes on with the problem the note holds, where it holds one,
+  and ends otherwise.
 
 **What a note widens.** A note that names a part of a screen, or one problem on it, has the
 screen diagnosed whole, so that the fix fits, and builds only what the note asks; what else the

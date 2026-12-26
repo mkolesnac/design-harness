@@ -52,6 +52,8 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
     session: `app-shots-${process.pid}`, // per process: session names are machine-wide
     keepOpen: false,
     reducedMotion: false,
+    controls: false,
+    against: null,
   };
   let sessionNamed = false;
   for (let i = 0; i < argv.length; i += 1) {
@@ -93,6 +95,12 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
       opts.keepOpen = true;
     } else if (arg === '--reduced-motion') {
       opts.reducedMotion = true;
+    } else if (arg === '--controls') {
+      opts.controls = true;
+    } else if (arg === '--against') {
+      const v = next();
+      if (!v) return { error: '--against needs the folder of an earlier --controls run' };
+      opts.against = v;
     } else {
       return { error: `unknown argument: ${arg}` };
     }
@@ -101,6 +109,7 @@ export function parseArgs(argv, { viewports = DEFAULT_VIEWPORTS } = {}) {
   if (!opts.out) return { error: '--out is required' };
   if (opts.routes.length === 0 && !opts.statesFile) return { error: 'give --routes or --states' };
   if (opts.routes.length > 0 && opts.statesFile) return { error: 'give --routes or --states, not both' };
+  if (opts.against && !opts.controls) return { error: '--against compares lists of controls: it needs --controls' };
   // The caller goes on in the session with its own playwright-cli calls, so it
   // must know the name beforehand: the default one carries this process's pid.
   if (opts.keepOpen && !sessionNamed) return { error: '--keep-open needs --session <name>, the session the caller continues in' };
@@ -402,6 +411,59 @@ const FILM_STEP_CODE = [
 ].join('\n');
 
 /**
+ * `--controls`: every control that can be seen when the capture is taken, one string each:
+ * its role, its name as a user has it, and where a link leads. Playwright's own selectors
+ * reach into shadow roots; a control in a frame is not read.
+ */
+const CONTROLS_CODE = [
+  "    entry.controls = await page.locator('a[href],button,input:not([type=hidden]),select,textarea,summary,[contenteditable=\"\"],[contenteditable=true],[role=button],[role=link],[role=tab],[role=menuitem],[role=menuitemradio],[role=menuitemcheckbox],[role=option],[role=checkbox],[role=radio],[role=switch],[role=combobox],[role=slider]').evaluateAll((all) => {",
+  "      const clean = (s) => String(s ?? '').replace(/\\s+/g, ' ').trim().slice(0, 120);",
+  "      const byId = (n) => (n.getAttribute('aria-labelledby') || '').split(/\\s+/).filter(Boolean).map((id) => n.getRootNode().getElementById?.(id)?.textContent || '').join(' ');",
+  "      const roles = { a: 'link', select: 'select', textarea: 'field', summary: 'button' };",
+  "      const roleOf = (n) => { const t = n.localName; const k = (n.getAttribute('type') || 'text').toLowerCase();",
+  "        return n.getAttribute('role') || (t === 'input' ? (['button', 'submit', 'reset', 'image'].includes(k) ? 'button' : ['checkbox', 'radio'].includes(k) ? k : 'field') : roles[t] || (t === 'button' ? 'button' : 'field')); };",
+  "      const pictured = (n) => [...n.querySelectorAll('img[alt],svg title,[aria-label]')].map((m) => m.getAttribute('alt') || m.getAttribute('aria-label') || m.textContent).join(' ');",
+  "      return all.filter((n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && n.checkVisibility({ visibilityProperty: true }); }).map((n) => {",
+  "        const role = roleOf(n);",
+  "        const own = role === 'field' || role === 'select' ? '' : n.localName === 'input' ? n.value : n.innerText;",
+  "        const name = clean(byId(n)) || clean(n.getAttribute('aria-label')) || clean([...(n.labels || [])].map((l) => l.innerText).join(' ')) || clean(own) || clean(pictured(n)) || clean(n.getAttribute('placeholder')) || clean(n.getAttribute('title')) || clean(n.getAttribute('name'));",
+  "        const to = n.localName === 'a' && n.href ? (n.origin === location.origin ? n.pathname + n.search + n.hash : n.href) : '';",
+  "        return role + (name ? ' „' + name + '\"' : ' (no name)') + (to ? ' → ' + to : '');",
+  '      });',
+  '    });',
+].join('\n');
+
+/** A capture's controls as the lines of its file, in order of name, those that stand several times once with their count. */
+export function controlLines(controls) {
+  const counts = new Map();
+  for (const c of controls) counts.set(c, (counts.get(c) ?? 0) + 1);
+  return [...counts].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([c, n]) => (n > 1 ? `${c} ×${n}` : c));
+}
+
+/** `<name>-<width>-controls.txt`, beside the capture's pictures. */
+export function controlsName(name, width) {
+  return `${name}-${width}-controls.txt`;
+}
+
+/** What two lists of one capture differ in: `gone`, `more` (new ones), each as `controlLines` writes it. */
+export function compareControls(before, after) {
+  const read = (text) => new Map(text.split('\n').filter(Boolean).map((l) => {
+    const m = / ×(\d+)$/.exec(l);
+    return m ? [l.slice(0, m.index), Number(m[1])] : [l, 1];
+  }));
+  const [b, a] = [read(before), read(after)];
+  const less = (x, y) => [...x].flatMap(([c, n]) => { const d = n - (y.get(c) ?? 0); return d > 0 ? [d > 1 ? `${c} ×${d}` : c] : []; });
+  return { gone: less(b, a), more: less(a, b) };
+}
+
+/** The run's captures, `[{ name, width, controls }]`, and its JSON without the lists, which go into files. */
+export function takeControls(resultJson) {
+  const results = resultsOf(resultJson);
+  const lists = results.filter((r) => Array.isArray(r?.controls)).map(({ name, width, controls }) => ({ name, width, controls }));
+  return { lists, printed: JSON.stringify(results.map(({ controls, ...r }) => (controls ? { ...r, controls: controls.length } : r))) };
+}
+
+/**
  * The Playwright code `playwright-cli run-code` runs: hide the dev chrome
  * (`hideCss`), then for each planned capture set the viewport, open the route,
  * scroll the page through so lazy content renders, return to the top, play the
@@ -409,7 +471,7 @@ const FILM_STEP_CODE = [
  * opened as by a browser that asks for reduced motion
  * (`prefers-reduced-motion: reduce`).
  */
-export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
+export function buildRunCode({ hideCss = '', plan, reducedMotion = false, controls = false }) {
   return [
     'async page => {',
     ...(hideCss ? [hideDevChromeCode(hideCss)] : []),
@@ -535,6 +597,7 @@ export function buildRunCode({ hideCss = '', plan, reducedMotion = false }) {
     "        .some((n) => (n.shadowRoot || n.matches('img,svg,canvas,video,iframe,object,embed,input:not([type=hidden]),textarea,select,button')) && seen(n));",
     '    })) entry.blank = true;',
     '    if (thrown.size > 0) entry.errors = [...thrown];',
+    ...(controls ? [CONTROLS_CODE] : []),
     '    results.push(entry);',
     '  }',
     "  page.off('pageerror', onThrown);",

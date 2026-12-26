@@ -30,10 +30,11 @@ doc's size or its headings first. Which docs:
 - **A command the owner typed**: first its skill alone, `skills/<its name>` („The session this
   command is typed in conducts it" is not for you); then the docs that skill lists, in the
   order and on the conditions it gives, those it lists together in one message.
-- **A creation's job** (`setup`, `homepage`, `page <page>`, `app`, `readme`): the row of your job in
-  `docs/engine/create.md` → „The jobs"; print that section alone first (`design-harness docs path
-  engine/create`, then `sed -n '/^## The jobs/,/^## /p' <that path>`), then load the docs it lists.
-  For a setup, the file your prompt's „The owner's words" names holds the words.
+- **A creation's job** (`setup`, `homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`):
+  the row of your job in `docs/engine/create.md` → „The jobs"; print that section alone first
+  (`design-harness docs path engine/create`, then `sed -n '/^## The jobs/,/^## /p' <that path>`),
+  then load the docs it lists. For a setup, the file your prompt's „The owner's words" names holds
+  the words.
 
 Follow each doc only from its step on. Any other doc the procedure names for a later step, or hands
 to an agent, is read where it is named; one it hands to an agent, only by that agent.
@@ -96,11 +97,11 @@ up your return.
 - **The owner's messages** reach you as „The owner wrote: …", and are the owner's words as the
   procedure reads them: a correction, an answer to a print, or a word that stops the work. **In a
   creation's job**, what is not about your own part — a correction of another page or of the setup's
-  records — you keep, verbatim, for `FOR THE CALLER:` of your end, and go on (in an `app` job, one
-  of what setup drafted is about your own part: an agent writes it into the record and commits it,
-  and the plan and what is built follow it). A word that stops the work stops the job where it is:
-  its agents stopped, its record left saved, it returns `done` at once, the owner's word under `FOR
-  THE CALLER:`.
+  records — you keep, verbatim, for `FOR THE CALLER:` of your end, and go on (in an `app` or a
+  `new-look` job, one of what setup drafted is about your own part: an agent writes it into the
+  record and commits it, and the plan and what is built follow it). A word that stops the work stops
+  the job where it is: its agents stopped, its record left saved, it returns `done` at once, the
+  owner's word under `FOR THE CALLER:`.
 - **The owner's words, kept.** Every word of the owner's that reaches you, each answer and each
   message, is also added, verbatim and in order, to `stops/words-<the time your job started, date
   +%s>.md` (Write, then Edit), under a first line naming your job: the lessons walk every deputy's

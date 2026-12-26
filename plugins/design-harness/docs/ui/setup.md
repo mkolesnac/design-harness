@@ -1,7 +1,8 @@
 # Setup — a product UI's records
 
 Read by a setup at its step 4 (`docs/engine/setup.md` → „Step 4 — The records") for a surface of
-kind `ui`: U1 to U3, in order, or for the new app a creation makes „A new app", at the end. „The
+kind `ui`: U1 to U3, in order (for an app a creation gives a new look too), or for the new app a
+creation makes „A new app", at the end. „The
 brief" below is that doc's.
 
 The surface's root, `<root>`, is `surfaces.<u>.root` (`<u>` the surface's name) in
