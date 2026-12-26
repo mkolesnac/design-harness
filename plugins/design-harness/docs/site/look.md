@@ -39,16 +39,34 @@ those files under the same numbers.
     it or what the visitor does there, or why nothing does. It writes no line of the page. One at
     least, the one led by movement or use (3a → „One of the three"), starts straight in code, since
     a still undersells it; each of the others gets a picture first. Once the pictures are there it
-    adds each page's **outline**: a line for each part, saying what the part is for and how what is
-    in it stands, and whether the page's ground holds or turns, and why (3a → „its grounds"). A
-    picture-led page's is read off its picture; the other's is the agent's own, from its idea and
-    from how the pages it looked at work. The three outlines are set side by side and held to
-    *unlike the others* and to „Each part does a job of its own" (`docs/site/page.md` → 3); one that
-    fails is laid out again, a picture-led one from another picture of the same prompt.
-  - **Its brief holds what is settled, and no taste of the run's own.** It names what to read: this
-    file's 3 → „B" and 3a, `docs/site/page.md` → 3, the site's records, the calibration
-    gallery less its `references/` (`docs/site/readings.md` → „Judged against the calibration
-    gallery, not counted"), and the craft bar's ambition, never the craft bar's captures or crops.
+    adds each page's **outline**: a line for each part, saying what the part is for, how what is in
+    it stands, and whether it stands still, moves or is used, and why; and whether the page's ground
+    holds or turns, and why (3a → „its grounds"). A picture-led page's parts, their order and their
+    composition are read off its picture, save where the next item lays them out otherwise; how they
+    behave never is. The other's outline is the agent's own, from its idea and from how the pages it
+    looked at work. The three outlines are set side by side and held to *unlike the others* and to
+    „Each part does a job of its own" (`docs/site/page.md` → 3); one that fails is laid out again, a
+    picture-led one from another picture of the same prompt where the fault is the picture's.
+  - **A picture cannot say how a part behaves.** An image model draws everything at rest, so a part
+    that stands still in its picture was never weighed against one that does not. The directions
+    agent weighs it for each part of each outline, before the three are compared: what this visitor
+    would see, understand or try there if it stood still, if it moved, and if they moved or changed
+    it themselves. Where the page would tell the same, read as easily and hold together as well with
+    it still, it stands still, and a whole page may; what is a lead's own life comes with the lead.
+    To liven a part up is no reason to move it, and a reason that would suit any product is none for
+    either (3a → „where it moves"): the line of a part that stands still names the best moving or
+    usable form it was weighed against. The form of one that does not is found as
+    `docs/site/graphics.md` → „How a form is chosen" says, and the part is laid out for it, though
+    its picture arranges it otherwise; parts the picture draws one after another only because it
+    cannot show one thing changing may become one. What the picture sets together stays one part, and
+    a visitor still sees that it belongs together, in one window, or as one run where „Each part
+    does a job of its own" allows one: nothing is dealt out over several parts so that each has a
+    movement. The direction's line on what happens in the page then says what its outline does.
+  - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
+    what to read: this file's 3 → „B" and 3a, `docs/site/page.md` → 3, the site's records, the
+    calibration gallery less its `references/` (`docs/site/readings.md` → „Judged against the
+    calibration gallery, not counted"), and the craft bar's ambition, never the craft bar's captures
+    or crops.
     It gives what `docs/site/page.md` → 3 → „The page is thought of whole, before any part of it" has
     it given, the owner's words about the look and the site, and each fact another passage has it
     told. What stays out is the run's own view of how the pages should come out: no look to avoid, no
@@ -65,18 +83,22 @@ those files under the same numbers.
     letter; it rules out only what the owner's words, the site's records or this procedure rule out;
     and neither a gallery picture nor a third-party capture goes in or is described. It is opened,
     and made again once only where it is broken, shows something other than a website, or has lost
-    the page's idea, or where its outline fails (above).
+    the page's idea, or where its outline fails by the picture's fault (above).
   - **Three builders, started in one message**, one for each homepage. Each is given its direction,
     its picture where it has one, the product facts, `PRODUCT.md`, the persona cards, the
     navigation's items, `docs/site/page.md` → 3, 3a below, `docs/site/graphics.md`, what of
     `docs/site/pictures.md` its pictures need, the craft bar's ambition, the site's mechanics
     („Design-run instructions") and, where the project has a `ui` surface, how to capture the app
     (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
-    - **It starts from the picture and may go beyond it.** The picture gives the composition and the
-      strongest move. Its letters are no guide to size, since a whole page drawn on one small sheet
+    - **It starts from the picture and may go beyond it.** The picture gives the mood, the colours,
+      the composition and its strongest visual idea. Whether a part stands still, moves or is used
+      is the outline's to say, never the picture's, and so is the layout of one that moves or is
+      used. The picture's letters are no guide to size, since a whole page drawn on one small sheet
       has a poster's. It is no target, nobody compares the page with it, and its lettering means
-      nothing. Where the idea is better told by real width, by movement or by use, the builder tells
-      it so; it never makes the page plainer because the code would be longer.
+      nothing. Where the idea is better told by real width, the builder tells it so, and where a part's
+      brief, or the part as built, shows that the outline chose wrongly between still, moving and
+      used, it changes that and its card says why; it never makes the page plainer because the code
+      would be longer.
     - **It writes the page as it builds it**, words and what is seen together (`docs/site/page.md` →
       3 → „Then the page is written from top to bottom"). Before it builds, it writes down the
       page's parts and holds them to the tests of „Each one taken passes four tests" there, but for
@@ -206,7 +228,7 @@ owner has one to try; the run need not recommend it. Each one's lead is found as
 still, with some motion laid on it, is not that one: at rest its hero says what the page is about,
 and what then happens tells what no still of it could. It starts
 straight in code (3 → „B. Three homepages, built"). The rule falls away where the owner's words or `PRODUCT.md` rule motion out. The other
-two move or stand still as their ideas ask.
+two move or stand still, part by part, as their outlines say.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
 a word: the ground (light or dark, warm or cool), the palette and its temperature, the type's voice,
@@ -370,9 +392,9 @@ A direction is written one sentence per part, and the parts hold together as one
   resting pointer may light or lift a little, never start scrolling or playing; one the visitor
   moves the pointer onto may play, where its card says what that adds; a thing longer than its frame
   is moved by a control the visitor presses or pulls. A part named here that answers the visitor is
-  built with the direction, never added later. But for the one led by movement, no direction that
-  gives its reason is rewritten to move. A direction that leads with footage has its poster frame in
-  its picture, and its builder plays it.
+  built with the direction, never added later. But for the one led by movement, no direction whose
+  outline gives its reasons part by part is rewritten to move. A direction that leads with footage
+  has its poster frame in its picture, and its builder plays it.
 
 **A direction's pictures are understood at once.** Where one shows the product, or what the product
 makes, a stranger sees in a few seconds what the thing is and what it has to do with this product.

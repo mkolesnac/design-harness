@@ -109,7 +109,11 @@ picture, in the scratchpad:
      the controls a visitor knows from other sites all speak here, and a difference between two
      things is read as meant: a larger one matters more;
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
-     content changes, to fewer things, another thing or none.
+     content changes, to fewer things, another thing or none. On a new homepage it is of the kind
+     its outline gives the part, still, moving, used, or moving and used (`docs/site/look.md` → 3 →
+     „A picture cannot say how a part behaves"), unless the brief shows that the outline chose
+     wrongly: one of another kind alone is read so, or tells the visitor more, or a still one tells
+     as much. Then that one is taken, and the page's card says why.
 
   **It is seen, never worked out.** The point lies in the first thing the eye lands on, and what the
   visitor knows from their own life is enough to get it. A point found only by comparing things
