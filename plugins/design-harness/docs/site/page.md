@@ -62,10 +62,8 @@ CALLER:` part, in the improve run's report.
       what is told. A row that goes on past the window shows that more follows, and the visitor
       moves it into view, with a mouse as well as a finger (`docs/site/graphics.md` → „Motion of any
       other kind"). What the visitor can change or pull is understood before they touch it, and does
-      what it looks made to do: what looks like a choice of the page's own, not one inside a picture
-      of a screen, changes something by being chosen, and what only opens larger does not look like
-      one. Nothing keeps what is read from being read. An arrangement that fails is put in order,
-      never flattened into one thing after another;
+      what it looks made to do. Nothing keeps what is read from being read. An arrangement that
+      fails is put in order, never flattened into one thing after another;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them and by how it is laid out: no two share their first screen's arrangement,
       or the way they go on from part to part;
@@ -95,15 +93,12 @@ CALLER:` part, in the improve run's report.
     neighbours are not built alike, and a page whose parts are each a heading over a picture is not
     laid out yet. Things a visitor chooses between, or that each have something of their own to say,
     may take a window each, as one run; examples of one point never do.
-  - **A run or a collection is planned in lines before it is built**, whether steps, moments or
-    pieces side by side: for each, what a stranger who sees it learns there of this product that the
-    others did not tell. Where two lines say the same, or two would show nearly the same thing, the
-    plan changes, never the wording alone, save where their number or their likeness is itself what
-    is told, which one line then says for the whole; what is no part of the run (a promise among
-    steps) stands outside it. Where the things are of more than one kind, the plan says what the
-    kinds are and what makes a stranger see them, and see what the whole is, at a glance: an order,
-    a place for each, a difference in size, a name, or whatever suits them. They stand mixed only
-    where the mix is itself what is told, and the plan says how it is seen to be.
+  - **A run or a collection is planned in lines before it is built**: for each thing in it, what a
+    stranger who sees it learns there of this product that the others did not tell. Where two lines
+    say the same, or two would show nearly the same thing, the plan changes, never the wording
+    alone, save where their number or their likeness is itself what is told. Where the things are of
+    more than one kind, the plan says what they are together and, save where their mix is itself
+    what is told, what makes a stranger see which is which.
   - **A picture and the words beside it say one thing:** with either one covered, a stranger would
     guess the other.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
@@ -164,12 +159,6 @@ CALLER:` part, in the improve run's report.
     nothing.
   - **The hero's lead** answers „what is this, and why is that good for me?" in one or two
     sentences, twenty-five words at most, and does not say the headline again.
-  - **What a visitor would copy fits their own product.** Where a command, a prompt or a line of code
-    is shown as the way to use the product, the part that differs from one user to the next is
-    plainly theirs to fill in, in words that say with what, and never a made-up business's. The input
-    of an example the page shows stands with that example, seen to be its, and offers no copying,
-    save where it works as it stands for whoever copies it, or is itself what the product gives, and
-    the words beside it say so.
   - **What someone must have before they start** is a note beside the button, eight words at most.
     **A free start is said there too**, in the facts' terms, six words at most, where the facts
     state one and a visitor can start today; while the product is not open yet there is no such
@@ -344,10 +333,10 @@ words holds.
 
 **The run then opens each changed part**, holds it against the words it was changed for, and sets it
 beside the parts like it on the page: what does the same small job in each (a caption, a label, a
-command, a control) stands in the same place, size and manner, or differs for a reason a visitor
-sees; the parts themselves stay as unlike as 3 asks. One that only stands unlike its like is put
-right at once; one that still fails the words it was changed for goes on to
-`docs/engine/create.md` → „No flaw is left for the owner" → „4 — After the round".
+control) stands in the same place, size and manner, or differs for a reason a visitor sees; the
+parts themselves stay as unlike as 3 asks. One that only stands unlike its like is put right at
+once; one that still fails the words it was changed for goes on to `docs/engine/create.md` → „No
+flaw is left for the owner" → „4 — After the round".
 
 **A fault other pages share is mended on them in the same round.** For each mark the builder looks for
 the same fault on the pages the creation has built before and mends it there, with nothing else

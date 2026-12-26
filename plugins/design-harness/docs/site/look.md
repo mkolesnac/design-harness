@@ -379,11 +379,9 @@ A direction is written one sentence per part, and the parts hold together as one
   read on whatever the hero brings under it), which doors it holds and where, the main door among
   them, the way into the product (`PRODUCT.md` → Positioning), and how it changes once the page
   scrolls;
-- **its components** — the few panels, cards, buttons, labels and lists every section is built
-  from, and what makes the ones that hold its pictures this look's own: their ground, light, texture
-  or edge, how a picture sits in them, crosses them or fills them, or another means. A plain one may
-  win, or none, the picture standing on the page itself. Whichever is taken, the card says what it
-  does for what stands in it, a reason any product could give being none;
+- **its components** — the few panels, cards, buttons, labels and lists every section is built from,
+  and how its pictures stand in them or on the bare page, with what that does for them, a reason any
+  product could give being none;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what as a section
   comes into view, what as the page scrolls, and what answers the pointer, a press or a drag, each
   with what it adds. Any form is open, and made as `docs/site/graphics.md` → „Graphics built in the
