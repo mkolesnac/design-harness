@@ -338,10 +338,11 @@ marked, stand as picked, be asked or be reported, this section holds in its plac
 
 **What a flaw is:** what a check finds wrong in what a visitor sees, reads or uses — a reader's
 failure, a floor or a target a tool marks missed, an acceptance criterion missed, a P0, P1 or P2
-issue or a „recompose" or „rework" verdict of Assessment A, a detector finding left unfixed, a
-slip of language, a link of the site's that leads nowhere. These are none:
+issue or a „recompose" or „rework" verdict of Assessment A, what it says makes the page look less
+finished than the craft bar's sites, a detector finding left unfixed, a slip of language, a link of
+the site's that leads nowhere. These are none:
 
-- a comparison: with the craft bar's sites, with the picture a page started from, the scores;
+- a comparison with the picture a page started from, the scores;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
   „Assessment B"), or what a tool says it could not judge;
 - words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
@@ -353,38 +354,39 @@ slip of language, a link of the site's that leads nowhere. These are none:
 - a link waiting for a page of the queue („A job's start and end" → „Its links"), and another
   site's page that refuses automatic visits.
 
-**1 — As the page is built.** Its builder tries, measures and mends it once before it hands it on
+**1 — As the page is built.** Its builder tries, measures and finishes it before it hands it on
 (`docs/site/look.md` → 3 → „B. Three homepages, built"; `docs/site/page.md` → 5), so the round
-starts from a page that works.
+starts from a finished page.
 
 **2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
 reported only, and all are fixed together in one round. **Only the part that failed changes**: a
 section that passed is not touched but for a flaw of the page as a whole, and none is drawn again
 for a fault in one of its parts. Where a picture or an arrangement must change, the new one is
-another, never the failed one adjusted. A proof no heading says gets a section of its own where the
-page's idea gives it a place, and is left out where it gives none. The run
-then opens each changed part and holds it against the words it was changed for; no reader and no
-review runs again. The measured checks that failed run again on the whole page. A fix that would
+another, never the failed one adjusted; one that only lacks finish stays, and is finished. A proof
+no heading says gets a section of its own where the page's idea gives it a place, and is left out
+where it gives none. The run then opens each changed part (`docs/site/page.md` → 6); no reader and
+no review runs again. The measured checks that failed run again on the whole page. A fix that would
 change the ground, a picture or the staging of the page the owner picked is built like any other,
 neither drawn as variants nor asked. It keeps the look the owner picked — its palette, its type, its
 shape and depth, what it leads with. **A part changed under this section is judged from then on by
 what its fix was to do**, and no longer against its card's line: that it now differs from it is no
 miss. A P3 issue that is nothing else on the list above is no flaw and opens no round. One whose
 finding names its fix (a line that ends in a single word, a gap a few pixels off) is built with the
-page's misses in the round, where there is one and the fix changes nothing the owner picked. Where
-there is none it is left; where its fix breaks something the fix is undone and it is left. Either is
-named only in `run.md`.
+page's misses in the round, where there is one and the fix changes nothing the owner picked; else,
+or where the fix breaks something and is undone, it is left, named only in `run.md`.
 
-**3 — The whole page, gone through as a visitor.** Each other check looks at one part, and a page can
-pass them all and still be one that people admire and leave. So each page a run builds whole is also
-read whole, beside the design review. The capture agent runs `design-harness page-set
---page <the page's full after capture at the judging viewport> --out <scratchpad>/visit-<n> --key
-<scratchpad>/visit-<n>-key.json`, which cuts it into screens for two readers; the orchestrator runs
-them with `design-harness blind-read --question visit`. Each of these is a miss of the round:
+**3 — The whole page, gone through as a visitor.** A page can pass every check of its parts and
+still be admired and left, so each page a run builds whole is also read whole. The capture agent
+runs `design-harness page-set --page <the page's full after capture at the judging viewport> --out
+<scratchpad>/visit-<n> --key <scratchpad>/visit-<n>-key.json`, which cuts it into screens for two
+readers; the orchestrator runs them with `design-harness blind-read --question visit`. Each of these
+is a miss of the round:
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
-- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets words that show its point, or another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect.
+- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets
+  another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect,
+  and new words alone only where they hid what is seen or are what the section shows.
 - **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
   effect goes; a picture gives its place to another such thing, or goes, and its section stands as
   words. The ground, the light and the texture the
@@ -394,14 +396,15 @@ them with `design-harness blind-read --question visit`. Each of these is a miss 
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 
-**4 — After the round**, where it left a flaw: each part that still has one is built in its plain
-form, and the run opens it, and the measured check it failed is run, once more; what still has a
-flaw then is taken out, with no gap and no anchor or link left to it, its point left out with it,
-but for a section whose picture alone fails, which stands as words (one that simply shows goes).
-Where the flaw is what the product does or the next step, nothing is taken out: the hero's headline
-is written again (below), or the button is put right. The surface's checks are run a last
-time, and the shared link's picture (`docs/site/core.md` → 6 → „What stands for each page outside
-the site is checked") is taken after this.
+**4 — After the round**, where it left a flaw: a look still less finished than the craft bar's sites
+stands, and is reported; each part that has any other is built in its plain form, and the run opens
+it, and the measured check it failed is run, once more; what still has a flaw then is taken out,
+with no gap and no anchor or link left to it, its point left out with it, but for a section whose
+picture alone fails, which stands as words (one that simply shows goes). Where the flaw is what the
+product does or the next step, nothing is taken out: the hero's headline is written again (below),
+or the button is put right. The surface's checks are run a last time, and the shared link's picture
+(`docs/site/core.md` → 6 → „What stands for each page outside the site is checked") is taken after
+this.
 
 **What always stands** on the page: the header, the footer, the hero, the
 problem, the close, the ground the look leads with, and a section whose content is what the visitor
@@ -414,8 +417,7 @@ A customer's quote that stood in a part taken out or left out is placed again (`
 3 → „Proof from peers always has a place"). The customers named keep their place; in a part of words
 alone their names stand in place of their logos.
 
-The page's builder makes all of it, the new pictures and the new lines too (`docs/site/page.md` →
-6).
+The page's builder makes all of it, new pictures and lines too (`docs/site/page.md` → 6).
 
 | What has the flaw | Its plain form |
 |---|---|
@@ -438,17 +440,17 @@ a check fails the headline itself, the next of the two runners-up on its card (`
 On another page the run chose the headline, and it changes like any other line.
 
 **What the report carries.** What was found and what became of it stay in the runs' records and in
-the creation's `run.md`, for whoever works on the site next. The owner's report names none of it,
-but for what is listed here: no finding, no reader's words, no detector line, no list of what was
-fixed. „What only the owner can give" (7) holds, in plain words and only where there is any:
+the creation's `run.md`. The owner's report names only what is listed here: no reader's words, no
+detector line, no list of what was fixed. „What only the owner can give" (7) holds, in plain words,
+where there is any:
 
 - a fact, a proof or material a page would gain from and nobody else has (the jobs' „Content to
   make", the setup's open lines, `docs/site/records.md` → „Trust is content");
 - a certain slip in words that are not the site's to change (above);
 - a page that could not be built;
-- a flaw that stands all the same, because everything above was tried or nothing could be made or
-  checked in its place (an image key missing, a tool that did not run), with what stopped it. It is
-  never left out to make the report look clean;
+- a flaw that stands all the same: a look still less finished than the craft bar's sites, or one for
+  which everything above was tried or nothing could be made or checked in its place (no image key, a
+  tool that did not run), with what stopped it. It is never left out to make the report look clean;
 - a link to another site's page that refused the automatic visit, for the owner to try;
 - a craft-bar site of the plugin's list that was replaced, with why and by which.
 

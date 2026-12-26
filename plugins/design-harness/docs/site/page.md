@@ -61,9 +61,11 @@ CALLER:` part, in the improve run's report.
       nothing is covered or cut that a visitor would want whole, save where their disorder is itself
       what is told. A row that goes on past the window shows that more follows, and the visitor
       moves it into view, with a mouse as well as a finger (`docs/site/graphics.md` → „Motion of any
-      other kind"). What the visitor can change or pull is understood before they touch it, and
-      nothing keeps what is read from being read. An arrangement that fails is put in order, never
-      flattened into one thing after another;
+      other kind"). What the visitor can change or pull is understood before they touch it, and does
+      what it looks made to do: what looks like a choice of the page's own, not one inside a picture
+      of a screen, changes something by being chosen, and what only opens larger does not look like
+      one. Nothing keeps what is read from being read. An arrangement that fails is put in order,
+      never flattened into one thing after another;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them and by how it is laid out: no two share their first screen's arrangement,
       or the way they go on from part to part;
@@ -93,6 +95,15 @@ CALLER:` part, in the improve run's report.
     neighbours are not built alike, and a page whose parts are each a heading over a picture is not
     laid out yet. Things a visitor chooses between, or that each have something of their own to say,
     may take a window each, as one run; examples of one point never do.
+  - **A run or a collection is planned in lines before it is built**, whether steps, moments or
+    pieces side by side: for each, what a stranger who sees it learns there of this product that the
+    others did not tell. Where two lines say the same, or two would show nearly the same thing, the
+    plan changes, never the wording alone, save where their number or their likeness is itself what
+    is told, which one line then says for the whole; what is no part of the run (a promise among
+    steps) stands outside it. Where the things are of more than one kind, the plan says what the
+    kinds are and what makes a stranger see them, and see what the whole is, at a glance: an order,
+    a place for each, a difference in size, a name, or whatever suits them. They stand mixed only
+    where the mix is itself what is told, and the plan says how it is seen to be.
   - **A picture and the words beside it say one thing:** with either one covered, a stranger would
     guess the other.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
@@ -153,6 +164,12 @@ CALLER:` part, in the improve run's report.
     nothing.
   - **The hero's lead** answers „what is this, and why is that good for me?" in one or two
     sentences, twenty-five words at most, and does not say the headline again.
+  - **What a visitor would copy fits their own product.** Where a command, a prompt or a line of code
+    is shown as the way to use the product, the part that differs from one user to the next is
+    plainly theirs to fill in, in words that say with what, and never a made-up business's. The input
+    of an example the page shows stands with that example, seen to be its, and offers no copying,
+    save where it works as it stands for whoever copies it, or is itself what the product gives, and
+    the words beside it say so.
   - **What someone must have before they start** is a note beside the button, eight words at most.
     **A free start is said there too**, in the facts' terms, six words at most, where the facts
     state one and a visitor can start today; while the product is not open yet there is no such
@@ -240,7 +257,8 @@ page `page-<name>.md`. It holds the page's idea; for each section what is seen t
 word a generated picture letters, and what moves or answers the visitor, with what that adds; what a
 wide window does to it; and what the page brings that the site did not have, each with its one job.
 No plan agent runs, and no section is planned, sketched or drawn before it is built, but for the
-small sketch in code that weighs a form (`docs/site/graphics.md` → „How a form is chosen").
+lines of a run or a collection (3) and the small sketch in code that weighs a form
+(`docs/site/graphics.md` → „How a form is chosen").
 
 **The picked homepage moves in.** It is built already, so nothing on it is drawn again, and the site
 gets it for its own. The page's builder does this, resumed (a fresh implementer with the card, where
@@ -267,7 +285,7 @@ surface's checks run.
 **Any other page is built once, whole, by one builder**, straight in the site's own code, at its
 address and in the frame that stands there. It works as a homepage's builder does
 (`docs/site/look.md` → 3 → „B. Three homepages, built" → „Three builders", from „It writes the page
-as it builds it" to „It looks at its page once and mends it once", and „The defect check"), but for
+as it builds it" to „It finishes its page before it hands it on", and „The defect check"), but for
 this:
 
 - It starts from its direction (3), no picture.
@@ -284,8 +302,9 @@ this:
 - It is given its direction; the product facts, `PRODUCT.md` and the persona cards; the navigation's
   items; the owner's words about the page, and what they left out or struck; „3 — Diagnose" and „5 —
   Build" of this file; `docs/site/persuade.md` → „Directions", „Drawing", which bind the outline;
-  `docs/site/graphics.md`, and what of `docs/site/pictures.md` its pictures need; the craft bar's
-  captures, for how finished a page is and never for how it is laid out; the rules under the steps
+  `docs/site/graphics.md`, and what of `docs/site/pictures.md` its pictures need; the path of the
+  craft bar's captures, opened only once its page stands, for how finished a page is and never for
+  how it is laid out; the rules under the steps
   it works in, verbatim (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where the
   project has a `ui` surface, how to capture the app (`docs/site/app-pictures.md`).
 
@@ -313,11 +332,27 @@ any other once its builder is back. All the checks start together, so far as the
 
 **Every mark goes on one list, and the page's builder, resumed, answers them all in one round**,
 with the checks' words before it: it writes the line again, shows another thing, or takes the part
-out, whichever serves the page's idea, and never adds words to explain what is seen. Where a reader
-could not say from the first screen what the product is, what they would have and why they would
-want it, the lead changes, or the headline (on the homepage last of all: `docs/engine/create.md` →
-„No flaw is left for the owner" → „The hero's headline"). A mark no wording can answer, such as
-proof nobody has yet, is an item of the content to make.
+out, whichever serves the page's idea (a section the two visitors marked, as `docs/engine/create.md`
+→ „No flaw is left for the owner" → 3 says), and never adds words to explain what is seen. Where a
+reader could not say from the first screen what the product is, what they would have and why they
+would want it, the lead changes, or the headline (on the homepage last of all:
+`docs/engine/create.md` → „No flaw is left for the owner" → „The hero's headline"). A mark no
+wording can answer, such as proof nobody has yet, is an item of the content to make. No rule the
+creation itself wrote into `DESIGN.md` from the look stands in the way of a finish the page lacks:
+the look's own means are used further, and the rule is written again to fit; one from the owner's
+words holds.
+
+**The run then opens each changed part**, holds it against the words it was changed for, and sets it
+beside the parts like it on the page: what does the same small job in each (a caption, a label, a
+command, a control) stands in the same place, size and manner, or differs for a reason a visitor
+sees; the parts themselves stay as unlike as 3 asks. One that only stands unlike its like is put
+right at once; one that still fails the words it was changed for goes on to
+`docs/engine/create.md` → „No flaw is left for the owner" → „4 — After the round".
+
+**A fault other pages share is mended on them in the same round.** For each mark the builder looks for
+the same fault on the pages the creation has built before and mends it there, with nothing else
+touched and never the headline the owner picked; the run opens each, and `run.md` names them. In an
+improve run the site's other pages stay as they are, and the report names the fault.
 
 **Then the new lines alone are read:** the builder runs the page's headings, leads and captions
 through the evaluator (`docs/site/copy.md` → „The copy evaluator"), and the argument agent checks
