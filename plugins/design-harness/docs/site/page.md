@@ -61,9 +61,10 @@ the same screens.
       glance what they are looking at, what it has to do with the product, and where to look first.
       A window may hold one thing or many, where it is seen at once what the many are together: they
       stand in line and to a size, each in a frame of its own and whole, or cut where a visitor sees
-      that more follows. What the visitor can change or pull is one whole thing until they touch it,
-      and nothing lies over what is read. An arrangement that fails is put in order, never flattened
-      into one thing after another;
+      that more follows and moves it into view, with a mouse as well as a finger
+      (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can change or pull is
+      one whole thing until they touch it, and nothing lies over what is read. An arrangement that
+      fails is put in order, never flattened into one thing after another;
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them and by how it is laid out: no two share their first screen's arrangement,
       or the way they go on from part to part;
