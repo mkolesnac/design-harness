@@ -639,7 +639,7 @@ of them say, since the question may be all the owner sees:
   `design-harness show --drop <path>`. Beside it stands, a line each, only what holds whichever
   option is picked and is on neither the sheet nor the question (an example that is made up). It
   describes no option and links none of the captures and mocks behind the sheet, but for the page of
-  an option that moves or is used there, with what to try in a line. An owner who asks to see one
+  an option that stands built, with what to try there in a line. An owner who asks to see one
   larger gets its capture's link.
 - **The question decides.** Its first sentence is the sheet's title, word for word (the hook knows
   the question's sheet by it), and it is worded as the owner reads it, never in the procedure's own

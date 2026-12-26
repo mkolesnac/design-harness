@@ -19,7 +19,7 @@ against a loud set produce a dull one. So:
   project's calibration gallery (the record `calibration`,
   `surfaces.<s>.records.calibration`), under the verdict folder that names the reaction (too quiet, too loud, too
   analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
-  (`docs/site/look.md` → 3 → „B. The language"). A standing rule is written only when the owner asks
+  (`docs/site/look.md` → 3 → „B. Three homepages, built"). A standing rule is written only when the owner asks
   for one in so many words — or answers „Write it" to one `/design-harness:lessons` proposes
   (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the
   owner's words and credited, or its „Design-run instructions" under the step it binds — never into
@@ -246,7 +246,7 @@ against a loud set produce a dull one. So:
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change that alters what a direction must be or keep, or how a sheet is
       judged or filtered before the owner sees it, or how its screens are built from
-      their renders: stage B alone (`docs/site/look.md` → 3 → „B. The language"), from the
+      their renders: stage B alone (`docs/site/look.md` → 3 → „B. Three homepages, built"), from the
       directions' brief to the language sheet the owner would pick from, and no further: no
       pick, no second round. Where this entry narrows the stage, it holds over
       the arm's text. What the owner judges is what they would pick from, so each direction

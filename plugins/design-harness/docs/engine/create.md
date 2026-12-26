@@ -212,7 +212,7 @@ says to publish first and what needs the owner.
 
 `create-site` alone: the `homepage` job, on the index page (`defaults.indexPage`). It settles the
 site's structure and takes it unasked (`docs/site/structure.md`), then asks **one
-question**, which of three homepages, each a page of its own in its own look, the site should have
+question**, which of three homepages, each built whole in a look of its own, the site should have
 (`docs/site/look.md` → „Where a site run stops"), and besides only the sign-in where it captures the
 app. It builds the homepage and every other page's frame, and writes the look into `IDENTITY.md`,
 which every page after it and every later run keeps.
