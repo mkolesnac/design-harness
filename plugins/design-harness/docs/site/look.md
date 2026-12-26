@@ -71,7 +71,9 @@ under the same numbers.
       lettering means nothing. Where the idea is better told by real width, by movement or by use, the
       builder tells it so; it never makes the page plainer because the code would be longer.
     - **It writes the page as it builds it**, words and what is seen together
-      (`docs/site/page.md` → 3 → „Then the page is written from top to bottom").
+      (`docs/site/page.md` → 3 → „Then the page is written from top to bottom"). Before it builds, it
+      writes down the page's parts and holds them to the three tests there. The navigation's items and
+      the facts are given so that nothing on the page contradicts them, never as its sections.
     - **It builds it whole, in the site's own code**, from the header to the footer: a page of its own at
       `/<name>` under `surfaces.<s>.pagesDir`, its components, its styles and its pictures in folders
       of that name, and no file that is shared or another builder's changed. The faces and colours
@@ -88,10 +90,12 @@ under the same numbers.
       spacing), what happens in a wide window, where it moves; then the page's idea and, for each
       section, what is seen there.
   - **The run looks at the three pages before the owner does**, captured whole and set side by side,
-    and opens each in the browser. A page goes back to its builder once, with what is wrong in plain
-    words, where a stranger with every word covered would take it for the page of a business its
-    examples show, or for a list of features; where two would be taken for one site in other colours;
-    where a line is untrue (`docs/site/page.md` → 3 → „True, and not hedged"); or where something is
+    and opens each in the browser. It writes the three tests' answers for each page as built into
+    `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, and what a stranger
+    who sees that section alone, its words covered, would say is sold there. A page goes back to its
+    builder once, with what is wrong in plain words, where the answers fail a test, and the builder
+    then changes what the sections are and show, not their headings; where two would be taken for one
+    site in other colours; where a line is untrue (`docs/site/page.md` → 3 → „True, and not hedged"); or where something is
     broken or unfinished. What is still wrong after that is named in its option's description. The
     three pages are then committed together.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
