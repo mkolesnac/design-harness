@@ -25,8 +25,10 @@
 // generate writes to the OS temp folder (`image-gen/<time>-<style>-<subject>/`)
 // or `--out DIR`, prints every file path and a manifest.json with the full
 // prompt, the engine and the fal request ids; it never writes into the
-// repository. The raster model costs US$0.08 per image (fal's pricing,
-// 2026-11-04); read a model's current price from fal before a large run.
+// repository. The raster model, Nano Banana 3, is billed by tokens: about
+// US$0.06 for an image at 1K and US$0.07 at 2K, its reasoning included (one
+// image of each measured 2026-12-26); a reply that reasons longer costs more.
+// Read a model's current price from fal before a large run.
 //
 // animate renders with Kling v3 Standard (`kling`, the default) or Kling v3 Pro
 // (`kling-pro`, the better render, for a loop that fills the window); 3–15 s.

@@ -38,7 +38,7 @@ import {
 } from '../../lib/target/project.mjs';
 
 /** The model the picture maker calls by default (`design-harness generate-image`). */
-export const IMAGE_MODEL = 'gpt-image-2.5-flare';
+export const IMAGE_MODEL = 'gpt-image-2.6-flare';
 // Claude Code cuts Bash output at 30,000 characters; the headroom keeps the trailing lines visible.
 const OUTPUT_BUDGET_CHARS = 24_000;
 

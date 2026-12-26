@@ -12,8 +12,8 @@ export const ENGINES = ['vector', 'raster']
 
 export const ENDPOINTS = {
   vector: 'fal-ai/recraft/v3/text-to-image',
-  raster: 'fal-ai/nano-banana-2',
-  rasterWithRefs: 'fal-ai/nano-banana-2/edit',
+  raster: 'google/nano-banana-3',
+  rasterWithRefs: 'google/nano-banana-3/edit',
   createStyle: 'fal-ai/recraft/v3/create-style',
 }
 

@@ -18,7 +18,7 @@
 //
 //   design-harness generate-image (--prompt "<text>" | --prompt-file <file>)
 //     --out <file> [--ref <image file or URL>]... [--size 1536x1024]
-//     [--quality medium] [--model gpt-image-2.5-flare]
+//     [--quality medium] [--model gpt-image-2.6-flare]
 //     [--background transparent|opaque|auto]
 //
 // --background needs a .png --out and also asks for PNG output. Reads OPENAI_API_KEY
@@ -32,7 +32,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync, inflateSync, constants as zlibConstants } from 'node:zlib';
 
-export const DEFAULT_MODEL = 'gpt-image-2.5-flare';
+export const DEFAULT_MODEL = 'gpt-image-2.6-flare';
 const API_BASE = 'https://api.openai.com/v1';
 /** How long one `--ref <url>` download may take, connect to last byte. */
 const REF_DOWNLOAD_TIMEOUT_MS = 30_000;
