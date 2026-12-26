@@ -51,9 +51,16 @@ the same screens.
     - *unlike the others:* with the words and the colours taken away, the pages are still told apart
       by what is on them;
     - *this product's:* with every word covered, a stranger takes the whole page for that of someone
-      who sells this, and never for the page of a business its examples show;
+      who sells this, and never for the page of a business its examples show. Each part that shows
+      something is held to it alone, the rest of the page covered too: a first screen that passes
+      does not answer for the parts under it;
     - *no list:* its parts, one after another, are not what the product does, one each, unless this
-      buyer chooses by such a list; its line then says why.
+      buyer chooses by such a list; its line then says why. The parts are written down and read in
+      their order: where each could be headed with the name of a capability, a command or another page
+      of the site, it is a list, whatever holds them together.
+
+    They are asked twice: of the idea, and of the page once it stands, since a page can lose on its
+    way down what its idea had.
 - **Then the page is written from top to bottom**, on the homepage by each one's builder as it builds
   it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the directions
   agent before it is drawn: for each part, what is seen,
