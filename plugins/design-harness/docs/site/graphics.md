@@ -201,11 +201,12 @@ as a wall of text is redone, its words cut, never set smaller.
 **One place to look.** The eye lands on one thing and goes on in one order; all else is smaller,
 quieter or gone, its picture's figures and blocks too. Size, weight, hard contrast and a filled
 width each call, louder in a wide window: one thing and its ground get them, and the eye has
-somewhere to rest. The words and the main button are one group. Equals (plans, a gallery, a form's
-fields) are one thing, their buttons with them. What the visitor uses is used where it is seen,
-begun by one obvious act, no field, button or note for it set apart. Mostly that is one thing; with
-a second, a stranger still sees at once where to begin. A screen where two things ask to be first,
-or one thing's controls lie scattered, is laid out again.
+somewhere to rest. The words and the main button are one group, the button after the words it
+follows from, never right under the header's own, which asks the same. Equals (plans, a gallery, a
+form's fields) are one thing, their buttons with them. What the visitor uses is used where it is
+seen, begun by one obvious act, no field, button or note for it set apart. Mostly that is one thing;
+with a second, a stranger still sees at once where to begin. A screen where two things ask to be
+first, or one thing's controls lie scattered, is laid out again.
 
 **The words in a picture count as the screen's own:** a picture made of sentences is a wall of text
 in a frame. At reading size it holds only the few words that carry the point (a name, a number, a
@@ -223,15 +224,14 @@ read where the section stands.
 
 **A thing made of text** (a page, a document, a sheet of versions) is there to be seen, and is taken
 at once for the one thing it is: it stands in a frame of its own, from its top, cut once at its foot
-where it is longer, small enough that the window holds it with its section's heading and some rest
-round it, and its design shows, not its lines. Two are two frames with a gap between them, never
-joined in one. It is cropped closer only where one part of it carries the claim, which then stands
-large in it, and shown whole and small only where the claim is how it looks as a whole or how many
-there are, several then each a finished one. Its small lines are real words, its
-design and not its lettering: no reader's word that they cannot be read, no lettering check (but for
-garbled letters) and no 14 px floor fails the piece for them, while the part that stands large
-answers to all three. Cropped, it shows no more lines than its claim takes, whatever the visitor
-does with them.
+where it is longer, small enough that a window holds it, and its design shows, not its lines. Two
+are two frames with a gap between them, never joined in one. It is cropped closer only where one
+part of it carries the claim, which then stands large in it, and shown whole and small only where
+the claim is how it looks as a whole or how many there are, several then each a finished one. Its
+small lines are real words, its design and not its lettering: no reader's word that they cannot be
+read, no lettering check (but for garbled letters) and no 14 px floor fails the piece for them,
+while the part that stands large answers to all three. Cropped, it shows no more lines than its
+claim takes, whatever the visitor does with them.
 
 A screen's picture asks for no more reading than those above it, save one its card names to win
 attention back.

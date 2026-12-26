@@ -302,10 +302,11 @@ flowchart TD
 ```
 
 **The big choice comes once.** Claude thinks of three homepages that show your product in different
-ways, and builds all three. Each must first be easy to follow: a visitor sees at once what they are
-looking at and where to look next. Each has its own text and a look of its own, so you pick a page
-and its look together. You get a link to each one, to scroll and try in your browser, and one
-picture with all three side by side.
+ways, and builds all three. It first looks at how a few well-made sites that sell a similar result
+are laid out. Each page must be laid out in its own way and be easy to follow: a visitor sees at
+once what they are looking at and where to look next. Each has its own text and a look of its own,
+so you pick a page and its look together. You get a link to each one, to scroll and try in your
+browser, and one picture with all three side by side.
 
 Most start from a picture that an image model draws of the whole page, told only what your product
 is and what the page is about. Claude builds the page from it and may go further. One at least starts
