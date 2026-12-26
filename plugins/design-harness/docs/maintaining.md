@@ -69,13 +69,12 @@ against a loud set produce a dull one. So:
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
   whatever the age of a passage (for a site, from the looks proposed in `docs/site/look.md` and
-  `docs/engine/directions.md` through the page's card, the readers' questions,
+  `docs/engine/directions.md` through the page's outline and card, the readers' questions,
   `docs/engine/refuse.md` and the build of that form, to the records the next page starts from),
   with these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
-  - **Shown as it is?** Do the card, the comp and the working sketch show what makes it good before
-    anything is picked, a motion moving and its parts together, or does it stand there as a plain
-    still?
+  - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
+    parts together, or does it stand there as a plain still?
   - **Judged fairly?** Would a reader's question, a floor, a check or a „Refuse" entry turn it down
     for its kind, not for how it was made? A rule that does so only when read to the letter counts
     too.
@@ -191,9 +190,8 @@ against a loud set produce a dull one. So:
     `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
     snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
     what the kind's entry leaves to this trial (the first screens alone, the number of files) said
-    in it too: stage B's argument (for a change to how a direction's screen is built, that
-    direction's card and generated pair too); stage C's picked language and argument, and what the
-    `page` entry has the input name; a picture's brief; for `interactive`, the homepage, drawn once
+    in it too: for a new homepage, the site's structure; what the `page` entry has the input
+    name; a picture's brief; for `interactive`, the homepage, drawn once
     by a fresh agent as the base's text has it and saved with `page-mock`, with the picked
     direction's card, the argument they make and where the product's material may be; for
     `sections`, the homepage's captures, taken once and named by their paths; for `arguments`, the
@@ -205,9 +203,10 @@ against a loud set produce a dull one. So:
     30 to 90 minutes, about 30% went into the first drawing, 30% into redraws and 3% into
     the blind readers. So the input narrows the stage to what the change bears on, by the
     kind's entry below: the few sections it can show in, everything the change leaves alone
-    made once, by a fresh agent as the base's text has it, and put in the input (the comps,
-    the pictures, the screens as first drawn), and no round after the one the entry gives. The samples stay two per arm where the kind
-    has two: they run side by side, so the second costs money and little time.
+    made once, by a fresh agent as the base's text has it, and put in the input (the
+    outline, the pictures, the page as first built), and no round after the one the entry gives. The
+    samples stay two per arm where the kind has two: they run side by side, so the second costs
+    money and little time.
   - **One clean session per sample**, never an agent of the session that made the change:
     an agent started from this repository is given its `CLAUDE.md` and the maintainer's
     saved notes, the owner's taste among them, so both arms would follow the rule under
@@ -250,44 +249,24 @@ against a loud set produce a dull one. So:
       sheet the owner would pick from, and no further: no pick, no second round. Its `sheet/` holds
       one entry per homepage, the recommended one first: the page as it stands built, live, and no
       sheet of them combined. The question tells the owner which entries move.
-    - `page`, a change to what the compositions of a page made in the site's look must be or
-      keep: that stage alone, for the page the input names, by the arm's own way of dealing and
-      comping it (`docs/site/page.md` → 3 → „C"). Where the change is also to how such a page
-      comes by its argument, the stage starts at its arguments instead, the material and the
-      hooks in the input. A change to how a composition is comped or drawn is tried on one card,
-      its comps and then its drawn screens.
+    - `page`, a change to how any other page than the homepage is laid out, written or built in the
+      site's look (`docs/site/page.md` → 3, 5): from its idea to the page as its builder hands it
+      on, for the page the input names, no round after it. Where the change can show in one to three
+      sections alone, the input holds the outline, names them with their place in it, and no other
+      is built. Its `sheet/` holds the page as it stands, live.
 
-      Where the change is only to how it is drawn, the card, with its pictures' briefs, and
-      its comps are in the input: they are not made again, and the `sheet/` holds the drawn
-      screens alone.
+      A change to what the checks find on a finished page, or to what becomes of a flaw, is tried on
+      one built page known to have some: its source and its card are the input, given as a page a
+      creation has just built, and step 6 alone runs on it, with its round and what follows it. Its
+      `sheet/` holds the page as it then stands, as a live page.
 
-      **Where the samples draw a page's screens, they draw few and redraw once,** and this
-      holds over the arm's text. The input names the one to three sections the change can
-      show in, with their lines, and no other is drawn. The whole page is drawn only where
-      the change is to what holds it together (its order, how its sections meet or differ,
-      its header), and the input says so. The readings and checks the arm's text has of a
-      drawn screen are all taken of the first drawing, together, and answered in one redraw;
-      no comparison with today's page is made. After the redraw only the measured checks run
-      again, what they find broken is mended, and the sample ends. The exception is a change
-      to a redraw or to a reading made after one: it starts from the screens as first drawn,
-      with the readings taken before that point, all in the input, which also says which
-      rounds and readings are run, and those are run in place of the above.
-
-      A change to what becomes of a flaw the checks find on a finished page draws no roll and is
-      tried on one built page known to have some: its source, its picked screens, its argument
-      and look are the input, given as a page a creation has just built, and step 6 alone runs
-      on it, with its fix round and what follows it, which the input says. Its `sheet/`
-      holds the page as it then stands, as a live page.
-
-      **A change to the way a page is made** (its stages, what is drawn when, how many rounds it
-      takes) is tried whole, on one page, one sample per arm (`--samples 1`): from the taken
-      argument to the end of step 6, with every reading, round and commit the arm's own text has,
-      made in the scratch project, and this holds over what is said above of few sections and one
-      redraw. The input gives the argument, the material and the notes of the pages before it, and
+      **A change to the way a page is made** (its stages, how many rounds it takes) is tried whole,
+      on one page, one sample per arm (`--samples 1`): from its idea, or for the homepage from the
+      pick, to the end of step 6, with every reading, round and commit the arm's own text has, made
+      in the scratch project. The input gives the material and the notes of the pages before it, and
       the project stands as the page before it left it. The `sheet/` holds the page as built, as a
-      live page's folder, and nothing else. It takes as long as making a page, both arms side by side;
-      `run`'s minutes per sample are part of the result, and the owner hears them only once they have
-      judged.
+      live page's folder, and nothing else. `run`'s minutes per sample are part of the result, and
+      the owner hears them only once they have judged.
     - `picture`, a change to what a picture drawn alone must be or keep: one picture of the
       homepage, redrawn from its brief (`docs/site/graphics.md`).
     - `interactive`, a change to what makes a page get an interactive element, or to how it
@@ -309,36 +288,31 @@ against a loud set produce a dull one. So:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
-    - `arguments`, a change to how a new homepage's three pages are thought of, written
-      and read before they are drawn (`docs/site/page.md` → 3; `docs/site/copy.md` → „The
-      copy reader"), or to the rules a page's lines answer to
-      (`PRODUCT.md` → Voice, as `docs/site/records.md` and
-      `setup/templates/PRODUCT.template.md` state it): that stage alone, from the
-      ideas to the three mended pages (called arguments here), stopping before any look is
-      drawn and making no sheet of them. The sample follows its arm's text for whatever that text says happens
-      before the arguments are written and before they are shown (checks, readers,
-      rankings). Its `sheet/` holds one text file, `arguments.md`: each argument in the
-      order its arm would offer them, the recommended one marked, and for each only what
-      a visitor would read — the headline ranked first, its two runners-up, the hero's
-      lead, then every section's heading and lead in order (under the heading of one that simply
-      shows, what is seen in it, in brackets), the button's words, and the line under
-      the button and the command to copy where the page has them.
-      The file is Markdown in this form, which the owner's page of wireframes is drawn from:
-      `## Version <n>` opens each argument, with ` (Recommended)` after it on the recommended
-      one; each section, the hero first and the closing one last, opens with its heading (the
-      hero's its headline) alone on a line in bold, `**…**`; under the hero's comes
-      `Other headlines: <one> / <other>`; every other line a visitor reads stands under its
-      own section's heading, in the page's order, as a paragraph of its own, unwrapped, a button's as `Button: <its words>`, a command to copy in backticks.
-      No argument's name or what it promises, no hook,
-      no evidence, no reader's answer, no reason for the ranking and no line about the
-      run: any of them could tell the owner which arm wrote it. The owner judges blind
+    - `arguments`, a change to how a new homepage's three pages are thought of and written
+      (`docs/site/page.md` → 3), or to the rules a page's lines answer to (`PRODUCT.md` → Voice, as
+      `docs/site/records.md` and `setup/templates/PRODUCT.template.md` state it): the words alone,
+      from the ideas to what the three builders would write (called arguments here), nothing built
+      and no reader started. Its `sheet/` holds one text file, `arguments.md`: each argument in the
+      order its arm would offer them, the recommended one marked, and for each only what a visitor
+      would read — the headline, its two runners-up, the hero's lead,
+      then every section's heading and lead in order (under the heading of one that simply shows,
+      what is seen in it, in brackets), the button's words, and the line under the button and the
+      command to copy where the page has them. The file is Markdown in this form, which the owner's
+      page of wireframes is drawn from: `## Version <n>` opens each argument, with ` (Recommended)`
+      after it on the recommended one; each section, the hero first and the closing one last, opens
+      with its heading (the hero's its headline) alone on a line in bold, `**…**`; under the hero's
+      comes `Other headlines: <one> / <other>`; every other line a visitor reads stands under its
+      own section's heading, in the page's order, as a paragraph of its own, unwrapped, a button's
+      as `Button: <its words>`, a command to copy in backticks. No argument's name or what it
+      promises, no hook, no evidence, no reader's answer, no reason for the ranking and no line
+      about the run: any of them could tell the owner which arm wrote it. The owner judges blind
       which arm's arguments would sell the product better. No sample draws a picture, so the trial
       needs no image key. **Where the change is to what a headline or the hero's lead says, first
       screens come first:** a trial in a folder of its own, prepared the same way, whose samples
-      write only each argument's headline, runners-up, lead and button, by their arm's text, with
-      no reader and no check. The owner judges it blind like any other. Only where the change
-      passes it, by the same rule („The intent" above), are the whole pages written and tried; the
-      first screens' verdict never stands in for that trial's.
+      write only each argument's headline, runners-up, lead and button, by their arm's text, with no
+      reader and no check. The owner judges it blind like any other. Only where the change passes
+      it, by the same rule („The intent" above), are the whole pages written and tried; the first
+      screens' verdict never stands in for that trial's.
     - `readme`, a change to what a README run draws: the two first screens of a README written
       whole and how the recommended one is picked (`docs/readme/core.md` → 3 → „The top
       picture"), or what its pictures must be or keep (→ 5 → „The pictures"; `design-harness

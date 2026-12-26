@@ -289,12 +289,11 @@ earlier version wrote, a first line `look: …` and each `composition: …` are 
   - **Open** — today's values and examples, not a closed list: the rest of the palette, the type's
     weights and scale, shape and depth, the atmosphere, the grounds, what moves and how sections
     meet, the app's stagings, the graphic language and the picture style. A page may use them as
-    they are or bring new ones; a new treatment is named in the run's report with its one job and
-    read blind like everything else (`docs/site/core.md` → 3 → „The identity's open layer"), and
-    once the owner keeps it, it is added as one more example. The site keeps one identity: a new
-    colour keeps its one job on every page that carries it, and a value every page shares changes on
-    its shared token. How much of the open layer a page carries is set by the calibration gallery's
-    pictures, not by counts.
+    they are or bring new ones; a new treatment is named in the run's report with its one job
+    (`docs/site/core.md` → 3 → „The identity's open layer"), and once the owner keeps it, it is
+    added as one more example. The site keeps one identity: a new colour keeps its one job on every
+    page that carries it, and a value every page shares changes on its shared token. How much of the
+    open layer a page carries is set by the calibration gallery's pictures, not by counts.
   - **What it does not set** — the arrangement, crops and words any page shows the identity in.
 - **Built so far** — which pages are built in the look, one line per page (pages that share one
   body template share one), each saying whether it carries the look whole or on its frame and head

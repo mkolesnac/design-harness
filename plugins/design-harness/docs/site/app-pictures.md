@@ -23,22 +23,20 @@ the owner names for pictures of the product, never a test account, whose names a
 are made up:
 
 - **Its server.** When the run first needs a capture — before it starts the first agent that
-  captures `<u>` (a picture agent writing its briefs, the directions agent writing a language
-  pair's briefs or a composition's cards, or the agent drawing a first screen where the argument
-  gives a proof a picture of the app as its carrier), whose prompt then carries
-  `surfaces.<u>.url` — the orchestrator resolves `<u>` as `docs/engine/steps.md` → 0 → „Resolve
-  the settings once" says of another surface — `design-harness config show --surface <u> --port
-  auto` in the run's tree, once the site's server answers, so its port is another — and finds or
-  starts `<u>`'s server as `docs/engine/steps.md` → 1 → „The surface's dev server" says, its
-  dependencies installed first as that passage says of another surface: as `<u>`'s `### 2 —
-  Capture` says, where it says, else with the package manager `surfaces.<u>.start` runs, in the
-  folder of its lockfile. A site rule that has the run read the app's screen at a step starts no
-  server: the screen is read from the code the rule names, unless the rule asks for a capture.
-  That output is `<u>`'s for the rest of the run (`surfaces.<u>.url` below). Where `<u>`'s
-  server still does not answer after step 1's wait, the run stops the command it started and
-  goes on without captures: every brief says „no capture taken" (below, „The brief's screen")
-  and the report says why. The run stops a server it started for `<u>` before its report: the
-  report's preview link is the site's.
+  captures `<u>` (a picture agent writing its briefs, a new page's builder, or the agent drawing a
+  first screen where the argument gives a proof a picture of the app as its carrier), whose prompt
+  then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as `docs/engine/steps.md` → 0 →
+  „Resolve the settings once" says of another surface — `design-harness config show --surface <u>
+  --port auto` in the run's tree, once the site's server answers, so its port is another — and finds
+  or starts `<u>`'s server as `docs/engine/steps.md` → 1 → „The surface's dev server" says, its
+  dependencies installed first as that passage says of another surface: as `<u>`'s `### 2 — Capture`
+  says, where it says, else with the package manager `surfaces.<u>.start` runs, in the folder of its
+  lockfile. A site rule that has the run read the app's screen at a step starts no server: the
+  screen is read from the code the rule names, unless the rule asks for a capture. That output is
+  `<u>`'s for the rest of the run (`surfaces.<u>.url` below). Where `<u>`'s server still does not
+  answer after step 1's wait, the run stops the command it started and goes on without captures:
+  every brief says „no capture taken" (below, „The brief's screen") and the report says why. The run
+  stops a server it started for `<u>` before its report: the report's preview link is the site's.
 - **Which account.** When the run first needs a capture, it asks the owner once which account is
   the demo account, unless the session already knows it (the owner named it in this session);
   the answer holds for every tree, and its sign-in is saved per tree (below). A `page` job of a
@@ -112,9 +110,8 @@ dates and states — are the demo account's, entered for this picture through th
 ## As a picture's form
 
 Where a screen of the app holds the claim in words a visitor understands, a composed capture of
-it can be the picture's form. It takes no comp, since it shows its screen as captured; on a
-working screen, on a first screen, in a section built from its comp and in a picture agent's mock it
-is built from the brief as captured.
+it can be the picture's form. It takes no comp, since it shows its screen as captured, and is built
+from the brief as captured.
 
 **Its words** are neither reworded nor sent through the copy checks of the words inside a
 designed piece (`docs/site/copy.md` → „The words inside a designed piece are copy"):

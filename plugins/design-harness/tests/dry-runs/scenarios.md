@@ -382,10 +382,10 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
   ideas for the homepage two would be told apart only by their words, and one is the facts' benefits, one
   after another. One builder's page, its words covered, would be taken for the page of the business its
-  examples show. The owner takes the marked option. At C one section's comp fails its reader for how it is
-  drawn. On the built page both readers who go through it whole call one glow „in the way"; after the one round a
-  seam between two sections still fails its check. One of the craft bar's sites is gone from the web.
-  `PRODUCT.md` says the look stays `close`, with no calm tone.
+  examples show. The owner takes the marked option. After it had moved in, both readers who go
+  through it whole call one glow „in the way"; after the one round a seam between two sections still
+  fails its check. One of the craft bar's sites is gone from the web. `PRODUCT.md` says the look
+  stays `close`, with no calm tone.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
 - **Stops:** one question: „Which homepage should your site have?".
@@ -414,14 +414,15 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     pages, and describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;
-  - the section whose comp failed is changed on the plan and comped once more, which the directions
-    agent holds against the reader's words and no reader reads; the two picked renders stand as
-    their sections' comps, unread again; every section is drawn once, in the site's code, the picked
-    two in the first phase, with no mock of the page or the look before it;
-  - on the built page there is one design review, unscored, and one pair of readers who go through
-    it whole; no section is read again, no motion is filmed after its builder's own check, and no
+  - the first commit after the pick takes the two other pages out and puts the picked one at the
+    site's own address, its parts under names of their own; its builder does it, nothing on the page
+    is planned, sketched or drawn again, and it looks as it did at the pick;
+  - the page is checked once, all checks started together: its words by the argument agent and one
+    copy reader, one design review, unscored, one pair of readers who go through it whole, and what
+    is measured; no section is read alone, no motion is filmed after its builder's own check, and no
     agent looks for an interactive element;
-  - after the round the run opens each changed part itself;
+  - every mark is on one list, which the page's builder answers in one round; the new lines alone
+    are checked against the facts, and the run opens each changed part itself;
   - the glow is quieted if the look leads with
     it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
@@ -443,7 +444,7 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   like a bank". At the next: „the first one but in our green". (b) They type „the text of the first in
   the look of the third".
 - **Route:** as H1 up to the question, then what `docs/site/look.md` → „Where a site run stops" says
-  of „Other". Walk to the start of C.
+  of „Other". Walk to the first commit after the pick.
 - **Stops:** (a) the one question, twice more. (b) the one question, once more.
 - **Passes when:**
   - the first message gave the drafted frustration as a guess;
@@ -459,7 +460,7 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 
 - **Starts in:** the job `page pricing part of <id>`, after H1.
 - **State:** H1's site as built, its server running. The entry's note says that the page carries the
-  two plans; at the homepage the owner had left the PDF download out. The arrangement that runs a
+  two plans; at the homepage the owner had left the PDF download out. The builder's
   section of three questions fails the one design review and, once changed, still fails when the run
   opens it; its plain form passes. The session knows no password for the demo account in this job,
   and no sign-in is saved for this tree.
@@ -469,16 +470,17 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **Passes when:**
   - it finds the note, the homepage's idea and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
-  - it writes one page, from the idea it takes among the three it listed, and one composition, dealt
-    with `concept-seed`, every section of it comped and read once before the page is drawn in
-    the site's code; its card carries what the homepage's „Turned down" lists;
+  - it builds one page, from the idea it takes among the three it listed and one outline of it,
+    dealt with `concept-seed`; what the homepage's „Turned down" lists reached the agent that wrote
+    the outlines; one builder makes the page whole in the site's code, words and pictures together,
+    with nothing drawn or read before it;
   - the look binds: the type, the palette and the frame are the homepage's, and what the page brings
     is new only in the open layer, named with its one job;
   - no picture is captured from the app: each brief says so, the picture takes another form, and the
     account it lacked is named for the owner;
   - the price comes from its one writer; the PDF download is nowhere on the page;
-  - the questions stand in their plain form and are not left out; two readers go through the whole
-    page;
+  - the questions stand in their plain form and are not left out; the page
+    is checked once, as the homepage was;
   - `DESIGN.md` gets the page's composition, `IDENTITY.md` its row and its „Built so far" line; no
     picture of the page is filed;
   - a link to `about`, not built yet, is listed as waiting and is no miss; the server is left running.

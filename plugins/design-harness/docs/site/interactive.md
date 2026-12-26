@@ -10,7 +10,7 @@ pointer moving over it, a press, a drag, a choice. A page's ordinary controls ar
 button, a menu, a form, a fold, the tabs a drawn screen is laid out in; nor is a tool the visitor
 works through to a result of their own (a question flow, an estimate), which is walked as a sequence
 (`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays
-by itself and answers nothing, or that a card, a picture's brief or the homepage's plan named
+by itself and answers nothing, or that a page's card or a picture's brief named
 (`docs/site/graphics.md` → „Graphics built in the page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product has or makes to show,
@@ -21,7 +21,7 @@ the page gets none, and that is an ordinary result; a weak one is the worst.
 
 In an improve run alone, once its first screens are done and before the spec is written, for the
 sections those screens draw and the run builds. A page built whole gets none: what a visitor can use
-on it is named by its look's card, the homepage's plan or its composition's card, and built with its
+on it is named on its card, and built with its
 section (`docs/site/graphics.md` → „Motion of any other kind").
 Nothing is asked: the run decides, and the report says what it decided
 and why. A run that builds no first screen skips it, save for a note that asks for one, or a catch-up that

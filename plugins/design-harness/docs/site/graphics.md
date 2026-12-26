@@ -1,8 +1,8 @@
 # The site's pictures and motion — what the agents that draw follow
 
-Read by whoever draws or builds a picture or a motion of the site: the directions agent and the
-builders it hands a screen to, the agent that draws a page's first screens, the picture agent of
-an improve run, and the implementer for a motion it builds. Each reads the sections its prompt
+Read by whoever draws or builds a picture or a motion of the site: a new page's builder, the agent
+that draws an improve run's first screens, its picture agent, and the implementer for a motion it
+builds. Each reads the sections its prompt
 names. The files, records and code behind each kind of picture are `docs/site/pictures.md`'s;
 how a picture is judged by readers who have not seen its brief, `docs/site/readings.md`'s; the
 words in it, `docs/site/copy.md` → „The words inside a designed piece are copy". `<s>` is the
@@ -10,8 +10,8 @@ run's surface; the viewports are as `docs/site/core.md`'s opening names them.
 
 ## Every picture of the app starts as a brief
 
-Its brief is written before its first screen or its comp is drawn, so its picture and its
-content are settled together, the picture first: a visual idea opens the brief and the records
+Its brief is written before its section, its first screen or its comp is made, so its picture and
+its content are settled together, the picture first: a visual idea opens the brief and the records
 fill it, and a screen never fits the app into a shape drawn without either. One short block per
 picture, in the scratchpad:
 
@@ -35,7 +35,7 @@ picture, in the scratchpad:
   where the material is its appeal. A look at a glance whose appeal is rendered material — light,
   depth, glass — leans to the generated form or a generated render, since that material redrawn in
   CSS comes out as flat boxes and HTML words fitted onto a rendered surface's angles overlap its
-  edges. In a picture drawn for a direction, on its pair and on its first screens alike, that appeal
+  edges. In a picture drawn for a direction that appeal
   is the thing's own material, or another where that is understood at once (`docs/site/look.md` → 3a
   → „A direction's pictures are understood at once"). A generated picture's brief lists each word it
   letters, verbatim, with the template or screen it comes from. Without the picture maker (below,
@@ -176,14 +176,14 @@ picture, in the scratchpad:
   capture's staging: `docs/site/app-pictures.md` → „Its staging". The ground every form stands
   on is its section's.
 
-  On a direction's or a composition's screen, and on a first screen drawn at C, how much of the
-  screen the picture shows, its form and its treatment are the direction's, the card's or the
-  screen's: the agent that draws the screen writes the brief's look at a glance from them and
+  On a page built whole, and on a first screen drawn at C, how much of the
+  screen the picture shows, its form and its treatment are the page's or the
+  screen's: the agent that makes it writes the brief's look at a glance from them and
   leaves the staging out, never the arrangement.
 
-**No two pictures of a page show the same thing.** The agent that draws a page's screens reads
-its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
-screens' crops, once every reader's redraws are done.
+**No two pictures of a page show the same thing.** The agent that builds a page or draws its screens
+reads its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
+screens' crops, once every redraw is done.
 A picture that draws another's records (another part of one business followed on aside) or the same thing, the hero's included, is redrawn with
 another thing or another part of it, or goes, its section standing as words; on a page the run
 builds whole the section is cut where the other already carries that proof, its lines leaving with it
@@ -240,31 +240,31 @@ line instead.
 
 ## A picture of the app on a first screen
 
-On a working screen, on a first screen and in a section built from its comp the picture is built
+On a page built whole and on a first screen the picture is built
 from its brief in its form: a designed piece in HTML; a generated picture of the app's output, that
 render the asset (next section); a real thing the product made, cropped from its file or a capture
 of it; or, where the project has a `ui` surface, a composed capture. Its words and states are the
 brief's, checked against the app (`PRODUCT.md`'s pictures' rules). A generated image of a whole
-section draws its interface as small, approximate fragments, so no comp's piece is ever cut out and
-placed. On a generated language pair, or in a comp of a whole screen: `docs/site/page.md` → 3 → „A
-picture of the app on a language pair".
+section draws its interface as small, approximate fragments, so no piece of a comp, or of the
+picture a homepage starts from, is ever cut out and placed.
 
 ## A generated picture of the app
 
 A **plate**: a picture of the app in the generated form, or the render a designed piece's HTML
 lies on. It is the comp's region regenerated as a picture with `design-harness generate-image
---ref <crop>` (where no comp covers the section, the mock of the screen it stands in, with the
-piece hidden, is the reference), always as a cutout with `--background transparent` — the object
-with what it hangs or lies on, where that is part of it (a sign with the wall it hangs on) — so
-it stands on its section's ground; its short in-scene words lettered in it, each given verbatim
-in the prompt, which names them as the picture's only words; rendered at least twice its width
-on the page, or at the largest size the generator takes and no less than one and a half times
-it; its prompt kept beside it for its record. The HTML of a combined piece is laid over it:
-either on a surface the render leaves blank and facing the viewer, placed by that surface's box
-measured on the render (in % of it), so the HTML lies flat with no fitting; or across it as a
-staging, turned with it and clear of every lettered word (handwritten notes laid across a
-sheet). Every `generate-image` call names its `--out` in the scratchpad. Its words have passed
-the copy checks before it is rendered: the agent returns them first and renders on the answer.
+--ref <crop>` (where no comp covers the section, the mock of the screen it stands in or, on a page
+built whole, the section as built, with the piece hidden, is the reference), always as a cutout with
+`--background transparent` — the object with what it hangs or lies on, where that is part of it (a
+sign with the wall it hangs on) — so it stands on its section's ground; its short in-scene words
+lettered in it, each given verbatim in the prompt, which names them as the picture's only words;
+rendered at least twice its width on the page, or at the largest size the generator takes and no
+less than one and a half times it; its prompt kept beside it for its record. The HTML of a combined
+piece is laid over it: either on a surface the render leaves blank and facing the viewer, placed by
+that surface's box measured on the render (in % of it), so the HTML lies flat with no fitting; or
+across it as a staging, turned with it and clear of every lettered word (handwritten notes laid
+across a sheet). Every `generate-image` call names its `--out` in the scratchpad. Its words have
+passed the copy checks before it is rendered: the agent returns them first and renders on the answer
+(the builder of a whole page holds them to the facts itself).
 
 **Its lettering is read before it is used.** Each render — one that letters no words too,
 against an empty list — is laid first on the colour behind the piece (its mean where that ground
@@ -300,10 +300,9 @@ calls `design-harness image generate`, `train` or `animate` where `imageKeys.FAL
 (`styles` and `adopt`, which send nothing to fal, still run). This is the one statement of the
 fallback; every step that makes a comp or a generated picture follows it.
 
-- **Without the picture maker**, a sketch stands for a render wherever a comp check names one:
-  the language pairs and the roll's comps are HTML sketches, a picture agent's comp is skipped,
-  a piece whose brief would pick the generated form or a generated render is drawn in HTML, and
-  a painting, a photograph or an atmosphere is made with `design-harness image generate` in a
+- **Without the picture maker**, a new homepage starts straight in code, a picture agent's comp is
+  skipped, a piece whose brief would pick the generated form or a generated render is drawn in HTML,
+  and a painting, a photograph or an atmosphere is made with `design-harness image generate` in a
   scratch style (`docs/site/pictures.md` → „Styles").
 - **Without the image tool's key**, nothing is made with `design-harness image`: an illustration
   inside a piece is built in the page from the tokens; a painting, a photograph or an atmosphere
@@ -331,11 +330,11 @@ step 5, save on a new site's three homepages.
 - **On a screen the run draws,** it is rendered at the size the page shows it with
   `design-harness generate-image --background opaque`, its `--out` in the scratchpad, and a
   prompt naming the subject and the calm stretch the page lays its content on, with no sheet,
-  card, screen or word in it. Where it first appeared on a generated language pair, that region
-  of the pair goes in as `--ref`, the way a comp's picture region is made into a picture
-  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). One of the
-  visitor's world that leads the hero then takes the form its card names
-  (`docs/site/pictures.md` → „Depth pictures").
+  card, screen or word in it. Where it first appeared in the picture a homepage started from, that
+  region of it goes in as `--ref`, the way a comp's picture region is made into a picture
+  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). One of the visitor's
+  world that leads the hero then takes the form its card names (`docs/site/pictures.md` → „Depth
+  pictures").
 - **In a section whose first screen the run does not draw,** the picture agent makes it after
   the synthesis with `design-harness image generate`, in the style the site's photographs are
   recorded in (a style of `surfaces.<s>.records.imageStyles`, its approved pictures as
@@ -425,9 +424,8 @@ composition alone: they show no fact and claim none.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture and
 a video section (`docs/site/pictures.md`) are the forms whose making is written down; a card may
-name any other („Motion of any other kind", below). Such a part, named by a direction's or a
-composition's card, a picture's brief or the homepage's plan (`docs/site/look.md` → 3 → „The
-homepage is planned whole"; „its card" below is whichever names it), is built with its screen. One
+name any other („Motion of any other kind", below). Such a part, named by a page's
+card or a picture's brief („its card" below is whichever names it), is built with its screen. One
 that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary control, no
 tool worked through to a result, and was named by none is an interactive element, which only an
 improve run makes, once its screens are done (`docs/site/interactive.md`).
@@ -446,16 +444,16 @@ Left to itself a run draws what most generated sites have: flat blocks of colour
 a picture beside the words, tabs over a panel. These plain forms are often the right ones; the fault
 is to take one because nothing else was looked at. So for each place a passage sends here (how a
 section shows things, how sections meet, a hero's picture, whether a hero opens, what leads a look,
-an interactive element), whoever writes the card, the plan or the brief first sets down **three
-other forms of different kinds**, a line each, or a small sketch in code where a line cannot tell,
-each grown out of this product, its visitors or what the page already shows; for a look's lead or a
-hero's picture, one of them joins two forms. One that would suit any other product as well is
-dropped. The rest are weighed beside the plain form, and the one that fits this page's idea and its
-visitors best is taken: the plain one where another would be there for its own sake, another where
-it says or does more here. The line beside it says why, the plain one's too, and what the others
-were; „not used here yet" is none. No page needs an unusual form, and no run aims at a number of
-them. The forms a passage lists are examples, none of them the usual one, and one on no list is as
-good; where it tells how to build a form, that holds only once the form is chosen.
+an interactive element), whoever writes the direction, the outline, the page or the brief first sets
+down **three other forms of different kinds**, a line each, or a small sketch in code where a line
+cannot tell, each grown out of this product, its visitors or what the page already shows; for a
+look's lead or a hero's picture, one of them joins two forms. One that would suit any other product
+as well is dropped. The rest are weighed beside the plain form, and the one that fits this page's
+idea and its visitors best is taken: the plain one where another would be there for its own sake,
+another where it says or does more here. The line beside it says why, the plain one's too, and what
+the others were; „not used here yet" is none. No page needs an unusual form, and no run aims at a
+number of them. The forms a passage lists are examples, none of them the usual one, and one on no
+list is as good; where it tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 

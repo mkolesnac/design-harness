@@ -4,8 +4,10 @@ Read by the agents that write and check the site's lines: the argument agent, th
 agent that draws a picture with words in it; and by the orchestrator, „The copy reader" alone,
 to write that reader's files and questions. Each reads the sections its prompt names; when each
 starts, and what is done with what it returns, is `docs/site/core.md` → 3 → „The copy path". On
-a page the run builds whole the directions agent writes the lines with the page (`docs/site/page.md`
-→ 3): no writer starts there, the argument agent only checks, and the copy reader reads. `<s>` is the run's surface; the page's language is `surfaces.<s>.language`.
+a page the run builds whole its builder writes the lines with the page (`docs/site/page.md`
+→ 3): no writer starts there, the argument agent only checks, and the copy reader reads, once the
+page is built (`docs/site/page.md` → 6). `<s>` is the run's surface; the page's language is
+`surfaces.<s>.language`.
 
 ## The argument agent
 
@@ -74,18 +76,20 @@ does not, or leaves the note's claim out), the substance test (`PRODUCT.md` → 
 product facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` →
 „Trust is content" (a line not quite true gets a smaller claim named, and the sentence is not
 bent to fit the fact). On a page the run builds whole there are no notes: it is given the page's
-file, `PRODUCT.md` and the product facts, and marks a line, or what a `Picture` line shows, only
-where an ordinary customer would feel misled by it, naming another true claim as strong, never a
-condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is what the evaluator is there to catch.
-After the fix round it checks only the lines that round changed, against the product facts and
-the trust slots alone, a pain or a result read as just said — save a line written from a note it
-changed (below, „The copy reader"), which it reads three ways again.
+words with what is seen in each section, `PRODUCT.md` and the product facts, and marks a line, or a
+thing shown, only where an ordinary customer would feel misled by it, naming another true claim as
+strong, never a condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but
+awkward line is what the evaluator is there to catch. After the fix round it checks only the lines
+that round changed, against the product facts and the trust slots alone, a pain or a result read as
+just said — save a line written from a note it changed (below, „The copy reader"), which it reads
+three ways again.
 
 ## A language without examples
 
 Before the first evaluator run in a language whose
 `<surfaces.<s>.records.copyExamples>/<language>.md` is missing or quotes no heading and lead,
-the argument agent fills it, finding the sites by a web search and reading each in a named
+the argument agent (in a creation's homepage job a fresh agent started for this alone, beside the
+structure agent) fills it, finding the sites by a web search and reading each in a named
 `playwright-cli` session of its own (`docs/engine/steps.md` → 2 → „The browser"), quoting its
 headings and leads as rendered, never from a summarised fetch: a dozen or more headings and
 leads quoted from three or more sites first written in that language (a company founded where it
@@ -182,14 +186,13 @@ It is calibrated for a language by its native examples: a native line there shou
 
 ## The copy reader
 
-What each section tells a visitor, read by one fresh agent per page (one for each of the homepage's
-three, since a reader of one knows the product when it opens the next). It has seen neither the
+What each section tells a visitor, read by one fresh agent per page. It has seen neither the
 product facts, the notes, the app nor the pictures. It gets only the page's words in rendered order,
-on a page the run builds whole with the `Picture` line of each section in brackets, and it is told
-only what the site's visitor does and which tools they know, taken from the section reader's
-paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such record, one sentence
-written from `PRODUCT.md` → Users) with what they need, lack or are bothered by left out: a reader
-told the trouble understands a line that names it badly. Whether a sentence is natural in the
+on a page the run builds whole with what is seen in each section, from the page's card, in brackets,
+and it is told only what the site's visitor does and which tools they know, taken from the section
+reader's paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such record, one
+sentence written from `PRODUCT.md` → Users) with what they need, lack or are bothered by left out: a
+reader told the trouble understands a line that names it badly. Whether a sentence is natural in the
 language is the evaluator's call.
 
 It gets them as files, and is told to open them in this order, to write down its answers to one
@@ -199,8 +202,8 @@ before it opens the next, and not to change them afterwards:
    screen, what this is, what the visitor would have with it and why they would want that; from each
    heading, read by itself, what they would get, which trouble of theirs it names or what it says is
    there to see, or „I cannot tell".
-2. **Of a page the run builds whole, what is seen, with every word covered**: the `Picture` lines
-   alone, in order. What does the company whose page this is sell?
+2. **Of a page the run builds whole, what is seen, with every word covered**: what stands in
+   those brackets alone, in order. What does the company whose page this is sell?
 3. **Every section whole**, for each: in one sentence, what the visitor gets or sees; why they would
    want it, or „it tells me how it works"; whether what is seen and what is said are one thing; every
    phrase it had to read twice, cannot explain or could take in another sense; and the first section
@@ -208,9 +211,9 @@ before it opens the next, and not to change them afterwards:
 
 In an improve run it reads every heading and lead of the page, kept and changed alike, and its marks
 go to the writer; a section that still says only how the product works is reported. On a page the run
-builds whole they go to the agent that wrote the page (`docs/site/page.md` → 3 → „Each page is read
-once and mended once"). An answer to 2 that names another trade, or the business of an example, is a
-mark on the page's idea: what is shown changes, never a line.
+builds whole they go to its builder (`docs/site/page.md` → 6). An answer to 2 that names another
+trade, or the business of an example, is a mark on the page's idea: what is shown changes, never a
+line.
 
 ## The words inside a designed piece are copy
 
@@ -233,8 +236,11 @@ evaluator's or the argument agent's words, once — the app's own label included
 piece says in everyday words of the page's language while keeping what the app means
 (`PRODUCT.md`'s pictures' rules: honest about capability, plain in its words; true to the app in
 what it claims, free in how it looks). A title lettered on a document is not reworded: where it
-fails, the piece shows another of the account's documents whose title passes. A string still
-failing is printed beside its picture with the check's words; when the `claude` CLI cannot run
-the strings are marked „not evaluated". A composed capture is neither reworded nor sent through
-these checks (`docs/site/app-pictures.md` → „Its words"). Nor is a real thing the product made: words in it a
+fails, the piece shows another of the account's documents whose title passes. **On a page the run
+builds whole** its builder holds the strings to `PRODUCT.md` and the product facts itself, runs no
+evaluator on them, writes no copy file, and renders without returning; the argument agent reads the
+strings with the page (`docs/site/page.md` → 6). A string still failing is printed beside its
+picture with the check's words; when the `claude` CLI cannot run the strings are marked „not
+evaluated". A composed capture is neither reworded nor sent through these checks
+(`docs/site/app-pictures.md` → „Its words"). Nor is a real thing the product made: words in it a
 visitor would not understand are cropped out, or another thing is taken.

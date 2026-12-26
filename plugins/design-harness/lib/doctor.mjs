@@ -212,7 +212,7 @@ export async function runDoctor({
   const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');
   const fill = (name) => `not set: paste it after \`${name}=\` in ${keysPath}`;
   if ((env.OPENAI_API_KEY || '').trim() !== '') add('OPENAI_API_KEY', 'ok', where('OPENAI_API_KEY'));
-  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped or drawn as HTML sketches, generated pieces drawn in HTML (docs/site/graphics.md → „Without image generation")');
+  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped, new homepages start straight in code, generated pieces drawn in HTML (docs/site/graphics.md → „Without image generation")');
 
   // fal's own key file (~/.config/fal/key) still counts, after the environment and ours.
   const falFile = join(home, '.config', 'fal', 'key');

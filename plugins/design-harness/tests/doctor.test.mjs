@@ -67,7 +67,7 @@ describe('doctor', () => {
     expect(c.ffmpeg).toMatchObject({ status: 'degraded', detail: 'not on PATH' });
     expect(c.ffmpeg.without).toMatch(/animate/);
     expect(c.OPENAI_API_KEY.status).toBe('degraded');
-    expect(c.OPENAI_API_KEY.without).toMatch(/HTML sketches/);
+    expect(c.OPENAI_API_KEY.without).toMatch(/start straight in code/);
     expect(c.OPENAI_API_KEY.detail).toBe('not set: paste it after `OPENAI_API_KEY=` in /h/.config/design-harness/keys.env');
     expect(c.FAL_KEY.status).toBe('degraded');
     expect(c.FAL_KEY.detail).toContain('after `FAL_KEY=` in /h/.config/design-harness/keys.env');

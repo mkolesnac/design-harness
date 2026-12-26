@@ -1,8 +1,8 @@
 # Proposing directions
 
-How a creation of a site deals a page's compositions (`docs/site/page.md` → 3 → „C") and how a comp
-is drawn: a composition's, a look's (`docs/site/look.md`) or a picture's. `PRODUCT.md` and the
-standing decisions it records outrank every rule here they contradict.
+How the outline of a site's new page is dealt (`docs/site/page.md` → 3 → „Any other page has one
+outline, dealt") and how a comp is drawn, the picture a picture agent makes before the piece.
+`PRODUCT.md` and the standing decisions it records outrank every rule here they contradict.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its guides
 `new-work.md`, `shape.md` and `visualize.md`, rewritten as the plugin's own text, the parts no run
@@ -13,7 +13,7 @@ binds nothing.
 
 ## The deal
 
-A composition brings another structure, never another look: the lead first reads the look
+An outline brings another structure, never another look: the lead first reads the look
 (`IDENTITY.md` → „Fixed and open", `DESIGN.md`) and the site's code, tokens, components and
 assets. A missing `DESIGN.md` does not erase a look the code holds: that look is the one kept.
 
@@ -21,14 +21,13 @@ assets. A missing `DESIGN.md` does not erase a look the code holds: that look is
 lists its own five to seven candidate structures for the page, truly different from each other, each
 derived from the content, the task and how the site's visitors behave, ordered by how well each
 carries the task, its favourite first, the first three mixed as below. None stands lower for taking
-more to build, or because a still would show less of it (below, „A working sketch"). A die then
-picks which of its first three is drawn.
+more to build. A die then picks which of its first three is built.
 
 **Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
 surface --mode persuade` (`experience` where the page is there for the work itself), and follows
 what it prints: the dealt place in its own ordered list, and the
 „Directions" and „Drawing" of `docs/site/persuade.md` as SURFACE RULES, which bind every candidate
-and every drawing of it. The deal brings no new palette, type or material, nor a control its
+and the page built from it. The deal brings no new palette, type or material, nor a control its
 visitors would have to learn.
 
 **Every candidate is viable and true before the deal.** A candidate that would show a figure the
@@ -43,7 +42,7 @@ product on facts it names; taste is never grounds: `--from <the seed reference> 
 counting up from 1. Every structure dealt earlier is out of the new hand.
 
 **What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never
-the key, with the card; a card without one was written by hand and is redone. Nothing takes the
+the key, with the outline; an outline without one was not dealt and is redone. Nothing takes the
 dealt structure's place, the run's own favourite included. On a site, two of the first three are
 arrangements its visitors know, one where `PRODUCT.md` → Positioning says `own`, the list saying what
 in this content each suits; the rest go further.
@@ -56,33 +55,6 @@ scale, its staging, its strongest move. A comp is a test of a direction, not a m
 specification: the screen's text, its responsiveness, accessibility, semantics and states are the
 build's. A drawn screen translates its comp into working code and never recomposes it; keeping the
 colours while redrawing the arrangement is a second direction.
-
-## A working sketch
-
-A still flattens an idea whose point is what the visitor does, or what happens as it plays or as
-the page scrolls: beside pictures made to be looked at, it reads as plainer than it is and loses to
-one. So wherever a comp or a render is judged, by the owner, the run or a blind reader, such an
-idea is judged on a working sketch too.
-
-- **Which ideas.** The card says of each screen it names in a line what a still leaves out. A sketch
-  is made only where that is the point itself, so that without it the screen would tell something
-  else. What only enlivens the still gets none; the test is what it tells, never its kind: a loop or
-  an answer to the pointer may be either. Footage stands as its poster frame, but where what happens
-  in it, alone or with a thing joined to it, is the idea. Many a page has no sketch, and no screen
-  is given movement to have one.
-- **What it is.** That one screen in code, with as much of the next as its motion runs into, at the
-  judging viewport, made from its comp, which draws its most telling state: its real words, that
-  idea's motion whole, each part of it where it joins several, and nothing else that moves. It has
-  no phone width and no polish. It is there to be judged, never a mock the page is
-  rebuilt from; the screen's builder gets it beside the comp and may reuse its code.
-- **How it is judged.** It first passes its motion's own check (`docs/site/graphics.md` → „Graphics
-  built in the page, and their motion") at the judging viewport alone, mended once. The owner and
-  the run use it. A blind reader, who sees pictures alone, is given two shots of it as two labels,
-  at rest and in its most telling state, in the comp's place: the screen fails for what both fail,
-  and where at rest it does not say what it is about or asks for a lot of reading. Its finish is
-  judged on the comp alone, the only one the gallery reader gets.
-- **One that still does not work** is not shown as if it did: the idea is told in a form that
-  works, or gives way to another.
 
 ## Drawing a direction
 

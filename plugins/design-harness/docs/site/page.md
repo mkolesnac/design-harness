@@ -10,7 +10,7 @@ layout or line is kept or compared with, and the diagnosis reviews no page (`doc
 3 → „A page built whole is not reviewed at the diagnosis").
 
 **What each asks.** The homepage is the owner's pick, one whole page in its own look, in one
-question. Any other page asks nothing: the run takes one idea and draws one composition, and what
+question. Any other page asks nothing: the run takes one idea and builds it once, and what
 only the owner can give or decide goes under what needs the owner: in a `page` job's `FOR THE
 CALLER:` part, in the improve run's report.
 
@@ -18,11 +18,6 @@ CALLER:` part, in the improve run's report.
 
 - **The homepage**, with its look, in one question: `docs/site/look.md` → „Where a site run stops".
   No other page stops for anything.
-
-## Build paths
-
-Without image generation (`docs/site/graphics.md`) the comps of 3 → „C" are quick HTML sketches of
-the same screens.
 
 ## 3 — Diagnose
 
@@ -84,12 +79,13 @@ the same screens.
       page of the site, it is a list, whatever holds them together, unless one taken out breaks what
       the rest tell.
 
-    They are asked twice: of the idea, and of the page once it stands, since a page can lose on its
-    way down what its idea had. The first is then asked of one window after another, each at its
-    real size: a whole page made small hides both a muddle and letters that are too large.
+    They are asked twice: of the idea, and of the page once it stands (any other page's by its
+    builder), since a page can lose on its way down what its idea had. The first is then asked of
+    one window after another, each at its real size: a whole page made small hides both a muddle and
+    letters that are too large.
 - **Then the page is written from top to bottom**, on the homepage by each one's builder as it
-  builds it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the
-  directions agent before it is drawn: for each part, what is seen, what the visitor can do there,
+  builds it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the one
+  that builds it (5): for each part, what is seen, what the visitor can do there,
   and its words, if it needs any. What opens the page, how many parts it has and what each one is
   follow from the idea, and no part is there because pages have one.
   - **Each part does a job of its own and is laid out for that job.** Things of one kind stand
@@ -102,13 +98,7 @@ the same screens.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
     there is none yet, it is an example (`docs/site/graphics.md` → „What is real in it"), as many
     and as varied ones as the idea needs.
-  - **The page's file**, which a page that is drawn before it is built has, is
-    `<scratchpad>/copy/<name>.md`, in the form `design-harness copy-sheet
-    --help` gives: a section for each part, with every line a visitor would read, a headline's two
-    runners-up under it, and a `Picture` line that says, in the language the run speaks with the
-    owner, what a visitor sees there and what they can do with it. Every later change is put into
-    this file, and what is drawn and built takes its lines from it. On the homepage the text stands in
-    the page's own code, and nowhere else.
+  - **The text stands in the page's own code**, and nowhere else.
   - **The page's name**, `<name>`, is two to six plain words that say what the page is made of and need
     nothing of the run to be understood, in the language the run speaks with the owner; as a file's
     or an address's, in lower case with hyphens.
@@ -163,164 +153,47 @@ the same screens.
     nothing.
   - **The hero's lead** answers „what is this, and why is that good for me?" in one or two
     sentences, twenty-five words at most, and does not say the headline again.
-  - **What someone must have before they start** is a note beside the button, eight words at most, a
-    `Text` line of the hero. **A free start is said there too**, in the facts' terms, six words at
-    most, where the facts state one and a visitor can start today; while the product is not open yet
-    there is no such note.
+  - **What someone must have before they start** is a note beside the button, eight words at most.
+    **A free start is said there too**, in the facts' terms, six words at most, where the facts
+    state one and a visitor can start today; while the product is not open yet there is no such
+    note.
   - **A heading further down** is what the visitor gains, or what goes wrong for them today, in a
     few words, never the mechanism.
   - **A section may simply show**, where the thing shown is itself the proof: its heading then only
     names what is seen, or it has none, and no sentence need follow.
-- **Each page is read once and mended once.** The homepage is, after the pick, as it stands built
-  (6); the two not picked never are. Any other page is before anything is drawn from it:
-  - **The readings start in one message**, once the agent has returned its page: a fresh argument
-    agent, for its check alone (`docs/site/copy.md` → „The argument agent" → „Its
-    check of the writer's page"), and a copy reader (`docs/site/copy.md` → „The copy
-    reader").
-  - **The directions agent, resumed, answers every mark** in one round, with the checks' words: it
-    writes the line again, shows another thing, or takes the part out, whichever serves the page's
-    idea, and never adds words to explain what is seen. Where a copy reader could not say from the
-    first screen what the product is, what they would have and why they would want it, the headline
-    or the lead changes. A mark no wording can answer, such as proof nobody has yet, is an item of
-    the content to make (step 4).
-  - **The new lines are checked against the facts** by the argument agent, once. One it finds untrue
-    is left out, or the earlier line stands where that was true. A mark that stands is printed.
-  - **The page then gets its last reading:** the directions agent runs its headings, leads and captions through the evaluator
-    (`docs/site/copy.md` → „The copy evaluator").
+- **Each page is read once and mended once**, as it stands built (6). The two homepages not picked
+  never are.
 - **What the owner's words change.** A page the owner changes, or two they combine, is changed by its
   builder in the lines and parts their words reach. A line the owner dictates is used as given, its marks only
   reported. A capability or a guess they strike goes with every line that rests on it.
-- **The stages.** Each is settled before the next is made: the site's structure, three ideas of the
-  homepage, the three homepages, the pick; any other page's idea and text,
-  then its composition, inside the site's look, on its comps.
-
-  **C. The page on comps**, one per section, of the picked page. The page itself is drawn once,
-  at step 5, with no mock before it: what another passage says of its first screens or mock is its
-  section as drawn there. **Every section is built in the one look** — its type, palette, shape and
-  depth — and a section may bring a module of its own kind (a number, a quote,
-  a timeline, an accordion) drawn in it. How the homepage is planned whole, and which
-  comps it lacks: `docs/site/look.md` → 3 → „The homepage is planned whole before its sections are
-  drawn", „The homepage's comps".
-
-  **On any other page, C deals one composition of the whole page, and comps it.** The
-  directions agent is resumed once the page is mended and runs `design-harness
-  concept-seed` from the site's root (`surfaces.<s>.root`), as `docs/engine/directions.md` → „The
-  deal" says. Its candidates are arrangements that carry the page's idea, each a grouping of its
-  parts into sections, what carries each section, its one ground or where that turns, and how what
-  it shows is staged. A candidate whose sections share their carriers and order with a page the site
-  has built is replaced by another before the deal.
-
-  **The written page and the arrangement split the work.** The page fixes its idea, what it opens on,
-  what is seen and the lines. The dealt arrangement sets the rest: how the parts are grouped and in
-  what order, what carries each, its density, whether its ground holds or turns, and why, and how
-  large what it shows stands. A section it creates or merges, whose heading or lead the page does
-  not hold, gets its lines from the directions agent and is read as the page was („Each page is read
-  once and mended once") before the screen is drawn. **The craft bar lends ambition, not a
-  skeleton:** the card reads from its captures what each site leads with, how strong its colour is,
-  its materials, how its product stands and how finished its pictures are, and takes no site's
-  section list as its own.
-
-  **What carries each section's finish is on the card.** For each section the card names its ground
-  (the plain ground, a photograph, footage — a video section, only where `docs/site/pictures.md` →
-  „Video sections" → „When a run proposes one" lets a run propose one —, an art picture, a texture,
-  a light field, a colour field), how it gives way to the next section (`docs/site/graphics.md` →
-  „Where two sections meet"), how its product or graphic stands on that ground (framed, tilted,
-  overlapping, at what size against it), what of it moves or answers the visitor and what that adds,
-  or why, for this product, it stands still (`docs/site/graphics.md` → „Graphics built in the page,
-  and their motion") and how much each picture holds — in the site's look, or as a new treatment
-  with its one job (`docs/site/core.md` → 3 → „The identity's open layer"). Pictures in different
-  sections standing alike on alike grounds read as one repeated module, save like things alike on
-  purpose.
-
-  **It starts blank.** Its card carries the page's idea and its file, the owner's words where they are about the page as a whole, what the site's structure has
-  the page carry and the navigation's items, the fixed core (`IDENTITY.md` → „Fixed and open"),
-  the dealt arrangement with what carries each section's finish, the pictures' briefs, `PRODUCT.md`
-  → „What binds every design direction" copied whole, and the whole-run bullets of the site's
-  „Design-run instructions" with the rules under the steps the card's builder works in, verbatim
-  (`docs/engine/steps.md` → 0 → „The surface's own rules"). The other pages' header comments,
-  `DESIGN.md`'s compositions, `IDENTITY.md`'s „Built so far" and its open layer's examples stay
-  out of it. The frame (header, heads, close, footer) is the site's as built.
-
-  **What readers turn down is answered on the card first** (on the homepage, on its plan). For
-  each section, a line each:
-  - *its picture:* what in it teaches a visitor something of this product or this point, its labels
-    covered (the lines of a document, a screen or a command stay). A device, a window or a desk
-    round it is that answer only where it is the point, and in a thing made for another business
-    this product's part shows (`docs/site/graphics.md` → „Whose it is must be seen"). Where nothing
-    is, another thing is shown, or none. A ground or an atmosphere under the words is the look's,
-    and is not asked;
-  - *without a picture:* what makes its point at a glance (its words' scale, place and space count,
-    a box or an icon does not) and sets it apart from its neighbours, or why it repeats them. Where
-    nothing, its point goes to a neighbour (below, „Each section makes its point"), but for a
-    section that always stands (`docs/engine/create.md`);
-  - *its heading, and what carries it*, each in a few words, as if the other were not there. Where
-    the second does not show, prove or answer the first, one changes now: the picture, or the lines,
-    on the copy path.
-
-  **Beside them stands what the readers turned down on the pages before**, in their own words, from
-  each page's „Turned down" in a creation's `run.md`. It bans no form: a section that uses the like
-  says what differs.
-
-  **The words of every picture stand in its brief**, and go through the copy checks
-  (`docs/site/copy.md` → „The words inside a designed piece are copy") before the first render.
-
-  **Every section is comped, all together**, one screen each at the judging viewport at full
-  fidelity, those of type alone too, once their lines are through the copy path (above). Each is
-  made with `design-harness generate-image --size 1536x864 --quality high` into the scratchpad under
-  `docs/engine/directions.md` → „Drawing a direction" and, where there was a deal, the DRAWING rules
-  it printed. Each prompt carries what the product is in one paragraph (the product facts → „In one
-  paragraph"), the section's copy, the card's structure and finish for it, each picture of the app
-  described from its brief (below, „A picture of the app on a language pair"), and the fixed core's
-  values — its faces, the canvas, its action colour — with a screenshot of a built page of the site
-  (its head; on the homepage, the picked hero's render) as `--ref`, which gives the faces, the
-  palette and the finish, and leaves the ground, the arrangement and each piece's surface to the
-  card; never another section's comp, whose layout would come back. A real thing a section shows
-  goes in as a second `--ref`. At most two renders per comp; a comp that shrinks the app to a small
-  floating card, or strays from its brief in what carries it, is rendered again.
-
-  **The comps are read once, before anything is drawn.** The directions agent copies them for the
-  readers (`docs/site/readings.md`); the orchestrator runs, in one message, the section reader on
-  each and the gallery reader on them all, and opens them side by side: does the hero say at a
-  glance what the page is about, does each look as finished as the site's built pages (on the
-  homepage, the picked renders), does over half the body share one pattern, the card naming no
-  visitor's gain (the later ones fail). A comp answers for its idea: what carries the section, how
-  that stands, what the heading says beside it, how much there is to read. Garbled small lettering,
-  and the finish of a thing the build shows as itself or sets in HTML, are the image model's, and no
-  fault; a photograph is judged by its subject, and a thing the brief never named is left out of the
-  build. Looking like a template or AI-made fails no type or atmosphere, and a comp whose idea is
-  its own only where it belies the section's words.
-  - **A section whose point a still leaves out** is judged on its working sketch too, for what it
-    says (`docs/engine/directions.md` → „A working sketch"), made once its comp is there, and never
-    changed for what the comp alone fails. Its builder gets the sketch too.
-  - **A section that fails is changed where it failed**, on the card: another picture or none,
-    another arrangement, or its lines on the copy path, never a failed one adjusted. It is comped
-    again for its builder and not read again: the directions agent opens the new comp, holds it
-    against the reader's words, and renders it at most once more. One that only the gallery fails,
-    of words alone below the hero, stands. The others stand.
+- **Any other page has one outline, dealt.** A page's outline is a line for each part, saying what
+  the part is for and how what is in it stands. For its page the directions agent writes five to
+  seven, each a truly different way to lay the same idea out, held to „Each part does a job of its
+  own"; one laid out like a page the site has is replaced. Then `design-harness concept-seed`, run
+  from the site's root (`surfaces.<s>.root`), picks which of its first three is built
+  (`docs/engine/directions.md` → „The deal"). It also reads what readers turned down on the pages
+  before, in their own words („Turned down" in a creation's `run.md`): that bans no form, and a part
+  that uses the like says what differs. It returns the page's direction,
+  `<scratchpad>/directions.md`: its name, its idea, what it must leave this visitor believing, what
+  happens in it or what the visitor does there, or why nothing does, whether its ground holds or
+  turns, and why for this visitor (`docs/site/look.md` → 3a → „its grounds"), the outline and the
+  seed reference. No picture of the page or of a part of it is drawn first: the look stands in the
+  site's code.
 - **Pages may cut.** The page keeps its idea and what carries it; a part that turns out to add
-  nothing to it goes, or moves to the page of the site that is about it, and the card names each one
-  and where it went. None is kept to make a list complete. What the owner's words ask the page to
-  carry, the customer's quote and the customers named keep their place.
-- **A picture of the app on a language pair**, and on a comp, is described in the prompt from its
-  brief — the screen, its records, the names, numbers and states the model is to draw; where the
-  project has a `ui` surface, the brief's capture may go in as a reference image (`--ref`), the
-  prompt saying it gives the screen's content and structure, not the look
-  (`docs/site/app-pictures.md`). The pair sets where the app stands, how large, and the ambition
-  of its treatment — its surface, depth, density, ground and crop. The prompt asks for the app at
-  the scale and in the treatment the screen wants, and a pair that shrinks it to a small floating
-  card is rendered again. On the page as drawn: `docs/site/graphics.md` → „A
-  picture of the app on a first screen".
+  nothing to it goes, or moves to the page of the site that is about it, and the page's card (5)
+  names each one and where it went. None is kept to make a list complete. What the owner's words ask
+  the page to carry, the customer's quote and the customers named keep their place.
 - **Each section makes its point to a visitor who skims, in about three seconds.** Its heading
   states its point, or names what is seen where the section simply shows, and its picture or element
   shows it at a glance; the lead and the body are for the visitor who stopped, never needed to get
   the point, and a lead that repeats what the heading and the picture already say goes, cut and not
-  rewritten, with no evaluator run or check; the orchestrator takes it out of the page's file. A
+  rewritten, with no evaluator run or check. A
   section that needs its paragraph read, its picture studied or its element watched through to be
   understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
   whole"); one that carries two points gives the second a heading of its own or moves it. A section
   of type alone — a heading and a paragraph, no picture, number, quote or element — stands only where its heading makes the point at a glance and it fills the measure as the sections
   around it do; otherwise the section goes, its point left out, or put into the lead of a neighbour
-  it makes believable, as a changed line on the copy path (the neighbour's heading kept). A section
+  it makes believable (the neighbour's heading kept). A section
   keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
   marks a section that fails either test; the section reader, reading one crop, marks neither.
 - **Length is judged.** A page is as long as its idea needs and no longer: a part goes where the
@@ -338,8 +211,8 @@ owner to correct; and, where there was no voice digest, or its export day is mor
 `defaults.voice.maxAgeMonths` months back, that the pages rest on no customer's words, and that
 `/design-harness:improve-site` takes exports of what customers said.
 
-**On any other page** nothing is asked. Once the page is mended, step 4 prints its idea and why it
-was taken, its lines with the marks that stand, and the same two items.
+**On any other page** nothing is asked. Once its outline is dealt, step 4 prints its idea and why it
+was taken, the outline, and the same two items.
 
 ## 5 — Build
 
@@ -361,43 +234,98 @@ the difference.
 page's, its composition in `DESIGN.md` and, in `IDENTITY.md`, its row in „Pages" with what it
 argues and its line in „Built so far".
 
-**The page is drawn once, in the site's own code**, each section from its comp and its card straight
-into its component. These are the plan, so no plan agent runs; the phases are `docs/engine/steps.md`
-→ 5 → „Phases built side by side"'s:
+**A page has a card, and the card is its spec:** the file its builder leaves in the scratchpad, on
+the homepage `look-<name>.md` (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other
+page `page-<name>.md`. It holds the page's idea; for each section what is seen there, with every
+word a generated picture letters, and what moves or answers the visitor, with what that adds; what a
+wide window does to it; and what the page brings that the site did not have, each with its one job.
+No plan agent runs, and no section is planned, sketched or drawn before it is built, but for the
+small sketch in code that weighs a form (`docs/site/graphics.md` → „How a form is chosen").
 
-1. **The first phase**, by one implementer: the page with each section's component made, empty but
-   whole, and placed in its order, its files listed in the return; the shared classes and tokens the
-   card brings; the style of each kind of generated picture more than one section has; the first
-   picture of a business followed down the page; the hero, drawn whole, with the section it opens
-   into, and on the homepage the picked look's other screen, both as `docs/site/look.md` → 3 → „A
-   screen built from its render" says.
-2. **The other sections, side by side**, at most three builders at once, each with two or three that
-   stand next to each other. Each is given the whole card and every comp.
-3. **The closing phase**, alone: the seams, the page seen whole beside its comps, no two pictures
-   showing the same thing, the records, the polish, the detector run and the surface's checks.
+**The picked homepage moves in.** It is built already, so nothing on it is drawn again, and the site
+gets it for its own. The page's builder does this, resumed (a fresh implementer with the card, where
+it cannot be):
 
-**A builder draws a section to match its comp**, its real copy in it and its pictures made from
-their briefs, footage as `docs/site/pictures.md` → „Video sections" says. Beside what every
-implementer reads (`docs/site/core.md` → 5) it reads `docs/site/graphics.md` and
-`docs/engine/directions.md` → „Drawing a direction" → „Code or picture". Before it returns it
-captures its sections on the dev server at the judging and the phone viewport, names what each comp
-dared that the section does not and closes it (`docs/engine/directions.md` → „The comp check"), and
-measures: every ground at 1.3 : 1 against its parent, small text at 4.5 : 1 (on a picture as
-`docs/site/verification.md` → „Grounds and text, measured" says), no loud colour that tires
-(`docs/site/look.md` → 3a → „Loud colour never tires the eye": `design-harness glare`, `contrast`),
-every face the look names served, nothing inside a piece under 14 px but what
-`docs/site/graphics.md` → „How much a screen asks the visitor to read" exempts, no sideways scroll
-at the phone width. Each motion it built it checks once (`docs/site/graphics.md` → „How a motion is
-filmed" → „On a page made whole"). It mends what it finds and runs no reader but a render's
-lettering check.
+1. **The first commit:** the two other pages go, with their folders. The picked one takes the index
+   page's place, the starter page going, and its components, styles and pictures the places and
+   names `docs/site/records.md` → „The code's rules" gives them, so that `<name>` stands in no
+   address, folder or class.
+2. **What every page shares comes out of it:** the faces, the tokens and the shared classes into the
+   site's stylesheet with their lines in the role index, the header, the footer and the close into
+   the frame. The other pages of the structure are made in it (`docs/site/structure.md` → 5).
+3. **What no builder checked before the pick:** the page is held to `docs/engine/assessments.md` →
+   „The craft floor" and `docs/engine/refuse.md`, and what fails is put right without changing what
+   the owner picked; the detector is run once over it and every page made in its frame
+   (`docs/engine/steps.md` → 5).
+4. **What stands beside the page:** what a search result, a browser tab and a shared link show
+   (`docs/site/core.md` → 5), and the records.
 
-**The implementer.** On the homepage the picked look — its card and its renders, and the tokens the
-first phase wrote from them into the site's stylesheet — with the plan and the comps is the design
-record: `DESIGN.md` and `IDENTITY.md` describe nothing built yet and bind nothing. On any other page
-`IDENTITY.md`'s fixed core binds, and the card and its comps are the design record for everything
-above it. A change to the frame is built on every page.
+The page then looks as it did when it was picked: captured at the judging, the phone and the wide
+viewport before the move and after it, each difference that 3 did not make is closed, and the
+surface's checks run.
+
+**Any other page is built once, whole, by one builder**, straight in the site's own code, at its
+address and in the frame that stands there. It works as a homepage's builder does
+(`docs/site/look.md` → 3 → „B. Three homepages, built" → „Three builders", from „It writes the page
+as it builds it" to „It looks at its page once and mends it once", and „The defect check"), but for
+this:
+
+- It starts from its direction (3), no picture.
+- **The look is the site's.** `IDENTITY.md`'s fixed core binds it, and above it all is open
+  (`docs/site/core.md` → 3 → „The identity's open layer"). `DESIGN.md`'s compositions and the other
+  pages' header comments are not handed to it: the page is no copy of one of them. It reads them
+  only once its page stands, to write the records.
+- Its components, styles and pictures stand under the places and names `docs/site/records.md` → „The
+  code's rules" gives them, none named after its idea.
+- It writes what stands beside the page (`docs/site/core.md` → 5) and the page's records, and
+  commits the build.
+- A shared file is changed only where the page brings a class or a token another page will use. A
+  change to the frame is built on every page.
+- It is given its direction; the product facts, `PRODUCT.md` and the persona cards; the navigation's
+  items; the owner's words about the page, and what they left out or struck; „3 — Diagnose" and „5 —
+  Build" of this file; `docs/site/persuade.md` → „Directions", „Drawing", which bind the outline;
+  `docs/site/graphics.md`, and what of `docs/site/pictures.md` its pictures need; the craft bar's
+  captures, for how finished a page is and never for how it is laid out; the rules under the steps
+  it works in, verbatim (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where the
+  project has a `ui` surface, how to capture the app (`docs/site/app-pictures.md`).
+
+**The implementer** of either is that builder: beside this it reads what every implementer reads
+(`docs/site/core.md` → 5), `docs/engine/assessments.md` → „The craft floor" and
+`docs/engine/refuse.md`, is bound by the three rules of `docs/engine/steps.md` → „Who does what",
+builds what the card says, checks each motion once (`docs/site/graphics.md` → „How a motion is
+filmed" → „On a page made whole"), and closes with `docs/engine/assessments.md` → „Polish", once: on
+any other page before it hands it on, on the homepage as it moves in.
+
+## 6 — Verify: one round
+
+**A page is checked once and mended once, as it stands built:** the homepage once it has moved in,
+any other once its builder is back. All the checks start together, so far as their captures allow:
+
+- **Its words**, by two agents: a fresh argument agent, for its check alone (`docs/site/copy.md` →
+  „The argument agent" → „Its check of the writer's page"), and a copy reader (`docs/site/copy.md` →
+  „The copy reader"). Both get what `design-harness page-text` prints of the page, with what is seen
+  in each section, from its card, in brackets. The homepage's words are printed at the pick, at the
+  address it was picked at and before its builder is resumed, so that both read while it moves in;
+  the heads and leads of the other pages (`docs/site/structure.md`) go to the argument agent with
+  them.
+- **What it looks like, where it leads and what is measured:** `docs/site/core.md` → 6 → „A page
+  made whole is checked once".
+
+**Every mark goes on one list, and the page's builder, resumed, answers them all in one round**,
+with the checks' words before it: it writes the line again, shows another thing, or takes the part
+out, whichever serves the page's idea, and never adds words to explain what is seen. Where a reader
+could not say from the first screen what the product is, what they would have and why they would
+want it, the lead changes, or the headline (on the homepage last of all: `docs/engine/create.md` →
+„No flaw is left for the owner" → „The hero's headline"). A mark no wording can answer, such as
+proof nobody has yet, is an item of the content to make.
+
+**Then the new lines alone are read:** the builder runs the page's headings, leads and captions
+through the evaluator (`docs/site/copy.md` → „The copy evaluator"), and the argument agent checks
+every line that changed since it read the page against the facts, once. One it finds untrue is left
+out, or the earlier line stands where that was true. What becomes of a flaw that is left:
+`docs/engine/create.md` → „No flaw is left for the owner" → „4 — After the round".
 
 ## 7 — Report
 
 - **What was chosen**: the page's idea and why it opens as it does, in a line each, and the ideas
-  passed over; on any other page the composition too, by its arrangement.
+  passed over; on any other page how it is laid out too, and the two layouts the deal passed over.

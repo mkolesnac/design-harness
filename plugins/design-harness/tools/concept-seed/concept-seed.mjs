@@ -4,7 +4,7 @@
  *   [--from <key or seed reference>] [--reroll <n>] [--candidate-count 5-7] [--register safer|bolder]`
  *
  * The deal (`docs/engine/directions.md` → „The deal"): a die that decides which of the
- * agent's three best candidate structures for a site's page is drawn, so a site's pages
+ * agent's three best candidate structures for a site's page is built, so a site's pages
  * do not all get its favourite. It deals structures inside the site's look only:
  * `--scope direction` is refused. It prints a site's own principles (SURFACE
  * RULES) from `docs/site/persuade.md`, for either mode. The deal is
@@ -250,17 +250,17 @@ const HEADER = 'DEAL (key: @@KEY@@; mode: @@MODE@@; rerun with --scope surface -
 
 const REROLL_BLOCK = 'RE-ROLL ROUND @@REROLL@@: every structure dealt in an earlier round is out and does not return reworded. Derive new candidates from angles not yet tried before ranking them.\n';
 
-const DEALT = "DEALT: place @@LEAD@@ of your list\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, the first three mixed as `docs/engine/directions.md` says, and draw the one at place @@LEAD@@. Nothing takes its place: the die chooses among your three best, so a site's pages do not all come out as your favourite, and the owner is not asked. Return the ranked list with the card. Deal again on your own only when the dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the place, the key or the reference.";
+const DEALT = "DEALT: place @@LEAD@@ of your list\n  Order your own @@CANDIDATECOUNT@@ candidate structures for this page by how well each carries its task, 1 being your favourite, the first three mixed as `docs/engine/directions.md` says, and lay the page out by the one at place @@LEAD@@. Nothing takes its place: the die chooses among your three best, so a site's pages do not all come out as your favourite, and the owner is not asked. Return the ranked list with the outline. Deal again on your own only when the dealt structure fails the audience or the product on named facts; taste is never grounds. No label the owner sees carries the place, the key or the reference.";
 
 const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type or material, nor a control its visitors would have to learn.\nA decision the owner or the brief pinned beats the deal, always.";
 
-const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and every mock or picture drawn of them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
-const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates or drawing them.';
+const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and the page built from them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
+const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates.';
 
 const RESTATED = 'DEALT (restated for a reader whose output came back cut): place @@LEAD@@ of your list; seed key @@KEY@@.';
 
-const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the card, never the key; on this machine --from accepts it in place of the key.\n';
-const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the card, never the key.\n';
+const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the outline, never the key; on this machine --from accepts it in place of the key.\n';
+const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the outline, never the key.\n';
 
 const NO_PRODUCT = "NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md, which grounds every candidate: run it from the surface's root (`surfaces.<s>.root`), where the surface's setup wrote PRODUCT.md.\n";
 
@@ -297,7 +297,7 @@ export function rulesBlock(pluginRoot, mode) {
 /** The die for a scope, salt and key: a number in [0, 1]. */
 export const unit = (scope, salt, key) => sha256(`${scope}:${salt}:${key}`).readUInt32BE(0) / 4294967295;
 
-/** The deal: which of the agent's three best candidates is drawn, for a key and a re-roll round. */
+/** The deal: which of the agent's three best candidates is built, for a key and a re-roll round. */
 export function deal(key, reroll) {
   const salt = reroll === 0 ? 'index' : `index:reroll-${reroll}`;
   return 1 + Math.min(2, Math.floor(unit('surface', salt, key) * 3));

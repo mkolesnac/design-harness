@@ -41,7 +41,7 @@ describe('a deal', () => {
       expect(r.out).toContain(`SURFACE RULES (${mode}, from ${join(PLUGIN_ROOT, RULES_FILE)}).`);
       expect(r.out).toMatch(/\nDIRECTIONS\n[\s\S]+\nDRAWING\n/);
       expect(r.out).toContain(`DEALT (restated for a reader whose output came back cut): place ${deal('k1', 0)} of your list; seed key k1.`);
-      expect(r.out).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\. Return it with the card/);
+      expect(r.out).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\. Return it with the outline/);
       expect(r.out).not.toMatch(/serve-question|buildPath|PRESENTATION|CHALLENGER|PICK|canon|mocks\/decision|sidecar|MODE RULES|COMPS/i);
     }
   });

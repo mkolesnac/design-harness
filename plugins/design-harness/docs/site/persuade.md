@@ -1,7 +1,7 @@
 # Persuade
 
 The principles of the site's pages, where the design is what the visitor judges; Experience shares
-them. A page's composition is dealt in the look the site has, and the deal prints the two sections
+them. A page's outline is dealt in the look the site has, and the deal prints the two sections
 below as its SURFACE RULES (`docs/engine/directions.md` → „The deal"). Derived from Impeccable's
 guide to such pages (`NOTICE`).
 
@@ -22,10 +22,10 @@ The look carries the page and is never a picture of it: a screen painted whole a
 cover or a travel poster is a picture, not a website. One dominant move acts out an idea; the other
 regions stay in the look's material.
 
-The dealt composition sets the skeleton, and a comp follows its card. A comp that falls
+The dealt outline sets the skeleton, and the page follows it. One that falls
 back to a headline over subcopy and a button with a row of equal cards below, or to copy
-on one side and the product on the other with a badge row under it, where its card named
-no such arrangement, has dropped its card and is drawn again from it.
+on one side and the product on the other with a badge row under it, where its outline named
+no such arrangement, has dropped its outline and is laid out again from it.
 
 The look carries the page's parts and never absorbs them, so wherever it puts one, the
 page still works as a page: its navigation reads as links, its copy as text, its action as
