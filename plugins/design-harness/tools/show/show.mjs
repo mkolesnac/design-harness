@@ -19,7 +19,7 @@
  * published as private pages (`lib/handover.mjs`).
  *
  * Marks each file shown for this session (`lib/sheets.mjs`): the `require-sheet-link`
- * hook refuses the question about a sheet `option-sheet --numbered` or `copy-sheet` made for
+ * hook refuses the question about a sheet `option-sheet --numbered` made for
  * the owner, the one carrying its title, while it has not been shown. `--drop` forgets such a sheet without opening it, for one a
  * redraw under another name replaced.
  *

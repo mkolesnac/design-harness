@@ -6,8 +6,8 @@
 // session's reasoning, and once with no message at all. A site run asked which look to
 // take after a message that named the sheet without its link. Both times the owner dug
 // the path out of the transcript. A question's own text can be neither clicked nor copied,
-// so a path inside it does not help. So `option-sheet --numbered` and `copy-sheet` note
-// each sheet they make for the session with its title (`lib/sheets.mjs`), `design-harness
+// so a path inside it does not help. So `option-sheet --numbered` notes
+// each sheet it makes for the session with its title (`lib/sheets.mjs`), `design-harness
 // show` opens a sheet on the owner's screen and prints its link line, and the hook refuses
 // a question while a sheet whose title it carries has not been shown.
 //

@@ -229,10 +229,9 @@ export function fileCaption(path) {
 
 /**
  * The head of one column of a sheet the owner chooses from: its number, as the question
- * names it, its name, whether it is the recommended one, and one sentence on it. Shared
- * with `copy-sheet`, so every sheet the owner is shown reads the same.
+ * names it, its name, whether it is the recommended one, and one sentence on it.
  */
-export function columnHead({ number, name, recommended, about }) {
+function columnHead({ number, name, recommended, about }) {
   return (
     `<header class="option">${number ? `<b>${number}</b>` : ''}<div><h2>${escapeHtml(name)}${recommended ? ' <em>Recommended</em>' : ''}</h2>` +
     `${about ? `<p>${escapeHtml(about)}</p>` : ''}</div></header>`
@@ -240,7 +239,7 @@ export function columnHead({ number, name, recommended, about }) {
 }
 
 /** The styles of `columnHead` and of the line under a sheet's title. */
-export const HEAD_CSS = `.note{margin:8px 0 0;color:#48515c;font-size:22px}
+const HEAD_CSS = `.note{margin:8px 0 0;color:#48515c;font-size:22px}
 .option{display:flex;gap:14px;align-items:flex-start}
 .option>b{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#1b2027;color:#fff;font-size:22px}
 .option h2{margin:0;font-size:25px;line-height:1.25;font-weight:700}
@@ -326,12 +325,12 @@ export function sheetSrc(path) {
 }
 
 /**
- * Arguments for `mock-shots` to render `<dir>/<htmlFile>` at `width` (SHEET_WIDTH),
+ * Arguments for `mock-shots` to render `<dir>/<htmlFile>` at SHEET_WIDTH,
  * and the name of the full-page capture it writes into `shotsDir`.
  */
-export function renderCall({ dir, htmlFile, shotsDir, session, width = SHEET_WIDTH }) {
+export function renderCall({ dir, htmlFile, shotsDir, session }) {
   return {
-    args: [dir, '--pages', htmlFile, '--viewports', `${width}x1200`, '--out', shotsDir, '--session', session],
-    capture: captureName(htmlFile, { width }, 'full'),
+    args: [dir, '--pages', htmlFile, '--viewports', `${SHEET_WIDTH}x1200`, '--out', shotsDir, '--session', session],
+    capture: captureName(htmlFile, { width: SHEET_WIDTH }, 'full'),
   };
 }

@@ -170,8 +170,8 @@ against a loud set produce a dull one. So:
     Copies and samples have numbers for names, and no history beside them: the name of a
     worktree or a folder can tell a sample the rule under trial. Each sample is a scratch
     git repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own `bin/design-harness setup`, with the web and the app surface
-    served by its arm's `static-server` over `tests/fixtures/site/`, for `look` and `arguments` with
-    no look built yet (an empty `IDENTITY.md`, no `DESIGN.md`), and the product facts' stamp at the scratch commit. Both arms' projects hold
+    served by its arm's `static-server` over `tests/fixtures/site/`, for `look` with no
+    look built yet (an empty `IDENTITY.md`, no `DESIGN.md`), and the product facts' stamp at the scratch commit. Both arms' projects hold
     the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
     before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
     (`site/PRODUCT.md` in the fixture) are written as its own arm's
@@ -189,14 +189,12 @@ against a loud set produce a dull one. So:
   - **One input.** What the stage takes from the stages before it is written once into the trial's
     `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
     snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
-    what the kind's entry leaves to this trial (the first screens alone, the number of files) said
+    what the kind's entry leaves to this trial (the sections to build) said
     in it too: for a new homepage, the site's structure; what the `page` entry has the input
     name; a picture's brief; for `interactive`, the homepage, drawn once
     by a fresh agent as the base's text has it and saved with `page-mock`, with the picked
     direction's card, the argument they make and where the product's material may be; for
-    `sections`, the homepage's captures, taken once and named by their paths; for `arguments`, the
-    homepage's site inventory and captures, taken once and named by their paths, the page's strings
-    in rendered order, and the run's note or that there is none; for `readme`, the README's new
+    `sections`, the homepage's captures, taken once and named by their paths; for `readme`, the README's new
     outline and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
     sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
@@ -226,8 +224,7 @@ against a loud set produce a dull one. So:
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
     folders under the labels X and Y in a random order and keeps the key in a file. Texts
     it also sets side by side on one page, `blind/compare.html`, which is what the owner is
-    shown; for `arguments` it draws each argument as a wireframe of its page, the same one for
-    X and Y, with each section level with the other's. A piece that moves (a motion built in the page, a clip, a video section's loop),
+    shown. A piece that moves (a motion built in the page, a clip, a video section's loop),
     in any kind, is judged playing, never from pictures of its frames: the sample puts it in
     its `sheet/` as a live page: the page its kind's entry names, where it names one, else a
     folder holding the `index.html` that plays it and every file that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
@@ -243,14 +240,16 @@ against a loud set produce a dull one. So:
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change that alters what a new homepage's idea or direction must be or keep, how its
-      picture is briefed, or how it is built before the owner sees it: stage B alone
+    - `look`, a change that alters what a new homepage's idea or direction must be or keep, how the
+      three homepages are thought of or written (`docs/site/page.md` → 3), how a picture of one is
+      briefed, or how one is built before the owner sees it: stage B alone
       (`docs/site/look.md` → 3 → „B. Three homepages, built"), from the directions' brief to the
       sheet the owner would pick from, and no further: no pick, no second round. Its `sheet/` holds
       one entry per homepage, the recommended one first: the page as it stands built, live, and no
       sheet of them combined. The question tells the owner which entries move.
     - `page`, a change to how any other page than the homepage is laid out, written or built in the
-      site's look (`docs/site/page.md` → 3, 5): from its idea to the page as its builder hands it
+      site's look (`docs/site/page.md` → 3, 5), or to the rules a page's lines answer to
+      (`PRODUCT.md` → Voice): from its idea to the page as its builder hands it
       on, for the page the input names, no round after it. Where the change can show in one to three
       sections alone, the input holds the outline, names them with their place in it, and no other
       is built. Its `sheet/` holds the page as it stands, live.
@@ -288,31 +287,6 @@ against a loud set produce a dull one. So:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
-    - `arguments`, a change to how a new homepage's three pages are thought of and written
-      (`docs/site/page.md` → 3), or to the rules a page's lines answer to (`PRODUCT.md` → Voice, as
-      `docs/site/records.md` and `setup/templates/PRODUCT.template.md` state it): the words alone,
-      from the ideas to what the three builders would write (called arguments here), nothing built
-      and no reader started. Its `sheet/` holds one text file, `arguments.md`: each argument in the
-      order its arm would offer them, the recommended one marked, and for each only what a visitor
-      would read — the headline, its two runners-up, the hero's lead,
-      then every section's heading and lead in order (under the heading of one that simply shows,
-      what is seen in it, in brackets), the button's words, and the line under the button and the
-      command to copy where the page has them. The file is Markdown in this form, which the owner's
-      page of wireframes is drawn from: `## Version <n>` opens each argument, with ` (Recommended)`
-      after it on the recommended one; each section, the hero first and the closing one last, opens
-      with its heading (the hero's its headline) alone on a line in bold, `**…**`; under the hero's
-      comes `Other headlines: <one> / <other>`; every other line a visitor reads stands under its
-      own section's heading, in the page's order, as a paragraph of its own, unwrapped, a button's
-      as `Button: <its words>`, a command to copy in backticks. No argument's name or what it
-      promises, no hook, no evidence, no reader's answer, no reason for the ranking and no line
-      about the run: any of them could tell the owner which arm wrote it. The owner judges blind
-      which arm's arguments would sell the product better. No sample draws a picture, so the trial
-      needs no image key. **Where the change is to what a headline or the hero's lead says, first
-      screens come first:** a trial in a folder of its own, prepared the same way, whose samples
-      write only each argument's headline, runners-up, lead and button, by their arm's text, with no
-      reader and no check. The owner judges it blind like any other. Only where the change passes
-      it, by the same rule („The intent" above), are the whole pages written and tried; the first
-      screens' verdict never stands in for that trial's.
     - `readme`, a change to what a README run draws: the two first screens of a README written
       whole and how the recommended one is picked (`docs/readme/core.md` → 3 → „The top
       picture"), or what its pictures must be or keep (→ 5 → „The pictures"; `design-harness

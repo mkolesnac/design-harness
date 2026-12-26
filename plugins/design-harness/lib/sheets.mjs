@@ -1,7 +1,7 @@
 /**
  * The sheets a session made for the owner to choose from, and whether each has been shown.
  *
- * `option-sheet --numbered` and `copy-sheet` note each sheet they write, with its title
+ * `option-sheet --numbered` notes each sheet it writes, with its title
  * (`noteSheet`); `design-harness show` marks a sheet shown (`markShown`), with the file's
  * modification time, so a sheet drawn again over the same path counts as not shown until it
  * is shown again. The `require-sheet-link` hook refuses the question about a noted sheet,

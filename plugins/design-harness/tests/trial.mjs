@@ -5,7 +5,7 @@
  * `/trial`). A maintainer's script, not a `design-harness` tool: the
  * plugin's runs never try the plugin.
  *
- *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|arguments|readme> \
+ *   node plugins/design-harness/tests/trial.mjs prepare --kind <look|page|picture|interactive|sections|readme> \
  *        --base <commit> --intent <improves|no-harm> [--out <new folder>] [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
@@ -22,8 +22,8 @@
  * numbers, and neither copy holds its history: a sample must not learn which arm it is. A
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
  * by its arm's own `bin/design-harness setup --yes` with the web and the app surface served
- * by its arm's `static-server` over `tests/fixtures/site/`, for `look` and `arguments` with no
- * look built (`site/IDENTITY.md` empty, no `site/DESIGN.md`), as a creation's stage finds it (and for `readme` the README's „Pictures" naming no top picture,
+ * by its arm's `static-server` over `tests/fixtures/site/`, for `look` with no look
+ * built (`site/IDENTITY.md` empty, no `site/DESIGN.md`), as a creation's stage finds it (and for `readme` the README's „Pictures" naming no top picture,
  * so the stage renders two directions), and the product facts' stamp at the project's commit. With
  * `--project`, it is a clone of that project as committed, and nothing in it is changed but
  * that the project's craft-bar store (`<main tree>/.design-harness/craft-bar/`, which no clone
@@ -45,10 +45,7 @@
  * An entry is a file, or a live page's folder: its `index.html` and the files it loads, copied
  * whole. Where the sheets hold text files only, it also writes `<folder>/blind/compare.html`, X
  * and Y side by side with a row per sample, and prints its path last: the page the owner
- * judges on. For `arguments` that page draws each argument as a wireframe of the page it would
- * be, the same wireframe for X and Y, with the sections of one place level (`wireframePage`);
- * where any text is not in the form the kind's entry gives, the whole page shows the texts
- * instead, and a line on stderr says so. Where any sheet holds a live page (an `.html` file or a page's folder: an
+ * judges on. Where any sheet holds a live page (an `.html` file or a page's folder: an
  * `interactive` page, a piece that moves), `compare.html` shows every entry of a sheet one at a
  * time, pages live and pictures as pictures, with buttons for the version, the sample, the
  * entry and the width, and is served (`design-harness static-server <folder>/blind`), never
@@ -68,7 +65,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
-import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, NEW_SITE_KINDS, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict, wireframePage } from './trialLib.mjs';
+import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
@@ -139,7 +136,7 @@ function prepare(opts) {
         run(join(roots[arm], 'bin', 'design-harness'), ['setup', '--yes', ...fixtureSets(roots[arm])], project);
         const identity = join(project, 'site', 'IDENTITY.md');
         writeFileSync(identity, identityFor(opts.kind, readFileSync(identity, 'utf8')));
-        if (NEW_SITE_KINDS.includes(opts.kind)) rmSync(join(project, 'site', 'DESIGN.md'));
+        if (opts.kind === 'look') rmSync(join(project, 'site', 'DESIGN.md'));
         if (opts.kind === 'readme') {
           const readme = join(project, 'docs', 'readme', 'PRODUCT.md');
           writeFileSync(readme, readmeProductForTrial(readFileSync(readme, 'utf8')));
@@ -269,9 +266,7 @@ function blind(opts) {
   const live = Object.values(shown).some((entries) => entries.some((e) => e.endsWith('.html')));
   if (textOnly || live) {
     const page = join(out, 'blind', 'compare.html');
-    const drawn = textOnly && trial.kind === 'arguments' ? wireframePage(texts) : null;
-    if (textOnly && trial.kind === 'arguments' && !drawn) console.error('trial: a text is not in the form docs/maintaining.md → `arguments` gives, so the page shows the texts, not wireframes');
-    writeFileSync(page, drawn ?? (textOnly ? comparePage(texts) : compareSheets(shown)));
+    writeFileSync(page, textOnly ? comparePage(texts) : compareSheets(shown));
     console.log(page);
   }
 }
