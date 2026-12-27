@@ -623,10 +623,10 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `design-harness craft-bar list` prints them; a setup takes two that suit, where the owner names
   none. They measure finish, and are no source of a style. The plugin ships notes on how far each
   goes (`docs/site/readings.md` → „The craft bar's ambition"), and none of their pictures.
-- **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again;
-  **`defaults.craftBar.minCrops`** — `6`, and **`defaults.craftBar.minCropSites`** — `2`:
-  the crops' floor, that many crops from at least that many sites, under which `design-harness
-  craft-bar` has a site's pictures cut again.
+- **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again, a seller's homepage
+  kept in the project too; **`defaults.craftBar.minCrops`** — `6`, and
+  **`defaults.craftBar.minCropSites`** — `2`: the crops' floor, that many crops from at least that
+  many sites, under which `design-harness craft-bar` has a site's pictures cut again.
 - **`defaults.copy.model`** — `claude-opus-5-5`; **`defaults.copy.maxRequests`** — `150`,
   the cap over which a copy file is refused before anything is sent;
   **`defaults.copy.readerSection`** — `## Users` and **`defaults.copy.voiceSection`** —
@@ -754,13 +754,13 @@ The owner starts skills; the skills, their agents and the hooks call `design-har
 
 Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree), `stateDir`
-(`<main tree>/.design-harness/`, the tools' project state: the spend ledger, the pending image
-generations, what each site and README was last checked against, the saved sign-ins and creations;
-`critique-storage` and `concept-seed` keep theirs in the `.design-harness/` of the folder they run
-for, which git ignores too), `userStateDir` (`~/.cache/design-harness/<project-slug>/`; the captures
-of the craft bar's sites are in `~/.cache/design-harness/craft-bar/`, one store for every project),
-`port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` („The image
-keys"). Per surface:
+(`<main tree>/.design-harness/`, the tools' project state: the homepages of sellers like the
+project's, the spend ledger, the pending image generations, what each site and README was last
+checked against, the saved sign-ins and creations; `critique-storage` and `concept-seed` keep theirs
+in the `.design-harness/` of the folder they run for, which git ignores too), `userStateDir`
+(`~/.cache/design-harness/<project-slug>/`; the captures of the craft bar's sites are in
+`~/.cache/design-harness/craft-bar/`, one store for every project), `port` (with `--port`),
+`surface` (with `--surface`), `defaults`, and `imageKeys` („The image keys"). Per surface:
 
 - `records` — the records folder as `records.folder` and every record's absolute path
   by its name;
@@ -825,7 +825,7 @@ list here and the plugin disagree.
   `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`,
   `link-check`, `page-set`, `option-sheet`, `show`, `lightest-pixel`,
   `contrast`, `glare`, `vision`, `detect-overlay`, `site-walks`, `blind-read`, `find-path`,
-  `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
+  `blind-set`, `evaluate-copy`, `craft-bar`, `sellers`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `depth`, `composite-masked`, `nbsp-diff`, `sync-check`, `run`, `discard`,
   `wait-files`.
 - **Kept, and used by no run of the plugin any more**, for a project that calls them, until a later

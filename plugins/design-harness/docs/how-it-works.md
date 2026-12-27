@@ -306,10 +306,11 @@ flowchart TD
 ```
 
 **The big choice comes once.** Claude thinks of three homepages for your product, and builds all
-three. It first looks at how a few well-made sites that sell a similar result are laid out. Each of
-the three must be easy to follow: a visitor sees at once what it is and why they would want it. Two
-of them may show similar things or be laid out alike. Each has its own text and a look of its own,
-so you pick a page and its look together. You get a link to each one, to scroll and try in your
+three. It first looks at how a few well-made sites that sell a similar result are laid out, and
+keeps what it saw in your project for a month, so your other pages need no new search. Each of the
+three must be easy to follow: a visitor sees at once what it is and why they would want it. Two of
+them may show similar things or be laid out alike. Each has its own text and a look of its own, so
+you pick a page and its look together. You get a link to each one, to scroll and try in your
 browser, and one picture with all three side by side.
 
 A homepage usually starts from a picture of the whole page. An image model (an AI that draws) makes

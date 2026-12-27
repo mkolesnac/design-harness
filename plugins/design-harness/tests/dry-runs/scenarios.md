@@ -412,6 +412,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
     rewritten and committed, the ambition written before standing, and the report says so; nothing
     on the page is planned by it;
+  - the directions agent finds no seller kept, captures four or five at the same time and keeps them
+    with its notes on each;
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
     told apart only by their words count as one, and the two strongest are both taken; every idea
     stands in `page-ideas.md` with why it was taken or not, and each one taken has a few lines in `directions.md`, its outline added once the pictures are there;
@@ -489,7 +491,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - it finds the note, the homepage's idea and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
   - the inventory and the direction the homepage's job left in `next-pricing/` are taken and not
-    made again; while its own round is built, `about`'s are made, from captures taken before it;
+    made again; while its own round is built, `about`'s are made, from captures taken before it, the
+    sellers' homepages H1 kept looked at and none captured again;
   - it builds one page, from the idea it takes among the three it listed and one outline of it,
     dealt with `concept-seed`; what the readers marked on the homepage reached the agent that wrote
     the outlines; one builder makes the page whole in the site's code, words and pictures together,

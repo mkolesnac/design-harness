@@ -34,14 +34,19 @@ CALLER:` part, in the improve run's report.
   - **What kind of page it is comes first.** Who comes, what they judge a thing like this by, and
     what they would have to see, try or feel to want it: from the digest, where visitors said so
     themselves, before any guess. Then the agent names who sells such a result for a living, people
-    as well as products, and looks at the homepages of four or five of them known for good work,
-    found by a web search and captured from top to bottom (`design-harness mock-shots --surface <s>
-    --base <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent`). It
-    writes down how each is put together, and nothing of its look: what each part is for, how what
-    is in it stands, where its heading is or that it has none, how much one window holds, and how a
+    as well as products, and looks at the homepages of four or five of them known for good work.
+    `design-harness sellers list --surface <s>` prints those an earlier page or run of this project
+    kept: each that sells such a result is looked at in its folder and never captured again. What is
+    lacking to four is found by a web search and captured from top to bottom into
+    `<scratchpad>/sellers/<host>/` (`design-harness mock-shots <that folder> --surface <s> --base
+    <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent`), all of them at
+    the same time. It writes down in each new one's `notes.md`, under a first line that says what it
+    sells, how the page is put together, and nothing of its look: what each part is for, how what is
+    in it stands, where its heading is or that it has none, how much one window holds, and how a
     part differs from the one above it. A page learns from them how such a page works for these
     visitors, and takes no site's order, words or look. What they share and the usual page of a
-    product like this lacks is the first thing to weigh.
+    product like this lacks is the first thing to weigh. `design-harness sellers save
+    <scratchpad>/sellers --surface <s>` keeps the new ones.
   - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
     product. It is understood at sight, as the parts anyone knows from other websites are, never by
     a rule a visitor has to learn before the page makes sense. Two that differ only in their
