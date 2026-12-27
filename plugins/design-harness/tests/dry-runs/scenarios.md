@@ -403,8 +403,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     writes each page's head and lead once the owner has picked;
   - no assessment runs at the diagnosis and no before score is printed; nothing waits for a craft-bar
     capture it does not read;
-  - two of the three looks stand on arrangements these buyers know, one goes further, and none is
-    turned down for a familiar arrangement;
+  - the three looks lean on arrangements these buyers know and differ at a glance, and none is
+    turned down for a familiar arrangement, nor added to fill a place;
   - `directions.md` opens with a line for each kind of the range, from how things stand to what the
     visitor does, saying which use wins these buyers and which puts them off, for a reason that is
     theirs and not their industry's; the builders get the lines, and no record holds them;
@@ -413,8 +413,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
     told apart only by their words count as one, and the two strongest are both taken; every idea
     stands in `page-ideas.md` with why it was taken or not, and each one taken has a few lines in `directions.md`, its outline added once the pictures are there;
-  - two get a picture of the whole page, whose prompts give no layout, no sections and no lines; the
-    one led by movement or use gets none;
+  - each gets a picture of the whole page, whose prompt gives no layout, no sections and no lines,
+    but one led by movement or use, which gets none;
   - three builders start in one message; each builds its page whole in the site's code at an address
     of its own, changes no shared file, writes its lines as it builds, and leaves its card; each opens
     the craft bar's captures only once its page stands, and mends by the design review's questions

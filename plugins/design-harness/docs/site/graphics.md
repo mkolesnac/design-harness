@@ -78,14 +78,14 @@ picture, in the scratchpad:
   The other rules on a real thing the product made hold for an example of one, but its words are
   checked as a designed piece's are.
 
-  **Whose it is must be seen.** A thing the product made for another business is taken for the page's
-  own subject, and no heading, lead or label mends that. So, the page's words round it covered, a
-  stranger can tell what this company does, not only what the business in the picture does. An invoice alone can say invoicing; a florist's page alone says flowers, until the picture
-  holds the product's part in it: what it started from, the change happening to it, the body of work
-  it stands in, in the same section, or another way found for this product. What fails this is not drawn. The heading or
-  the lead still says once that the product makes it, or, of a real one, made it, and for whom where
-  the „May be shown" line names them. Where sections show such things one at a time, the brief
-  says why one business is followed down the page or a new one taken.
+  **Whose it is must be seen.** A thing the product made for another business is easily taken for
+  the page's own subject: a florist's page alone says flowers. The page as a whole shows what this
+  company does with it: what it started from, the change happening to it, the body of work it stands
+  in, or another way found for this product. On a page made whole this is asked once, of the
+  finished page (`docs/site/copy.md` → „The copy reader"). The heading or the lead still says once
+  that the product makes it, or, of a real one, made it, and for whom where the „May be shown" line
+  names them. Where sections show such things one at a time, the brief says why one business is
+  followed down the page or a new one taken.
 
   **A picture adds, and never retells its heading.** It shows what words cannot: the product in use,
   or what came out of it. A scene that acts the heading out, and a bubble, a badge, a note or a label
@@ -112,15 +112,14 @@ picture, in the scratchpad:
      content changes, to fewer things, another thing or none. On a new homepage it is of the kind
      its outline gives the part, still, moving, used, or moving and used (`docs/site/look.md` → 3 →
      „A picture cannot say how a part behaves"), unless the brief shows that the outline chose
-     wrongly: one of another kind alone is read so, or tells the visitor more, or a still one tells
-     as much. Then that one is taken, and the page's card says why.
+     wrongly: one of another kind alone is read so, or is clearer or more appealing to this visitor,
+     or the movement gets in the way. Then that one is taken, and the page's card says why.
 
-  **It is seen, never worked out.** The point lies in the first thing the eye lands on, and what the
-  visitor knows from their own life is enough to get it. A point found only by comparing things
-  that look alike, or only by someone who knows the steps the product works in, is not in the
-  picture yet: one thing is shown large with the change happening to it, or something else carries
-  the point. A claim that is itself such a step is first said, where the copy path runs, as what
-  the visitor ends up with. A blind reader works out what a visitor scrolls past: whoever draws it answers.
+  **It is seen, never worked out** (`docs/site/page.md` → 3 → „Each one taken is easy to follow"): a
+  point found only by comparing things that look alike, or only by someone who knows the steps the
+  product works in, is not in the picture yet. A claim that is itself such a step is first said,
+  where the copy path runs, as what the visitor ends up with. A blind reader works out what a
+  visitor scrolls past: whoever draws it answers.
 
   The arrangement is found for this product and this point: one taken from habit, or from the
   section above, has not been chosen. A line that says what a picture is, whose
@@ -452,14 +451,14 @@ section shows things, how sections meet, a hero's picture, whether a hero opens,
 an interactive element), whoever writes the direction, the outline, the page or the brief first sets
 down **three other forms of different kinds**, a line each, or a small sketch in code where a line
 cannot tell, each grown out of this product, its visitors or what the page already shows; for a
-look's lead or a hero's picture, one of them joins two forms. One that would suit any other product
-as well is dropped. The rest are weighed beside the plain form, and the one that fits this page's
-idea and its visitors best (`PRODUCT.md` → Positioning says what they welcome) is taken: the plain
-one where another would be there for its own sake, another where it says or does more here. The line
-beside it says why, the plain one's too, and what the others were; „not used here yet" is none. No
-page needs an unusual form, and no run aims at a number of them. The forms a passage lists are
-examples, none of them the usual one, and one on no list is as good; where it tells how to build a
-form, that holds only once the form is chosen.
+look's lead or a hero's picture, one of them joins two forms. They are weighed beside the plain
+form, and the one that fits this page's idea and its visitors best (`PRODUCT.md` → Positioning says
+what they welcome) is taken: the plain one where another would be there for its own sake, another
+where it says or does more here, or appeals more to this visitor. The line beside it says why, the
+plain one's too, and what the others were; „not used here yet" is none. No page needs an unusual
+form, and no run aims at a number of them. The forms a passage lists are examples, none of them the
+usual one, and one on no list is as good; where it tells how to build a form, that holds only once
+the form is chosen.
 
 ### The whole range, weighed for this product
 
@@ -478,13 +477,12 @@ directions agent looks for a new site's ideas, it goes through the range, kind b
 
 For each kind it writes a line at the head of `<scratchpad>/directions.md`: which use of it would
 make these buyers want the product or trust it, which would put them off or stand in their way, and
-how much of it they welcome, with the reason from `PRODUCT.md` → Users and Positioning. A line that
-would suit any product, or rests on the industry alone, is written again. A line turns down a use,
-never a kind. Each direction draws on what the lines speak for as its own idea asks, and uses
-nothing only because a line allows it. A kind all three pass over gets the reason added to its line;
-where the tone is `calm`, a line that welcomes what moves or shines says how it earns their trust. A
-page that goes against a line says why on its card. The lines are this round's: no record takes them
-as a rule.
+how much of it they welcome, with the reason from `PRODUCT.md` → Users and Positioning. A line turns
+down a use, never a kind. Each direction draws on what the lines speak for as its own idea asks, and
+uses nothing only because a line allows it. A kind all three pass over gets the reason added to its
+line; where the tone is `calm`, a line that welcomes what moves or shines says how it earns their
+trust. A page that goes against a line says why on its card. The lines are this round's: no record
+takes them as a rule.
 
 ### A field drawn in code
 
@@ -573,11 +571,11 @@ product, type, a field drawn in code) may instead open, as the page scrolls, int
 it, in a form chosen as „How a form is chosen" (above) says: the scroll goes into a place or a
 screen the scene holds; a thing in the hero grows into the next section's picture; the headline
 parts, or its letters become windows; a field's marks leave a gap; or something nobody has listed.
-It is taken where the card names in „where it moves" what the opening tells (`docs/site/look.md` →
-3a), and grows out of what the hero already holds, never a shape or a panel laid over it for the
-purpose. A page has one at most, on its hero alone, and the picture it carries is the next section's
-own, never one made for the opening. What follows holds for every form; „the field" is whatever
-leads the hero.
+It is taken where the card names in „where it moves" what the opening does for the visitor
+(`docs/site/look.md` → 3a), and grows out of what the hero already holds, never a shape or a panel
+laid over it for the purpose. A page has one at most, on its hero alone, and the picture it carries
+is the next section's own, never one made for the opening. What follows holds for every form; „the
+field" is whatever leads the hero.
 
 - **At rest** the hero fills the window (its stage the window's full height) and what leads it
   stands whole, the next section's picture seen in the opening, where one shows at rest, clear of
@@ -631,9 +629,9 @@ leads the hero.
 A card may name a form no passage describes, the hero's included: a row of things the visitor pulls
 along, a picture that bends, blurs or turns as it moves, a thing that stays in the window while the
 page's scroll changes what it shows, a part that follows the pointer, a field further down the page,
-a depth picture outside the hero, or one nobody has listed. Its card says what it adds, and of one
-the visitor uses what they know after a press that they came to find out, never merely how the product works; it passes the removal test, as every motion does (`docs/site/look.md` → 3a → „where it
-moves"); from then on it is judged by how it works, never for the kind of thing it is.
+a depth picture outside the hero, or one nobody has listed. It is taken as every motion is
+(`docs/site/look.md` → 3a → „where it moves"); from then on it is judged by how it works, never for
+the kind of thing it is.
 
 - **It is whole before it moves.** Its first frame is a finished picture, and so is what stands
   without its script and under reduced motion: a row is a row that scrolls sideways by itself, a
@@ -681,10 +679,10 @@ moves"); from then on it is judged by how it works, never for the kind of thing 
 
 Motion built this way is never deferred as a paid clip is. The agent that builds a motion in a mock
 films it and returns it in one line: what moves, what starts it (the page's load, its coming into
-view, the page's scroll, the pointer resting on a part, or the press) and what it tells the visitor
-or, for a seam or a motion for the composition alone, what its card says it adds. Every one is
-filmed and judged from its frames beside the craft bar's moving pieces, save a field, judged by the
-atmosphere its direction names, a seam and a motion its card names for the screen's composition
+view, the page's scroll, the pointer resting on a part, or the press) and what it does for the
+visitor or, for a seam or a motion for the composition alone, what its card says it adds. Every one
+is filmed and judged from its frames beside the craft bar's moving pieces, save a field, judged by
+the atmosphere its direction names, a seam and a motion its card names for the screen's composition
 alone, by what its card says it adds, and a depth picture, by its own checks
 (`docs/site/pictures.md` → „Depth pictures").
 
@@ -718,7 +716,7 @@ moves is still taken as a filmstrip with its words hidden, for the contrast of t
 field drawn in code"). A miss is mended once,
 then the part is built in its plain form or stands still.
 
-Elsewhere, in a mock, a motion whose frames do not show what its line says it tells, or whose
+Elsewhere, in a mock, a motion whose frames do not show what its line says it does, or whose
 reduced-motion film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped,
 or built as its own section above says; on the built page it is a miss of the fix rounds. Each
 motion built is named in the report by its line, with a link to the page so the owner can watch it.

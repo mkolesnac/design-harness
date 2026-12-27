@@ -385,15 +385,14 @@ is a miss of the round:
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
-- **A section** both call `lost` or `vague`, or that either names under „Only looks": it gets
-  another thing to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect,
-  and new words alone only where they hid what is seen or are what the section shows.
-- **A picture, a motion or an effect** both call `in the way` or `would not miss`: a motion or an
-  effect goes; a picture gives its place to another such thing, or goes, and its section stands as
-  words. The ground, the light and the texture the
-  picked look leads with stay: they are quieted where a reader calls them `in the way`, and never
-  taken out; a motion it leads with at worst stands still. A page stripped to plain text is not what
-  this asks for.
+- **A section** both call `lost` or `vague`, or both name under „Only looks": it gets another thing
+  to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect, and new words
+  alone only where they hid what is seen or are what the section shows.
+- **A picture, a motion or an effect** both call `in the way`, or a picture both `would not miss`: a
+  motion or an effect goes; a picture gives its place to another such thing, or goes, and its
+  section stands as words. The ground, the light and the texture the picked look leads with stay:
+  they are quieted where a reader calls them `in the way`, and never taken out; a motion it leads
+  with at worst stands still. A page stripped to plain text is not what this asks for.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 

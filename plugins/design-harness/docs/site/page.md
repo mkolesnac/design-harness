@@ -52,17 +52,18 @@ CALLER:` part, in the improve run's report.
     in `<scratchpad>/page-ideas.md`, each with why it was taken or not: what this visitor would see
     or do there that makes them want this product, or what they would miss. The facts are what a page
     must not contradict, and no list to get through: most of what the product does is left off.
-  - **Each one taken is easy to follow**, before anything `docs/site/look.md` → 3a asks for: a page is
-    used first and admired second. A stranger who scrolls in at any point says at a glance what they
-    are looking at, what it has to do with the product, and where to look first. A window may hold one
+  - **Each one taken is easy to follow**, before anything `docs/site/look.md` → 3a asks for: a page
+    is used first and admired second. A stranger who scrolls in at any point answers one question at
+    a glance: what is this, and why would I want it? A part they came to use or look something up
+    in, and a picture that only sets the scene, answer the first half alone. A window may hold one
     thing or many, where it is seen at once what the many are together and where to look first: each
     is told from the next, most simply in line and to a size, and nothing is covered or cut that a
     visitor would want whole, save where their disorder is itself what is told. A row that goes on
-    past the window shows that more follows, and the visitor moves it into view, with a mouse as well
-    as a finger (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can change or
-    pull is understood before they touch it, and does what it looks made to do. Nothing keeps what is
-    read from being read. An arrangement that fails is put in order, never flattened into one thing
-    after another, and its idea stays.
+    past the window shows that more follows, and the visitor moves it into view, with a mouse as
+    well as a finger (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can
+    change or pull is understood before they touch it, and does what it looks made to do. Nothing
+    keeps what is read from being read. An arrangement that fails is put in order, never flattened
+    into one thing after another, and its idea stays.
 
     It is asked twice: of the idea, and of the page once it stands (any other page's by its builder),
     since a page can lose on its way down what its idea had. It is then asked of one window after
@@ -84,8 +85,6 @@ CALLER:` part, in the improve run's report.
     alone, save where their number or their likeness is itself what is told. Where the things are of
     more than one kind, the plan says what they are together and, save where their mix is itself
     what is told, what makes a stranger see which is which.
-  - **A picture and the words beside it say one thing:** with either one covered, a stranger would
-    guess the other.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
     there is none yet, it is an example (`docs/site/graphics.md` → „What is real in it"), as many
     and as varied ones as the idea needs.
@@ -178,19 +177,16 @@ CALLER:` part, in the improve run's report.
   nothing to it goes, or moves to the page of the site that is about it, and the page's card (5)
   names each one and where it went. What the owner's words ask the page to carry, the customer's
   quote and the customers named keep their place.
-- **Each section makes its point to a visitor who skims, in about three seconds.** Its heading
-  states its point, or names what is seen where the section simply shows, and its picture or element
-  shows it at a glance; the lead and the body are for the visitor who stopped, never needed to get
-  the point, and a lead that repeats what the heading and the picture already say goes, cut and not
-  rewritten, with no evaluator run or check. A
-  section that needs its paragraph read, its picture studied or its element watched through to be
-  understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
-  whole"); one that carries two points gives the second a heading of its own or moves it. A section
-  of type alone (no picture, number, quote or element) stands only where its heading makes the point at a glance and it fills the measure as the sections
-  around it do; otherwise the section goes, its point left out, or put into the lead of a neighbour
-  it makes believable (the neighbour's heading kept). A section
-  keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
-  marks a section that fails either test; the section reader, reading one crop, marks neither.
+- **Each section makes its point to a visitor who skims.** Its heading states its point, or names
+  what is seen where the section simply shows, and its picture or element shows it; the lead and the
+  body are for the visitor who stopped, and a lead that repeats what the heading and the picture
+  already say goes, cut and not rewritten, with no evaluator run or check. One that carries two
+  points gives the second a heading of its own or moves it. A section of type alone (no picture,
+  number, quote or element) stands only where its heading makes the point at a glance and it fills
+  the measure as the sections around it do; otherwise the section goes, its point left out, or put
+  into the lead of a neighbour it makes believable (the neighbour's heading kept). A section keeps
+  the page's alignment and measure unless its card names why it leaves them. Assessment A marks a
+  section that fails this; the section reader, reading one crop, does not.
 - **Length is judged.** A page is as long as its idea needs: a part goes where the
   visitor would want the product as much without it and miss nothing they decide by, whatever pages
   usually have. The report states the built page's height.

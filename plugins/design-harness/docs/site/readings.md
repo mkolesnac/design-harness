@@ -86,7 +86,7 @@ for ten seconds, answers the eight items of its question file, which the tests b
   business, and going by the pictures alone the reader has the company selling what that business
   sells, or calls it `another's`, whatever the words say (the row of customers named aside; one of a
   run of unlike businesses' examples is read with the others of the run in the picture, and the run
-  answers);
+  answers; one on a page whose other pictures show what this company does is no failure);
 - a picture in it only says its heading again, in a bubble, a badge, a note or a scene, and the
   reader names nothing else in it;
 - a picture in it looks to the reader like a placeholder, a ready-made template or
@@ -214,11 +214,11 @@ carry, how finished their pictures are —, in the run's own words, and never wh
 made of (`docs/site/page.md` → 3).
 
 **They are a floor, never an excuse.** A screen that looks unfinished, ready-made or dressed up as
-an object, is hard to use, or whose words and pictures say nothing of this product fails where a
-reader or a review finds it so, as that reading's own passage says and with its exceptions, though
-it holds beside every site of the craft bar; and no finding is answered by pointing at one. What a
-direction may take: `docs/site/look.md` → 3a → „The craft bar sets how much, never what". What any
-other page's builder takes from it: `docs/site/page.md` → 5.
+an object, or is hard to use, fails where a reader or a review finds it so, as that reading's own
+passage says and with its exceptions, though it holds beside every site of the craft bar; and no
+finding is answered by pointing at one. What a direction may take: `docs/site/look.md` → 3a → „The
+craft bar sets how much, never what". What any other page's builder takes from it:
+`docs/site/page.md` → 5.
 
 ## The craft bar's ambition
 
@@ -237,10 +237,10 @@ bare, and on what ground); what moves and what it tells; and the range of their 
 section-heading and body sizes and of the steps between them, from the type tables. Last, the bar's
 quietest site read as a whole, named by no site and in amounts alone, never what they come from,
 what moves or how: how strong its colour is, how much depth it carries and how finished its pictures
-are — the floor of a round's quiet one and, where less is asked for, of every direction
-(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). Every count of kinds
-measures how much the sites carry: the directions agent reads it for how much, never for what to
-take, and what moves on the sites for how well it moves, never for how much a direction must.
+are — the floor of a quiet direction and, where less is asked for, of every one (`docs/site/look.md`
+→ 3a → „The craft bar sets how much, never what"). Every count of kinds measures how much the sites
+carry: the directions agent reads it for how much, never for what to take, and what moves on the
+sites for how well it moves, never for how much a direction must.
 
 ## The craft-bar store
 
