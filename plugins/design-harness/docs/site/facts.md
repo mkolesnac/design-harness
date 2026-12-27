@@ -199,5 +199,4 @@ from it:
 ## The ranking of the homepage
 
 Where the facts' „Ranking" holds no line for the homepage, the creation that builds the homepage
-writes it from the page as built, in the form `docs/site/page.md` → 5 gives; once it is there,
-only the owner's word changes it.
+writes it from the page as built, in the form `docs/site/page.md` → 5 gives.

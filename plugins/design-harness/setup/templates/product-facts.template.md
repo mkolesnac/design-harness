@@ -60,7 +60,7 @@ In order: B1 matters most. The owner's, save a line marked as drafted.
 ### Ranking
 
 Which benefits each page leads with, in order: the owner's, or the order of the
-homepage as it was built. For a page with none, the benefits' order stands in.
+homepage as it was built. For a page with none, they are weighed for its visitor.
 
 {{facts.ranking}}
 

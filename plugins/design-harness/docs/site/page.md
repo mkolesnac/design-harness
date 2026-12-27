@@ -110,13 +110,12 @@ CALLER:` part, in the improve run's report.
 - **What every page holds to:**
   - **True, and not hedged.** A line is true where an ordinary customer who reads it and then uses
     the product for what it is for gets what it says. A case it does not cover, a setting it needs
-    or a step that can fail is the docs' to say. So no line carries a qualifier („when there is a
-    real choice to make") or reports what the product may leave undone. Where an ordinary customer
-    would feel misled, the line makes another claim that is true and as strong, or goes. What a
-    visitor could check (a capability, a number, a price, a customer, a testimonial, a guarantee, a
-    date, when they can start) rests on the product facts or on „Trust is content". A page makes no
-    promise the facts or `PRODUCT.md` rule out, promises no measured result, calls no named product
-    worse, and threatens nobody.
+    or a step that can fail is the docs' to say. So no line carries a qualifier or reports what the
+    product may leave undone. Where an ordinary customer would feel misled, the line makes another
+    claim that is true and as strong, or goes. What a visitor could check (a capability, a number, a
+    price, a customer, a testimonial, a guarantee, a date, when they can start) rests on the product
+    facts or on „Trust is content". A page makes no promise the facts or `PRODUCT.md` rule out,
+    promises no measured result, calls no named product worse, and threatens nobody.
   - **Nothing is left out without asking.** A capability the facts state may be missing from the
     version a customer gets today. It is used like the rest, unmarked, and each one a page uses that
     the facts, the unreleased part of the product's changelog or the owner's words say is not
@@ -152,15 +151,18 @@ CALLER:` part, in the improve run's report.
     name anyone's moods. No line says how the product does its work, nor uses a word its docs give a
     meaning of their own.
   - **The headline, read alone, tells a stranger what they get**, in three to eight everyday words
-    that name the concrete thing („From finished job to sent invoice", for an app that invoices
-    translation work). One that would fit a product of another kind says nothing, one that lists the
-    product's parts names nothing, and one that names the trouble, or doubts the product, sells
-    nothing.
+    that name the concrete thing („From finished job to sent invoice"). One that would fit a product
+    of another kind says nothing, one that lists the product's parts names nothing, and one that
+    names the trouble, or doubts the product, sells nothing.
   - **The hero's lead** answers „what is this, and why is that good for me?" in one or two
     sentences, twenty-five words at most, and does not say the headline again.
   - **The headline or the lead says why this visitor would want what the page offers**, save on a
     page they only look something up on. Answering a doubt does that only where settling it is itself
     that reason.
+  - **Where there are several reasons to want it, they are weighed for this visitor**, never taken in
+    the facts' order. The strongest opens the page, or the one the owner ranked first for it.
+    Another is on it only where it makes them want it more, alone or joined with the first. The why
+    of each stands beside the idea; one that suits any product is none.
   - **What someone must have before they start** is a note beside the button, eight words at most.
     **A free start is said there too**, in the facts' terms, six words at most, where the facts
     state one and a visitor can start today.
@@ -198,7 +200,7 @@ CALLER:` part, in the improve run's report.
   section that needs its paragraph read, its picture studied or its element watched through to be
   understood fails the section reading (`docs/site/readings.md` → „Every section is read blind,
   whole"); one that carries two points gives the second a heading of its own or moves it. A section
-  of type alone — a heading and a paragraph, no picture, number, quote or element — stands only where its heading makes the point at a glance and it fills the measure as the sections
+  of type alone (no picture, number, quote or element) stands only where its heading makes the point at a glance and it fills the measure as the sections
   around it do; otherwise the section goes, its point left out, or put into the lead of a neighbour
   it makes believable (the neighbour's heading kept). A section
   keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
@@ -250,10 +252,10 @@ No plan agent runs, and no section is planned, sketched or drawn before it is bu
 lines of a run or a collection (3) and the small sketch in code that weighs a form
 (`docs/site/graphics.md` → „How a form is chosen").
 
-**The picked homepage moves in.** It is built already, so nothing on it is drawn again, and the site
-gets it for its own. The page's builder does this, resumed (a fresh implementer with the card, where
-it cannot be, or where its last completion notification reports over ~250k `subagent_tokens`, who is
-the page's builder from then on):
+**The picked homepage moves in.** It is built already, so nothing on it is drawn again. The page's
+builder does this, resumed (a fresh implementer with the card, where it cannot be, or where its last
+completion notification reports over ~250k `subagent_tokens`, who is the page's builder from then
+on):
 
 1. **The first commit:** the two other pages go, with their folders. The picked one takes the index
    page's place, the starter page going, and its components, styles and pictures the places and
@@ -279,7 +281,7 @@ address and in the frame that stands there. It works as a homepage's builder doe
 as it builds it" to „It finishes its page before it hands it on", and „The defect check"), but for
 this:
 
-- It starts from its direction (3), no picture.
+- It starts from its direction (3).
 - **The look is the site's.** `IDENTITY.md`'s fixed core binds it, and above it all is open
   (`docs/site/core.md` → 3 → „The identity's open layer"). `DESIGN.md`'s compositions and the other
   pages' header comments are not handed to it: the page is no copy of one of them. It reads them
