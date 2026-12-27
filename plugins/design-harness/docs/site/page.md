@@ -182,9 +182,9 @@ CALLER:` part, in the improve run's report.
   that uses the like says what differs. It returns the page's direction,
   `<scratchpad>/directions.md`: its name, its idea, what it must leave this visitor believing, what
   happens in it or what the visitor does there, or why nothing does, whether its ground holds or
-  turns, and why for this visitor (`docs/site/look.md` → 3a → „its grounds"), the outline and the
-  seed reference. No picture of the page or of a part of it is drawn first: the look stands in the
-  site's code.
+  turns, and why for this visitor (`docs/site/look.md` → 3a → „its grounds"), the outline, the other
+  two of its first three in a line each, and the seed reference. No picture of the page or of a part
+  of it is drawn first: the look stands in the site's code.
 - **Pages may cut.** The page keeps its idea and what carries it; a part that turns out to add
   nothing to it goes, or moves to the page of the site that is about it, and the page's card (5)
   names each one and where it went. None is kept to make a list complete. What the owner's words ask
@@ -356,8 +356,8 @@ marks as what was turned down here and every word of the owner's about that page
 creation too. They write into `<the session's scratchpad>/<the creation's id>/next-<page>/` and
 change no file of the site. While it is edited they see it only in the captures and the page text
 taken before the round, never on the server, and read its code and records from the commit before
-the round (`git show <commit>:<path>`). That page's job takes from there what stands whole, and
-makes only the rest, or what a word of the owner's they were not given changes.
+the round (`git show <commit>:<path>`). That page's job takes them up as `docs/site/core.md` → 2b
+says.
 
 **Then the new lines alone are read:** the builder runs the page's headings, leads and captions
 through the evaluator (`docs/site/copy.md` → „The copy evaluator"), and the argument agent checks
