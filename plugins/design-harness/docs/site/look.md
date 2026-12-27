@@ -115,8 +115,8 @@ those files under the same numbers.
       colours are real, every section is finished, the pictures on the page are made
       (`docs/site/graphics.md` → „What is real in it"), all of them in one `generate-image
       --batch`, their words held by the builder to the product facts and to words any visitor knows,
-      since the copy checks wait for the pick, and what moves or answers the visitor does. It holds at the judging, the phone
-      and the wide viewports. A link to a page not built yet stands.
+      since the copy checks wait for the pick, and what moves or answers the visitor does. It holds at
+      the judging, the phone and the wide viewports. A link to a page not built yet stands.
     - **It finishes its page before it hands it on.** It looks at it window by window at the judging
       viewport, at the first of the wide ones and on the phone, each window's answer to *easy to
       follow* written in a line, tries each picture and each thing that moves or is used, and puts

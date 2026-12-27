@@ -99,7 +99,7 @@ export function readGenerateImageArgs(args) {
  * The images a run of `design-harness generate-image` reports it made, one per line it
  * prints on success:
  * `IMAGE: <path> (<size>, <quality>, <model>, billed to your OpenAI key); prompt embedded …`
- * — a refused or failed call prints none, so these lines are what OpenAI billed.
+ * — a picture refused or failed prints none, so these lines are what OpenAI billed.
  * @param {string} text the command's output
  * @returns {{ out: string, size: string, quality: string, model: string }[]}
  */

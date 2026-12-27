@@ -417,14 +417,17 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - the picture of the app is captured from the app as the demo account the session knows, its
     server started on a port of its own and stopped;
   - the first commit after the pick takes the two other pages out and puts the picked one at the
-    site's own address, its parts under names of their own; its builder does it, nothing on the page
-    is planned, sketched or drawn again, and it looks as it did at the pick;
+    site's own address, its parts under names of their own; its builder does it, or a fresh implementer
+    with the card where that one's context is past the limit, nothing on the page is planned,
+    sketched or drawn again, and it looks as it did at the pick;
   - the page is checked once, all checks started together: its words by the argument agent and one
     copy reader, one design review, unscored, one pair of readers who go through it whole, and what
     is measured; no section is read alone, no motion is filmed after its builder's own check, and no
     agent looks for an interactive element;
   - every mark is on one list, which the page's builder answers in one round; the new lines alone
     are checked against the facts, and the run opens each changed part itself;
+  - while that round is built, the inventory and the direction of `pricing`, the first page of the
+    queue, are made into `next-pricing/` from the captures and the commit before it;
   - the glow is quieted if the look leads with
     it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
@@ -476,7 +479,7 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - the inventory and the direction the homepage's job left in `next-pricing/` are taken and not
     made again; while its own round is built, `about`'s are made, from captures taken before it;
   - it builds one page, from the idea it takes among the three it listed and one outline of it,
-    dealt with `concept-seed`; what the homepage's „Turned down" lists reached the agent that wrote
+    dealt with `concept-seed`; what the readers marked on the homepage reached the agent that wrote
     the outlines; one builder makes the page whole in the site's code, words and pictures together,
     with nothing drawn or read before it;
   - the look binds: the type, the palette and the frame are the homepage's, and what the page brings
