@@ -24,6 +24,8 @@
  *       the last finished step left, stops a server still running from that worktree,
  *       points the folder's paths into another version of the plugin at the one running
  *       now (but in run.md), and prints what the run holds
+ *   design-harness run pause [<id>]
+ *       the owner stopped the work: the computer may go to sleep again; the run stays saved
  *   design-harness run finish [<id>]
  *       the run is over: its record goes, and its parts' records with it; its branch stays
  *   design-harness run discard <id>
@@ -40,6 +42,10 @@
  *       keeps its record until `finish`, its branch is gone, or two weeks pass (`list`
  *       drops a reported run whose branch the owner merged, where the run merged none)
  *
+ * While a creation works, a Mac is kept from going to sleep by itself (`awake.mjs`): from `start` or
+ * `resume` until its report is saved, `pause`, `finish`, `discard`, or the end of the Claude session.
+ * `start` and `resume` say in a line whether it is.
+ *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
  * read from the environment Claude Code gives a command. The owner's answers are saved by
  * the keep-run hook as they are given; one that may hold a password or a key never is.
@@ -47,7 +53,7 @@
  * Exit 0 done · 1 bad arguments, or a step run.md does not hold · 2 no such run · 3 the run
  * is open in another Claude window · 4 nothing was merged (`merge`), the reason printed.
  *
- * Tested by `run.test.mjs`, `runTree.test.mjs`, `runTreeKept.test.mjs`, `runServer.test.mjs` and
+ * Tested by `run.test.mjs`, `awake.test.mjs`, `runTree.test.mjs`, `runTreeKept.test.mjs`, `runServer.test.mjs` and
  * `runMerge.test.mjs`.
  */
 import { readFileSync } from 'node:fs';
@@ -57,14 +63,14 @@ import { runMain } from '../../lib/browser/surface.mjs';
 import { projectContext } from '../../lib/projectRoot.mjs';
 import { excludeRunFolders } from '../../lib/setup.mjs';
 import { NOTES_FILE, formatRun, parseArgs } from './runLib.mjs';
-import { comparedFrom, discardRun, finishRun, listRuns, mergeBranch, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
+import { comparedFrom, discardRun, finishRun, listRuns, mergeBranch, pauseRun, resumeRun, saveRun, sessionOf, startRun } from './runStore.mjs';
 
-const USAGE = 'usage: design-harness run start|save|list|resume|finish|discard|merge … (--help)';
+const USAGE = 'usage: design-harness run start|save|list|resume|pause|finish|discard|merge … (--help)';
 const CHANGED_SHOWN = 40;
 
 const answerLines = (answers) => answers.flatMap((a) => [`- ${a.question}`, `  → ${a.answer}${a.note ? ` (${a.note})` : ''}`]);
 
-function printResumed({ run, aside, commits, treeNote, stopped, changed, repointed, answers, earlier }) {
+function printResumed({ run, aside, commits, treeNote, stopped, changed, repointed, answers, earlier, awake }) {
   const lines = [
     `run: ${run.id}`,
     `command: ${run.command}`,
@@ -88,6 +94,7 @@ function printResumed({ run, aside, commits, treeNote, stopped, changed, repoint
   if (changed.length > CHANGED_SHOWN) lines.push(`- … ${changed.length - CHANGED_SHOWN} more (git diff --name-only ${comparedFrom(run)}...HEAD in the main tree)`);
   if (earlier.length) lines.push('answers of the run this one replaced:', ...answerLines(earlier));
   lines.push(`the owner's answers: ${answers.length || 'none'}`, ...answerLines(answers));
+  if (awake) lines.push(awake);
   console.log(lines.join('\n'));
 }
 
@@ -102,8 +109,8 @@ function main() {
   if (opts.verb === 'start') {
     const words = opts['words-file'] ? readFileSync(opts['words-file'], 'utf8').trim() : opts.words;
     excludeRunFolders(ctx.projectRoot);
-    const { run, earlier } = startRun(ctx, { ...opts, words }, me);
-    console.log([`run: ${run.id}`, `folder: ${run.folder}`, `notes: ${join(run.folder, NOTES_FILE)}`].join('\n'));
+    const { run, earlier, awake } = startRun(ctx, { ...opts, words }, me);
+    console.log([`run: ${run.id}`, `folder: ${run.folder}`, `notes: ${join(run.folder, NOTES_FILE)}`, ...(awake ? [awake] : [])].join('\n'));
     if (earlier.length) console.log(['answers of the run this one replaced:', ...answerLines(earlier)].join('\n'));
   } else if (opts.verb === 'save') {
     const { run, copied } = saveRun(ctx, { id: opts.id, step: opts.step, enteredTree: opts['entered-tree'] }, me);
@@ -113,6 +120,9 @@ function main() {
     console.log(rows.length ? rows.map(({ run, ...rest }) => formatRun(run, { ...rest, now: Date.now() })).join('\n') : 'no unfinished run');
   } else if (opts.verb === 'resume') {
     printResumed(resumeRun(ctx, { id: opts.id, scratch: opts.scratch, takeOver: opts['take-over'] }, me));
+  } else if (opts.verb === 'pause') {
+    const run = pauseRun(ctx, opts, me);
+    console.log(`run ${run.partOf ?? run.id} is paused and stays saved: this computer may go to sleep again`);
   } else if (opts.verb === 'merge') {
     const { branch, target, how, head, setAside } = mergeBranch(ctx);
     if (how === 'already merged') console.log(`${branch} is merged into ${target} already: nothing to do`);

@@ -28,12 +28,13 @@ const VALUE_OPTIONS = {
   save: ['--step', '--id'],
   list: ['--command', '--part-of'],
   resume: ['--scratch'],
+  pause: [],
   finish: [],
   discard: [],
   merge: [],
 };
-const FLAGS = { start: [], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], finish: [], discard: [], merge: [] };
-const TAKES_ID = { resume: true, finish: false, discard: true };
+const FLAGS = { start: [], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], pause: [], finish: [], discard: [], merge: [] };
+const TAKES_ID = { resume: true, pause: false, finish: false, discard: true };
 
 /** `{ verb, id, … }` with each option under its name without dashes, or `{ error }`. */
 export function parseArgs(argv) {

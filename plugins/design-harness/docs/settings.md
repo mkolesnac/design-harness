@@ -704,6 +704,12 @@ owner throws it away; one that has reported and that nobody came back to goes af
 or once its branch is gone or merged, and that expiry never touches the branch. An improve
 run is not saved: cut short, it is typed again and starts over.
 
+**The computer stays awake while a creation works.** On a Mac `run` keeps it from going to sleep by
+itself (`caffeinate`), from the creation's start until its report is saved, the owner stops it, or
+the Claude session that works on it ends, and never for more than 12 hours after it last saved
+anything. A closed lid still puts it to sleep. On any other machine nothing is held.
+`DESIGN_HARNESS_KEEP_AWAKE=0` in the environment switches it off.
+
 ## The image keys
 
 The two image generators' keys are the user's, not a project's: one file serves every
