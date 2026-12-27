@@ -231,8 +231,9 @@ not reflect changes it (`docs/site/page.md` → 6).
    ambition"). The capture agent works beside the rest of the job (`docs/engine/deputy.md` → „The
    rest"), every site's `home` first and then the crops with their films, and nothing but those
    notes waits for it: a builder whose page stands opens the captures that are in by then. Where it
-   is still at work once the three homepages are ready to be shown, it is stopped, and resumed after
-   the pick with what the snapshot still lacks.
+   is still at work once the three homepages are ready to be shown, it is stopped; after the pick it
+   is resumed, or a fresh one given the same snapshot, and takes the picked page before its move
+   (`docs/site/page.md` → 5), then what the snapshot still lacks.
 
 ## 3 — Diagnose
 
