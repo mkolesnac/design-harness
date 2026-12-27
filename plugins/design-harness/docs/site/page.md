@@ -251,7 +251,7 @@ lines of a run or a collection (3) and the small sketch in code that weighs a fo
 
 **The picked homepage moves in.** It is built already, so nothing on it is drawn again, and the site
 gets it for its own. The page's builder does this, resumed (a fresh implementer with the card, where
-it cannot be):
+it cannot be, or where its last completion notification reports over ~250k `subagent_tokens`):
 
 1. **The first commit:** the two other pages go, with their folders. The picked one takes the index
    page's place, the starter page going, and its components, styles and pictures the places and
