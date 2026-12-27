@@ -307,6 +307,13 @@ any other once its builder is back. All the checks start together, so far as the
   address it was picked at and before its builder is resumed, so that both read while it moves in;
   the heads and leads of the other pages (`docs/site/structure.md`) go to the argument agent with
   them.
+- **Each window of the homepage, by the run itself**, which looked through none of the three before
+  the pick. It reads the captures taken before the move (5) at the judging viewport and the first of
+  the wide ones while the page moves in, then opens the page in the browser and scrolls it with the
+  pointer resting on it. For each window it writes what a stranger would say they are looking at,
+  where they would look first, and what is cut off there or lies over something else. A window that
+  cannot be followed (3 → „Each one taken is easy to follow") and anything broken or unfinished is a
+  mark, answered with the page's idea and its parts kept.
 - **What it looks like, where it leads and what is measured:** `docs/site/core.md` → 6 → „A page
   made whole is checked once".
 - **In a creation, the next page to build is captured with it**, and its siblings (`docs/site/core.md`

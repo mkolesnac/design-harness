@@ -578,16 +578,15 @@ rounds (`docs/engine/steps.md` → 6, item 4). Everything else is reported under
 nothing is changed for it — but on a page made whole, where every flaw is a miss
 (`docs/engine/create.md` → „No flaw is left for the owner").
 
-**A page made whole is checked once, by these and nothing else**: its words
-(`docs/site/page.md` → 6), their slips of language, what stands for it outside the site, and the
-links (below); its one design review, the count of its sections from the
-thumbnail in it; the two visitors who go through it
-whole; a video section or a clip; and, of what is measured, its colour pairs, its loud colour, its
-wide windows, its loading, any composed capture's scale and the phone width's sideways scroll
-(`docs/site/verification.md`). Its builder has looked at it window by window and checks each
-motion and each picture's lettering as it makes it, so no reader reads its sections or its pictures
-one by one, no motion is filmed, nothing is scored, and the passages below marked „(improve runs)"
-are passed over.
+**A page made whole is checked once, by these and nothing else**: its words and, on the homepage,
+each window by the run itself (`docs/site/page.md` → 6), their slips of language, what stands for it
+outside the site, and the links (below); its one design review, the count of its sections from the
+thumbnail in it; the two visitors who go through it whole; a video section or a clip; and, of what
+is measured, its colour pairs, its loud colour, its wide windows, its loading, any composed
+capture's scale and the phone width's sideways scroll (`docs/site/verification.md`). Its builder has
+looked at it window by window and checks each motion and each picture's lettering as it makes it, so
+no reader reads its sections or its pictures one by one, no motion is filmed, nothing is scored, and
+the passages below marked „(improve runs)" are passed over.
 
 **What the page says and where it leads:**
 

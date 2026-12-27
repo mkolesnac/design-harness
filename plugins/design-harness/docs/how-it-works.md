@@ -330,9 +330,10 @@ product.
 
 They are real pages, and each is finished before you see it: once its design stands, Claude holds it
 beside the well-made sites your site is measured by, and mends what looks less finished, without
-copying them. The full check comes once, on the one you pick.
-Where your product has no pictures of its own to show yet, Claude makes examples. The report lists
-them, so you can replace them with real ones.
+copying them. The full check comes once, on the one you pick, so that you choose sooner. A small
+fault may still show in the three, and is mended in yours. Where your product has no pictures of its
+own to show yet, Claude makes examples. The report lists them, so you can replace them with real
+ones.
 
 Claude marks the one it recommends. You can also type under "Other": combine two, ask for a change,
 or ask for three new ones. The choice is asked at most three times, and the third time what you type

@@ -129,15 +129,11 @@ those files under the same numbers.
       a wide window, where it moves; then the page's idea; for each section, what is seen there,
       with every word a generated picture letters, and what moves or answers the visitor, with what
       that adds; and two runners-up of its headline.
-  - **The run looks at the three pages before the owner does**, captured window by window at the
-    judging viewport and at the first of the wide ones, and opens each in the browser, where it also
-    scrolls with the pointer resting on the page. For each window it writes what a stranger would
-    say they are looking at, where they would look first, and what is cut off there or lies over
-    something else. A page goes back to its builder once, with what is wrong in plain words, only
-    where a window cannot be followed (`docs/site/page.md` → 3 → „Each one taken is easy to
-    follow"), a line is untrue (the same → „True, and not hedged"), or something is broken or
-    unfinished; the builder mends that and keeps the page's idea and its parts. What is still wrong
-    after that is named in its option's description. The three pages are then committed together.
+  - **The owner sees the three as their builders hand them on.** The run reviews none of them before
+    the pick: only the picked one is gone through, and mended (`docs/site/page.md` → 6). A page goes
+    back to its builder only where the sheet's captures show that it does not load or that a part or
+    a picture of it is missing, for that alone. What a builder's return names as still serious is
+    named in its option's description. The three pages are then committed together.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
     column per homepage under its name, its first screen and then the whole page, its idea in one
     sentence, what moves or can be used there, or why nothing does. The message before the question
