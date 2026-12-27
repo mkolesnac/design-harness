@@ -266,9 +266,10 @@ crops, tables and the notes on a site, and no run's reading of them.
   parts this run reads: `home` on every run that reviews or draws a page; `crops` where it renders
   directions, or where the gallery's `README.md` says the craft bar's pictures are not cut yet, or
   where it builds a motion judged beside the craft bar's moving pieces (`docs/site/graphics.md` →
-  „How a motion is filmed"); `type` where an improve run renders first screens or builds. That
-  copies each site's capture under `defaults.craftBar.maxAgeDays` days old into a folder per site
-  and prints what each still lacks, exiting 3 while anything is (a list to take, not a failure).
+  „How a motion is filmed"); `type` where an improve run renders first screens or builds, or where a
+  site's notes are to be written. That copies each site's capture under
+  `defaults.craftBar.maxAgeDays` days old into a folder per site and prints what each still lacks,
+  exiting 3 while anything is (a list to take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any
   `--css` the snapshot prints, reused), then run `design-harness craft-bar save` on
   the same folder, which writes what was taken back to the store.

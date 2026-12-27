@@ -809,7 +809,9 @@ it attaches the picture to its message instead.
 - **Paid pictures are limited.** Each generated picture is logged. A short clip costs one to two
   dollars. One is made without your word only for a video section or a first-screen picture whose
   near parts move, at most two tries for each.
-- **Working files stay on your computer**, in a `.design-harness/` folder that git ignores.
+- **Working files stay on your computer**, in a `.design-harness/` folder that git ignores. Pictures
+  of the well-made sites are kept once for all your projects, in a cache folder of your user
+  account.
 
 ### For those who work on the plugin
 

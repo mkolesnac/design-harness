@@ -38,15 +38,15 @@ CALLER:` part, in the improve run's report.
     `design-harness sellers list --surface <s>` prints those an earlier page or run of this project
     kept: each that sells such a result is looked at in its folder and never captured again. What is
     lacking to four is found by a web search and captured from top to bottom into
-    `<scratchpad>/sellers/<host>/` (`design-harness mock-shots <that folder> --surface <s> --base
-    <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent`), all of them at
-    the same time. It writes down in each new one's `notes.md`, under a first line that says what it
-    sells, how the page is put together, and nothing of its look: what each part is for, how what is
-    in it stands, where its heading is or that it has none, how much one window holds, and how a
-    part differs from the one above it. A page learns from them how such a page works for these
-    visitors, and takes no site's order, words or look. What they share and the usual page of a
-    product like this lacks is the first thing to weigh. `design-harness sellers save
-    <scratchpad>/sellers --surface <s>` keeps the new ones.
+    `<scratchpad>/sellers-<page>/<host>/` (`design-harness mock-shots <that folder> --surface <s>
+    --base <site> --pages / --viewports <the judging viewport> --slices --dismiss-consent`), all of
+    them at the same time. It writes down in each new one's `notes.md`, under a first line that says
+    what it sells, how the page is put together, and nothing of its look: what each part is for, how
+    what is in it stands, where its heading is or that it has none, how much one window holds, and
+    how a part differs from the one above it. A page learns from them how such a page works for
+    these visitors, and takes no site's order, words or look. What they share and the usual page of
+    a product like this lacks is the first thing to weigh. `design-harness sellers save
+    <scratchpad>/sellers-<page> --surface <s>` keeps the new ones, where there are any.
   - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
     product. It is understood at sight, as the parts anyone knows from other websites are, never by
     a rule a visitor has to learn before the page makes sense. Two that differ only in their
@@ -258,9 +258,9 @@ on):
 4. **What stands beside the page:** what a search result, a browser tab and a shared link show
    (`docs/site/core.md` → 5), and the records.
 
-The page then looks as it did when it was picked: captured at the judging, the phone and the wide
-viewport before the move and after it, each difference that 3 did not make is closed, and the
-surface's checks run.
+The page then looks as it did when it was picked: captured at the judging, the phone and the first
+of the wide viewports, whole and in slices of one window each (`--slices`), before the move and
+after it, each difference that 3 did not make is closed, and the surface's checks run.
 
 **Any other page is built once, whole, by one builder**, straight in the site's own code, at its
 address and in the frame that stands there. It works as a homepage's builder does
