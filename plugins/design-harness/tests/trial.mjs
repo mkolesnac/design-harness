@@ -25,9 +25,7 @@
  * by its arm's `static-server` over `tests/fixtures/site/`, for `look` with no look
  * built (`site/IDENTITY.md` empty, no `site/DESIGN.md`), as a creation's stage finds it (and for `readme` the README's „Pictures" naming no top picture,
  * so the stage renders two directions), and the product facts' stamp at the project's commit. With
- * `--project`, it is a clone of that project as committed, and nothing in it is changed but
- * that the project's craft-bar store (`<main tree>/.design-harness/craft-bar/`, which no clone
- * carries) is copied into it, so a sample captures only what the store lacks or holds too old.
+ * `--project`, it is a clone of that project as committed, and nothing in it is changed.
  * Writes `<folder>/trial.json` and an empty `<folder>/input/input.md`, whose folder also takes
  * the files the input names, and prints each sample's arm, plugin root and project.
  *
@@ -64,7 +62,6 @@ import { appendFileSync, constants, copyFileSync, cpSync, existsSync, mkdirSync,
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mainTree, STATE_DIR } from '../lib/projectRoot.mjs';
 import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, comparePage, compareSheets, copyName, fixtureSets, identityFor, kindEntry, parseArgs, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -104,12 +101,6 @@ function copyPlugin(sha, dest) {
   return dest;
 }
 
-/** The craft-bar store of the project a trial is tried on, or null where it has none. */
-function craftBarStore(project) {
-  const store = join(mainTree(resolve(project)), STATE_DIR, 'craft-bar');
-  return existsSync(store) && readdirSync(store).length ? store : null;
-}
-
 function prepare(opts) {
   const out = resolve(opts.out ?? trialFolder(homedir(), opts.kind, new Date()));
   const misplaced = misplacedTrial(out, git(['rev-parse', '--show-toplevel'], PLUGIN_ROOT));
@@ -118,7 +109,6 @@ function prepare(opts) {
   mkdirSync(out, { recursive: true });
   const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], PLUGIN_ROOT);
   const roots = { base: copyPlugin(baseSha, join(out, copyName('base'))), change: copyPlugin(null, join(out, copyName('change'))) };
-  const store = opts.project ? craftBarStore(opts.project) : null;
   const samples = [];
   for (const arm of ARMS) {
     for (let n = 1; n <= opts.samples; n++) {
@@ -128,7 +118,6 @@ function prepare(opts) {
       for (const d of ['sheet', 'work']) mkdirSync(join(dir, d), { recursive: true });
       if (opts.project) {
         git(['clone', '--quiet', resolve(opts.project), project], out);
-        if (store) cpSync(store, join(project, STATE_DIR, 'craft-bar'), { recursive: true });
       } else {
         mkdirSync(project);
         git(['init', '-q', '-b', 'main'], project);
@@ -160,7 +149,6 @@ function prepare(opts) {
   console.log(`trial: ${opts.kind}, intent ${opts.intent}, base ${opts.base} (${baseSha.slice(0, 9)}), ${opts.samples} per arm`);
   for (const s of samples) console.log(`${s.name}\t${s.arm} ${s.n}\tplugin root ${s.pluginRoot}\tproject ${s.project}`);
   console.log(`input: ${inputFile(out)}`);
-  if (opts.project) console.log(store ? `craft-bar store: ${store}, copied into each project` : 'craft-bar store: the project has none, so each sample captures the craft bar itself');
 }
 
 /** How a sample's last session ended, or null where none was started. */
@@ -174,7 +162,7 @@ function endOf(sample) {
   };
 }
 
-/** Moves what a failed attempt left out of the sample's folder, and puts its project back as committed, its craft-bar store kept: what it captured is still the craft bar. */
+/** Moves what a failed attempt left out of the sample's folder, and puts its project back as committed. */
 function setAside(out, sample) {
   const failed = join(out, 'failed', sample.name);
   if (existsSync(failed)) throw new UsageError(`${sample.name} failed twice: the trial ends here, and the owner is told why`);
@@ -182,7 +170,7 @@ function setAside(out, sample) {
   for (const f of readdirSync(sample.dir)) if (f !== 'project') renameSync(join(sample.dir, f), join(failed, f));
   for (const d of ['sheet', 'work']) mkdirSync(join(sample.dir, d));
   git(['reset', '--quiet', '--hard'], sample.project);
-  git(['clean', '-fdxq', '-e', 'node_modules', '-e', `${STATE_DIR}/craft-bar`], sample.project);
+  git(['clean', '-fdxq', '-e', 'node_modules'], sample.project);
 }
 
 async function runSamples(opts) {

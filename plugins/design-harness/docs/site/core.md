@@ -73,9 +73,9 @@ with their words; failing again, today's stays and the report says so (`docs/sit
 The shared table's rows, extended for the site:
 
 - **Capture** — takes today's page and the built one, the craft bar's pictures
-  (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"), and makes each
-  set a reading reads. In a creation it also writes the craft bar's ambition for the homepage
-  job and files the bar's crops after the build's commit (7).
+  (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"), and makes each set
+  a reading reads. In a creation it also writes the notes the craft bar's ambition lacks on a site,
+  and files the bar's crops after the build's commit (7).
 - **Design review (Assessment A)** — in an improve run, resumed for the copy-fit pass; a page built
   whole it reviews once, as built (6).
 - **Directions** — on a page built whole, finds its idea and lays it out, as
@@ -223,17 +223,23 @@ not reflect changes it (`docs/site/page.md` → 6).
 7. **The craft bar, captured.** In every run that reviews or draws a page the capture agent takes
    each craft-bar site's homepage into the run's craft-bar snapshot, and the parts the run's
    readings need (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"). They
-   say how well made a page must be, never which pages or sections it has.
+   say how well made a page must be, never which pages or sections it has. **In the homepage's job**
+   the run first has the bar's ambition written, `design-harness craft-bar ambition
+   <scratchpad>/craft-bar-ambition.md --surface <s>`: on exit 3 it names the sites it has no notes
+   on, which the capture agent writes before anything else (the same file → „The craft bar's
+   ambition"). The capture agent works beside the rest of the job (`docs/engine/deputy.md` → „The
+   rest"), and nothing but those notes waits for it: a builder whose page stands opens the captures
+   that are in by then.
 
 ## 3 — Diagnose
 
 - **A page built whole is not reviewed at the diagnosis.** Neither Assessment A nor Assessment B
   starts at step 3, no section or piece is read, and no before score is recorded: there is no design
   to judge, the site's starter page and a page that carries only its frame included. The page's
-  agents start as their docs say, and only what reads the craft bar waits for its captures. Step 4
-  prints that it is a new page. Step 6 runs Assessment A on the built page once, with no
-  before captures and no before findings, by its card, the page's idea and what each section shows
-  and does: it scores nothing, no score is recorded, and step 7 prints none.
+  agents start as their docs say, and none waits for the craft bar's captures. Step 4 prints that it
+  is a new page. Step 6 runs Assessment A on the built page once, with no before captures and no
+  before findings, by its card, the page's idea and what each section shows and does: it scores
+  nothing, no score is recorded, and step 7 prints none.
 - **Assessment A** (an improve run's diagnosis) also gets the product facts (what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), `IDENTITY.md`, whose fixed core binds its proposals, the section and header crops
@@ -818,7 +824,7 @@ Beside the shared report:
   craft-bar site of the plugin's list replaced (`docs/site/readings.md` → „The craft bar, looked
   at"), committed at once. The copy-fit pass's lines are put in and taken out again. Everything else
   — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, and the
-  craft-bar store under `<main tree>/.design-harness/`, which git ignores.
+  craft-bar store outside the project.
 - **Every picture `design-harness generate-image` makes** has its `out` in the scratchpad; no comp
   folder is kept in the project. Two pictures or more are made in one `--batch`, never as separate
   calls in one message, which run one after another.

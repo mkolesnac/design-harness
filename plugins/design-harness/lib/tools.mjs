@@ -218,7 +218,7 @@ export const TOOLS = [
     name: 'craft-bar',
     run: 'node',
     path: 'tools/craft-bar/craft-bar.mjs',
-    summary: "the plugin's list of reference sites (list), and the shared store of their captures: snapshot what is fresh, save what a run took, status",
+    summary: "the plugin's list of reference sites (list), how far a surface's reference sites go (ambition), and the computer's store of their captures: snapshot what is fresh, save what a run took, status",
   },
   {
     name: 'openai-usage',

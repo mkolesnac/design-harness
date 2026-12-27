@@ -3,8 +3,8 @@
  * take, and what it saves back. Tested by `craft-bar.test.mjs`.
  *
  * The store keeps what site design runs capture of the craft-bar sites (the surface's
- * `PRODUCT.md` → „The craft bar", the one list of them), so the next run reuses it instead of
- * capturing every site again. One folder per site per capture day, and a run's snapshot
+ * `PRODUCT.md` → „The craft bar", the one list of them), so the next run, of any project on the
+ * machine, reuses it instead of capturing every site again. One folder per site per capture day, and a run's snapshot
  * of it in the scratchpad has the same layout per site:
  *
  *   <site>/
@@ -21,6 +21,8 @@
  *     type.md          its type and density table, at the judging width and the owner's
  *     pages/<kind>/    its nearest page of a kind (product, pricing, about): the slices
  *                      and sections.md, or none.md where the site has no such page
+ *     ambition.md      how far the site goes, in amounts (`ambitionLib.mjs`), for a site the
+ *                      plugin ships no notes on
  *     notes.md         how it was captured: what --dismiss-consent pressed or hid, any
  *                      --css a dialog still needed, a covered slice
  */
@@ -247,9 +249,9 @@ export function listLines(collection) {
 /** Parse the command line; `maxAge` is the default age (`defaults.craftBar.maxAgeDays`). */
 export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) {
   const [command, ...rest] = argv;
-  const opts = { command, dir: null, need: [], maxAge, refresh: [] };
-  if (!['list', 'status', 'snapshot', 'save', 'path'].includes(command ?? '')) {
-    return { error: 'the first argument is list, status, snapshot, save or path' };
+  const opts = { command, dir: null, need: [], maxAge, refresh: [], without: [] };
+  if (!['list', 'ambition', 'status', 'snapshot', 'save', 'path'].includes(command ?? '')) {
+    return { error: 'the first argument is list, ambition, status, snapshot, save or path' };
   }
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
@@ -263,13 +265,13 @@ export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) 
       const n = Number(rest[++i]);
       if (!Number.isInteger(n) || n < 1) return { error: '--max-age takes a whole number of days, 1 or more' };
       opts.maxAge = n;
-    } else if (a === '--refresh' && command === 'snapshot') {
+    } else if ((a === '--refresh' && command === 'snapshot') || (a === '--without' && command === 'ambition')) {
       const v = rest[++i];
-      if (!v) return { error: '--refresh takes a comma-separated list of sites' };
-      opts.refresh = v.split(',').map((x) => x.trim()).filter(Boolean);
+      if (!v) return { error: `${a} takes a comma-separated list of sites` };
+      opts[a.slice(2)] = v.split(',').map((x) => x.trim()).filter(Boolean);
     } else if (a.startsWith('--')) {
       return { error: `unknown option ${a}` };
-    } else if ((command === 'snapshot' || command === 'save') && !opts.dir) {
+    } else if (['ambition', 'snapshot', 'save'].includes(command) && !opts.dir) {
       opts.dir = a;
     } else {
       return { error: `unexpected argument ${a}` };
@@ -278,6 +280,7 @@ export function parseCraftBarArgs(argv, { maxAge = DEFAULT_MAX_AGE_DAYS } = {}) 
   if ((command === 'snapshot' || command === 'save') && !opts.dir) {
     return { error: `${command} takes the run's snapshot folder in the scratchpad` };
   }
+  if (command === 'ambition' && !opts.dir) return { error: 'ambition takes the file to write' };
   if (opts.need.length === 0) opts.need = ['home', 'sections'];
   return opts;
 }

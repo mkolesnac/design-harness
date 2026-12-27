@@ -117,13 +117,13 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   (`tests/config.test.mjs`) and is given in the fixture. The fixture's `PRODUCT.md`
   files keep „The craft bar" and „Design-run instructions" (`tests/config.test.mjs`).
 - **Project state** a tool writes goes under `<main tree>/.design-harness/` (from
-  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, a
+  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, the captures
+  of the craft bar's sites in one store for every project, `~/.cache/design-harness/craft-bar/`, a
   session's record of the sheets it made and showed the owner under
-  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). Two tools keep
-  theirs where they run: `critique-storage` under the `.design-harness/` of the project
-  root it resolves from its working folder, `concept-seed` under that of its working
-  folder (a surface's root or a worktree), with the seed salt at
-  `~/.cache/design-harness/seed-salt` (else beside the ledger).
+  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). Two tools keep theirs where
+  they run: `critique-storage` under the `.design-harness/` of the project root it resolves from its
+  working folder, `concept-seed` under that of its working folder (a surface's root or a worktree),
+  with the seed salt at `~/.cache/design-harness/seed-salt` (else beside the ledger).
 - **A session's scratch goes in one folder.** What a session working on the plugin makes
   for its own work and does not commit (a showcase's or a trial's folder, a copy of the repository to try a
   change in, a patch set aside, the output of a background command, a server's log, a page
