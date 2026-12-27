@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * craft-bar — prints the plugin's list of reference sites, and keeps the store of what site
- * design runs capture of the craft-bar sites, shared by every run and every worktree, so a run
- * captures only what is missing or old.
+ * design runs capture of the craft-bar sites, one for the whole machine, so a site is captured once
+ * for all its projects and a run captures only what is missing or old.
  *
  * Usage:
  *   design-harness craft-bar list
+ *   design-harness craft-bar ambition <file> [--without <site,…>] [--surface NAME]
  *   design-harness craft-bar snapshot <scratchpad>/craft-bar --need home[,crops,type] [--max-age 30] [--refresh <site,…>] [--surface NAME]
  *   design-harness craft-bar save <scratchpad>/craft-bar [--surface NAME]
  *   design-harness craft-bar status [--need …] [--max-age 30] [--surface NAME]
@@ -14,6 +15,14 @@
  * `list` prints the plugin's own list (`defaults.craftBar.collection`), a site per line: what
  * it sells, how strong its colour is and how far its look goes. A new site's setup takes two that
  * suit the product. It needs no settings file and writes nothing.
+ *
+ * `ambition` writes the craft bar's ambition into `<file>`: how far the surface's sites go, in
+ * amounts, as `docs/site/readings.md` → „The craft bar's ambition" says. It puts together notes, one
+ * file per site. Those of the plugin's own list ship with it (`notes/<site>.md`), so a run whose
+ * sites are all on the list waits for no capture; another site's are `ambition.md` in its newest
+ * capture under `--max-age` days, written once by the agent that captured it. Where a site has
+ * none, nothing is written: it is listed as one to take, exit 3. `--without` leaves out a site
+ * that cannot be captured.
  *
  * The sites are the surface's `PRODUCT.md` → „The craft bar" (the one list of them, one
  * URL per bullet; `config show` prints them as
@@ -47,8 +56,8 @@
  * — and removes from that capture a file the run took from it and then removed (a crop
  * left out), never putting back one another run removed meanwhile. A second capture of
  * one day goes into `<day>.2`, and every capture `--max-age` days old or more but a site's
- * newest is deleted. The store is `<main tree>/.design-harness/craft-bar/`, so every
- * worktree shares the main tree's.
+ * newest is deleted. The store is `~/.cache/design-harness/craft-bar/`: the sites are nobody's own
+ * project, and most projects take theirs from the one list.
  *
  * `status` prints the store itself: each site's newest capture, its age and what it holds.
  * `path` prints the store's folder.
@@ -56,9 +65,10 @@
  * Beside a site of the plugin's list that shows a dialog no refusal closes, `snapshot` prints
  * the `--css` its capture takes.
  *
- * Exit codes: 0 done · 1 bad arguments, no or an invalid settings file, no sites · 3 snapshot found something to take.
+ * Exit codes: 0 done · 1 bad arguments, no or an invalid settings file, no sites, notes that lack a
+ * topic · 3 snapshot or ambition found something to take.
  *
- * The pure half is `craftBarLib.mjs`, tested by `craft-bar.test.mjs`.
+ * The pure halves are `craftBarLib.mjs` and `ambitionLib.mjs`, tested by `craft-bar.test.mjs`.
  */
 import {
   copyFileSync,
@@ -70,12 +80,14 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { DEFAULTS } from '../../lib/defaults.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { projectContext } from '../../lib/projectRoot.mjs';
+import { NOTES_FILE, composeAmbition, parseNotes } from './ambitionLib.mjs';
 import {
   MANIFEST,
   cropFloor,
@@ -95,10 +107,10 @@ import {
   partsOf,
 } from './craftBarLib.mjs';
 
-/** The store: `<main tree>/.design-harness/craft-bar/`. */
-function storeRoot(stateDir) {
-  return join(stateDir, 'craft-bar');
-}
+/** The notes that ship with the plugin, one file per site of its list. */
+const NOTES = join(dirname(fileURLToPath(import.meta.url)), 'notes');
+/** The store, one for every project on the machine: `~/.cache/design-harness/craft-bar/`. */
+const STORE = join(homedir(), '.cache', 'design-harness', 'craft-bar');
 
 function listFiles(dir) {
   if (!existsSync(dir)) return [];
@@ -310,6 +322,40 @@ function status(opts, sites, store, today, floorOf) {
   return 0;
 }
 
+/** Where a site's notes are: the plugin's own, else its newest capture's while that is fresh; or null. */
+function notesFile(site, store, opts, today) {
+  const own = join(NOTES, `${site}.md`);
+  if (DEFAULTS.craftBar.collection.some((c) => c.site === site) && existsSync(own)) return own;
+  const newest = newestOf(store, site);
+  const taken = newest.dir && join(newest.dir, NOTES_FILE);
+  return taken && freshness(newest.day, today, opts.maxAge).state === 'fresh' && existsSync(taken) ? taken : null;
+}
+
+function ambition(opts, bar, store, today) {
+  const sites = bar.filter((s) => !opts.without.includes(s));
+  if (sites.length === 0) {
+    console.error('craft-bar: no site is left, so there is no ambition');
+    return 1;
+  }
+  const files = sites.map((site) => ({ site, file: notesFile(site, store, opts, today) }));
+  const without = files.filter((f) => !f.file);
+  if (without.length) {
+    console.log(`No ambition yet: ${without.length} of ${sites.length} site(s) have no notes. To take, home,crops,type and then ${NOTES_FILE}, into the site's folder of the snapshot, and \`save\`:`);
+    for (const { site } of without) console.log(`  ${site}`);
+    return 3;
+  }
+  const notes = files.map(({ site, file }) => {
+    const parsed = parseNotes(readFileSync(file, 'utf8'));
+    if (parsed.error) throw new HarnessError(`the notes on ${site} (${file}) ${parsed.error}`);
+    return parsed;
+  });
+  const out = resolve(opts.dir);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, composeAmbition(notes));
+  console.log(`ambition: ${out}, from the notes on ${sites.length} site(s)`);
+  return 0;
+}
+
 async function main() {
   const { surface, rest: argv } = takeSurfaceOption(process.argv.slice(2));
   if (argv[0] === 'list') {
@@ -327,7 +373,7 @@ async function main() {
       console.error(`craft-bar: ${opts.error}`);
       return 1;
     }
-    console.log(storeRoot(projectContext().stateDir));
+    console.log(STORE);
     return 0;
   }
   const found = await resolveSurface({ surface });
@@ -336,14 +382,12 @@ async function main() {
       'the craft-bar sites are a surface\'s PRODUCT.md → „The craft bar": run it inside a project with a design-harness.json (`design-harness setup` writes it)',
     );
   }
-  const { config } = found;
-  const limits = config.defaults.craftBar;
+  const limits = found.config.defaults.craftBar;
   const opts = parseCraftBarArgs(argv, { maxAge: limits.maxAgeDays });
   if (opts.error) {
     console.error(`craft-bar: ${opts.error}`);
     return 1;
   }
-  const store = storeRoot(config.stateDir);
   const sites = [...new Set(found.surface.craftBar)];
   if (sites.length === 0) {
     console.error(
@@ -351,16 +395,17 @@ async function main() {
     );
     return 1;
   }
-  const unknown = opts.refresh.find((s) => !sites.includes(s));
+  const unknown = [...opts.refresh, ...opts.without].find((s) => !sites.includes(s));
   if (unknown) {
     console.error(`craft-bar: ${unknown} is not in the craft bar (${sites.join(', ')})`);
     return 1;
   }
   const floorOf = { minCrops: limits.minCrops, minSites: limits.minCropSites };
   const today = localDay(new Date());
-  if (opts.command === 'snapshot') return snapshot(opts, sites, store, today, floorOf);
-  if (opts.command === 'save') return save(opts, sites, store, today);
-  return status(opts, sites, store, today, floorOf);
+  if (opts.command === 'snapshot') return snapshot(opts, sites, STORE, today, floorOf);
+  if (opts.command === 'ambition') return ambition(opts, sites, STORE, today);
+  if (opts.command === 'save') return save(opts, sites, STORE, today);
+  return status(opts, sites, STORE, today, floorOf);
 }
 
 runMain('craft-bar', main);

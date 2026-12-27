@@ -81,7 +81,7 @@ those files under the same numbers.
     the range's lines, its picture where it has one, the product facts, `PRODUCT.md`, the persona
     cards, the navigation's items, `docs/site/page.md` → 3, 3a below, `docs/site/graphics.md`, what
     of `docs/site/pictures.md` its pictures need, the craft bar's ambition and, to be opened only
-    once its page stands, the path of the craft bar's captures, the site's mechanics („Design-run
+    once its page stands, the path of the craft bar's snapshot, the site's mechanics („Design-run
     instructions") and, where the project has a `ui` surface, how to capture the app
     (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
     - **It starts from the picture and may go beyond it.** The picture gives the mood, the colours,
@@ -114,15 +114,15 @@ those files under the same numbers.
       viewport, at the first of the wide ones and on the phone, each window's answer to *easy to
       follow* written in a line, tries each picture and each thing that moves or is used, and puts
       right what the defect check (below) names. Then, its card written, it opens the craft bar's
-      captures for the first time and answers for its own page what the design review will be asked
-      (`docs/site/core.md` → 6 → „A page built whole gets its one design review here"): held beside
-      those sites, what makes it look less finished, window by window, and, those sites set aside,
-      which window looks unfinished or ready-made or is hard to use, each answer written in a line.
-      It mends the gravest first, by its own look's means: the sites say how finished a page is, and
-      none of their layouts, leads, colours or faces comes in. Each thing mended is looked at beside
-      those like it on the page. It goes round again until it would call nothing left serious, three
-      times at most, measures again what it changed after the defect check and puts that right, and
-      names in its return what is still serious.
+      captures for the first time, those that are in by then, and answers for its own page what the
+      design review will be asked (`docs/site/core.md` → 6 → „A page built whole gets its one design
+      review here"): held beside those sites, what makes it look less finished, window by window,
+      and, those sites set aside, which window looks unfinished or ready-made or is hard to use,
+      each answer written in a line. It mends the gravest first, by its own look's means: the sites
+      say how finished a page is, and none of their layouts, leads, colours or faces comes in. Each
+      thing mended is looked at beside those like it on the page. It goes round again until it would
+      call nothing left serious, three times at most, measures again what it changed after the
+      defect check and puts that right, and names in its return what is still serious.
     - **It writes the look down** before it looks at its page, and brings it in line after, in
       `<scratchpad>/look-<name>.md`, the page's **card**: 3a's parts, a sentence or two each, as
       built, with the values used (faces, sizes, colours with their jobs, spacing), what happens in

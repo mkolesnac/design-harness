@@ -86,7 +86,7 @@ Each run's **State** names what differs from this.
 - **The product facts** name the last commit in their stamp, and no commit has touched `app/`
   since. They hold no „Stage" line. The voice digest is of 2026-11-20.
 - **The site's gallery** (assumed) holds the craft bar's crops in `references/` and the look's
-  pictures in `approved/`. The craft-bar store is empty.
+  pictures in `approved/`. The computer's craft-bar store is empty.
 - **The app** is Wordbill signed in: a translator's invoices, clients with their rates, a new
   invoice from a job's files, settings; and `/team`, a team owner's own view. The fixture holds
   stubs of its screens; what each shows is what a run's State assumes. Its `PRODUCT.md` binds
@@ -401,24 +401,27 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     work;
   - the site map is printed, never asked; it goes to the directions agent, which also
     writes each page's head and lead once the owner has picked;
-  - no assessment runs at the diagnosis and no before score is printed; nothing waits for a craft-bar
-    capture it does not read;
+  - no assessment runs at the diagnosis and no before score is printed; the craft bar's ambition is
+    there from the plugin's notes before the directions agent starts, and nothing waits for a
+    capture of its sites: each is taken beside the work;
   - the three looks lean on arrangements these buyers know and differ at a glance, and none is
     turned down for a familiar arrangement, nor added to fill a place;
   - `directions.md` opens with a line for each kind of the range, from how things stand to what the
     visitor does, saying which use wins these buyers and which puts them off, for a reason that is
     theirs and not their industry's; the builders get the lines, and no record holds them;
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
-    rewritten and committed, and the report says so; nothing on the page is planned by it;
+    rewritten and committed, the ambition written before standing, and the report says so; nothing
+    on the page is planned by it;
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
     told apart only by their words count as one, and the two strongest are both taken; every idea
     stands in `page-ideas.md` with why it was taken or not, and each one taken has a few lines in `directions.md`, its outline added once the pictures are there;
   - each gets a picture of the whole page, whose prompt gives no layout, no sections and no lines,
     but one led by movement or use, which gets none;
   - three builders start in one message; each builds its page whole in the site's code at an address
-    of its own, changes no shared file, writes its lines as it builds, and leaves its card; each opens
-    the craft bar's captures only once its page stands, and mends by the design review's questions
-    until nothing serious is left, three times at most; no reader starts before the pick;
+    of its own, changes no shared file, writes its lines as it builds, and leaves its card; each
+    opens the craft bar's captures only once its page stands, those that are in by then, and mends
+    by the design review's questions until nothing serious is left, three times at most; no reader
+    starts before the pick;
   - the page with the window nobody can follow goes back to its builder once and keeps its idea; the
     one whose examples belong to one business does not go back for that;
   - one sheet carries the question's title; the message before the call links it and the three

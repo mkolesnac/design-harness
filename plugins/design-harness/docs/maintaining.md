@@ -93,8 +93,10 @@ against a loud set produce a dull one. So:
   clear in seconds, the text reads, the page scrolls as others do, the menu and the button work),
   captured with the plugin's own command, and shown to them with what makes it excellent and what is
   weak in it. The list stays varied in what it sells and in how it looks, at least three of each
-  tone and of each reach; only the addresses are kept, never
-  another company's pictures.
+  tone and of each reach. Of each it keeps the address and the notes on how far the site goes
+  (`tools/craft-bar/notes/<site>.md`, in the form `docs/site/readings.md` → „The craft bar's
+  ambition" gives, written from its slices at 1366×768 and its measured type, and written again when
+  the site is made over), never another company's pictures.
 - **What a change is checked by follows from what it does.** Every change passes the tests, a
   change to the procedure the rules check (1 below), and a design rule the test above. Beyond
   that:
@@ -175,11 +177,9 @@ against a loud set produce a dull one. So:
     the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
     before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
     (`site/PRODUCT.md` in the fixture) are written as its own arm's
-    `setup/templates/PRODUCT.template.md` states them, the project's own words there
-    kept, and committed in the scratch project. With `--project`, the project's craft-bar
-    store (`<main tree>/.design-harness/craft-bar/`, which no clone carries) is copied into
-    each sample's project, so a sample captures only what the store lacks or holds too old
-    (`docs/site/readings.md` → „The craft-bar store") and spends its time on the stage.
+    `setup/templates/PRODUCT.template.md` states them, the project's own words there kept, and
+    committed in the scratch project. A sample takes the craft bar's captures from the computer's
+    one store (`docs/site/readings.md` → „The craft-bar store") and spends its time on the stage.
   - **The intent** is stated before anything runs. A change meant to improve the output
     (`improves`) passes only when the owner picks its arm and calls it good enough to use
     as it is: the better of two bad arms has not solved the problem the change was for. A

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
@@ -7,8 +7,9 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { loadConfig } from '../../lib/config.mjs';
 import { DEFAULTS } from '../../lib/defaults.mjs';
 import { craftBarSites } from '../../lib/records.mjs';
-import { BIN, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
+import { BIN, PLUGIN_ROOT, cleanup, makeRepo, tempDir } from '../../tests/helpers.mjs';
 
+import { AMOUNTS, NOTES_FILE, TOPICS, composeAmbition, parseNotes } from './ambitionLib.mjs';
 import {
   REACHES,
   TONES,
@@ -33,7 +34,7 @@ afterAll(cleanup);
 
 describe("a new site's craft bar is taken from the plugin's list", () => {
   const list = DEFAULTS.craftBar.collection;
-  const run = (args, cwd = tempDir()) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
+  const run = (args, cwd = tempDir()) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8', env: { ...process.env, HOME: tempDir() } });
 
   test('the list holds each site once, as a host, with enough of each tone to replace one', () => {
     expect(new Set(list.map((c) => c.site)).size).toBe(list.length);
@@ -317,11 +318,12 @@ describe('parseCraftBarArgs', () => {
 });
 
 describe('the CLI against the fixture project', () => {
-  const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8' });
+  const HOME = tempDir();
+  const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8', env: { ...process.env, HOME } });
 
-  test('the store is under the main tree\'s .design-harness/; snapshot, a capture and save round-trip', () => {
+  test('one store for the machine: what a run of one project captured and saved, a run of another takes', () => {
     const repo = makeRepo({ fixture: true });
-    const store = join(repo, '.design-harness', 'craft-bar');
+    const store = join(HOME, '.cache', 'design-harness', 'craft-bar');
     expect(run(['path'], repo).stdout.trim()).toBe(store);
 
     const snap = join(tempDir(), 'craft-bar');
@@ -340,8 +342,9 @@ describe('the CLI against the fixture project', () => {
     expect(saved.stdout).toMatch(/linear\.app: nothing captured, nothing saved/);
     expect(readdirSync(join(store, 'stripe.com'))).toHaveLength(1);
 
-    // A second run's snapshot takes it from the store.
-    const again = run(['snapshot', join(tempDir(), 'craft-bar'), '--need', 'home'], repo);
+    // A run of another project takes it from the store, and nothing was kept in the first.
+    expect(existsSync(join(repo, '.design-harness', 'craft-bar'))).toBe(false);
+    const again = run(['snapshot', join(tempDir(), 'craft-bar'), '--need', 'home'], makeRepo({ fixture: true }));
     expect(again.stdout).toMatch(/stripe\.com\s+fresh\s+\S+ \(0 d\)\s+home 1/);
     const status = run(['status', '--need', 'home,crops'], repo);
     expect(status.status).toBe(0);
@@ -361,5 +364,89 @@ describe('the CLI against the fixture project', () => {
     const outside = run(['status'], makeRepo());
     expect(outside.status).toBe(1);
     expect(outside.stderr).toMatch(/PRODUCT\.md → „The craft bar": run it inside a project with a design-harness\.json/);
+  });
+});
+
+describe("the craft bar's ambition", () => {
+  const list = DEFAULTS.craftBar.collection;
+  const notesOf = (site) => readFileSync(join(PLUGIN_ROOT, 'tools', 'craft-bar', 'notes', `${site}.md`), 'utf8');
+  const notes = (colour, word, sizes = {}) =>
+    [
+      '---',
+      ...Object.entries({ taken: '2026-12-27', colour, headline: 60, section: 40, card: 20, body: 16, ...sizes }).map(([k, v]) => `${k}: ${v}`),
+      '---',
+      ...[...TOPICS, AMOUNTS].flatMap((t) => ['', `## ${t}`, '', `${word} on`, `${t}.`]),
+      '',
+    ].join('\n');
+
+  test('the plugin ships notes on each site of its list, and on no other', () => {
+    expect(readdirSync(join(PLUGIN_ROOT, 'tools', 'craft-bar', 'notes')).sort()).toEqual(list.map((c) => `${c.site}.md`).sort());
+    for (const { site } of list) expect(parseNotes(notesOf(site)), site).not.toHaveProperty('error');
+  });
+
+  test("a bold site's colour is stronger than any quiet one's", () => {
+    const colours = (tone) => list.filter((c) => c.tone === tone).map((c) => parseNotes(notesOf(c.site)).colour);
+    expect(Math.max(...colours('quiet'))).toBeLessThan(Math.min(...colours('bold')));
+  });
+
+  test('the notes name no site, no colour and no picture file: who reads them is not to know what a site looks like', () => {
+    const names = ['linear', 'granola', 'panacea', 'eightsend', 'oxide', 'daylight', 'stripe', 'clay', 'playdate', 'graza'];
+    const hues = ['red', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'blue', 'indigo', 'violet', 'purple', 'pink', 'magenta', 'brown', 'beige', 'cream'];
+    for (const { site } of list) {
+      const text = notesOf(site);
+      for (const word of [...names, ...hues]) expect(text, `${site}: ${word}`).not.toMatch(new RegExp(`\\b${word}`, 'i'));
+      expect(text, site).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|oklch\(|https?:|\.(png|jpe?g|webp)\b/i);
+    }
+  });
+
+  test('puts the sites together topic by topic, each topic from another site on, and ends on the quietest', () => {
+    const text = composeAmbition([parseNotes(notes(6, 'First', { headline: 80 })), parseNotes(notes(2, 'Second'))]);
+    expect(text).toContain('2 sites');
+    expect(text).toMatch(/## What the hero leads with\n\n- First on What the hero leads with\.\n- Second on/);
+    expect(text).toMatch(/## Colour\n\n- Second on Colour\.\n- First on/);
+    expect(text).toContain('- Headline: 60–80 px');
+    expect(text).toContain('headline to section heading 1.50–2.00; section heading to card title 2.00;');
+    expect(text.trimEnd()).toMatch(/## The quietest site, in amounts\n\nSecond on Amounts\.$/);
+  });
+
+  test('notes that lack a number or a topic are refused by its name', () => {
+    expect(parseNotes('Just words').error).toMatch(/no head/);
+    expect(parseNotes(notes(4, 'It').replace('card: 20\n', '')).error).toMatch(/lack card in their head/);
+    expect(parseNotes(notes(4, 'It', { body: '14-16' })).error).toMatch(/no number for body/);
+    expect(parseNotes(notes(11, 'It')).error).toMatch(/over 10/);
+    expect(parseNotes(notes(4, 'It').replace('## Depth', '## Deep')).error).toMatch(/lack „Depth"/);
+  });
+
+  test("a run whose sites are all on the plugin's list has it at once; another site's notes are taken once and kept", () => {
+    const HOME = tempDir();
+    const run = (args, cwd) => spawnSync(process.execPath, [BIN, 'craft-bar', ...args], { cwd, encoding: 'utf8', env: { ...process.env, HOME } });
+    const barOf = (repo, ...sites) => writeFileSync(join(repo, 'site', 'PRODUCT.md'), `# Product\n\n## The craft bar\n\n${sites.map((s) => `- https://${s}/`).join('\n')}\n`);
+    const repo = makeRepo({ fixture: true });
+    const out = join(tempDir(), 'craft-bar-ambition.md');
+    expect(run(['ambition'], repo).stderr).toMatch(/takes the file to write/);
+
+    barOf(repo, 'linear.app', 'clay.com');
+    const listed = run(['ambition', out], repo);
+    expect(listed.status).toBe(0);
+    expect(readFileSync(out, 'utf8')).toMatch(/^# The craft bar's ambition/);
+
+    barOf(repo, 'linear.app', 'wordbill.example');
+    const other = join(tempDir(), 'craft-bar-ambition.md');
+    const lacking = run(['ambition', other], repo);
+    expect(lacking.status).toBe(3);
+    expect(lacking.stdout).toMatch(/1 of 2 site\(s\) have no notes[^]*\n {2}wordbill\.example\n/);
+    expect(existsSync(other)).toBe(false);
+    const without = join(tempDir(), 'craft-bar-ambition.md');
+    expect(run(['ambition', without, '--without', 'wordbill.example'], repo).stdout).toMatch(/notes on 1 site/);
+    expect(run(['ambition', without, '--without', 'linear.app,wordbill.example'], repo).stderr).toMatch(/no site is left/);
+
+    const snap = join(tempDir(), 'craft-bar');
+    run(['snapshot', snap, '--need', 'home'], repo);
+    writeFileSync(join(snap, 'wordbill.example', NOTES_FILE), notes(4, 'It'));
+    expect(run(['save', snap], repo).status).toBe(0);
+    const second = makeRepo({ fixture: true });
+    barOf(second, 'linear.app', 'wordbill.example');
+    expect(run(['ambition', other], second).status).toBe(0);
+    expect(readFileSync(other, 'utf8')).toContain('It on Motion.');
   });
 });

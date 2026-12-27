@@ -222,7 +222,7 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     rmSync(dir, { recursive: true });
   });
 
-  test("prepare on a project: one sample per arm for look, each a clone holding the project's craft-bar store, which a failed attempt's clean-up keeps", () => {
+  test("prepare on a project: one sample per arm for look, each a clone, put back as committed after a failed attempt", () => {
     const dir = realpathSync(mkdtempSync(join(tmpdir(), 'trial-project-')));
     const project = join(dir, 'project');
     const out = join(dir, 't');
@@ -232,15 +232,11 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     writeFileSync(join(project, 'README.md'), 'A project.');
     git('add', '-A');
     git('commit', '-q', '-m', 'A project');
-    const capture = join('.design-harness', 'craft-bar', 'example.com', '2026-12-01', 'home');
-    mkdirSync(join(project, capture), { recursive: true });
-    writeFileSync(join(project, capture, 'done.md'), 'taken');
     const prepared = spawnSync('node', [SCRIPT, 'prepare', '--kind', 'look', '--base', 'HEAD', '--intent', 'improves', '--project', project, '--out', out], { encoding: 'utf8' });
     expect(prepared.stderr).toBe('');
     expect(prepared.stdout).toContain('1 per arm');
-    expect(prepared.stdout).toContain(`craft-bar store: ${join(project, '.design-harness', 'craft-bar')}, copied into each project`);
     expect(readdirSync(out).filter((f) => /^s\d+$/.test(f)).sort()).toEqual(['s1', 's2']);
-    for (const s of ['s1', 's2']) expect(readFileSync(join(out, s, 'project', capture, 'done.md'), 'utf8')).toBe('taken');
+    for (const s of ['s1', 's2']) expect(readFileSync(join(out, s, 'project', 'README.md'), 'utf8')).toBe('A project.');
 
     const bin = join(dir, 'bin');
     mkdirSync(bin);
@@ -255,7 +251,6 @@ console.log(JSON.stringify({ is_error: false, result: 'failed: the renders', tot
     expect(run().status).toBe(1);
     expect(existsSync(join(out, 's1', 'project', 'left.txt'))).toBe(true);
     expect(readdirSync(join(out, 'failed'))).toEqual(['s1', 's2']);
-    expect(readFileSync(join(out, 's1', 'project', capture, 'done.md'), 'utf8')).toBe('taken');
     rmSync(dir, { recursive: true });
   });
 });

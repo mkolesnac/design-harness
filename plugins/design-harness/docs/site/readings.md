@@ -183,8 +183,9 @@ every part below is skipped, and step 4 says so.
   old site's, and captures what it lists. Twice at most for one place, which then stays empty, its
   bullet taken out. Where the gallery's `references/` holds the old site's crops, they and their
   lines in its `README.md` give way to the new site's, cut for it. Where the run has a worktree, it
-  commits those files alone. The report says in a line which site went, why, and what took its
-  place. A site the owner named is never replaced, nor one an earlier setup searched for.
+  commits those files alone. An ambition written before it stands. The report says in a line which
+  site went, why, and what took its place. A site the owner named is never replaced, nor one an
+  earlier setup searched for.
 - **Its product pictures and designed graphics** (`crops/<nn>.png`): every one the slices show,
   cropped whole with `design-harness crop`. A graphic its slice shows caught in motion (half
   drawn, partly lit, between two states) is also filmed: its selector, one that matches it
@@ -224,36 +225,48 @@ craft bar sets how much, never what". What any other page's builder takes from i
 
 For the homepage job alone, which renders directions: the directions agent opens no capture or crop
 of the craft bar's sites until the language is set, and learns from this file how far to go and
-nothing of what any site looks like. Once the type tables and the crops, with their filmstrips, are
-in, the capture agent writes `<scratchpad>/craft-bar-ambition.md`, the bar read as a whole from
-those and the homepages' slices. It names no site, no colour value, no typeface and no move one site
-is known by, and says, counted across the sites: what their heroes lead with (the product, a
-photograph, an illustration, a gradient, a field drawn in code, type alone); how strong their colour
-is, where it stands (none, an accent, fields, in the pictures) and what it comes from (a material,
-an image, a gradient, a field drawn in code, a flat fill); whether their grounds are light or dark
-and how their sections are told apart; their depth; how much of their pages is pictures, and how
-finished those are; how those pictures stand (how large beside their section, framed, tilted or
-bare, and on what ground); what moves and what it tells; and the range of their headline,
-section-heading and body sizes and of the steps between them, from the type tables. Last, the bar's
-quietest site read as a whole, named by no site and in amounts alone, never what they come from,
-what moves or how: how strong its colour is, how much depth it carries and how finished its pictures
-are — the floor of a quiet direction and, where less is asked for, of every one (`docs/site/look.md`
-→ 3a → „The craft bar sets how much, never what"). Every count of kinds measures how much the sites
-carry: the directions agent reads it for how much, never for what to take, and what moves on the
-sites for how well it moves, never for how much a direction must.
+nothing of what any site looks like. `design-harness craft-bar ambition
+<scratchpad>/craft-bar-ambition.md --surface <s>` writes it from notes on each site: topic by topic
+what the sites' heroes lead with, their colour, their grounds, their depth, their pictures and how
+those stand, what moves, and their type; then the sizes across the sites; last, the quietest site in
+amounts alone, the floor of a quiet direction and, where less is asked for, of every one
+(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). The directions agent reads
+all of it for how much the sites carry, never for what to take, and what moves on them for how well
+it moves, never for how much a direction must.
+
+**The notes on a site of the plugin's list ship with it**, so where every site is one the file is
+there at once and no direction waits for a capture. A site that is not has its notes written once
+per capture, for every run on this computer: the command writes nothing, names each such site and
+exits 3. Before anything else the capture agent then takes that site's `home`, `crops` with their
+filmstrips and `type`, writes `ambition.md` into its folder of the snapshot, runs `craft-bar save`,
+and the command again, which says what a file lacks. A site that cannot be captured is left out with
+`--without <site>`; with none left there is no ambition. The file:
+
+- **Its head**, between two lines of `---`, a line each: `taken:` the day; `colour:` how strong the
+  site's colour is, 1 (next to none) to 10 (saturated fields nearly everywhere); `headline:`,
+  `section:`, `card:`, `body:` the usual size of each level in px, one number, from `type.md`.
+- **Then nine headings (`## …`), a paragraph under each:** `What the hero leads with` (the product,
+  a photograph, an illustration, a gradient, a field drawn in code, type alone); `Colour` (how
+  strong, where it stands, what it comes from); `Grounds` (light or dark, how sections are told
+  apart); `Depth`; `Pictures` (how much of the page, of what, how finished); `How the pictures
+  stand` (how large beside their section, framed, tilted or bare, on what ground); `Motion` (what
+  moves and what it tells); `Type` (sizes, weights, line heights, density); `Amounts` (how strong
+  the colour, how much depth, how many pictures and how finished, never what they come from, what
+  moves or how).
+- **It names no site, no colour, no typeface and no move the site is known by.**
 
 ## The craft-bar store
 
 The captures are kept between runs, since the sites change far more slowly than runs come:
-`design-harness craft-bar` keeps one capture per site per day, under the main tree's
-`.design-harness/craft-bar/`, for every worktree. The store keeps captures, crops and tables, and no
-run's reading of them.
+`design-harness craft-bar` keeps one capture per site per day in
+`~/.cache/design-harness/craft-bar/`, for every project on the computer. The store keeps captures,
+crops, tables and the notes on a site, and no run's reading of them.
 
 - **Start with** `design-harness craft-bar snapshot <scratchpad>/craft-bar --need <parts>`, the
   parts this run reads: `home` on every run that reviews or draws a page; `crops` where it renders
   directions, or where the gallery's `README.md` says the craft bar's pictures are not cut yet, or
   where it builds a motion judged beside the craft bar's moving pieces (`docs/site/graphics.md` →
-  „How a motion is filmed"); `type` where it renders directions or first screens or builds. That
+  „How a motion is filmed"); `type` where an improve run renders first screens or builds. That
   copies each site's capture under `defaults.craftBar.maxAgeDays` days old into a folder per site
   and prints what each still lacks, exiting 3 while anything is (a list to take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any

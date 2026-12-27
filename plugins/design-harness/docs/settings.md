@@ -376,10 +376,10 @@ records".
     each with who picked it and when, or that it is from the plugin's list and why it suits, and the
     owner's reason where the owner gave one (`- https://example.com/ (picked by the owner,
     <date>)`). The one list of them:
-    `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path
-    where it has one. Read by `design-harness craft-bar` (what it snapshots and saves) and by
-    every step that looks at the craft bar. **Absent or empty:** the run looks at no craft
-    bar, its captures, crops and type tables are skipped, which step 4 says.
+    `config show` prints its sites as `surfaces.<s>.craftBar`, a host with its path where it has
+    one. Read by `design-harness craft-bar` (what it snapshots and saves, and the ambition it
+    writes) and by every step that looks at the craft bar. **Absent or empty:** the run looks at no
+    craft bar, its captures, crops and type tables are skipped, which step 4 says.
   - **„Design-run instructions"** — the project's own rules every design run of the
     surface follows, beyond the plugin's procedure: a rule that binds the whole run as a
     bullet, a rule that binds one step under a `###` heading naming the step (`### 3 —
@@ -621,7 +621,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `sells`, its `tone` (`quiet` or `bold`, how strong its colour is), its `reach` (`close` to what
   visitors know, or its `own`) and, where its capture needs it, the `css` that hides a dialog.
   `design-harness craft-bar list` prints them; a setup takes two that suit, where the owner names
-  none. They measure finish, and are no source of a style.
+  none. They measure finish, and are no source of a style. The plugin ships notes on how far each
+  goes (`docs/site/readings.md` → „The craft bar's ambition"), and none of their pictures.
 - **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again;
   **`defaults.craftBar.minCrops`** — `6`, and **`defaults.craftBar.minCropSites`** — `2`:
   the crops' floor, that many crops from at least that many sites, under which `design-harness
@@ -752,13 +753,14 @@ The owner starts skills; the skills, their agents and the hooks call `design-har
 ## What `config show` adds
 
 Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
-parent of the git common dir), `tree` (the worktree's name, `main` in the main tree),
-`stateDir` (`<main tree>/.design-harness/`, the tools' project state: the craft-bar store, the
-spend ledger, the pending image generations, what each site and README was last checked
-against, the saved sign-ins and creations; `critique-storage` and `concept-seed` keep theirs in
-the `.design-harness/` of the folder they run for, which git ignores too), `userStateDir`
-(`~/.cache/design-harness/<project-slug>/`), `port` (with `--port`), `surface` (with
-`--surface`), `defaults`, and `imageKeys` („The image keys"). Per surface:
+parent of the git common dir), `tree` (the worktree's name, `main` in the main tree), `stateDir`
+(`<main tree>/.design-harness/`, the tools' project state: the spend ledger, the pending image
+generations, what each site and README was last checked against, the saved sign-ins and creations;
+`critique-storage` and `concept-seed` keep theirs in the `.design-harness/` of the folder they run
+for, which git ignores too), `userStateDir` (`~/.cache/design-harness/<project-slug>/`; the captures
+of the craft bar's sites are in `~/.cache/design-harness/craft-bar/`, one store for every project),
+`port` (with `--port`), `surface` (with `--surface`), `defaults`, and `imageKeys` („The image
+keys"). Per surface:
 
 - `records` — the records folder as `records.folder` and every record's absolute path
   by its name;
