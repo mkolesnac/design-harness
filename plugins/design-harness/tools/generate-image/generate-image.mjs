@@ -20,17 +20,29 @@
 //     --out <file> [--ref <image file or URL>]... [--size 1536x1024]
 //     [--quality medium] [--model gpt-image-2.6-flare]
 //     [--background transparent|opaque|auto]
+//   design-harness generate-image --batch <file.json>
+//
+// --batch makes several pictures, five at a time: calls sent to Claude Code's Bash tool in
+// one message run one after another, so a page's pictures made that way take minutes. The
+// file is a JSON list with one object per picture, its keys the flags above without their
+// dashes ("ref" a string or a list), its paths read from the working folder:
+//   [{"prompt-file": "a.txt", "out": "a.png", "size": "1024x1536", "quality": "high"}]
+// It is checked whole before anything is requested. A picture the API turns away as one too
+// many at once (429) is asked for again. One that fails stops none of the others; the last
+// line on stderr then names those that failed, the only ones to run again.
 //
 // --background needs a .png --out and also asks for PNG output. Reads OPENAI_API_KEY
 // and DESIGN_HARNESS_IMAGE_FAKE from io.env. Prints one success line on stdout:
 //   IMAGE: <out> (<size>, <quality>, <model>, billed to your OpenAI key); prompt embedded + sidecar at <out>.json
 //   IMAGE: <out> (<W>x<H>, fake synthetic comp, $0.00, no API call)
-// Exit 0 on success, 1 on any failure (its reason on stderr).
+// Exit 0 on success, 1 on any failure (its reason on stderr; of a batch, where any failed).
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync, inflateSync, constants as zlibConstants } from 'node:zlib';
+
+import { mapLimit } from '../../lib/claudeCli.mjs';
 
 export const DEFAULT_MODEL = 'gpt-image-2.6-flare';
 const API_BASE = 'https://api.openai.com/v1';
@@ -456,6 +468,80 @@ async function bodyText(response) {
   }
 }
 
+// --- several pictures in one call (--batch), the plugin's own ----------------------------
+
+const BATCH_AT_ONCE = 5;
+const BATCH_KEYS = ['prompt', 'prompt-file', 'out', 'ref', 'size', 'quality', 'model', 'background'];
+/** How often a picture turned away with a 429 is asked for again, and how long is waited before each. */
+const BATCH_RETRIES = 4;
+const BATCH_RETRY_MS = 20_000;
+
+/**
+ * A batch file's pictures, each as the arguments of a call of its own (after the verb).
+ * Throws, naming the picture by its place, on anything a call could not be made from.
+ * @param {string} text the file's content
+ * @returns {string[][]}
+ */
+export function batchArgs(text) {
+  const list = JSON.parse(text);
+  if (!Array.isArray(list) || list.length === 0) throw new Error('it must be a list with one object per picture');
+  const outs = new Set();
+  return list.map((entry, i) => {
+    const fail = (why) => {
+      throw new Error(`picture ${i + 1}: ${why}`);
+    };
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) fail('not an object');
+    const args = [];
+    for (const [key, value] of Object.entries(entry)) {
+      if (!BATCH_KEYS.includes(key)) fail(`unknown key "${key}" (${BATCH_KEYS.join(', ')})`);
+      for (const v of key === 'ref' && Array.isArray(value) ? value : [value]) {
+        if (typeof v !== 'string' || v === '' || v.startsWith('--')) fail(`"${key}" must be text that does not start with --`);
+        args.push(`--${key}`, v);
+      }
+    }
+    if (!entry.out) fail('no "out"');
+    if (!entry.prompt && !entry['prompt-file']) fail('no "prompt" or "prompt-file"');
+    if (outs.has(entry.out)) fail(`"out" ${entry.out} is an earlier picture's too`);
+    outs.add(entry.out);
+    return args;
+  });
+}
+
+/** Runs a batch file's pictures; the exit code is 1 where any of them failed. */
+async function runBatch(args, io) {
+  const file = arg(args, 'batch');
+  if (file === null || args.length !== 2) {
+    io.err('generate-image: --batch takes one JSON file and no other flag.\n');
+    return 1;
+  }
+  let calls;
+  try {
+    calls = batchArgs(readFileSync(resolve(io.cwd, file), 'utf8'));
+  } catch (e) {
+    io.err(`generate-image: --batch ${file}: ${e.code ? nodeReadError(file, e) : e.message}; nothing was generated.\n`);
+    return 1;
+  }
+  const sleep = io.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms)));
+  const failed = [];
+  await mapLimit(calls, BATCH_AT_ONCE, async (call) => {
+    const out = arg(call, 'out');
+    for (let tries = 0; ; tries++) {
+      let said = '';
+      const code = await runGenerateImage(call, { ...io, err: (t) => (said += t) });
+      const tooMany = said.includes('API error 429') && !said.includes('insufficient_quota');
+      if (code !== 0 && tooMany && tries < BATCH_RETRIES) {
+        await sleep(BATCH_RETRY_MS);
+        continue;
+      }
+      if (said) io.err(`${out}: ${said}`);
+      if (code !== 0) failed.push(out);
+      return;
+    }
+  });
+  if (failed.length > 0) io.err(`generate-image: ${failed.length} of ${calls.length} pictures failed: ${failed.join(', ')}\n`);
+  return failed.length > 0 ? 1 : 0;
+}
+
 // --- the job ---------------------------------------------------------------------------
 
 /**
@@ -463,6 +549,7 @@ async function bodyText(response) {
  * err(text), fetch? }; `fetch` defaults to globalThis.fetch. Returns the exit code.
  */
 export async function runGenerateImage(args, io) {
+  if (args.includes('--batch')) return runBatch(args, io);
   const fetchFn = io.fetch ?? globalThis.fetch;
   const env = io.env ?? {};
   const cwd = io.cwd;

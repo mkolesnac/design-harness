@@ -38,7 +38,7 @@ export const TOOLS = [
     name: 'generate-image',
     run: 'node',
     path: 'tools/generate-image/generate-image.mjs',
-    summary: "one picture from OpenAI's image API, billed to the user's key, its prompt embedded",
+    summary: "a picture, or a batch of them at once, from OpenAI's image API, billed to the user's key, its prompt embedded",
   },
   {
     name: 'static-server',

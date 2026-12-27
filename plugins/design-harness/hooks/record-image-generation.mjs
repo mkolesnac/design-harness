@@ -10,7 +10,7 @@
  * a loop or a variable `--out` is counted as it ran. How many reference images each call
  * sent is read from the command (shell_invocations.py beside this file), matched to the
  * image by its `--out` path, or taken from the command when every call in it sent the same
- * number; otherwise the image records `refs: null`. A call counts as the dispatcher's
+ * number; a `--batch` call's are read from its file; otherwise the image records `refs: null`. A call counts as the dispatcher's
  * (`design-harness generate-image`); a 4.x call's form (`design-harness impeccable
  * generate-image`, `impeccable generate-image`) is no longer a command and counts nothing.
  *
@@ -35,6 +35,7 @@ import { fileURLToPath } from 'node:url';
 
 import { activeRoot, isCloudSession, parsePayload } from '../lib/hooks/gate.mjs';
 import { projectContext } from '../lib/projectRoot.mjs';
+import { batchArgs } from '../tools/generate-image/generate-image.mjs';
 import { appendLedger, imageLedgerEntry, ledgerFile, parseImageLines, readGenerateImageArgs } from '../tools/openai-usage/openaiUsageLib.mjs';
 
 const PENDING_NAME = 'image-gen-pending.json';
@@ -90,11 +91,22 @@ function readCalls(command, cwd) {
     const call = readGenerateImageArgs(args);
     if (!call) continue;
     calls += 1;
-    counts.add(call.refs);
-    if (call.out) byOut.set(resolve(dir, call.out), call.refs);
+    for (const { out, refs } of call.batch ? batchPictures(resolve(dir, call.batch)) : [call]) {
+      counts.add(refs);
+      if (out) byOut.set(resolve(dir, out), refs);
+    }
   }
   if (counts.size === 1) byOut.set('*', [...counts][0]);
   return { calls, byOut, parsed: true };
+}
+
+/** The `--out` path and reference count of each picture in a batch file; one unknown count where it cannot be read. */
+function batchPictures(file) {
+  try {
+    return batchArgs(readFileSync(file, 'utf8')).map((args) => readGenerateImageArgs(['generate-image', ...args]));
+  } catch {
+    return [{ out: null, refs: null }];
+  }
 }
 
 function record(images, { command, cwd, at, ledger }) {
