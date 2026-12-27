@@ -1,18 +1,23 @@
 /**
  * record-image-generation.mjs — writes one OpenAI spend-ledger line per image that
  * `design-harness generate-image` made, invoked by record-image-generation.sh
- * with a hook payload on stdin (PostToolUse of a Bash call, Stop, or SessionEnd).
+ * with a hook payload on stdin (PostToolUse or PostToolUseFailure of a Bash call, Stop, or
+ * SessionEnd).
  *
  * What was billed comes from the command's own success lines
  * (`IMAGE: <path> (<size>, <quality>, <model>, billed to your OpenAI key)`,
- * `parseImageLines`): a refused or failed call prints none, and a command that only
+ * `parseImageLines`): a picture refused or failed prints none, and a command that only
  * mentions generate-image (a grep, a heredoc, a commit message) prints none either, while
  * a loop or a variable `--out` is counted as it ran. How many reference images each call
  * sent is read from the command (shell_invocations.py beside this file), matched to the
  * image by its `--out` path, or taken from the command when every call in it sent the same
- * number; a `--batch` call's are read from its file; otherwise the image records `refs: null`. A call counts as the dispatcher's
- * (`design-harness generate-image`); a 4.x call's form (`design-harness impeccable
- * generate-image`, `impeccable generate-image`) is no longer a command and counts nothing.
+ * number; a `--batch` call's are read from its file; otherwise the image records
+ * `refs: null`. A call counts as the dispatcher's (`design-harness generate-image`); a 4.x
+ * call's form (`design-harness impeccable generate-image`, `impeccable generate-image`) is
+ * no longer a command and counts nothing.
+ *
+ * A command that exits non-zero comes as PostToolUseFailure, its output in `error`: a batch
+ * of which one picture failed has printed a line for each of the others, which were billed.
  *
  * A call started with `run_in_background` has no output when PostToolUse fires. Its task
  * id is queued in the pending file (<main tree>/.design-harness/image-gen-pending.json)
@@ -205,7 +210,7 @@ function main() {
         writePending(pendingFile, [...readPending(pendingFile), { taskId, command, cwd, at: new Date().toISOString(), recorded: 0 }]);
       }
     } else if (command.includes('generate-image')) {
-      record(parseImageLines(responseText(response)), { command, cwd, at: new Date(), ledger });
+      record(parseImageLines(responseText(response ?? payload.error)), { command, cwd, at: new Date(), ledger });
     }
   }
   resolvePending(pendingFile, ledger);

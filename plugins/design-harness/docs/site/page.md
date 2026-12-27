@@ -251,7 +251,8 @@ lines of a run or a collection (3) and the small sketch in code that weighs a fo
 
 **The picked homepage moves in.** It is built already, so nothing on it is drawn again, and the site
 gets it for its own. The page's builder does this, resumed (a fresh implementer with the card, where
-it cannot be, or where its last completion notification reports over ~250k `subagent_tokens`):
+it cannot be, or where its last completion notification reports over ~250k `subagent_tokens`, who is
+the page's builder from then on):
 
 1. **The first commit:** the two other pages go, with their folders. The picked one takes the index
    page's place, the starter page going, and its components, styles and pictures the places and
@@ -318,6 +319,11 @@ any other once its builder is back. All the checks start together, so far as the
   them.
 - **What it looks like, where it leads and what is measured:** `docs/site/core.md` → 6 → „A page
   made whole is checked once".
+- **In a creation, the next page to build is captured with it**, and its siblings (`docs/site/core.md`
+  → 2b), where the captures above do not hold them, with what `design-harness page-text` prints of
+  each, into the folder „The next page is prepared meanwhile" (below) names. It is the queue's next
+  entry; in the homepage's job, the first of the queue it will report, settled now with its note
+  (`docs/site/structure.md` → 7). A page the owner has dropped is passed over.
 
 **Every mark goes on one list, and the page's builder, resumed, answers them all in one round**,
 with the checks' words before it: it writes the line again, shows another thing, or takes the part
@@ -343,12 +349,15 @@ the same fault on the pages the creation has built before and mends it there, wi
 touched and never the headline the owner picked; the run opens each, and `run.md` names them. In an
 improve run the site's other pages stay as they are, and the report names the fault.
 
-**The next page is prepared meanwhile**, in a creation whose queue holds one. Once the round is with
-its builder, the run starts that page's inventory agent (`docs/site/core.md` → 2b) and, once it is
-back, its directions agent (3), with this round's marks as what was turned down here. They write into
-`<the session's scratchpad>/<the creation's id>/next-<page>/`, change no file of the site, and see it
-in captures taken before the round, never on the server while it is edited. That page's job takes
-from there what stands whole, and makes only the rest, or what a later word of the owner's changes.
+**The next page is prepared meanwhile**, in a creation with a page still to build. The page as built
+is committed first. Once the round is with its builder, the run starts the next page's inventory
+agent (`docs/site/core.md` → 2b) and, once it is back, its directions agent (3), with this round's
+marks as what was turned down here and every word of the owner's about that page, those kept for the
+creation too. They write into `<the session's scratchpad>/<the creation's id>/next-<page>/` and
+change no file of the site. While it is edited they see it only in the captures and the page text
+taken before the round, never on the server, and read its code and records from the commit before
+the round (`git show <commit>:<path>`). That page's job takes from there what stands whole, and
+makes only the rest, or what a word of the owner's they were not given changes.
 
 **Then the new lines alone are read:** the builder runs the page's headings, leads and captions
 through the evaluator (`docs/site/copy.md` → „The copy evaluator"), and the argument agent checks

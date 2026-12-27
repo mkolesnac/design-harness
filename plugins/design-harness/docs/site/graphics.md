@@ -266,9 +266,10 @@ less than one and a half times it; its prompt kept beside it for its record. The
 piece is laid over it: either on a surface the render leaves blank and facing the viewer, placed by
 that surface's box measured on the render (in % of it), so the HTML lies flat with no fitting; or
 across it as a staging, turned with it and clear of every lettered word (handwritten notes laid
-across a sheet). Every `generate-image` call names its `--out` in the scratchpad. Its words have
-passed the copy checks before it is rendered: the agent returns them first and renders on the answer
-(the builder of a whole page holds them to the facts itself).
+across a sheet). Every generated picture's `out` is in the scratchpad, and an agent with two or more
+to make at once makes them in one `generate-image --batch`. Its words have passed the copy checks
+before it is rendered: the agent returns them first and renders on the answer (the builder of a
+whole page holds them to the facts itself).
 
 **Its lettering is read before it is used.** Each render — one that letters no words too,
 against an empty list — is laid first on the colour behind the piece (its mean where that ground

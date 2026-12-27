@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Image-generation spend recorder. Runs on every Bash PostToolUse, and on Stop and
-# SessionEnd, so the common path must cost close to nothing: slurp stdin, and only pay a
+# Image-generation spend recorder. Runs on every Bash PostToolUse and PostToolUseFailure,
+# and on Stop and SessionEnd, so the common path must cost close to nothing: slurp stdin, and only pay a
 # node startup when the payload mentions generate-image or a background generation is
 # still queued (<main tree>/.design-harness/image-gen-pending.json).
 #

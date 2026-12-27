@@ -261,6 +261,17 @@ describe('record-image-generation', () => {
     const ledger = join(repo, '.design-harness', 'openai-usage.jsonl');
     const batch = readFileSync(ledger, 'utf8').trim().split('\n').slice(1).map((l) => JSON.parse(l));
     expect(batch.map((r) => [r.out, r.refs])).toEqual([['b.png', 0], ['a.png', 2]]);
+
+    // a batch of which one picture failed exits 1: the ones it made were billed, and are counted
+    runHook('record-image-generation.sh', {
+      ...payload,
+      hook_event_name: 'PostToolUseFailure',
+      tool_input: { command: 'design-harness generate-image --batch batch.json' },
+      tool_response: undefined,
+      error: 'Exit code 1\nIMAGE: a.png (1536x1024, high, gpt-image-2, billed to your OpenAI key)\nb.png: generate-image: API error 400: refused',
+    });
+    const failed = readFileSync(ledger, 'utf8').trim().split('\n').slice(3).map((l) => JSON.parse(l));
+    expect(failed.map((r) => [r.out, r.refs])).toEqual([['a.png', 2]]);
     writeFileSync(ledger, `${JSON.stringify(rows[0])}\n`);
 
     // a command that only mentions generate-image prints no IMAGE line: nothing recorded

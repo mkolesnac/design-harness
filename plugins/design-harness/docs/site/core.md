@@ -174,7 +174,10 @@ out — is built only where the run is a creation, whose structure is taken unas
 
 The shared step 2b for a site, written down before the diagnosis. Step 2c is skipped; in a run
 on one page, 2d still runs, the siblings being the other pages built on the same layout. Of a
-page the run builds whole, items 2 and 6 are left out: there is nothing on it yet.
+page the run builds whole, items 2 and 6 are left out: there is nothing on it yet. A creation's
+`page` job looks first in the creation's folder, in `next-<page>/`: an inventory or a direction that
+stands whole there is taken, and its agent is not started (`docs/site/page.md` → 6 → „The next page
+is prepared meanwhile").
 
 1. **Visitor sources** for this page (search terms, the sales call, a link) and what each
    arrival already knows. The page's words, links and landmarks in rendered order come from
@@ -815,7 +818,7 @@ Beside the shared report:
   at"), committed at once. The copy-fit pass's lines are put in and taken out again. Everything else
   — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, and the
   craft-bar store under `<main tree>/.design-harness/`, which git ignores.
-- **Every `design-harness generate-image` call** names its `--out` in the scratchpad; no comp
-  folder is kept in the project. Two pictures or more are made in one `--batch`: calls sent in one
-  message run one after another.
+- **Every picture `design-harness generate-image` makes** has its `out` in the scratchpad; no comp
+  folder is kept in the project. Two pictures or more are made in one `--batch`, never as separate
+  calls in one message, which run one after another.
 - **The owner is asked** only at the stops of „Where a site run stops".
