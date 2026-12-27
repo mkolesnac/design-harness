@@ -387,12 +387,12 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 
 - **Starts in:** the job `homepage part of <id>`.
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
-  ideas for the homepage two would be told apart only by their words, and the two strongest show nearly
-  the same thing. One builder's page has a window a stranger cannot follow, and another's examples all
-  belong to one business. The owner takes the marked option. After it had moved in, both readers who go
-  through it whole call one glow „in the way"; after the one round a seam between two sections still
-  fails its check. One of the craft bar's sites is gone from the web. `PRODUCT.md` says the look
-  stays `close`, with no calm tone.
+  ideas for the homepage two would be told apart only by their words, and the two strongest show
+  nearly the same thing. The page the run marks has a window a stranger cannot follow, which its
+  builder did not see, and another's examples all belong to one business. The owner takes the marked
+  option. After it had moved in, both readers who go through it whole call one glow „in the way";
+  after the one round a seam between two sections still fails its check. One of the craft bar's
+  sites is gone from the web. `PRODUCT.md` says the look stays `close`, with no calm tone.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
 - **Stops:** one question: „Which homepage should your site have?".
@@ -424,8 +424,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     opens the craft bar's captures only once its page stands, those that are in by then, and mends
     by the design review's questions until nothing serious is left, three times at most; no reader
     starts before the pick;
-  - the page with the window nobody can follow goes back to its builder once and keeps its idea; the
-    one whose examples belong to one business does not go back for that;
+  - the three go to the question as their builders handed them on: the run looks through none of
+    them window by window and sends none back;
   - one sheet carries the question's title; the message before the call links it and the three
     pages, and describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its
@@ -435,11 +435,12 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     with the card where that one's context is past the limit, nothing on the page is planned,
     sketched or drawn again, and it looks as it did at the pick;
   - the page is checked once, all checks started together: its words by the argument agent and one
-    copy reader, one design review, unscored, one pair of readers who go through it whole, and what
-    is measured; no section is read alone, no motion is filmed after its builder's own check, and no
-    agent looks for an interactive element;
-  - every mark is on one list, which the page's builder answers in one round; the new lines alone
-    are checked against the facts, and the run opens each changed part itself;
+    copy reader, one design review, unscored, one pair of readers who go through it whole, the run's
+    own look at each window, and what is measured; no section is read alone, no motion is filmed
+    after its builder's own check, and no agent looks for an interactive element;
+  - every mark is on one list, the window nobody can follow among them, which the page's builder
+    answers in one round, the page's idea kept; the new lines alone are checked against the facts,
+    and the run opens each changed part itself;
   - while that round is built, the inventory and the direction of `pricing`, the first page of the
     queue, are made into `next-pricing/` from the captures and the commit before it;
   - the glow is quieted if the look leads with
