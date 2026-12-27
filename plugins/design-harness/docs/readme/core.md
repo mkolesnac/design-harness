@@ -23,10 +23,8 @@ mechanical rules a reader should never trip on are `design-harness doc-rules`'s.
 
 ## Where a README run stops
 
-- **Writing it whole**, once, at the top picture: which of two first screens, where
-  „Pictures" leaves its kind open (3 → „The top picture"), or which account a screenshot of
-  the app may show, where „Pictures" names a screenshot and no account (5 → „A screenshot of
-  the app").
+- **Writing it whole**: which account a screenshot of the app may show, where „Pictures" names a
+  screenshot and no account (5 → „A screenshot of the app").
 - **Improving it**: a fix a binding rule blocks (`docs/engine/steps.md` → 3), and the
   lessons, once the work is done (→ 8).
 - **Either**: the sign-in a screenshot needs, where the session lacks it (→ 2 → „Signing
@@ -255,8 +253,8 @@ terminal session where one is at hand, each a kind „Pictures" allows. A screen
 is never one of the two: it is made only where „Pictures" names it. Then the 30-second reader
 reads each first screen alone (`design-harness blind-read --surface <s> --question readme
 "a=<a's first screen, light, judging viewport>" "b=<b's first screen, light, judging
-viewport>"`), and the one whose reading gives the higher FIRST-SCREEN is the recommendation,
-the drawing agent's own order breaking a tie.
+viewport>"`), and the one whose reading gives the higher FIRST-SCREEN is taken, unasked, the drawing
+agent's own order breaking a tie.
 
 ## 4 — Print the recommendation
 
@@ -282,13 +280,10 @@ that change, and no score):
 **Either**: each picture to be made — its kind, what it shows, where it stands, and, where it
 moves, in one line what the motion shows that the still does not.
 
-**Where two first screens were drawn**, the print leaves the first screen and the top picture
-to the sheet, and gives what holds whichever is picked. The question is asked as
-`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet" says: one
-option per first screen, the recommended one first and marked „(Recommended)", each
-described by what its reading found, in one sentence; on the sheet, each stands at the
-judging viewport, light above dark. The picked first screen is then printed verbatim with its
-top picture's line, and both go into the spec.
+**Where two first screens were drawn**, the first screen printed is the one taken, with a line on
+what its reading found and one on the other: its kind of top picture, and why it was passed over.
+The report names the other too, for the owner to ask for. The one taken and its top picture's line
+go into the spec.
 
 ## 5 — Build
 

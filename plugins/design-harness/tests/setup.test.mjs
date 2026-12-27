@@ -302,7 +302,7 @@ describe('setup writes the settings file', () => {
     expect(app.unsure).toEqual(['kind', 'language', 'signIn', 'start']);
     expect(app.problems[0]).toMatch(/^surfaces\.app\.language: not detected/);
     const text = await setup(bare, ['--dry-run']);
-    expect(text.out).toMatch(/kind {8}ui .* — unsure: the owner is asked/);
+    expect(text.out).toMatch(/kind {8}ui .* — unsure: read the code, else ask the owner/);
     expect(text.out).toContain('to correct: surfaces.app.language: not detected');
     const answered = await setup(bare, ['--yes', '--set', 'app.kind=ui', '--set', 'app.language=en', '--set', 'app.signIn=null', '--set', 'app.start=npm --prefix app run preview -- --port {port}']);
     expect(answered.code).toBe(0);

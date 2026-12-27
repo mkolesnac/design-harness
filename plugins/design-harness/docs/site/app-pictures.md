@@ -2,8 +2,8 @@
 
 Read only where the project has a `ui` surface (`surfaces.<u>.kind` `ui` in the settings): then
 a picture of the app may also be a **composed capture**, a tightly cropped detail of a real
-screen of the app, captured from that surface signed in as the demo account the owner names at
-that time. Where the project has no `ui` surface no capture is taken, no brief carries one, and
+screen of the app, captured from that surface signed in as the demo account
+(„Which account", below). Where the project has no `ui` surface no capture is taken, no brief carries one, and
 the pictures of the app are designed pieces, generated pictures, the real things the product
 made that may be shown and examples (`docs/site/graphics.md` → „What is real in it") alone; a designed piece is then checked against what `docs/site/graphics.md` → „Every
 picture of the app starts as a brief" → „The screen" names (something the product made or shows that may be shown and carries the claim, else the product facts) rather than against a capture, and nothing below applies.
@@ -22,7 +22,7 @@ never with a command of the project's, signed in as the **demo account** — the
 the owner names for pictures of the product, never a test account, whose names and data
 are made up:
 
-- **Its server.** When the run first needs a capture — before it starts the first agent that
+- **Its server.** When the run first needs a capture, or the `homepage` job a sign-in — before it starts the first agent that
   captures `<u>` (a picture agent writing its briefs, a new page's builder, or the agent drawing a
   first screen where the argument gives a proof a picture of the app as its carrier), whose prompt
   then carries `surfaces.<u>.url` — the orchestrator resolves `<u>` as `docs/engine/steps.md` → 0 →
@@ -37,30 +37,38 @@ are made up:
   answer after step 1's wait, the run stops the command it started and goes on without captures:
   every brief says „no capture taken" (below, „The brief's screen") and the report says why. The run
   stops a server it started for `<u>` before its report: the report's preview link is the site's.
-- **Which account.** When the run first needs a capture, it asks the owner once which account is
-  the demo account, unless the session already knows it (the owner named it in this session);
-  the answer holds for every tree, and its sign-in is saved per tree (below). A `page` job of a
-  creation asks nobody: the demo account is the one this session or the creation's saved notes
-  know, else the one `<u>`'s `### 2 — Capture` calls the demo account, and where neither names
-  one, or the session has no credentials for it and no sign-in is saved for this tree, no
-  capture is taken — every brief says „no capture taken", and the report names, among what needs
-  the owner, the account or the variables the job lacked.
+- **Which account.** Where `surfaces.<u>.signIn` is `null` there is none: captures are taken signed
+  out, and nothing below about an account or a sign-in applies. When an improve run first needs a
+  capture, it asks the owner once which account is the demo account, unless the session already
+  knows it (the owner named it in this session); the answer holds for every tree, and its sign-in is
+  saved per tree (below). **A job of a creation asks nobody**: the demo account is the one the
+  creation's saved notes give, as the owner answered at setup (`docs/site/setup.md` → S1 → topic 8),
+  else the one `<u>`'s `### 2 — Capture` calls the demo account. The `homepage` job signs in first
+  of all, once the site's server and `<u>`'s answer, so that nothing waits for the owner later: with
+  the account's variables, or, on „I'll sign in myself in the browser", by the window
+  `design-harness login <u>` opens, which one line tells them of first. Where the notes say „Make
+  example pictures instead", where neither they nor the instructions name an account and the owner
+  is not to sign in, where a named account's variables are not set, or where that one sign-in fails
+  or is left, no capture is taken and nobody is asked again — every brief says „no capture taken",
+  and the report names, among what needs the owner, the account or the variables the job lacked. A
+  `page` job uses the sign-in the homepage's saved.
 - **Its sign-in** is saved once per tree, as `docs/engine/steps.md` → 2 → „Signing in" says: the
-  credentials from the session — the variables `<u>`'s `PRODUCT.md` → „Design-run instructions"
-  → `### 2 — Capture` names for that account (the one passage of `<u>`'s records a site run
-  reads for its captures: `docs/engine/steps.md` → its opening), or what the owner told the
-  session for this tree — else asked of the owner once — or the owner signs in in the browser —
-  then `design-harness login <u> --base <its URL> [--user … --password …]`. They are never
-  written down. Where a sign-in of `<u>` was already saved for this tree before the run, the run
-  signs in again when it is not the demo account's. Where this session saved it (an earlier run
-  of the session, or an earlier job of the same creation), or the creation's saved notes name
-  its account, the run knows whose it is and asks nothing; else it asks the owner whether it is
-  the demo account's before it captures; a `page` job signs in again as the demo account where
-  it has its credentials, and otherwise captures in the saved sign-in and says so in the report.
+  credentials from the session — the variables `<u>`'s `PRODUCT.md` → „Design-run instructions" →
+  `### 2 — Capture` names for that account (the one passage of `<u>`'s records a site run reads for
+  its captures: `docs/engine/steps.md` → its opening), or what the owner told the session for this
+  tree — else, in an improve run, asked of the owner once — or the owner signs in in the browser —
+  then `design-harness login <u> --base <its URL> [--user … --password …]`. They are never written
+  down. Where a sign-in of `<u>` was already saved for this tree before the run, the run signs in
+  again when it is not the demo account's. Where this session saved it (an earlier run of the
+  session, or an earlier job of the same creation), or the creation's saved notes name its account,
+  the run knows whose it is and asks nothing; else it asks the owner whether it is the demo
+  account's before it captures; a creation's job signs in again as the demo account where it has its
+  credentials, and otherwise takes no capture and says so in the report.
 - **Every capture** of the run is taken in that state: `app-shots`, `measure` and
   `mock-shots` run with `--surface <u>` load it. A tool that stops with exit 3 (no
   saved sign-in, or one the app has expired) is answered by signing in again, never by
-  capturing signed out.
+  capturing signed out: by a creation's job only with the account's variables, else it takes no
+  further capture and its report says so.
 
 What is captured, and how:
 

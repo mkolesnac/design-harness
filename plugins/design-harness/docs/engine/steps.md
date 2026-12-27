@@ -33,10 +33,10 @@ with the three rules that open its file. Judging rules live there and in the sur
 A job of a creation (`homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`) takes these
 steps too, and differs from an improve run only here and as `docs/engine/create.md` says. It asks
 nothing but the one question its creation gives it (which of three homepages, for `homepage`;
-whether the whole app gets the look, for `new-look`; the top picture, for `readme`) and a sign-in
-the session lacks (2; a `page` or an `app` job not even that): wherever else a step asks or leaves a
-choice open, it takes its recommended answer and says so in its report, with the runner-up. What
-only the owner can decide or give goes into its report's `FOR THE CALLER:` part
+whether the whole app gets the look, for `new-look`; whose screens a screenshot shows, for `readme`)
+and a sign-in the session lacks (2; a site's jobs and an `app` job not even that): wherever else a
+step asks or leaves a choice open, it takes its recommended answer and says so in its report, with
+the runner-up. What only the owner can decide or give goes into its report's `FOR THE CALLER:` part
 (`docs/engine/deputy.md`), one „what needs the owner" line each: the decision, the job's
 recommendation, and the rule or fact it turns on. It works in the creation's worktree, saves as it
 goes (`docs/engine/saved-run.md`), merges nothing and files no lessons: the creation does both.
@@ -157,9 +157,9 @@ Then:
   `design-harness config show` from the project root: it checks the file and every record it points
   to first, and has git ignore the folders runs write into a tree (`docs/settings.md` → „Checking
   it"). Where it fails saying the file is missing, is version 1 or is out of date, write it as
-  `docs/settings.md` → „Writing the settings" says — the owner is asked only what the detection is
-  unsure of — and run it again. Another surface's missing records are only a warning, and never stop
-  the run.
+  `docs/settings.md` → „Writing the settings" says — asking only what
+  neither it nor the code settles — and run it again. Another surface's missing records are only a
+  warning, and never stop the run.
 - **Resolve the settings once.** From the project root run `design-harness config show --surface <s>
   --port auto` (`--port auto` picks the free port `{port}` stands for in `surfaces.<s>.start`,
   `surfaces.<s>.url` and `surfaces.<s>.checks`). Every step below names settings, records and
@@ -364,15 +364,14 @@ session nor the saved run's notes say (a site's pictures of the product: `docs/s
   the captured surface's „Design-run instructions" name for that account (under `### 2 — Capture`),
   or what the owner told the session for this tree. Where the session has none, ask the owner once
   (`AskUserQuestion`: the account's e-mail and password, or „I'll sign in myself in the browser"); a
-  creation's `page` job asks nobody, takes no capture of the app and goes on without. Never write
-  the credentials down — not in the scratchpad, a states file, the report or a record; where the
+  site creation's jobs ask nobody. Never write the credentials down — not in the scratchpad, a states file, the report or a record; where the
   session has them as variables, pass the variables, not their values (`--user "$<VAR>" --password
   "$<VAR>"`).
 - **Sign in** with `design-harness login <s> --base <the surface's URL> --user <u> --password <p>`;
   with the owner's „I'll sign in myself", `design-harness login <s> --base <URL>` run in the
   background — a headed browser opens on the sign-in page, and the state is saved once the owner has
   signed in. A failed sign-in exits 2 with the page's text and its error message: show it to the
-  owner and ask again once. Where no sign-in was saved for this tree before, the run's report (7)
+  owner and, save in a site creation, ask again once. Where no sign-in was saved for this tree before, the run's report (7)
   says in one line that one was saved, and as which accounts (each by its e-mail; never a password).
 - **A tool that stops with exit 3** has no saved sign-in for this tree, or the app has expired it (a
   page went to the sign-in page): sign in again as above, then run the tool again. The sign-in page
@@ -616,9 +615,8 @@ reads when they like, not a question the run waits on:
 
 Every one of these is the owner's to undo after seeing the result.
 
-**A choice between pictures is made on one sheet.** It holds for a creation's two choices of
-pictures: a site's three homepages (`docs/site/look.md`) and a README's top picture
-(`docs/readme/core.md`). The sheet, the message and the question each say what the other two do not,
+**A choice between pictures is made on one sheet**, a site's three homepages alone
+(`docs/site/look.md`). The sheet, the message and the question each say what the other two do not,
 save what a stop has two of them say, since the question may be all the owner sees:
 
 - **The sheet shows the options.** `design-harness option-sheet --numbered --out

@@ -156,8 +156,8 @@ to keep, that the one picked is then finished in about an hour, sometimes longer
 other page takes about an hour after it, by itself, and that they can leave meanwhile, since the
 question waits; **once setup has reported**, that nothing is asked for about an hour; **once the
 homepage is picked**, by the homepage's job, that it takes about an hour from here, sometimes
-longer, with nothing to answer. Where the project has an app that signs in and the session lacks its
-account, the first two add that the job may ask for it. An app's creation says, once setup has what
+longer, with nothing to answer. Where the owner signs in to their app themselves, the second says that
+its window opens now. An app's creation says, once setup has what
 the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
 they can leave meanwhile. A new look for an app says, before its first job, that the screens to
 decide on take about an hour, sometimes longer; once it is taken, how many are left, and that they
@@ -189,10 +189,10 @@ and did not finish is gone on with first. Where no setup runs and the owner's wo
 about the product the records do not hold, one background agent writes it into the record that keeps
 such a thing (`docs/settings.md` → „The records"), in the worktree once there is one, and commits.
 
-**A site whose product facts hold no „May be shown" line** is asked what
-may be shown before the homepage's job starts: `docs/site/setup.md` → S1 → topic 8, its question
-alone, where something is found. The answer, or that nothing was found, is written into the facts as that doc's „S2
-— The records" says, in the worktree once there is one, and committed.
+**A site whose product facts hold no „May be shown" line** is asked what may be shown before the
+homepage's job starts: `docs/site/setup.md` → S1 → topic 8, its question about real things alone,
+where something is found. The answer, or that nothing was found, is written into the facts as that
+doc's „S2 — The records" says, in the worktree once there is one, and committed.
 
 **A site that is published by files that stayed** is then made to fit them: where something was
 discarded and a file that stayed, `.github/` and the project's root included, names a build command,
@@ -206,7 +206,8 @@ A correction the owner sends, at any point of the creation, to what setup drafte
 or to any fact about the product is written as
 `docs/engine/setup.md` → „Step 5 — Check, report and commit" says, in the worktree once there is
 one, so the jobs after it read the corrected records. Saved as „2 — Setup", its section naming the
-surfaces set up, the open lines of setup's report and what the owner corrected.
+surfaces set up, the open lines of setup's report, the answer on the app's pictures and what the
+owner corrected.
 
 ## 3 — The worktree
 
@@ -229,18 +230,18 @@ too, the session leaves the worktree (`ExitWorktree` with `keep`), and `design-h
 <id>` takes it, its branch and the record.
 
 `create-readme`: the `readme` job (`docs/readme/run.md` → „The scope" → „Writing it whole"),
-asking only for the top picture, where its procedure does, and the sign-in a screenshot needs. Then
+asking only which account's screens a screenshot of the app may show, and the sign-in it needs. Then
 step 7. Saved as „4 — The README", its section naming the commits, the preview link, what the report
 says to publish first and what needs the owner.
 
 ## 5 — The homepage
 
 `create-site` alone: the `homepage` job, on the index page (`defaults.indexPage`). It settles the
-site's structure and takes it unasked (`docs/site/structure.md`), then asks **one
-question**, which of three homepages, each built whole in a look of its own, the site should have
-(`docs/site/look.md` → „Where a site run stops"), and besides only the sign-in where it captures the
-app. It moves the picked one in, checks and mends it once, builds every other page's frame, and
-writes the look into `IDENTITY.md`, which every page after it and every later run keeps.
+site's structure and takes it unasked (`docs/site/structure.md`), then asks **one question**, which
+of three homepages, each built whole in a look of its own, the site should have (`docs/site/look.md`
+→ „Where a site run stops"). It signs in to the app first, where setup's answer allows it. It
+moves the picked one in, checks and mends it once, builds every other page's frame, and writes the
+look into `IDENTITY.md`, which every page after it and every later run keeps.
 
 Its section in the creation's `run.md`, saved as „5 — The homepage", holds what the job returned:
 the homepage the owner picked, its idea, its headline and its look, with their words; the structure
@@ -472,10 +473,10 @@ and places, its detector lines and what it fixed go under `FOR THE CALLER:`, fro
 - **Its links.** A link to a page of the queue not built yet stands, listed as waiting for its page
   (`docs/site/core.md` → 6 → „The site's every link is followed").
 - **What it asks**: the setup's questions (what may be shown among them: 2), the homepage's one
-  call, the new look's one question, the README's top picture, and a sign-in the session lacks (a
-  `page` or an `app` job not even that). Everything else is taken as recommended and named in its
-  report, with the runner-up; a fix a binding rule blocks is narrowed and named in the creation's
-  `run.md` alone.
+  call, the new look's one question, which account a README's screenshot may show, and a sign-in the
+  session lacks (a site's jobs and an `app` job not even that). Everything else is taken as recommended
+  and named in its report, with the runner-up; a fix a binding rule blocks is narrowed and named in
+  the creation's `run.md` alone.
 - **Its end.** It reports as its procedure says, without the lessons line and, in a creation of a
   site, without what its checks found („What the report carries"), closes its record at once
   (`design-harness run finish`), and gives under `FOR THE CALLER:` (`docs/engine/deputy.md`, item 6)

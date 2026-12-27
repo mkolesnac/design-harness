@@ -188,7 +188,7 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   (`en`, `cs`). Required.
 - **Setup:** the `lang` of the `<html>` element of a built page (`dist/index.html` and
   the like), else of a source page or layout; else the records' language, by the
-  presets' `commonWords` in `PRODUCT.md` and `DESIGN.md`; else **unsure**, and asked
+  presets' `commonWords` in `PRODUCT.md` and `DESIGN.md`; else **unsure**
   (setup `--yes` without it stops and names the key).
 - **Read by:** the loader, which merges the preset as `surfaces.<s>.languagePreset`
   („Presets"); the copy, written in it; `design-harness evaluate-copy` (its `--lang` default
@@ -232,8 +232,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 
 ## How setup detects
 
-`design-harness setup` (`--help` prints its usage) asks no one: the skills ask („Writing the
-settings").
+`design-harness setup` (`--help` prints its usage) asks no one: the skills read the code, and ask
+only what it leaves open („Writing the settings").
 
 1. **It scans the project** to a depth of four folders (skipping hidden folders,
    `node_modules`, build output and `public`): every `package.json` whose dependencies
@@ -275,11 +275,17 @@ root:
 
 1. **Detect.** `design-harness setup --dry-run --json` (with `--surface <s>` where only
    that surface is to be detected, the others kept).
-2. **Ask only what is unsure.** A surface with nothing unsure and no problem is written
-   as detected, without a question. Each unsure value is one `AskUserQuestion`
-   question naming the surface's folder, four questions to a call; the `kind`
-   questions go first, in a call of their own, since a surface left out there is asked
-   nothing more:
+2. **Settle what is unsure by reading, and ask only what is left.** A surface with nothing unsure
+   and no problem is written as detected. An unsure value is one the scan could not tell, and the
+   code mostly can: before anything is asked, the folder's README, its `package.json`, its routes
+   and a few of its pages or screens are read, and what they show plainly is the answer, given with
+   `--set` — the `kind` (pages that sell the product to visitors are `site`, screens in which its
+   users work are `ui`, documentation, a component gallery, an example or an e-mail preview is no
+   design surface and is left out with `--drop`), the language its words are in, where one signs in
+   or that nobody does, the command that serves it. A value the reading leaves in doubt, as where
+   one folder holds the site and the app, is one `AskUserQuestion` question naming the surface's
+   folder, four questions to a call; the `kind` questions go first, in a call of their own, since a
+   surface left out there is asked nothing more:
    - **`kind`:** „What is `<root>/`?" — the detected kind first, marked
      „(Recommended)", as „The product's app" (`ui`) or „A marketing site" (`site`), then
      the other, then „Not a design surface" (`--drop <s>`).
@@ -304,8 +310,8 @@ root:
 3. **Write.** `design-harness setup --yes`, each answer as `--set <s>.<key>=<value>`
    and each surface left out as `--drop <s>`. A problem it names is fixed by asking
    that one value, never by editing the file.
-4. **Say what was written**, one line per surface — its name, kind, folder and how it
-   is served — so the owner can correct anything in their next message; a correction is
+4. **Say what was written**, one line per surface — its name, kind, folder and how it is served, and
+   any folder left out — so the owner can correct anything in their next message; a correction is
    one more `setup --yes --set …`.
 
 ## The records

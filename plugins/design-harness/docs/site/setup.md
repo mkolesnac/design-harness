@@ -19,14 +19,15 @@ those of these questions that apply:
 
 1. **The source** (topic 1), where neither a brief, the repository nor the existing site describes
    the product (what it is and who it is for).
-2. **Quotes and customers** (topic 7): whether the people quoted agreed, where quotes were found,
-   else the offer of proof. It is left out only where an earlier answer gave proof from peers.
+2. **Quotes** (topic 7): whether the people quoted agreed, where quotes were found.
 3. **What the site may show** (topic 8), where something was found.
+4. **The app's pictures** (topic 8), in a creation, where the project's app has a sign-in.
 
-Where nothing describes the product, the call holds the first two and is made before anything is
-read (in an empty repository the conductor has often made it already: its answers, `Answered
-already:` in your prompt, are read as below). Otherwise what describes the product is read first,
-and what the next paragraph's call would ask joins this one.
+Where none applies, there is no call. Where nothing describes the product, the call holds the first,
+and the fourth where it applies, and is made before anything is read (in an empty repository the
+conductor has often made it already: its answer, `Answered already:` in your prompt, is read as
+below). Otherwise what describes the product is read first, and what the next paragraph's call would
+ask joins this one.
 
 **One more call is made only where the site could not be written without it**: where the first
 leaves the product's name (topic 4), what it is, or what a visitor can do today (topic 1) unknown.
@@ -71,32 +72,32 @@ free answer. Of the answers and the options:
   where the owner names, restates or confirms its line. An argument that leads elsewhere than a
   draft needs no reason but selling better, and the voice digest may overturn one. With no
   description and no brief to draft from, it is open.
-- **A fact** — the product's name, its plans and price, what it never does, who runs the site,
-  every trust slot's content — is never proposed or drafted. Its answer is the one the brief, the
-  repository, a page of the existing site or an earlier answer gives (who runs the site and a
-  trust slot's content only as topic 7 finds them), marked as above, or the text the owner types;
-  never one the run wrote. **Where nothing found gives it, only the name is asked** (topic 4),
-  and proof from peers offered a place (topic 7). The others are written absent, not open, and named
-  in the found list's line of what was not found, where the owner gives one by correcting that line:
+- **A fact** — the product's name, its plans and price, what it never does, who runs the site, every
+  trust slot's content — is never proposed or drafted. Its answer is the one the brief, the
+  repository, a page of the existing site or an earlier answer gives (who runs the site and a trust
+  slot's content only as topic 7 finds them), marked as above, or the text the owner types; never
+  one the run wrote. **Where nothing found gives it, only the name is asked** (topic 4); the others
+  are written absent, not open, and named in the found list's line of what was not found, where the
+  owner gives one by correcting that line:
   - the plans and price: written „None yet.", so no page shows one;
   - what it never does: written „None named by the owner yet.", so no page promises a limit;
   - a trust slot's content, or who runs the site (topic 7).
 - **Typing goes under Other.** A question whose answer may be typed says so at the
   end of its own text, „Type it under Other." where its topic gives no other words, and
   no option points to „Other" — save a question that would otherwise have one option (the name or
-  the description with no answer found, topic 1's source question, topic 7's offer of proof, the
+  the description with no answer found, topic 1's source question, the
   questions of `docs/ui/setup.md` and `docs/readme/setup.md` that say so), since the tool takes none
   with one. Such a question offers „I'll type it under Other" beside that one: before it where it is
-  a closing option („Leave it open", „Nowhere yet", „None yet"), else after it. It carries no text
+  a closing option („Leave it open", „Nowhere yet"), else after it. It carries no text
   (picking an option and typing under „Other" exclude each other), so its description says what
   picking it answers and where to type, „Picking this `<leaves it open | answers „<that one
   option>">`: to answer, type under Other instead."; picked, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
-- **Every question offers „Leave it open" as its last option**, which writes the
-  `Open — needs the owner` line — save topic 1's source question, whose last is „Nowhere yet",
-  topic 7's offer of proof, whose last is „None yet", and topic 1's question of what a visitor can
-  do today, whose four set answers are all the tool holds: there, text typed under „Other" that only
-  declines („I don't know", „not decided") leaves it open.
+- **Every question offers „Leave it open" as its last option**, which writes the `Open — needs the
+  owner` line — save topic 1's source question, whose last is „Nowhere yet", topic 8's of the app's
+  pictures, whose two hold every answer, and topic 1's question of what a visitor can do today,
+  whose four set answers are all the tool holds: there, text typed under „Other" that only declines
+  („I don't know", „not decided") leaves it open.
 - **Plain words.** Every question and option is in words a person who has never
   designed or marketed a site understands: no design or marketing term (palette,
   typography, hierarchy, layout, persona, positioning, value proposition, conversion,
@@ -150,15 +151,8 @@ typed at its question, save the craft bar's sites, written `(picked by the owner
 corrected description has who arrives (topic 3) and topic 6 drafted again from it; a corrected
 language, market, reach of the look or craft bar is written as topics 2 and 6 say. One that says
 something is real and not what it is („we do have a guarantee") gets one line back asking for its
-words; until they come the slot stays absent. Quotes are taken where the owner says that the people
-agreed to be quoted, which a paste that does not say so is no word for.
-
-**In a setup of another kind** (`docs/ui/setup.md` → U2, `docs/readme/setup.md` → R2) the found list
-is printed before that setup's one call and confirmed by a question in it, „Is what I found right?
-To correct one, type its number and the right answer under Other.", the list repeated in its text in
-as few words as say it (under 1,500 characters) — „All correct (Recommended)", then „I'll correct
-some under Other" (its description: „Picking this keeps them all: to correct one, type under Other
-instead."). With nothing found there is no list and no such question.
+words; until they come the slot stays absent. Quotes that were found are taken where the owner
+says that the people agreed to be quoted; those they send are read as topic 7 says.
 
 **No gap is filled** with a plausible guess, a typical value or an example, save a draft and topic
 1's inferred audience, each named as one.
@@ -329,26 +323,19 @@ instead."). With nothing found there is no list and no such question.
      package's author field is not put on the site: it is written „Not named on the site.", and its
      line in the found list says what was read where („who runs the site: not named on the
      site; wordbill's LICENSE names Wordbill Ltd: to name it, correct this line").
-   - **Not found** is written absent, not open, and never asked, save at the offer of proof (below):
-     one line of the found list names it all, in plain words:
-     „Not found, so the site won't show them: quotes from people who use it, a guarantee in
-     writing". A run names an absent slot as an item to collect, and designs no place for it.
+   - **Not found** is written absent, not open, and never asked: one line of the found list names it
+     all, in plain words: „Not found, so the site won't show them: a guarantee in writing, and
+     quotes or customers' names (send those of people who agreed, or a link to them)". A run names
+     an absent slot as an item to collect, and designs no place for it.
    - **Quotes found:** whether the people quoted are real and agreed is the owner's alone to say.
      „Are the people quoted on <where, as the mark names it> real, and did they agree to be quoted?"
      — „Yes, real and agreed" (first, with the quotes' mark, its description naming what was found:
      „3 named quotes"), „No, leave them off" (its description: „Written down as missing: the site
      won't show them"), then „Leave it open". Yes writes proof from peers as the quotes where they
      stand, by the page or file; no writes it absent, and the found list does not list it again.
-   - **The offer of proof, where none from peers was found:** „Do you have quotes from people who
-     use it, or customers who may be named? Paste under Other those who agreed to be on the site:
-     quotes with who said them (and a photo, if they agreed to it), names, or a link (a review
-     site, a case study) with whose quotes to take from it. Skipping is fine: the site is built
-     without them." — „I'll paste some under Other" (its description: „Picking this answers „None
-     yet": to add some, paste under Other instead."), then „None yet" (its description: „The site
-     won't show any, and each run's report lists them to collect"). Picking either writes the slot
-     absent. What is pasted is what the owner says agreed, since the question asks for no other, and
-     is put into the slot's form, each with the mark it carries, unless their words say that someone
-     has not:
+   - **Proof the owner sends after the report**, whose line asks only for people who agreed, is
+     taken as agreed unless their words say that someone has not, and is put into the slot's form,
+     each with the mark it carries:
      - a quote with who said it (and their role or company where given) is a quote, in the owner's
        words, unmarked, with the file or address of the person's photograph where the owner gives
        one; a quote with no one's name is never published, and the report names it, for the owner to
@@ -369,13 +356,25 @@ instead."). With nothing found there is no list and no such question.
    public. So the run looks for some: in the brief, the repository and the existing site's pages, the pictures and finished examples
    their README, guide and docs show or link (for this topic alone a folder's pictures are looked
    at). None is needed, and none is made with the product. The screens of an app in this project are
-   not asked about here: the
-   account the owner names for them settles it (`docs/site/app-pictures.md`).
+   settled by the account they are photographed in (below; `docs/site/app-pictures.md`).
    - **Something found** is one question: „May the site show
      these real things your product made? <each in a few words, with where it is>" — „Yes, show them", „No" (its description: „Claude makes pictures of invented ones instead, for you to replace"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
    - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
      found list's line of what was not found names it, „real things your product made (Claude makes examples in their place, for you to replace)", and one the owner gives by correcting that line may be shown.
+   - **The app's pictures**, in a creation, where a `ui` surface `<u>` of the settings names a
+     sign-in page (`surfaces.<u>.signIn`), and its „Design-run instructions" name no demo account
+     under `### 2 — Capture` whose variables are set. It is asked here because the homepage is made
+     with nobody at hand: „Your app needs a sign-in. May Claude photograph it for the website?
+     Visitors see whatever is in the account, so choose one with made-up data. To name a demo
+     account, type its e-mail and the environment variable that holds its password under Other." —
+     „I'll sign in myself in the browser" (its description: „A window opens once the setup is done,
+     in about a quarter of an hour. It is the one more thing you are needed for before you pick a
+     homepage."), then „Make example pictures instead" (its description: „Claude draws your app's
+     screens itself, for you to replace if you like"). No password is asked for or written anywhere.
+     The answer goes under `FOR THE CALLER:`, for the creation's notes: the homepage's job signs in
+     by it, or takes no picture in the app (`docs/site/app-pictures.md` → „Which account"). A
+     variable that is not set is said in the report, and is no account.
 
 A question the setup asked that stays open is a line `Open — needs the owner: <what is missing, in a
 few words>`.

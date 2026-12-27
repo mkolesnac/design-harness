@@ -28,12 +28,10 @@ came from; never run the project's own commands.
 
 ## R2 — Ask what the project cannot say
 
-One `AskUserQuestion` call. A question the project has a reading for (items 1 and 2, and item 2
-always has one, but in a repository that holds nothing to read) is not asked: its reading, marked
-„(from the code)", goes into a found list, numbered, printed before the call and confirmed by one
-question of the call, as `docs/site/setup.md` → S1 → „In a setup of another kind" says.
-Items 1 and 2 without a reading, and item 3 where it is asked, are the call's other questions. The
-readings:
+A question the project has a reading for is not asked: its reading, marked „(from the code)", stands
+in the setup's report, where a word of the owner's corrects it. Item 2 always has one, but in a
+repository that holds nothing to read. What is left without a reading is one `AskUserQuestion` call;
+with nothing left there is none. The readings:
 
 1. **Who reads it first.** „Who opens this repository's README first?" — the reading
    (from the README, the package and the site's „Users"), then whichever of „People
@@ -46,13 +44,10 @@ readings:
    a service: call it once), the one answer the project gives. Without a reading its options are
    „I'll type it under Other" and „Leave it open", as `docs/site/setup.md` → S1 → „Typing goes under
    Other" says.
-3. **The pictures' look**, asked only where no `site` surface's `DESIGN.md` names an
-   accent colour (an `accent`, `primary` or `brand` token in its frontmatter). „How
-   should the README's pictures look?" — „Quiet: GitHub's own greys, with one accent
-   colour" marked „(Recommended)", then „Bold: the project's colour carries the
-   pictures, in large shapes", each description naming the colour (the logo's where R1
-   found one, else GitHub's blue); the question's text ends „Or type a colour under
-   Other, for the quiet look in that colour."
+
+**The pictures' look is never asked.** It is the quiet one, GitHub's own greys with one accent
+colour (R3), unless the owner's words ask for a bold one, where the project's colour carries the
+pictures in large shapes, or name a colour. The report says which it is.
 
 ## R3 — Write the records
 
@@ -66,9 +61,9 @@ readings:
     (a search, a link, the site), what they know already and what they do not.
   - `{{outcomes}}` — a numbered list: first, „Say in a sentence what `<name>` is"; then R2's
     second answer (left open, an `Open — needs the owner` line); then where to look next, where
-    the project has docs beyond the README. Where the owner confirmed the project's reading in
-    R2's found list, the paragraph or the outcome it gave is written with its mark, „(from the
-    code)", at its line's end; what the owner typed under „Other" is written unmarked.
+    the project has docs beyond the README. A paragraph or an outcome that is the project's
+    reading is written with its mark, „(from the code)", at its line's end; what the owner typed is
+    written unmarked.
   - `{{oneSentence}}` — what the project is, from the package's description, the README's
     first lines, the site's „Positioning", the product facts' „In one paragraph", or the
     brief or the docs, the first there is, with its source; where there is none, an `Open —
@@ -96,11 +91,10 @@ readings:
   code face, each followed by its generic family, `sans-serif` or `monospace`), else „Inter,
   system-ui, sans-serif" and „JetBrains Mono, ui-monospace, monospace"; `{{accent}}` the site's
   accent colour where its `DESIGN.md` names one (its `accent` token, else its `primary` or `brand`),
-  else the colour R2's third answer names (the logo's, else `#0969da`; the owner's under Other);
-  `{{accentDark}}` its dark twin: the site's `-dark` token where it has one; for GitHub's blue
-  (`#0969da`), `#4493f8`, GitHub's own dark-mode blue; else the same hue lightened. Each accent
-  reads at 3 : 1 or more on its mode's ground (`design-harness contrast 'accent=<accent>' '#ffffff'
-  --pair '<accentDark>' '#0d1117'`); a pair that does not is darkened (light) or lightened (dark)
-  until it does. `{{overview}}` one or two sentences: the quiet or the bold look (the quiet one for
-  a colour typed under „Other"), or the site's, named as such („The site's look, carried into the
-  README: …").
+  else the colour the owner's words name, else the logo's, else `#0969da`; `{{accentDark}}` its dark
+  twin: the site's `-dark` token where it has one; for GitHub's blue (`#0969da`), `#4493f8`,
+  GitHub's own dark-mode blue; else the same hue lightened. Each accent reads at 3 : 1 or more on
+  its mode's ground (`design-harness contrast 'accent=<accent>' '#ffffff' --pair '<accentDark>'
+  '#0d1117'`); a pair that does not is darkened (light) or lightened (dark) until it does.
+  `{{overview}}` one or two sentences: the quiet or the bold look, or the site's, named as such
+  („The site's look, carried into the README: …").

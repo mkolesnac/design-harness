@@ -55,8 +55,8 @@ doc, is `improve-<the time, date +%s>`, which it makes in the session's scratchp
 Each only where the session lacks the answer, and nothing else:
 
 - which surface (above), and which area of an app (`docs/ui/run.md`);
-- a setup's questions (`docs/engine/setup.md`), and what the settings' detection is unsure of
-  (`docs/settings.md` → „Writing the settings");
+- a setup's questions (`docs/engine/setup.md`), and what neither the settings' detection nor the
+  code settles (`docs/settings.md` → „Writing the settings");
 - a fix a binding rule blocks (`docs/engine/steps.md` → 3 → „A P1 or P2 finding whose recommended
   fix a binding rule blocks");
 - whether to take something down in a site's catch-up (`docs/site/sync.md` → Step 4), and whether

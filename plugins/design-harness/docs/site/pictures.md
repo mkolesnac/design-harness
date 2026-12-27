@@ -84,8 +84,8 @@ public URL.
 ## Captures of the app
 
 Only where the project has a `ui` surface (`docs/site/app-pictures.md` → „The capture
-command"). A capture is taken from the demo account alone — the account the owner names
-when the run first needs a capture, signed in with the surface's saved sign-in
+command"). A capture is taken from the demo account alone — the account „Which account" there
+settles, signed in with the surface's saved sign-in
 (`design-harness login <u>`, `docs/engine/steps.md` → 2 → „Signing in") — never from a
 test account: a test account's names and seeded rows must not reach a piece. The screen
 is filled with real records entered through the app's interface rather than data

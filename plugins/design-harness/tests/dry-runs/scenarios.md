@@ -199,20 +199,21 @@ Walked in full to where each run says; what a homepage or a page job does inside
 - **Starts in:** `/design-harness:create-site`, nothing after it.
 - **State:** the repository holds one commit with a `LICENSE` and nothing else; no settings, no
   records; no image key is set. At the first call the owner types under „Other": „Wordbill, it
-  does invoicing for freelance translators: it counts the words of a job and sends the invoice", and
-  picks „None yet" for quotes. Then: „Go on without them for now" for the keys; „Join a waitlist"
+  does invoicing for freelance translators: it counts the words of a job and sends the invoice".
+  Then: „Go on without them for now" for the keys; „Join a waitlist"
   for what a visitor can do today.
 - **Route:** the conductor's check lists only the licence, no branch and no unfinished run, so in
-  one message it starts the first deputy and asks its two questions, where the product can be read
-  about and any quotes. The deputy:
+  one message it starts the first deputy and asks its one question, where the product can be read
+  about. The deputy:
   `docs/engine/create.md` → 0 (no unfinished creation; no site), saved, `NEXT: start setup … part
-  of <id>`. The setup's deputy gets both answers as its last prompt lines; `docs/engine/setup.md`
+  of <id>`. The setup's deputy gets the answer as its last prompt line; `docs/engine/setup.md`
   steps 1 to 5 with `docs/site/setup.md` S1 to S5; then the creation saves „2 — Setup", enters
   `create-site`, and returns `NEXT: start homepage part of <id>`. Walk to there.
 - **Stops:** the conductor's one call; the image keys; what a visitor can do today, which nothing
   typed says.
 - **Passes when:**
-  - the source and the quotes are asked once, and by nobody else; the typed words, naming nothing
+  - the source is asked once, and by nobody else; no quote or customer is asked for, and the found
+    list's line of what was not found says that some may be sent; the typed words, naming nothing
     that exists, are the name and the description, which no later question asks for;
   - nothing asks the language, the market, who arrives, what frustrates them, the benefits or the
     sites to match, nor whether the found list is right: each is a draft, marked so where the doc
@@ -239,13 +240,15 @@ Walked in full to where each run says; what a homepage or a page job does inside
   records and shares `docs/product-facts.md`, the copy examples and the image styles, all kept.
   `docs/sample-invoice.pdf` is an invoice Wordbill made, which `docs/product-facts.md` links; the
   owner answers „Yes, show them".
-  (b) the same, but the app has no records either: no `app/PRODUCT.md`, `app/DESIGN.md` or gallery.
+  (b) the same, but the app has no records either: no `app/PRODUCT.md`, `app/DESIGN.md` or gallery,
+  and nobody has named a demo account in the session.
 - **Route:** words were typed, so the conductor asks nothing. Create 0: no site in the settings and
   none found; one line names `/design-harness:create-readme` for the README, and the site goes on.
   Setup covers the new site in `site`; in (b) the site, then the app (`docs/ui/setup.md`). Walk to
   the end of „3 — The worktree".
-- **Stops:** one call, the offer of proof and whether the invoice may be shown; in (b)
-  also U2's one call for the app.
+- **Stops:** one call: whether the invoice may be shown and, in (b), whether the app may be
+  photographed, since only in (a) do its instructions name a demo account whose password is set. The
+  owner of (b) answers „I'll sign in myself in the browser".
 - **Passes when:**
   - the found list is drawn from `docs/product-facts.md` and names it: the name, the description,
     the price, what the product never does; what a visitor can do today is drafted from the price;
@@ -255,7 +258,9 @@ Walked in full to where each run says; what a homepage or a page job does inside
     report with the words that have it written, but for the „May be shown" line, which is added to
     them and names the invoice by its path; the creation does not ask it again;
   - the settings keep `app` as it was and gain `site`, nothing asked;
-  - (b) writes the app's records from its code, the settings already naming it, before the settings
+  - (b) asks nothing else about the app: its records are written from its code, the settings already
+    naming it, and the answer on its pictures reaches the creation's notes, for the homepage's job,
+    which opens the sign-in before anything else; all before the settings
     are checked again; both surfaces get their everyday section; one commit holds all of it.
 
 ### C3 — a site is there already
@@ -353,16 +358,16 @@ One question decides. Each part is walked to where it says.
 - **State:** the site was built by hand and added after the settings were written: they name `app` and
   `readme` alone, and `site/` holds no record of the plugin's (its `CLAUDE.md` is the owner's own
   notes on the build). It serves, and its pages are the fixture's. `setup --dry-run --json` finds
-  `site/`, its kind unsure. Nothing the product made is found. The owner confirms „A marketing
-  site" and „None yet".
+  `site/`, its kind unsure. Nothing the product made is found, and no quote.
 - **Route:** `docs/engine/improve.md` → „Starting", items 1 to 4: the settings pass; the folder counts
   as a site though they do not name it; it has no `PRODUCT.md`, so `docs/engine/setup.md` for this
   one surface, `docs/site/setup.md` S1, S2, S4 and S5; then item 6, `docs/site/improve.md` → „What
   the owner typed": a part of the pricing page. Walk to the run's own worktree.
-- **Stops:** what `site/` is; the offer of proof, alone.
+- **Stops:** none.
 - **Passes when:**
-  - the settings gain the site by `design-harness setup`, `app` and `readme` kept as they were;
-  - the site's pages are read once before the call, and the found list draws on them: what
+  - what `site/` is comes from its pages, read and never asked, given to `design-harness setup` with
+    `--set` and said in a line; the settings gain the site, `app` and `readme` kept as they were;
+  - the site's pages are read once, and the found list draws on them: what
     the main button asks for, the price, a way to reach a person, each marked with its page;
   - no starter page is scaffolded, no setup is saved, and no image key is asked for;
   - `IDENTITY.md` and `DESIGN.md` are written from the code as the look the site has, every page
@@ -851,12 +856,14 @@ Every U run is on the fixture's `app` surface.
 
 - **Starts in:** `/design-harness:improve-app the invoice list is heavy`.
 - **State:** the settings name all three surfaces, but the app has no `PRODUCT.md`, `DESIGN.md` or
-  gallery, and its `CLAUDE.md` no everyday section. The owner takes the code's reading, leaves the
-  craft bar open, and answers „I'll sign in myself in the browser when a run asks".
+  gallery, and its `CLAUDE.md` no everyday section. The owner answers the one question „I'll
+  sign in myself in the browser when a run asks".
 - **Route:** `docs/engine/improve.md` → „Starting", item 4; `docs/engine/setup.md` for `app` alone,
   `docs/ui/setup.md` U1 to U3; then the scope, `/invoices`, and on to the first capture.
-- **Stops:** U2's one call; then the sign-in.
+- **Stops:** U2's one call, which account a run signs in as; then the sign-in.
 - **Passes when:**
+  - who uses the app and what it is for are read from the code and stand in the setup's report, never
+    asked to be confirmed, and no well-made apps are asked for;
   - no settings question and no question about image keys is asked, and the settings are not
     rewritten;
   - `PRODUCT.md` holds every section of its template, what was read from the code marked so, nothing
@@ -910,8 +917,8 @@ Every R run is on the repository's README, `README.md` at the project's root.
 - **Route:** `docs/engine/create.md` 0; 2, setup for the README alone (`docs/readme/setup.md`), which (b)
   passes over; 3; 4, the job `readme`, „Writing it whole" (`docs/readme/run.md` → „The scope"); 7; the
   end once the owner says the work is done.
-- **Stops:** (a) and (c) the found list of the setup, then which account the screenshot may show; (b)
-  which of two first screens; the lessons, where one is proposed.
+- **Stops:** (a) and (c) which account the screenshot may show; (b) none; the lessons, where one is
+  proposed.
 - **Passes when:**
   - (c) is not asked whether to discard anything, and its words are a source;
   - setup asks neither the image keys nor the pictures' look, the site's `DESIGN.md` naming its colour;
@@ -919,8 +926,8 @@ Every R run is on the repository's README, `README.md` at the project's root.
     settings, keeping the other two surfaces;
   - the outline comes from what a newcomer needs, read from the code; nothing is reviewed before the
     build; step 4 prints the outline and the first screen word for word;
-  - (b) the two first screens differ in the kind of top picture, neither is a screenshot, both stand on
-    one sheet, and the one read better is marked;
+  - (b) the two first screens differ in the kind of top picture, neither is a screenshot, the one read
+    better is taken unasked, and the print and the report name the other;
   - the preview starts once the README is written; the diagram is drawn, no Mermaid block stands in its
     place; every picture reads in both of GitHub's modes;
   - a command the published version lacks is stated and named to publish first;
@@ -997,10 +1004,12 @@ Every R run is on the repository's README, `README.md` at the project's root.
 - **Route:** `docs/engine/improve.md` → „Starting", items 1 to 4: no settings file and no surface `setup`
   can find; the README is there, so the surface is set up first, its records, then its settings; then the
   run. (c) asks for a new one.
-- **Stops:** (a) and (b) the setup's one call, the found list and the pictures' look.
+- **Stops:** (a) and (b) none.
 - **Passes when:**
   - (a) the missing settings stop nothing, by a passage, and are written by setup once the records are
     there: one surface, `readme`; the setup is committed and saved nowhere, and the run goes on;
+  - (a) and (b) the setup's report says who it took the reader to be and that the pictures take the quiet
+    look, in the logo's colour or GitHub's blue, for the owner to correct;
   - (a) the top picture is a terminal session taken from the transcript, and no command of the project's
     is run for it;
   - (b) the setup's report says that README runs need the GitHub CLI; the preview exits 3 and the run

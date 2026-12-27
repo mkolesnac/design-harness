@@ -51,7 +51,7 @@ session is in one:
 
 1. **Check the settings** as `docs/engine/steps.md` → 0 → „The settings file is current" says:
    `design-harness config show`; where it says the settings file is missing, version 1 or out of
-   date, `docs/settings.md` → „Writing the settings" (only what setup is unsure of is asked). A
+   date, `docs/settings.md` → „Writing the settings" (only what neither setup nor the code settles is asked). A
    settings file setup writes here is named in the report and committed with the lessons (Step 4).
 2. **The surfaces**, from item 1's `design-harness config show` output, run without `--surface` —
    each surface's `kind`, `root` and records. Once Step 2 has found the surfaces the lessons are on,
@@ -73,7 +73,7 @@ From the session's first message to this one, in order:
 
 - **Every design run of the session** — an improve run, or a creation with its jobs: its surface and
   scope, its branch, and everything the owner said or chose in it — the notes, with how the run read
-  each; each pick and each rejection at a stop (a homepage, a README's top picture), with any words
+  each; each pick and each rejection at a stop (a homepage, an app's new look), with any words
   typed under „Other"; every finding the owner rejected or corrected; every correction to the build;
   and the answers to the learnings step 8 proposed in it.
 - **Every change the owner asked for after a run** — or in a session with no run — on a

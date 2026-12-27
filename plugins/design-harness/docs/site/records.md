@@ -87,7 +87,7 @@ sections:
   stage, pointing to the product facts' „Stage" line; never claim what the app does not do (the
   product facts' „never does"); which numbers a page may print (the price, dates, the facts'
   checkable numbers, a number the product's own docs state); and **who runs the site** — the
-  operator's details as setup found them and the owner confirmed, or as the owner gave them (the
+  operator's details as setup found them, or as the owner gave them (the
   legal name, registration, address and e-mail a visitor or the market's law needs), with what the
   owner has decided the site never shows. They are a fact the site states, not proof: written
   once, set where a visitor looks for them (the footer, or a page of their own), and never a proof

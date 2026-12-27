@@ -287,15 +287,15 @@ against a loud set produce a dull one. So:
       every sample reads the input's captures, and its `sheet/` holds one text file, its
       verdicts per section and the header's. The owner judges blind which arm's verdicts
       are right.
-    - `readme`, a change to what a README run draws: the two first screens of a README written
-      whole and how the recommended one is picked (`docs/readme/core.md` → 3 → „The top
-      picture"), or what its pictures must be or keep (→ 5 → „The pictures"; `design-harness
-      readme-pictures`): the fixture's README, its `PRODUCT.md` → „Pictures" naming no top
-      picture (`prepare` drops that bullet, so two are drawn), as far as the question which of
-      them, that question's sheet first (both at the judging viewport, light and dark) and each
-      one's top picture, light then dark, after it. The README's built text is
-      checked by `doc-rules`, the facts check and the 30-second reader at the run's step
-      6, so it takes no trial.
+    - `readme`, a change to what a README run draws: the two first screens of a README written whole
+      and how the one taken is chosen (`docs/readme/core.md` → 3 → „The top picture"), or what its
+      pictures must be or keep (→ 5 → „The pictures"; `design-harness readme-pictures`): the
+      fixture's README, its `PRODUCT.md` → „Pictures" naming no top picture (`prepare` drops that
+      bullet, so two are drawn), as far as one of them being taken, a sheet of both first
+      (`design-harness option-sheet`, the one taken `--recommended`, both at the judging viewport,
+      light and dark) and each one's top picture, light then dark, after it. The README's built text
+      is checked by `doc-rules`, the facts check and the 30-second reader at the run's step 6, so it
+      takes no trial.
 
   The commit message carries the line `reveal` prints (the kind, the intent, the samples, the
   owner's answers and the verdict), or, for a change already on `main`, the report does.
