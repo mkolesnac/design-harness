@@ -816,5 +816,6 @@ Beside the shared report:
   — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, and the
   craft-bar store under `<main tree>/.design-harness/`, which git ignores.
 - **Every `design-harness generate-image` call** names its `--out` in the scratchpad; no comp
-  folder is kept in the project.
+  folder is kept in the project. Two pictures or more are made in one `--batch`: calls sent in one
+  message run one after another.
 - **The owner is asked** only at the stops of „Where a site run stops".

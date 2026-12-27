@@ -69,8 +69,9 @@ export function ledgerEntry({ tool, model, effort, total, at, detail = {} }) {
  * What a `generate-image` call asked for, from its arguments (starting at the
  * subcommand): the `--out` path and how many `--ref` images it sent (any ref makes it an
  * edit request, which also bills the references as input). The size, quality and model
- * it actually used come from its output line instead (`parseImageLines`). Returns null for
- * arguments that are not a generate-image call.
+ * it actually used come from its output line instead (`parseImageLines`). A `--batch` call
+ * gives its file as `batch`: its pictures are listed there (`batchArgs` in generate-image).
+ * Returns null for arguments that are not a generate-image call.
  * @param {string[]} args
  */
 export function readGenerateImageArgs(args) {
@@ -85,6 +86,7 @@ export function readGenerateImageArgs(args) {
       return rest[i] ?? null;
     };
     if (flag === '--out') call.out = take();
+    else if (flag === '--batch') call.batch = take();
     else if (flag === '--ref') {
       take();
       call.refs += 1;

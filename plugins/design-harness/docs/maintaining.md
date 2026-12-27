@@ -565,9 +565,9 @@ their source.
    `parseImageLines` in `tools/openai-usage/openaiUsageLib.mjs` reads it, and the
    `record-image-generation` hook (`hooks/record-image-generation.mjs`) writes one
    ledger row per line, matching the image to its call's `--out` and `--ref` arguments
-   (`readGenerateImageArgs`). A changed format silently stops the count, so a change to
-   that line is made with the hook, and `tools/generate-image/generate-image.test.mjs`
-   pins it.
+   (`readGenerateImageArgs`), or to its entry in a `--batch` file (`batchArgs`). A changed
+   format silently stops the count, so a change to that line is made with the hook, and
+   `tools/generate-image/generate-image.test.mjs` pins it.
 6. Check the new file runs: `design-harness detect-overlay` writes its findings and
    overlays for the fixture's pages served by `design-harness static-server
    tests/fixtures/site`, and `npm test` in `plugins/design-harness/` passes. The new file

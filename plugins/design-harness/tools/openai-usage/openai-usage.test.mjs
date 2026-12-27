@@ -93,6 +93,7 @@ describe('generated images', () => {
       readGenerateImageArgs(['generate-image', '--ref', 'a.png', '--ref=b.png', '--prompt-file', 'p.txt', '--out', 'o.png', '--size', '1536x1024', '--quality', 'high']),
     ).toEqual({ out: 'o.png', refs: 2 });
     expect(readGenerateImageArgs(['generate-image', '--prompt', 'x', '--out=o.png'])).toEqual({ out: 'o.png', refs: 0 });
+    expect(readGenerateImageArgs(['generate-image', '--batch', 'b.json'])).toEqual({ out: null, refs: 0, batch: 'b.json' });
     expect(readGenerateImageArgs(['detect', '--json'])).toBeNull();
     expect(readGenerateImageArgs([])).toBeNull();
   });

@@ -251,6 +251,18 @@ describe('record-image-generation', () => {
     expect(rows).toHaveLength(1);
     expect(rows[0]).toMatchObject({ images: 1, size: '1536x1024', quality: 'high', refs: 1, out: 'plates/hero.png' });
 
+    // a batch call's reference counts are read from its file
+    writeFileSync(join(repo, 'batch.json'), JSON.stringify([{ prompt: 'p', out: 'a.png', ref: ['x.png', 'y.png'] }, { prompt: 'p', out: 'b.png' }]));
+    runHook('record-image-generation.sh', {
+      ...payload,
+      tool_input: { command: 'design-harness generate-image --batch batch.json' },
+      tool_response: { stdout: ['b', 'a'].map((n) => `IMAGE: ${n}.png (1536x1024, high, gpt-image-2, billed to your OpenAI key)\n`).join('') },
+    });
+    const ledger = join(repo, '.design-harness', 'openai-usage.jsonl');
+    const batch = readFileSync(ledger, 'utf8').trim().split('\n').slice(1).map((l) => JSON.parse(l));
+    expect(batch.map((r) => [r.out, r.refs])).toEqual([['b.png', 0], ['a.png', 2]]);
+    writeFileSync(ledger, `${JSON.stringify(rows[0])}\n`);
+
     // a command that only mentions generate-image prints no IMAGE line: nothing recorded
     runHook('record-image-generation.sh', { ...payload, tool_input: { command: 'grep -rn generate-image docs' }, tool_response: { stdout: 'docs/x.md: generate-image' } });
     expect(readFileSync(join(repo, '.design-harness', 'openai-usage.jsonl'), 'utf8').trim().split('\n')).toHaveLength(1);

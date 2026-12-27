@@ -73,8 +73,8 @@ those files under the same numbers.
     idea, scene or comparison, and no reason the site has to stand out, such as that it must not
     look ordinary, generated or like others of its kind. The builders' briefs (below) are held to the
     same.
-  - **One picture of the whole homepage, loosely briefed.** The directions agent makes them at the
-    same time with `design-harness generate-image --size 1024x1536 --quality high`, into the
+  - **One picture of the whole homepage, loosely briefed.** The directions agent makes them in
+    one `design-harness generate-image --batch`, each 1024x1536 at quality `high`, into the
     scratchpad. The prompt says what the product is (the product facts → „In one paragraph"), who
     comes, the page's idea, what it must leave them believing and the visual world, and that it is
     one whole website homepage from top to bottom, edge to edge, and finished. How the page is laid
@@ -113,9 +113,9 @@ those files under the same numbers.
       own at `/<name>` under `surfaces.<s>.pagesDir`, its components, its styles and its pictures in
       folders of that name, and no file that is shared or another builder's changed. The faces and
       colours are real, every section is finished, the pictures on the page are made
-      (`docs/site/graphics.md` → „What is real in it"), all of them in one message, their words held
-      by the builder to the product facts and to words any visitor knows, since the copy checks wait
-      for the pick, and what moves or answers the visitor does. It holds at the judging, the phone
+      (`docs/site/graphics.md` → „What is real in it"), all of them in one `generate-image
+      --batch`, their words held by the builder to the product facts and to words any visitor knows,
+      since the copy checks wait for the pick, and what moves or answers the visitor does. It holds at the judging, the phone
       and the wide viewports. A link to a page not built yet stands.
     - **It finishes its page before it hands it on.** It looks at it window by window at the judging
       viewport, at the first of the wide ones and on the phone, each window's answer to *easy to

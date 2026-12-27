@@ -8,6 +8,7 @@ import { afterEach, describe, expect, test } from 'vitest';
 import {
   DEFAULT_MODEL,
   base64Decode,
+  batchArgs,
   isUrl,
   parseSize,
   pngFake,
@@ -43,7 +44,7 @@ function stubFetch(respond) {
 }
 const imageResponse = () => new Response(JSON.stringify({ data: [{ b64_json: PNG_B64 }] }), { status: 200 });
 
-async function run(args, { env = { OPENAI_API_KEY: 'sk-test' }, cwd = tempDir(), fetch } = {}) {
+async function run(args, { env = { OPENAI_API_KEY: 'sk-test' }, cwd = tempDir(), fetch, sleep } = {}) {
   let stdout = '';
   let stderr = '';
   const stub = fetch ?? stubFetch(() => imageResponse());
@@ -53,6 +54,7 @@ async function run(args, { env = { OPENAI_API_KEY: 'sk-test' }, cwd = tempDir(),
     out: (t) => (stdout += t),
     err: (t) => (stderr += t),
     fetch: stub.fetch,
+    sleep,
   });
   return { code, stdout, stderr, cwd, seen: stub.seen };
 }
@@ -292,6 +294,88 @@ describe('an API error', () => {
     });
     const r = await run(['--prompt', 'p', '--out', 'x.png'], { fetch: stub });
     expect([r.code, r.stderr]).toEqual([1, 'TypeError: fetch failed: getaddrinfo ENOTFOUND api.openai.com\n']);
+  });
+});
+
+describe('a batch (--batch)', () => {
+  const names = (n) => Array.from({ length: n }, (_, i) => `p${i + 1}.png`);
+  function batchDir(list) {
+    const cwd = tempDir();
+    writeFileSync(join(cwd, 'batch.json'), typeof list === 'string' ? list : JSON.stringify(list));
+    return cwd;
+  }
+
+  test('makes every picture, five at a time, each as a call of its own would', async () => {
+    const cwd = batchDir(names(12).map((out) => ({ prompt: `Invoice ${out}`, out, size: '1024x1536', quality: 'high' })));
+    let inFlight = 0;
+    let most = 0;
+    const stub = stubFetch(async () => {
+      most = Math.max(most, ++inFlight);
+      await new Promise((done) => setTimeout(done, 5));
+      inFlight--;
+      return imageResponse();
+    });
+    const r = await run(['--batch', 'batch.json'], { cwd, fetch: stub });
+    expect([r.code, r.stderr, most]).toEqual([0, '', 5]);
+    expect(r.stdout.trim().split('\n').map((l) => l.slice(0, l.indexOf(')') + 1)).sort()).toEqual(
+      names(12).map((out) => `IMAGE: ${out} (1024x1536, high, ${DEFAULT_MODEL}, billed to your OpenAI key)`).sort(),
+    );
+    expect(JSON.parse(readFileSync(join(cwd, 'p7.png.json'), 'utf8')).prompt).toBe('Invoice p7.png');
+    expect(JSON.parse(stub.seen[0].body)).toEqual({ model: DEFAULT_MODEL, prompt: 'Invoice p1.png', size: '1024x1536', quality: 'high', n: 1 });
+  });
+
+  test('one that fails stops none of the others and is named', async () => {
+    const cwd = batchDir(names(3).map((out) => ({ prompt: out, out })));
+    const stub = stubFetch((_, init) => (init.body.includes('p2.png') ? new Response('refused', { status: 400 }) : imageResponse()));
+    const r = await run(['--batch', 'batch.json'], { cwd, fetch: stub });
+    expect(r.code).toBe(1);
+    expect(r.stderr).toBe('p2.png: generate-image: API error 400: refused\ngenerate-image: 1 of 3 pictures failed: p2.png\n');
+    expect(r.stdout.match(/^IMAGE: /gm)).toHaveLength(2);
+    expect(stub.seen).toHaveLength(3);
+  });
+
+  test('one too many at once is asked for again, silently; an empty account is not', async () => {
+    const waits = [];
+    const sleep = async (ms) => waits.push(ms);
+    const cwd = batchDir([{ prompt: 'p', out: 'a.png' }]);
+    let n = 0;
+    const later = stubFetch(() => (n++ < 2 ? new Response('rate_limit_exceeded', { status: 429 }) : imageResponse()));
+    const r = await run(['--batch', 'batch.json'], { cwd, fetch: later, sleep });
+    expect([r.code, r.stderr, waits.length]).toEqual([0, '', 2]);
+    const never = stubFetch(() => new Response('rate_limit_exceeded', { status: 429 }));
+    expect((await run(['--batch', 'batch.json'], { cwd, fetch: never, sleep })).code).toBe(1);
+    expect(never.seen).toHaveLength(5);
+    const empty = stubFetch(() => new Response('insufficient_quota', { status: 429 }));
+    expect((await run(['--batch', 'batch.json'], { cwd, fetch: empty, sleep })).code).toBe(1);
+    expect(empty.seen).toHaveLength(1);
+  });
+
+  test('is checked whole before anything is requested', async () => {
+    const ok = { prompt: 'p', out: 'a.png' };
+    for (const [list, why] of [
+      ['not json', 'JSON'],
+      [[], 'a list with one object per picture'],
+      [[ok, 'x'], 'picture 2: not an object'],
+      [[ok, { prompt: 'p' }], 'picture 2: no "out"'],
+      [[{ out: 'a.png' }], 'picture 1: no "prompt" or "prompt-file"'],
+      [[ok, ok], 'picture 2: "out" a.png is an earlier picture\'s too'],
+      [[{ ...ok, sise: '1x1' }], 'picture 1: unknown key "sise"'],
+      [[{ ...ok, prompt: '--out' }], 'picture 1: "prompt" must be text'],
+    ]) {
+      const r = await run(['--batch', 'batch.json'], { cwd: batchDir(list) });
+      expect([r.code, r.seen]).toEqual([1, []]);
+      expect(r.stderr).toContain(why);
+      expect(r.stderr).toContain('nothing was generated');
+    }
+    expect((await run(['--batch', 'gone.json'])).stderr).toContain('ENOENT');
+    expect((await run(['--batch', 'batch.json', '--size', '1x1'])).stderr).toBe('generate-image: --batch takes one JSON file and no other flag.\n');
+  });
+
+  test('references are given as one or as a list', () => {
+    expect(batchArgs('[{"prompt-file":"p.txt","out":"a.png","ref":["x.png","y.png"]},{"prompt":"p","out":"b.png","ref":"z.png"}]')).toEqual([
+      ['--prompt-file', 'p.txt', '--out', 'a.png', '--ref', 'x.png', '--ref', 'y.png'],
+      ['--prompt', 'p', '--out', 'b.png', '--ref', 'z.png'],
+    ]);
   });
 });
 
