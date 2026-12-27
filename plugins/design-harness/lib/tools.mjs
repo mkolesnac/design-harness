@@ -221,6 +221,12 @@ export const TOOLS = [
     summary: "the plugin's list of reference sites (list), how far a surface's reference sites go (ambition), and the computer's store of their captures: snapshot what is fresh, save what a run took, status",
   },
   {
+    name: 'sellers',
+    run: 'node',
+    path: 'tools/sellers/sellers.mjs',
+    summary: "the homepages of sellers like the project's, kept in the project with what an agent noted on each: list those still fresh, save what a run took",
+  },
+  {
     name: 'openai-usage',
     run: 'node',
     path: 'tools/openai-usage/openai-usage.mjs',
