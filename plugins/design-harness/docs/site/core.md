@@ -72,10 +72,10 @@ with their words; failing again, today's stays and the report says so (`docs/sit
 
 The shared table's rows, extended for the site:
 
-- **Capture** — takes today's page and the built one, the craft bar's pictures
-  (`docs/site/readings.md` → „The craft bar, looked at", „The craft-bar store"), and makes each set
-  a reading reads. In a creation it also writes the notes the craft bar's ambition lacks on a site,
-  and files the bar's crops after the build's commit (7).
+- **Capture** — takes the built page, the craft bar's pictures (`docs/site/readings.md` → „The craft
+  bar, looked at", „The craft-bar store") and, in an improve run, today's pages before anything on
+  them changes, and makes each set a reading reads. In a creation it also writes the notes the craft
+  bar's ambition lacks on a site, and files the bar's crops after the build's commit (7).
 - **Design review (Assessment A)** — in an improve run, resumed for the copy-fit pass; a page built
   whole it reviews once, as built (6).
 - **Directions** — on a page built whole, finds its idea and lays it out, as
