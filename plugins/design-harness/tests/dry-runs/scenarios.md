@@ -473,6 +473,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 - **Passes when:**
   - it finds the note, the homepage's idea and what was left out in the creation's `run.md`, and
     uses the server on the port the preview link there names;
+  - the inventory and the direction the homepage's job left in `next-pricing/` are taken and not
+    made again; while its own round is built, `about`'s are made, from captures taken before it;
   - it builds one page, from the idea it takes among the three it listed and one outline of it,
     dealt with `concept-seed`; what the homepage's „Turned down" lists reached the agent that wrote
     the outlines; one builder makes the page whole in the site's code, words and pictures together,
