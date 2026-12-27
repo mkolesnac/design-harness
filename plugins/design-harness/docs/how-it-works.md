@@ -307,20 +307,18 @@ flowchart TD
 
 **The big choice comes once.** Claude thinks of three homepages for your product, and builds all
 three. It first looks at how a few well-made sites that sell a similar result are laid out. Each of
-the three must be easy to follow: a visitor sees at once what they are looking at and where to look
-next. Two of them may show similar things or be laid out alike. Each has its own text and a look of
-its own, so you pick a page and its look together. You get a link to each one, to scroll and try in
-your browser, and one picture with all three side by side.
+the three must be easy to follow: a visitor sees at once what it is and why they would want it. Two
+of them may show similar things or be laid out alike. Each has its own text and a look of its own,
+so you pick a page and its look together. You get a link to each one, to scroll and try in your
+browser, and one picture with all three side by side.
 
-Most of the three start from a picture of the whole page that an image model (an AI that draws)
-makes, told only what your product is and what the page is about. Claude takes the mood, the colours
-and the layout from it, and may go further. Such a picture can't show movement, so Claude decides for
-each part of the page whether visitors get more from it standing still, moving, or as something they
-can use. One at least starts straight in code and is built around something that happens
-on the page or that visitors do there, unless you or your notes rule out both. Without an image
-key all three start in code. The three differ at a glance, in background, colours, type and
-pictures. How unusual they are depends on your product: for most software, two are familiar and one
-goes further.
+A homepage usually starts from a picture of the whole page. An image model (an AI that draws) makes
+it, told only what your product is and what the page is about. Claude takes the mood, the colours
+and the layout from it, and may go further. Such a picture can't show movement, so Claude decides
+for each part of the page whether it is best standing still, moving, or as something visitors can
+use. A homepage built around movement or something to use starts straight in code. Without an image
+key all three start in code. The three look different at a glance. How unusual they are depends on
+your product: for most software, they lean on layouts your visitors know.
 
 Before it designs them, Claude goes through everything a page can be made of: layout, type, colour,
 light and texture, pictures and film, the way sections meet, movement, and things to use. For each
@@ -707,11 +705,11 @@ months a report tells you it is too old.
 
 ### What a page can hold
 
-Claude uses the things below only where they help the page's point, and a page may stand completely
-still. For each place, and for the way each section shows its pictures, it first thinks of several
-unusual forms beside the plain one, and takes whichever suits your product. It writes down why, also
-where it leaves something still. When a new site is made, Claude decides on them itself. An improve run
-adds one only where it draws a section or you ask for it.
+Claude uses the things below only where they make the page clearer or more appealing, and a page may
+stand completely still. For each place, and for the way each section shows its pictures, it first
+thinks of several unusual forms beside the plain one, and takes whichever suits your product. It
+writes down why, also where it leaves something still. When a new site is made, Claude decides on
+them itself. An improve run adds one only where it draws a section or you ask for it.
 
 | Element | What it is |
 |---|---|

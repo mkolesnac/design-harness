@@ -660,12 +660,13 @@ Assessment A:
   would mend it: each is a miss, gravest first, but for what is only unlike theirs and no worse made
   (a layout, a lead, a kind of picture, an amount of colour or depth, how closely things stand). It
   says too, those sites set aside, which of its screens looks unfinished or ready-made, wears a
-  costume (`docs/site/look.md` → 3a), is hard to use, shows the app as a working screen while the
-  product is not open and nothing of it is at hand (`docs/site/graphics.md` → „The screen"), or,
-  words and pictures read together, says nothing of this product: a miss, however well the page
-  holds beside them. An arrangement visitors know from other sites is none, nor is a finished part
-  alike on every site (a form, a price table, the footer). The argument is settled: what it would
-  change in it, it lists apart, marking nothing.
+  costume (`docs/site/look.md` → 3a), is hard to use, or shows the app as a working screen while the
+  product is not open and nothing of it is at hand (`docs/site/graphics.md` → „The screen"): a miss,
+  however well the page holds beside them. An arrangement visitors know from other sites is none,
+  nor is a finished part alike on every site (a form, a price table, the footer). The argument is
+  settled: what it would change in it, it lists apart, marking nothing. Whether the page is about
+  this product is the copy reader's to say (`docs/site/copy.md` → „The copy reader"): on that ground
+  neither its specificity verdict nor an issue it lists marks anything here.
 - **Where the run drew first screens, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed
@@ -673,7 +674,7 @@ Assessment A:
   is a miss where it departs from its screens.
 - **Each motion the spec lists is filmed on the built page** (improve runs), as
   `docs/site/graphics.md` → „How a motion is filmed" says; A gets the frames beside each motion's
-  line, and returns whether they show what the line says it tells, and whether under reduced motion
+  line, and returns whether they show what the line says it does, and whether under reduced motion
   the piece stands still and whole. One that fails either is a miss, as is one its own section there
   names (a seam, an opening hero, a motion of any other kind).
 - **An interactive element is used on the built page** (improve runs) as its mock was, by the mouse,

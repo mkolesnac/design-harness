@@ -32,35 +32,28 @@ those files under the same numbers.
   and used. No reader is started on them before the pick.
   - **The directions agent** starts once the site's structure is taken and the craft bar's ambition
     is written (where the craft bar has sites). It weighs the range (3a), finds the ideas and takes
-    three (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a few
-    lines and no more: the page's name; its idea; what it must leave this visitor believing; the
+    three (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a
+    few lines and no more: the page's name; its idea; what it must leave this visitor believing; the
     visual world it stands in, in a sentence (3a → „Three sites at a glance"); and what happens in
-    it or what the visitor does there, or why nothing does. It writes no line of the page. One at
-    least, the one led by movement or use (3a → „One of the three"), starts straight in code, since
-    a still undersells it; each of the others gets a picture first. Once the pictures are there it
-    adds each page's **outline**: a line for each part, saying what the part is for, how what is in
-    it stands, and whether it stands still, moves or is used, and why; and whether the page's ground
-    holds or turns, and why (3a → „its grounds"). A picture-led page's parts, their order and their
-    composition are read off its picture, save where the next item lays them out otherwise; how they
-    behave never is. The other's outline is the agent's own, from its idea and from how the pages it
-    looked at work. Each outline is held to „Each part does a job of its own"
-    (`docs/site/page.md` → 3); one that fails is laid out again, a picture-led one from another
-    picture of the same prompt where the fault is the picture's.
-  - **A picture cannot say how a part behaves.** An image model draws everything at rest, so a part
-    that stands still in its picture was never weighed against one that does not. The directions
-    agent weighs it for each part of each outline: what this visitor would see, understand or try
-    there if it stood still, if it moved, and if they moved or changed it themselves. Where the page
-    would tell the same, read as easily and hold together as well with it still, it stands still,
-    and a whole page may; what is a lead's own life comes with the lead. To liven a part up is no
-    reason to move it, and a reason that would suit any product is none for either (3a → „where it
-    moves"): the line of a part that stands still names the best moving or usable form it was
-    weighed against. The form of one that does not is found as `docs/site/graphics.md` → „How a form
-    is chosen" says, and the part is laid out for it, though its picture arranges it otherwise;
-    parts the picture draws one after another only because it cannot show one thing changing may
-    become one. What the picture sets together stays one part, and a visitor still sees that it
-    belongs together, in one window, or as one run where „Each part does a job of its own" allows
-    one: nothing is dealt out over several parts so that each has a movement. The direction's
-    line on what happens in the page then says what its outline does.
+    it or what the visitor does there, or why nothing does. It writes no line of the page. One led
+    by movement or use starts straight in code, since a still undersells it; each of the others gets
+    a picture first. Once the pictures are there it adds each page's **outline**: a line for each
+    part, saying what the part is for, how what is in it stands, and whether it stands still, moves
+    or is used, and why; and whether the page's ground holds or turns, and why (3a → „its grounds").
+    A picture-led page's parts, their order and their composition are read off its picture, save
+    where the next item lays them out otherwise; how they behave never is. The other's outline is
+    the agent's own, from its idea and from how the pages it looked at work. Each outline is held to
+    „Each part does a job of its own" (`docs/site/page.md` → 3); one that fails is laid out again, a
+    picture-led one from another picture of the same prompt where the fault is the picture's.
+  - **A picture cannot say how a part behaves.** An image model draws everything at rest, so for
+    each part of each outline the directions agent asks how it is best: still, moving, or used by
+    the visitor (3a → „where it moves"). The form of one that moves or is used is found as
+    `docs/site/graphics.md` → „How a form is chosen" says, and the part is laid out for it, though
+    its picture arranges it otherwise; parts the picture draws one after another only because it
+    cannot show one thing changing may become one. What the picture sets together stays one part,
+    and a visitor still sees that it belongs together, in one window, or as one run where „Each part
+    does a job of its own" allows one: nothing is dealt out over several parts so that each has a
+    movement. The direction's line on what happens in the page then says what its outline does.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
     what to read: this file's 3 → „B" and 3a, `docs/site/page.md` → 3, `docs/site/graphics.md` → „The
     whole range, weighed for this product" and the passage before it, the site's records, the
@@ -124,12 +117,12 @@ those files under the same numbers.
       captures for the first time and answers for its own page what the design review will be asked
       (`docs/site/core.md` → 6 → „A page built whole gets its one design review here"): held beside
       those sites, what makes it look less finished, window by window, and, those sites set aside,
-      which window looks unfinished or ready-made, is hard to use or says nothing of this product,
-      each answer written in a line. It mends the gravest first, by its own look's means: the sites
-      say how finished a page is, and none of their layouts, leads, colours or faces comes in. Each
-      thing mended is looked at beside those like it on the page. It goes round again until it would
-      call nothing left serious, three times at most, measures again what it changed after the
-      defect check and puts that right, and names in its return what is still serious.
+      which window looks unfinished or ready-made or is hard to use, each answer written in a line.
+      It mends the gravest first, by its own look's means: the sites say how finished a page is, and
+      none of their layouts, leads, colours or faces comes in. Each thing mended is looked at beside
+      those like it on the page. It goes round again until it would call nothing left serious, three
+      times at most, measures again what it changed after the defect check and puts that right, and
+      names in its return what is still serious.
     - **It writes the look down** before it looks at its page, and brings it in line after, in
       `<scratchpad>/look-<name>.md`, the page's **card**: 3a's parts, a sentence or two each, as
       built, with the values used (faces, sizes, colours with their jobs, spacing), what happens in
@@ -213,44 +206,30 @@ says of one is how it is made well and what it must add.
 **How far the three go is the product's to say.** `PRODUCT.md` → Positioning says how close a look
 stays to what this product's buyers know, in what tone, and what they welcome (what is missing is
 judged as `docs/site/setup.md` → S1 → topic 6 says, and reported). Unless the owner's words ask
-otherwise, `close`: two of the three stand on arrangements those buyers know from well-made sites,
-and one goes further; `own`: two go their own way, and one stays close. What of all a design can be
-made of suits these buyers, and how much of it, is weighed first (`docs/site/graphics.md` → „The
-whole range, weighed for this product"). A known arrangement is never a fault: its words, pictures,
-type and colours make it this product's. However far a look goes, the page is as easy to use as the
-plainest one: all three keep the tone, and in each a visitor finds the offer, the menu and the
-button at sight, reads without waiting, keeps the scroll their own, and is never asked to work out
-the layout (`docs/site/page.md` → 3 → „Each one taken is easy to follow").
+otherwise, `close` leans on arrangements those buyers know from well-made sites, and `own` on ones
+of the product's own; neither is a count of the three. What of all a design can be made of suits
+these buyers, and how much of it, is weighed first (`docs/site/graphics.md` → „The whole range,
+weighed for this product"). A known arrangement is never a fault: its words, pictures, type and
+colours make it this product's. However far a look goes, the page is as easy to use as the plainest
+one: all three keep the tone, and in each a visitor finds the offer, the menu and the button at
+sight, reads without waiting, keeps the scroll their own, and is never asked to work out the layout
+(`docs/site/page.md` → 3 → „Each one taken is easy to follow").
 
-**One of the three is led by what happens in it, or by what the visitor does there**, so that the
-owner has one to try; the run need not recommend it. Each one's lead is found as
-`docs/site/graphics.md` → „How a form is chosen" says. A design that would tell as much standing
-still, with some motion laid on it, is not that one: at rest its hero says what the page is about,
-and what then happens tells what no still of it could. It starts straight in code (3 → „B. Three
-homepages, built"). How much happens there follows the range's lines, and may be one quiet thing to
-use. The rule falls away only where the owner's words or „What binds every design direction" rule
-both out.
+**One led by what happens in it, or by what the visitor does there**, is taken where that is among
+the three best ideas, never to fill a place. Its lead is found as `docs/site/graphics.md` → „How a
+form is chosen" says: at rest its hero says what the page is about, and what then happens makes it
+clearer or more appealing („where it moves", below). It starts straight in code (3 → „B. Three
+homepages, built").
 
-**Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
-a word: the ground (light or dark, warm or cool), the palette and its temperature, the type's voice,
-and what the colour comes from (a flat fill, a gradient or light, a field drawn in code, a
-photograph, a rendered object). Two that share the ground's tone and the palette's temperature are
-one visual world however their layouts, faces or colour sources differ, and the second is rewritten
-before anything is drawn. At most two of the three are clean and flat: at least one carries a
-texture of its own in its pictures, grounds, light or a field (its card's „its texture", below),
-chosen for its idea, save where the owner's words or `PRODUCT.md` → „What binds every design
-direction" rule textures out, or where neither generator's key is set: a texture then stands only in
-a field drawn in code (`docs/site/graphics.md` → „Without image generation"), no direction is
-written to lead with one for this rule, and a direction without one is drawn clean and flat. No
-ground is a default: a warm off-white or cream ground under dark type, the one a writer and an image
-model reach for unasked, is at most one direction's, chosen for its idea, save where the owner's
-words or `PRODUCT.md` → „What binds every design direction" pin a ground or a colour, which every
-direction then carries; an action colour Brand Commitments names is each direction's default, which
-one may depart from as „its palette" says (below), and pins nothing here. The rewrite above then
-looks only at what they leave open, and two directions at most share that; those alike in ground and
-palette differ in the type's voice and what the colour comes from. The starter page's tokens set no
-direction's ground or palette either, and the colours of the thing a picture shows are the thing's
-own, never the page's.
+**Three sites at a glance.** The three look different before a word is read, by their ground, their
+palette, their type or what their colour comes from; which of these, and how far, is open. The
+directions agent reads its three sentences side by side before anything is drawn; where a visitor
+would take two for one site, one is written again. No ground is a default, and least the one a
+writer and an image model reach for unasked, a warm off-white under dark type: each is chosen for
+its idea. What the owner's words or `PRODUCT.md` → „What binds every design direction" pin (a
+ground, a colour, no texture) every direction carries, and the three then differ in what is left
+open. The starter page's tokens set no direction's ground or palette either, and the colours of the
+thing a picture shows are the thing's own, never the page's.
 
 **The craft bar is the measure of a direction, never its source.** `PRODUCT.md` → „The craft bar"
 says how finished and how committed a direction must be; what it looks like is its own. No direction
@@ -272,21 +251,17 @@ much as the sites do, read as a whole: that is the floor its card is written to.
 are weighed together: a flat design whose colour, type or space commands the screen is not under it
 for having no depth, nor a deep one for little colour; finish is never traded for either. Type or
 space commands where it is what a visitor would remember of the screen, shaped by this direction's
-own idea, which the card says: size alone, or room left empty, that any product's page could have,
-is no command. The kinds the ambition counts (a gradient, rendered light, a photograph, a live
-picture of the product) measure that amount and nothing else: a direction reaches it by the means
-its own idea chooses, and is never written to take a kind, a lead or an arrangement because the
-sites use it. One direction of the three at most stands at the bar's quiet end, less colour, where
-its own idea is a quiet one; it is never quieter than the bar's quietest site, and its card says
-that it is the quiet one. Colour that stands in a direction's pictures is its colour: a white page
-with black type round large pictures full of colour is as strong as they are, and not the quiet one
-for its plain ground. Quiet is an amount of colour, never of finish. Where a second direction would
-stand there, it is rewritten before anything is drawn, save in the two cases below. Each card
+own idea, which the card says: size alone, or room left empty, is no command. The kinds the ambition
+counts (a gradient, rendered light, a photograph, a live picture of the product) measure that amount
+and nothing else: a direction reaches it by the means its own idea chooses, and is never written to
+take a kind, a lead or an arrangement because the sites use it. A direction whose idea is a quiet
+one may stand at the bar's quiet end, less colour, never quieter than its quietest site. Colour that
+stands in a direction's pictures is its colour: a white page with black type round large pictures
+full of colour is as strong as they are. Quiet is an amount of colour, never of finish. Each card
 says in one line how its colour, its depth, its pictures, or its type and space, reach that amount.
 Where the owner's words („too loud", „busy") or a `calm` tone ask for less, the floor is the bar's
-quietest site, or its finish alone where that is bold: any direction may stand at the quiet end, and
-none is the round's quiet one. With „The craft bar" empty there is no ambition: the floor is the one
-visual world above, and none is the quiet one. No direction is read as quiet for standing still.
+quietest site, or its finish alone where that is bold. With „The craft bar" empty there is no
+ambition: the floor is the one visual world above.
 
 **Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a
@@ -314,12 +289,12 @@ A direction is written one sentence per part, and the parts hold together as one
   is the default, and a direction that departs from it says so;
 - **its grounds** — what the page stands on and how its sections are told apart: one ground from the
   hero to the close and a ground that turns are equal choices, and one turns where the page's
-  subject does, never by turns for its own sake. The card says why the one taken suits this visitor,
-  a reason any product could give being none, and, on one ground, what carries the page in a turn's
-  place (its type, scale, pictures or space); every ground clears 1.3 : 1 against its parent
-  (`PRODUCT.md`'s perception checks); how one section gives way to the next, and why
-  (`docs/site/graphics.md` → „Where two sections meet"); where a ground is loud, what rests the eye
-  on it, and which quiet ground carries the running text („Loud colour never tires the eye");
+  subject does, never by turns for its own sake. The card says why the one taken suits this visitor
+  and, on one ground, what carries the page in a turn's place (its type, scale, pictures or space);
+  every ground clears 1.3 : 1 against its parent (`PRODUCT.md`'s perception checks); how one section
+  gives way to the next, and why (`docs/site/graphics.md` → „Where two sections meet"); where a
+  ground is loud, what rests the eye on it, and which quiet ground carries the running text („Loud
+  colour never tires the eye");
 - **its texture** — the surface its pictures and grounds carry, seen close up: clean and flat, a
   film grain or noise over a gradient or a photograph, soft focus, gloss or glass, or another its
   idea asks for; chosen, like every part, for the direction's own idea of this audience, and carried
@@ -347,11 +322,11 @@ A direction is written one sentence per part, and the parts hold together as one
   picture or stand in one, nor more to read, and no page looks like a small one zoomed in. None is
   the usual one: the card thinks two unlike ways through, on its hero and one section further down,
   at 3840 px and names the one taken, up to which width, and what this content gains by it over the
-  other; a gain any page could name is none. Either way a screen stays one composition there
-  (`docs/site/verification.md` → „Wide windows"). The hero is one composed whole, its words and its
-  picture on one ground, or on several whose meeting is itself designed (a light and a dark half,
-  one running into the other), never on a scrim or a panel under the words alone that fades out
-  before a picture set beside them and leaves field showing between;
+  other. Either way a screen stays one composition there (`docs/site/verification.md` → „Wide
+  windows"). The hero is one composed whole, its words and its picture on one ground, or on several
+  whose meeting is itself designed (a light and a dark half, one running into the other), never on a
+  scrim or a panel under the words alone that fades out before a picture set beside them and leaves
+  field showing between;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
@@ -367,46 +342,30 @@ A direction is written one sentence per part, and the parts hold together as one
   them, the way into the product (`PRODUCT.md` → Positioning), and how it changes once the page
   scrolls;
 - **its components** — the few panels, cards, buttons, labels and lists every section is built from,
-  and how its pictures stand in them or on the bare page, with what that does for them, a reason any
-  product could give being none;
+  and how its pictures stand in them or on the bare page, with what that does for them;
 - **where it moves, and what answers the visitor** — what moves as the page loads, what as a section
   comes into view, what as the page scrolls, and what answers the pointer, a press or a drag, each
   with what it adds. Any form is open, and made as `docs/site/graphics.md` → „Graphics built in the
-  page, and their motion" says. **Moving and standing still are both chosen**, neither by default:
-  for the hero and for the page below it the card says what of this product a visitor would get from
-  movement or use that a still cannot give, and why it then moves or stands still. A reason that
-  would suit any product („calm", „clear") is none. A part is named only where it adds to the story
-  the page or its section tells (the product at work, a result arriving, what changed, a hero
-  field's marks opening onto what the product makes of them), to the use of the page, or to the
-  screen's composition (a seam that carries the hero's material down the page); the mood it sets is
-  no reason on its own, nor that the craft bar's sites move. A field's slow drift and a depth
-  picture's loop, pointer's answer and slight shift as it scrolls away are their lead's own life and
-  come with it, its reason the card's for the lead. **Each belongs to the scene:** it moves or opens
-  what the screen holds, or joins to it what makes the two tell, or compose, what neither does
-  alone, never a thing put there only to have something move. **The removal test:** each part is
-  weighed against the page without it; where the page would tell the same, read as easily and hold
-  together as well, the part is left out. **Nothing runs unasked while the visitor scrolls:** what
-  they look at travels with the page, at its speed, save what its card has move by itself or with
-  the scroll (`docs/site/graphics.md` → „Motion of any other kind"). A thing the page brings under a
-  resting pointer may light or lift a little, never start scrolling or playing; one the visitor
-  moves the pointer onto may play, where its card says what that adds; a thing longer than its frame
-  is moved by a control the visitor presses or pulls. A part named here that answers the visitor is
-  built with the direction, never added later. But for the one led by movement or use, no direction whose
-  outline gives its reasons part by part is rewritten to move. A direction that leads with footage
+  page, and their motion" says. **A part moves, or is used, where that makes the page clearer or
+  more appealing to this visitor, and never where it gets in the way** of what they read, look for
+  or do; a page may also stand still. One entrance repeated on every section does nothing for them.
+  The card says of each what it does for the visitor. **Nothing runs unasked while the visitor
+  scrolls:** what they look at travels with the page, at its speed, save what its card has move by
+  itself or with the scroll (`docs/site/graphics.md` → „Motion of any other kind"). A thing the page
+  brings under a resting pointer may light or lift a little, never start scrolling or playing; one
+  the visitor moves the pointer onto may play, where its card says what that adds; a thing longer
+  than its frame is moved by a control the visitor presses or pulls. A part named here that answers
+  the visitor is built with the direction, never added later. A direction that leads with footage
   has its poster frame in its picture, and its builder plays it.
 
-**A direction's pictures are understood at once.** Where one shows the product, or what the product
-makes, a stranger sees in a few seconds what the thing is and what it has to do with this product.
-That is the test, not how ordinary the setting is: it may stand as its user sees it, in a place or a
-material it never has, or beside something that stands for an idea. An unusual staging tells
-something of the product that the plain thing does not, which the card says. It fails where the
-staging is seen before the product, or a visitor has to work out what the thing is, why it is there
-or what a mark on it means. It is drawn finished, as the craft bar's ambition says its sites'
-pictures are: a page, a report or a screen the product makes is a designed one, with its colours,
-its type and its pictures, never grey boxes, a wireframe or a blur standing in for it. The rest
-stays the direction's own: how large the thing is, its crop, a tilt, an overlap, a shadow, a glow or
-a reflection, the colour or the gradient it stands on. A photograph or an illustration of the
-visitor's own world is as open a lead as any.
+**A direction's pictures are understood at once** (`docs/site/page.md` → 3 → „Each one taken is easy
+to follow"), however unusual the setting: a thing may stand as its user sees it, in a place or a
+material it never has, or beside something that stands for an idea. Each is drawn finished, as the
+craft bar's ambition says its sites' pictures are: a page, a report or a screen the product makes is
+a designed one, with its colours, its type and its pictures, never grey boxes, a wireframe or a blur
+standing in for it. The rest stays the direction's own: how large the thing is, its crop, a tilt, an
+overlap, a shadow, a glow or a reflection, the colour or the gradient it stands on. A photograph or
+an illustration of the visitor's own world is as open a lead as any.
 
 **A page is not dressed up as a thing.** Its ground, its frames and its controls are a website's.
 Made to look like a real object (a folder, an open book, a clipboard) round the page's own content,
