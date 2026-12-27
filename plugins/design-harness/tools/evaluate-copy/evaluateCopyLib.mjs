@@ -553,9 +553,10 @@ export const LABELS_SCHEMA = {
 /**
  * One sentence's call to the Claude Code CLI: the brief as the whole system prompt, the
  * reply held to VERDICT_SCHEMA, and nothing else a session would bring — no tools, no
- * settings (so no hooks, no CLAUDE.md, no memory) and no saved session — so the reader
- * is blind to the repository, the run and the writer. The section's context, marked as
- * context, then the one sentence, go on stdin. The CLI must also be started outside the
+ * settings (so no hooks, no CLAUDE.md, no memory), no MCP server (`--strict-mcp-config`:
+ * why is at `blind-read`'s `buildReadCall`) and no saved session — so the reader is blind to
+ * the repository, the run and the writer. The section's context, marked as context, then
+ * the one sentence, go on stdin. The CLI must also be started outside the
  * repository (the caller's `cwd`), or the project's CLAUDE.md is read in.
  * @param {{ model: string, brief: string, job: { sentence: string, context: string }, effort?: string|null }} input
  * @returns {{ args: string[], input: string }}
@@ -567,6 +568,7 @@ export function buildSentenceCall({ model, brief, job, effort = DEFAULT_EFFORT }
     '--system-prompt', brief,
     '--tools', '',
     '--setting-sources', '',
+    '--strict-mcp-config',
     '--no-session-persistence',
     '--json-schema', JSON.stringify(VERDICT_SCHEMA),
     '--output-format', 'json',
