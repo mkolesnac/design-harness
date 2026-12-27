@@ -8,8 +8,8 @@ brief" below is that doc's.
 The surface's root, `<root>`, is `surfaces.<u>.root` (`<u>` the surface's name) in
 `config show`'s output; each record below is written at its path there
 (`surfaces.<u>.records.product`, `.design`, `.calibration`), which is the records folder
-unless `recordPaths` puts it elsewhere. Its records are drafted from the code first and
-then confirmed: the owner is asked only what the code cannot say.
+unless `recordPaths` puts it elsewhere. Its records are drafted from the code, and the
+owner is asked only what the code cannot say.
 
 ## U1 — Read the app
 
@@ -31,22 +31,21 @@ reading.
 
 ## U2 — Ask what the code cannot say
 
-One `AskUserQuestion` call. A question the code has a reading for
-(items 1 and 2) is not asked: its reading, marked „(from the code)", goes into a found
-list, numbered, printed before the call and confirmed by one question of the call, as `docs/site/setup.md`
-→ S1 → „In a setup of another kind" says. The other questions offer „Leave it open"
-last. Typing goes under „Other", as `docs/site/setup.md` → S1 → „Typing goes under
-Other" says: each question's text says what to type there, and a question with no
-reading and no other option offers „I'll type it under Other" before „Leave it open".
+One `AskUserQuestion` call, or none where nothing is left to ask. A question the code has a reading
+for (items 1 and 2) is not asked: its reading, marked „(from the code)", stands in the setup's
+report, where a word of the owner's corrects it. In a creation of a site nothing here is asked: an
+item with no reading is an Open line, and item 3 is what the owner answered of the app's pictures
+(`docs/site/setup.md` → S1 → topic 8), open where the app has a sign-in page and that was not asked or was „Make
+example pictures instead". The questions offer „Leave it open" last. Typing goes under „Other", as
+`docs/site/setup.md` → S1 → „Typing goes under Other" says: each question's text says what to type
+there, and a question with no reading and no other option offers „I'll type it under Other" before
+„Leave it open".
 
 1. **Who uses it.** „Who uses `<root>/`, and in which roles? Type your own under
    Other." — the code's reading (the roles it checks, the screens each reaches).
 2. **What it is for.** „What is `<root>/` for — the one job its main screen does? Type
    your own under Other." — the code's reading (the landing route and what it shows).
-3. **The craft bar.** „Which well-made apps do you hold this one to? Type one address
-   each under Other, with a reason only where you have one." — „I'll type it under
-   Other" (the code has no reading).
-4. **How runs sign in** — asked only where `surfaces.<u>.signIn` names a sign-in page.
+3. **How runs sign in** — asked only where `surfaces.<u>.signIn` names a sign-in page.
    „When a design run captures `<root>/`, which account does it sign in as? To use a
    test account, type its e-mail and the name of the environment variable holding its
    password under Other." — „I'll sign in myself in the browser when a run asks
@@ -64,8 +63,8 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   mark — else the `package.json` `name`); `{{surfaceNoun}}` „app" (or what the
   README calls it); `{{root}}` `<root>`; `{{date}}` today.
   - `{{users}}` — U2's first answer: one paragraph on who they are and when they use it,
-    then one bullet per role with what it does where — where the owner confirmed the
-    code's reading, written with its mark „(from the code)" at the line's end.
+    then one bullet per role with what it does where — the code's reading written with its mark
+    „(from the code)" at the line's end.
   - `{{purpose}}` — U2's second answer, one sentence, marked so the same way.
   - `{{context}}` — where and how it is used (at a desk, on a phone), from the brief or
     the owner's words, else an `Open — needs the owner` line.
@@ -76,9 +75,9 @@ reading and no other option offers „I'll type it under Other" before „Leave 
   - `{{perceptionChecks}}`, `{{principles}}`, `{{binds}}` — what the brief or the
     project's own guides state as such, quoted with their file, else „None recorded yet:
     the owner adds them, or a run's lessons propose them (`/design-harness:lessons`)."
-  - `{{craftBar}}` — U2's third answer, one bullet per site, `- <address> (picked by the
-    owner, <today>)`, followed by ` — <the owner's reason>` where the owner gave one, the
-    address in full; else „None recorded yet — the owner
+  - `{{craftBar}}` — the apps the owner's words name as the measure of this one, never asked for:
+    one bullet each, `- <address> (picked by the owner, <today>)`, followed by ` — <the owner's
+    reason>` where they gave one, the address in full; else „None recorded yet — the owner
     has named no app."
   - `{{instructions}}` — the whole-run bullets: one per file of the project U1 found
     that a run must read, naming the step that reads it — the app's mechanics (how it is
@@ -96,7 +95,7 @@ reading and no other option offers „I'll type it under Other" before „Leave 
     (with the token source's path where U1 found one); else nothing. A file that serves
     two steps — a components guide holding the writing rules — is named in both
     places.
-  - `{{capture}}` — U2's fourth answer: „The everyday state is captured as the owner's
+  - `{{capture}}` — U2's third answer: „The everyday state is captured as the owner's
     own sign-in: the owner signs in in the browser when a run asks." or „The everyday
     state is captured as `<e-mail>`; its password is in the session's environment as
     `<VARIABLE>`." (`docs/engine/steps.md` → 2 → „Signing in"); on „Leave it open",

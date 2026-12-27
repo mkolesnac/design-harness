@@ -75,12 +75,13 @@ with the three create commands, in an empty one. Setup:
    asked for, because its pictures are drawn in code;
 3. **finds the surfaces** (a surface is one thing design runs work on: your site, your app
    or your README): each folder with a web framework or design records. It asks
-   only what it cannot tell from the code, for example whether `packages/app/` is the
-   marketing site or the app, or the app's sign-in page when no route names one;
+   only what it cannot tell from the code, for example what a folder is that holds both a
+   marketing site and an app;
 4. **writes the records** of the surface you asked about. A marketing site's come from
    its own pages and a few questions, a new one's from a short interview; `create-site`
    also scaffolds an Astro site where there is none yet. An app's are drafted from its
-   code (who uses it, what it is for, its design system as built), and you confirm them.
+   code (who uses it, what it is for, its design system as built), and the report lists what
+   it understood, for you to correct.
    A new app's are drafted from what you typed, and `create-app` starts one with React
    and Vite where the project has no framework of its own. A README's are drafted from
    the project;

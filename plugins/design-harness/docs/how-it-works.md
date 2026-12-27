@@ -355,8 +355,9 @@ in the words after the command.
 | The homepage you picked is checked in full and mended | about an hour, sometimes longer | no |
 | Each other page | about an hour, sometimes longer, one page after another | no |
 
-If your app has a sign-in, Claude may also ask for an account when it first needs a picture of a
-screen.
+If your app has a sign-in, setup asks whether Claude may photograph it for the site. You can name a
+demo account, sign in yourself, or have Claude make example pictures. If you sign in yourself, a
+window opens once setup is done, before the long wait starts.
 
 **No list of flaws to correct.** What Claude's checks find on a page is fixed before the site
 is handed to you. Each page is checked once, when it is built. One test reader (a Claude that knows
@@ -483,15 +484,14 @@ Claude's ordinary work on the app follows it.
 `/design-harness:create-readme` writes the README at your repository's root. In a repository
 with several projects, that is the README of the whole repository.
 
-It first sets the README up: you confirm in one list who opens it first and what they must be
-able to do after reading it. Then it writes the README and draws its pictures on a branch,
-checks them, merges the branch into yours and reports. The preview link shows the README as
-GitHub will show it. It asks you at most one thing along the way, and to sign in if it
-needs a picture of your app:
+It first sets the README up. It works out from your code who opens it first and what they must be
+able to do after reading it, and tells you, so you can correct it. Then it writes the README and
+draws its pictures on a branch, checks them, merges the branch into yours and reports. The preview link shows the README as
+GitHub will show it. If it draws two opening pictures, it takes the one a test reader understood
+better, and names the other in the report.
 
-- which of two opening pictures you prefer, if it drew two;
-- or which account's screens the README may show, if it needs a picture of your app. A README is
-  usually public, so that is your call.
+It asks you something only if the README needs a picture of your app: which account's screens it may
+show, and to sign in. A README is usually public, so that is your call.
 
 A README that holds only a title and a line or two, like the one GitHub adds to a new
 repository, counts as none. It is replaced without a question, once it is committed to git. The
@@ -561,18 +561,19 @@ project can't tell it.
    if the site can't be written without it. The rest Claude finds in your files or drafts.
 4. **The files are written and committed**, and Claude shows you one numbered list of what it
    understood, with what it guessed and what only you can give. If a line is wrong, type its number
-   and the right answer. Claude goes on meanwhile and works your answer in. For a site you confirm
-   nothing. For an app or a README that exists, you confirm the list before the files are written.
+   and the right answer. Claude goes on meanwhile and works your answer in. You confirm nothing.
 
 What you are asked depends on what is set up:
 
 - **A site that exists** is read first: its language, product, price and contact details.
-  Usually you are asked only about quotes from customers: whether the people quoted agreed, or
-  whether you have any.
-- **A new site**: where Claude can read about your product (a folder, a file or a link), and any
-  quotes from customers who agreed to be on the site. If what you gave doesn't say it, you are
+  You are asked only whether the people quoted on it agreed to that, if it quotes any.
+- **A new site**: where Claude can read about your product (a folder, a file or a link), if your
+  project doesn't say. If your app has a sign-in, you are also asked whether its screens may be
+  photographed. If what you gave doesn't say it, you are
   asked once more for the product's name, what it is and what a visitor can do today (start using
   it, ask for early access, join a waitlist or book a demo).
+- **Customers' quotes**: Claude doesn't ask for any. If it finds none, the site is built without
+  them and the list says so. Send some whenever you like, from people who agreed to be on the site.
 - **What the site may show**: if Claude finds real things your product made, such as a
   finished document, it asks whether the site's pictures may show them. If it finds them only after
   you have answered its questions, it leaves them out and the list says so: one word from you puts
@@ -580,13 +581,13 @@ What you are asked depends on what is set up:
   any. Where there are none, or too few, Claude makes pictures of invented examples to stand in
   their place, such as an image of a finished screen. The report lists each example and recommends putting real ones in before
   the site goes live. That is your decision.
-- **An app**: who uses it and what it is for are read from the code, for you to confirm. You are
-  asked which well-made apps you want yours to match, and which account Claude may sign in with.
+- **An app**: who uses it and what it is for are read from the code. You are asked which
+  account Claude may sign in with, if it has a sign-in.
 - **A new app**: what it is for and who uses it, only if nothing says so. The image keys are not
   asked for, since its pictures are drawn in code.
-- **A README**: who opens it first and what they must be able to do afterwards, for you to
-  confirm. You are asked how its pictures should look only when your site names no colour to
-  borrow.
+- **A README**: nothing, in most projects. Who opens it first and what they must be able to do
+  afterwards are read from your files, and you are asked only where there is nothing to read. Its
+  pictures borrow your site's colour, else your logo's, else GitHub's blue.
 
 You can leave any question open. **Claude never makes up a fact**, such as a price, a customer
 or a guarantee: it writes that there is none yet. It does draft judgements, such as who your
@@ -625,7 +626,7 @@ The files sit in the folder of your site or app. The README's own `PRODUCT.md`, 
 pictures sit in `docs/readme/`, and `design-harness.json` at your repository's root.
 
 Two parts of `PRODUCT.md` are worth your time. **"The craft bar"** is the list of well-made
-sites or apps yours is measured against. **"Design-run instructions"** are your own rules for
+sites yours is measured against. **"Design-run instructions"** are your own rules for
 every run, such as which test account to use. A rule can be for the whole run or for one step of
 it.
 
@@ -771,9 +772,9 @@ it attaches the picture to its message instead.
 | At the start | Setup's questions, the first time | all, except `lessons` and a new app's `create-app` |
 | At the start | What the app is for, if nothing says so | `create-app`, for a new app |
 | Before building | Which of three homepages | `create-site` |
-| Before building | Which opening picture, or which account's screens may be shown | `create-readme` |
+| Before building | Which account's screens may be shown, if it needs a picture of your app | `create-readme` |
 | On the first screens | Whether the whole app gets the new look | `create-app`, for an app you have |
-| When your app is photographed | The sign-in | all, except `lessons` and a new app's `create-app` |
+| When your app is photographed | The sign-in | all, except `lessons` and a new app's `create-app`. `create-site` asks at the start |
 | After the diagnosis | A fix that a rule of yours forbids | the improve commands |
 | In a catch-up | Whether to take down a page or a quote | `improve-site` |
 | Before counting | Whether a file of customers' words is read right | `improve-site` |

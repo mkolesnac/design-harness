@@ -325,9 +325,10 @@ owner corrects one by its number in their next message, and in this order:
 - **What Claude understood:** for a site, the found list (`docs/site/setup.md` → S1), its craft-bar
   line giving each site as a link; then one sentence saying that what bothers the visitors today,
   why they say no and the benefits are Claude's guesses at what sells, and in which two files they
-  stand, linked. For a product UI, who uses it and what it is for; for a README, its first reader
-  and what they must be able to do; and, for either, what else its records took from the code. For a
-  `DESIGN.md` written from the code, its agent's assumptions, in as few lines.
+  stand, linked. For a product UI, who uses it and what it is for; for a README, its first reader,
+  what they must be able to do and the look of its pictures; and, for either, what else its records
+  took from the code. For a `DESIGN.md` written from the code, its agent's assumptions, in as few
+  lines.
 - **What only the owner can give**, where there is any: every Open line; of the machine, what is
   still `degraded` and an image key not set, each with what a run loses, and for a README where
   `doctor`'s `gh` line is degraded, that README runs need the GitHub CLI signed in (`gh auth

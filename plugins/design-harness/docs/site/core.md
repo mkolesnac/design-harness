@@ -50,8 +50,8 @@ A run asks the owner only this, each where the session lacks the answer, and sto
   before anything is drawn for that finding. „Allow the fix here" sends the finding to the
   picture agent or to its section's screen at C as a named deviation for this run, and no record
   changes. In a creation the narrower fix is built, unasked.
-- **The sign-in**, where the run captures the app (`docs/engine/steps.md` → 2 → „Signing in";
-  `docs/site/app-pictures.md` → „The capture command").
+- **The sign-in**, where an improve run captures the app (`docs/site/app-pictures.md` → „The capture
+  command"). A creation's `homepage` job, unasked, signs in before anything else, as said there.
 - **What `docs/engine/improve.md` lists** for an improve run beside these: which site, a setup's
   questions, what a catch-up cannot decide, whether an export of customers' words is read right, and
   the lessons at the end.

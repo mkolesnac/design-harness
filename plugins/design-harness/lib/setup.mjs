@@ -17,9 +17,9 @@
  * .git/info/exclude where the project does not already. docs/settings.md → „How
  * setup detects" says how each value is found.
  *
- * It asks no one: a skill runs --dry-run --json, asks the owner about the unsure
- * values only, then runs --yes with the answers as --set (docs/settings.md →
- * „Writing the settings").
+ * It asks no one: a skill runs --dry-run --json, settles the unsure values by reading
+ * the code, asks the owner about what is left, then runs --yes with the answers as --set
+ * (docs/settings.md → „Writing the settings").
  *
  *   --dry-run          print the detection and the file it would write; write nothing
  *   --yes              write the detection, with any --set and --drop
@@ -550,7 +550,7 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
       checks,
       signIn: signIn.value,
     };
-    // What the detection could not settle, for the owner to answer (docs/settings.md →
+    // What the detection could not settle, for the skill to read or ask (docs/settings.md →
     // „Writing the settings"): everything else is written without a question.
     let unsure = [];
     if (!records[root]) unsure.push('kind');
@@ -743,7 +743,7 @@ export function formatSurface(name, settings, from, unsure = []) {
       value = e.length ? e.map(([r, p]) => `${r} → ${p}`).join(', ') : '{}';
     }
     if (k === 'checks') value = settings.checks?.length ? settings.checks.join(' · ') : '[]';
-    lines.push(`  ${k.padEnd(11)} ${value}${from?.[k] ? `   (${from[k]})` : ''}${unsure.includes(k) ? '   — unsure: the owner is asked' : ''}`);
+    lines.push(`  ${k.padEnd(11)} ${value}${from?.[k] ? `   (${from[k]})` : ''}${unsure.includes(k) ? '   — unsure: read the code, else ask the owner' : ''}`);
   }
   return lines;
 }

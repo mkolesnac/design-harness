@@ -28,10 +28,10 @@ folder this session sits in: once it has entered a worktree, they work there.
 session follows the skill's text itself, as the deputy was to, for this job and every later one of
 the session, and this doc no further.
 
-## The first questions of a new site
+## The first question of a new site
 
-A new site in an empty repository needs two answers before anything else: where the product can be
-read about, and any customers it may name. For `/design-harness:create-site` typed with nothing
+A new site in an empty repository needs one answer before anything else: where the product can be
+read about. For `/design-harness:create-site` typed with nothing
 after it, the conductor first runs, in one Bash call:
 
 ```
@@ -47,17 +47,12 @@ as below and, in the same message, calls `AskUserQuestion` with this, unchanged:
   "question": "Where can I read about your product? Paste its repository (a folder on this computer or a link) or any file about it under Other. If there is none, type its name, what it does and who it is for.",
   "options": [
     {"label": "I'll type it under Other", "description": "Picking this answers \"Nowhere yet\": type or paste under Other instead. I read a repository's README and docs, and the files at its top a visitor opens, never its code."},
-    {"label": "Nowhere yet", "description": "I ask you for a sentence or two next."}]},
- {"header": "Quotes", "multiSelect": false,
-  "question": "Do you have quotes from people who use it, or customers who may be named? Paste under Other those who agreed to be on the site: quotes with who said them (and a photo, if they agreed to it), names, or a link (a review site, a case study) with whose quotes to take from it. Skipping is fine: the site is built without them.",
-  "options": [
-    {"label": "I'll paste some under Other", "description": "Picking this answers \"None yet\": to add some, paste under Other instead."},
-    {"label": "None yet", "description": "The site won't show any, and each run's report lists them to collect."}]}]}
+    {"label": "Nowhere yet", "description": "I ask you for a sentence or two next."}]}]}
 ```
 
-The answers are for the setup alone. The conductor keeps them until a deputy returns `NEXT: start
+The answer is for the setup alone. The conductor keeps it until a deputy returns `NEXT: start
 setup …` (or, after `no-agents`, until it does the setup itself), and that deputy's prompt then ends
-with one more line for each, `Answered already: <the question> → <the option's label, or the owner's
+with one more line, `Answered already: <the question> → <the option's label, or the owner's
 own words, verbatim>`. Anywhere else (the check lists more, a command of it fails, words were typed)
 nothing is asked here: the deputies ask where the procedure does.
 

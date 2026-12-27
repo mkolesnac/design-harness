@@ -37,6 +37,7 @@ as `design-harness <tool>`, with `--surface <s>` where it takes one.
 
 At the question whether to discard a site that exists (`docs/engine/create.md` → „Where one exists
 already") or to go on with an unfinished creation, at setup's questions, once at the choice of three
-homepages, at a sign-in the session lacks and, once the owner says the work is done, at the lessons. It
+homepages, before them at the app's sign-in where the owner chose at setup to do it themselves, and,
+once the owner says the work is done, at the lessons. It
 ends with its work committed on its worktree's branch and merged into the owner's, the report saying
 so (or why not, naming the branch) beside the preview link.

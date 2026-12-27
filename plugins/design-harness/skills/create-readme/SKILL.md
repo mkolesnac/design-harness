@@ -36,7 +36,7 @@ as `design-harness <tool>`, with `--surface <s>` where it takes one.
 ## Where it stops, and how it ends
 
 At the question whether to discard a README that exists (`docs/engine/create.md` → „Where one exists
-already") or to go on with an unfinished creation, at setup's questions, at the top picture where its
-kind or its account is open, at a sign-in the session lacks and, once the owner says the work is
+already") or to go on with an unfinished creation, at setup's questions, at which account's
+screens its picture of an app may show, at a sign-in the session lacks and, once the owner says the work is
 done, at the lessons. It ends with its work committed on its worktree's branch and merged into the
 owner's, the report saying so (or why not, naming the branch) beside the preview link.

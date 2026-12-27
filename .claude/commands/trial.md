@@ -23,8 +23,8 @@ sample that draws a page has taken 30 to 90 minutes, and the sides run at the sa
 (what a new page must be or keep, or how one is laid out, built, checked and mended, or what becomes of a flaw found on a finished page, or the Voice rules a page's lines answer to), `picture` (what a picture drawn alone must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
 section reader, Assessment A's section or header verdicts) and `readme` (what the two first screens
-of a README written whole or its pictures must be or keep, or how the recommended one is
-picked). Where it is none
+of a README written whole or its pictures must be or keep, or how the one taken is
+chosen). Where it is none
 of them, say so: the script has nothing to run it on, and a showcase
 (`.claude/commands/commit.md` → „The showcase") is what can be offered.
 
