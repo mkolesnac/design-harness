@@ -220,9 +220,10 @@ Walked in full to where each run says; what a homepage or a page job does inside
     says, and the first two stand in the found list the report prints, with the visitor and the
     craft bar's line;
   - a line of a record nobody gave an answer for is left out, not written as open;
-  - the found list says how far the look goes from the usual, in what tone and why, as a draft; the
-    craft bar's two sites are taken from `craft-bar list` to suit that line, each with its reason, and
-    not for selling the same; no agent looks for sites, and setup captures none;
+  - the found list says how far the look goes from the usual, in what tone, what these buyers
+    welcome or are put off by, and why, as a draft; the craft bar's two sites are taken from
+    `craft-bar list` to suit that line, each with its reason, and not for selling the same; no agent
+    looks for sites, and setup captures none;
   - no settings are written before the scaffold is in place; then `setup --yes` writes one surface
     `site` with nothing asked;
   - the facts' „Stage" line says waitlist, no price is stated, and each trust slot is absent;
@@ -404,6 +405,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     capture it does not read;
   - two of the three looks stand on arrangements these buyers know, one goes further, and none is
     turned down for a familiar arrangement;
+  - `directions.md` opens with a line for each kind of the range, from how things stand to what the
+    visitor does, saying which use wins these buyers and which puts them off, for a reason that is
+    theirs and not their industry's; the builders get the lines, and no record holds them;
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
     rewritten and committed, and the report says so; nothing on the page is planned by it;
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas

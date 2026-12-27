@@ -79,7 +79,8 @@ sections:
   is cut if neither, however good it is on its own. A free tool, a feed or an article index lives
   on its own page and in the navigation.
 - **Positioning** — what the product is sold as, how far the look goes from what its buyers know
-  (`close` or `own`, the tone, and why), and what holds for every page.
+  (`close` or `own`, the tone, what they welcome and what puts them off, and why), and what holds for
+  every page.
 - **Operating Context** — what the site is built with (the mechanics: „Design-run instructions",
   below), and any part a visitor works in rather than reads (a tool, a form), judged as walked
   (`design-harness site-walks`).

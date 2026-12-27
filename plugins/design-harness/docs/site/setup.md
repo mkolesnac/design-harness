@@ -281,10 +281,14 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
      lets them: most software. It is `own` where the look is itself part of what they buy (whoever
      sells design is judged by theirs), or where the usual look would hide what the product is. With
      it goes the tone these buyers need to trust it: `calm` only where strong colour or play would
-     cost that trust, else a word or two of their world. No industry settles either: the line says
-     why, from topics 1 and 3 („close, calm: a clinic's manager is choosing who handles patients'
-     records"). The found list's line: „how unusual the look is: close to what they know, and calm
-     (drafted by Claude: `<why>`)".
+     cost that trust, else a word or two of their world. Last comes what they welcome in a website
+     and what puts them off: how much of the rich, the moving and the playful wins them, where it
+     stands in their way, and where a plain page loses them. No industry settles any of these: the
+     line says why, from topics 1 and 3, as no other product's could („close, calm: a clinic's
+     manager is choosing who handles patients' records; trying the search on a made-up patient wins
+     them, and a page that performs makes them doubt who guards the files"). The found list's line:
+     „how unusual the look is: its own, warm and lively; film of the work welcome, nothing to wait
+     for (drafted by Claude: `<why>`)".
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
      with a page's own path where the owner names one page) and marked as found; none is added.
@@ -408,8 +412,8 @@ sold worldwide."); `{{date}}` today.
 - **`<folder>/PRODUCT.md`** from `PRODUCT.template.md`. Users from topic 3, and its outcome from
   topic 1's first answer („a convinced visitor asks for early access"); Product Purpose's site's job
   from that answer too (then anything else the owner ranks); Positioning from the brief's own
-  statement of what the product is sold as, else topic 4's draft, with topic
-  6's reach and tone (`{{positioning.reach}}`); today's homepage argument (`{{positioning.today}}`),
+  statement of what the product is sold as, else topic 4's draft, with topic 6's reach, tone and
+  what buyers welcome (`{{positioning.reach}}`); today's homepage argument (`{{positioning.today}}`),
   for a new site „none yet — `/design-harness:create-site` writes it with the homepage it builds.",
   for a site that exists its homepage's own: „„`<its headline>`" — `<what its lead says, in one
   sentence>`."; the parts a visitor works in (`{{workedIn}}`), of a site that

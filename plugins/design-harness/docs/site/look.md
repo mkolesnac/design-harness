@@ -28,12 +28,11 @@ those files under the same numbers.
 ## 3 — Diagnose
 
 - **B. Three homepages, built.** The owner chooses between three whole homepages, each of an idea of
-  its own in a complete language of its own (3a), standing in the site's own code, to be scrolled and
-  used. No text is settled before them, no screen of them is drawn and approved first, and no reader
-  is started on them before the pick.
+  its own in a complete language of its own (3a), standing in the site's own code, to be scrolled
+  and used. No reader is started on them before the pick.
   - **The directions agent** starts once the site's structure is taken and the craft bar's ambition
-    is written (where the craft bar has sites). It finds the ideas and takes three
-    (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a few
+    is written (where the craft bar has sites). It weighs the range (3a), finds the ideas and takes
+    three (`docs/site/page.md` → 3), then gives each a direction in `<scratchpad>/directions.md`, a few
     lines and no more: the page's name; its idea; what it must leave this visitor believing; the
     visual world it stands in, in a sentence (3a → „Three sites at a glance"); and what happens in
     it or what the visitor does there, or why nothing does. It writes no line of the page. One at
@@ -63,7 +62,8 @@ those files under the same numbers.
     does a job of its own" allows one: nothing is dealt out over several parts so that each has a
     movement. The direction's line on what happens in the page then says what its outline does.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
-    what to read: this file's 3 → „B" and 3a, `docs/site/page.md` → 3, the site's records, the
+    what to read: this file's 3 → „B" and 3a, `docs/site/page.md` → 3, `docs/site/graphics.md` → „The
+    whole range, weighed for this product" and the passage before it, the site's records, the
     calibration gallery less its `references/` (`docs/site/readings.md` → „Judged against the
     calibration gallery, not counted"), and the craft bar's ambition, never the craft bar's captures
     or crops.
@@ -85,11 +85,11 @@ those files under the same numbers.
     and made again once only where it is broken, shows something other than a website, or has lost
     the page's idea, or where its outline fails by the picture's fault (above).
   - **Three builders, started in one message**, one for each homepage. Each is given its direction,
-    its picture where it has one, the product facts, `PRODUCT.md`, the persona cards, the
-    navigation's items, `docs/site/page.md` → 3, 3a below, `docs/site/graphics.md`, what of
-    `docs/site/pictures.md` its pictures need, the craft bar's ambition and, to be opened only once
-    its page stands, the path of the craft bar's captures, the site's mechanics
-    („Design-run instructions") and, where the project has a `ui` surface, how to capture the app
+    the range's lines, its picture where it has one, the product facts, `PRODUCT.md`, the persona
+    cards, the navigation's items, `docs/site/page.md` → 3, 3a below, `docs/site/graphics.md`, what
+    of `docs/site/pictures.md` its pictures need, the craft bar's ambition and, to be opened only
+    once its page stands, the path of the craft bar's captures, the site's mechanics („Design-run
+    instructions") and, where the project has a `ui` surface, how to capture the app
     (`docs/site/app-pictures.md`); and is told nothing of the other two but their visual worlds.
     - **It starts from the picture and may go beyond it.** The picture gives the mood, the colours,
       the composition and its strongest visual idea. Whether a part stands still, moves or is used
@@ -222,22 +222,25 @@ one nothing here names included: what this procedure says of one is how it is ma
 must add.
 
 **How far the three go is the product's to say.** `PRODUCT.md` → Positioning says how close a look
-stays to what this product's buyers know, and in what tone (missing, it is judged as
-`docs/site/setup.md` → S1 → topic 6 says, and reported). Unless the owner's words ask otherwise,
-`close`: two of the three stand on arrangements those buyers know from well-made sites, and one goes
-further; `own`: two go their own way, and one stays close. A known arrangement is never a fault: its
-words, pictures, type and colours make it this product's. However far a look goes, the page is as
-easy to use as the plainest one: all three keep the tone, and in each a visitor finds the offer, the
-menu and the button at sight, reads without waiting, keeps the scroll their own, and is never asked
-to work out the layout (`docs/site/page.md` → 3 → „Each one taken passes four tests").
+stays to what this product's buyers know, in what tone, and what they welcome (what is missing is
+judged as `docs/site/setup.md` → S1 → topic 6 says, and reported). Unless the owner's words ask
+otherwise, `close`: two of the three stand on arrangements those buyers know from well-made sites,
+and one goes further; `own`: two go their own way, and one stays close. What of all a design can be
+made of suits these buyers, and how much of it, is weighed first (`docs/site/graphics.md` → „The
+whole range, weighed for this product"). A known arrangement is never a fault: its words, pictures,
+type and colours make it this product's. However far a look goes, the page is as easy to use as the
+plainest one: all three keep the tone, and in each a visitor finds the offer, the menu and the
+button at sight, reads without waiting, keeps the scroll their own, and is never asked to work out
+the layout (`docs/site/page.md` → 3 → „Each one taken passes four tests").
 
 **One of the three is led by what happens in it, or by what the visitor does there**, so that the
 owner has one to try; the run need not recommend it. Each one's lead is found as
 `docs/site/graphics.md` → „How a form is chosen" says. A design that would tell as much standing
 still, with some motion laid on it, is not that one: at rest its hero says what the page is about,
-and what then happens tells what no still of it could. It starts
-straight in code (3 → „B. Three homepages, built"). The rule falls away where the owner's words or `PRODUCT.md` rule motion out. The other
-two move or stand still, part by part, as their outlines say.
+and what then happens tells what no still of it could. It starts straight in code (3 → „B. Three
+homepages, built"). How much happens there follows the range's lines, and may be one quiet thing to
+use. The rule falls away only where the owner's words or „What binds every design direction" rule
+both out.
 
 **Three sites at a glance.** The three also differ in the visual world a visitor sees before reading
 a word: the ground (light or dark, warm or cool), the palette and its temperature, the type's voice,
@@ -269,13 +272,10 @@ picked (a direction picked as it stands, or the stop's last answer, once drawn),
 agent sees no picture of the craft bar's sites: it may read which sites they are and the owner's
 reasons for them in `PRODUCT.md`, the craft bar's ambition (`docs/site/readings.md` → „The craft
 bar's ambition"), which names no site, colour or face, but never their captures, their crops or the
-gallery's `references/`. A builder opens the captures once its own page stands, to finish it, taking
-none of their layouts (3 → „It finishes its page before it hands it on"). Once the language is set,
-the pages after it are held beside the craft bar as their own passages say. Each direction is as
-committed as those sites are — one visual world carried through the whole page, more than an accent
-on a neutral template — and its parts read as one polished site. Type and palette follow from each
-direction's own idea of how this page sells to this audience, drawn from the product, what it makes
-and who it is for.
+gallery's `references/`. Each direction is as committed as those sites are — one visual world
+carried through the whole page, more than an accent on a neutral template — and its parts read as
+one polished site. Type and palette follow from each direction's own idea of how this page sells to
+this audience, drawn from the product, what it makes and who it is for.
 
 **The craft bar sets how much, never what.** The craft bar's ambition counts how strong its sites'
 colour is, how much depth they carry and how finished their pictures are, and a direction carries as
@@ -366,14 +366,12 @@ A direction is written one sentence per part, and the parts hold together as one
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
-  type (a gradient set in characters, dots or a dither, or light from a shader, that drifts), or
-  type alone — and how that returns down the page; where seeing the app is the proof, how the app is
-  shown. A field's material (characters, dots, light) suits a direction whose visitors would take
-  its world as their own (`PRODUCT.md` → Users). A field of characters is a picture made of glyphs,
-  never the type's voice nor gradient text; where its glyphs are monospace, the why its card gives
-  earns it on the „Refuse" list's monospace item (`docs/site/core.md` → 3 → „The „Refuse" list on
-  this site"). A painting, an illustration or a photograph of the visitor's world that leads the
-  hero takes a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
+  type (`docs/site/graphics.md` → „A field drawn in code"), or type alone — and how that returns
+  down the page; where seeing the app is the proof, how the app is shown. A field of characters is a
+  picture made of glyphs, never the type's voice nor gradient text; where its glyphs are monospace,
+  the why its card gives earns it on the „Refuse" list's monospace item (`docs/site/core.md` → 3 →
+  „The „Refuse" list on this site"). A painting, an illustration or a photograph of the visitor's
+  world that leads the hero takes a form chosen for it (`docs/site/pictures.md` → „Depth pictures");
 - **its header** — the one frame every page shares, arranged from the direction's own idea of the
   page: what the bar is (its surface on the canvas and how it meets the hero, each link and button
   read on whatever the hero brings under it), which doors it holds and where, the main door among
@@ -404,7 +402,7 @@ A direction is written one sentence per part, and the parts hold together as one
   resting pointer may light or lift a little, never start scrolling or playing; one the visitor
   moves the pointer onto may play, where its card says what that adds; a thing longer than its frame
   is moved by a control the visitor presses or pulls. A part named here that answers the visitor is
-  built with the direction, never added later. But for the one led by movement, no direction whose
+  built with the direction, never added later. But for the one led by movement or use, no direction whose
   outline gives its reasons part by part is rewritten to move. A direction that leads with footage
   has its poster frame in its picture, and its builder plays it.
 
@@ -441,8 +439,7 @@ the identity's fixed core binds nothing here, since the site has none yet, and t
 picture's prompt carries the three rules above, less what the owner's words ask for against them
 (the card says so), and those of the list's a picture can break, in their own words — the product's
 mark aside, since a comp's logo is a placeholder. Within those, a direction is judged only by how
-well its page sells to the audience (`PRODUCT.md` → Users) — a gradient, a large visualization or
-purposeful motion is modern design, and an art piece fails that test, not a rule.
+well its page sells to the audience (`PRODUCT.md` → Users).
 
 - **Measured as it is built:** every text-on-ground pair of each direction, by its builder, with
   `design-harness contrast '#fg' '#bg' …`. A ground under 1.3 : 1 against what it sits on is
