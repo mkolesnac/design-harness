@@ -403,7 +403,8 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
     writes each page's head and lead once the owner has picked;
   - no assessment runs at the diagnosis and no before score is printed; the craft bar's ambition is
     there from the plugin's notes before the directions agent starts, and nothing waits for a
-    capture of its sites: each is taken beside the work;
+    capture of its sites: each is taken beside the work, every homepage before any crop, and one
+    still under way holds up no question;
   - the three looks lean on arrangements these buyers know and differ at a glance, and none is
     turned down for a familiar arrangement, nor added to fill a place;
   - `directions.md` opens with a line for each kind of the range, from how things stand to what the

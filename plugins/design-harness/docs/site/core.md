@@ -101,12 +101,13 @@ then the picture agents one at a time, in the order of their sections on the pag
 each job's order is its docs' own: nothing waits for a review of a page that does not exist yet
 (3 → „A page built whole is not reviewed at the diagnosis").
 
-**What the orchestrator reads itself,** beside the shared list: an interactive element at rest,
-in two of its states and without script, beside the still (`docs/site/interactive.md` → „The
-check").
+**What the orchestrator reads itself,** beside the shared list: an interactive element at rest, in
+two of its states and without script, beside the still (`docs/site/interactive.md` → „The check");
+and each window of the homepage the owner picked (`docs/site/page.md` → 6), at most four pictures a
+response.
 
-It runs one git restore, the copy-fit pass's: it puts back the files that pass inserted lines
-into, and no other.
+It runs one git restore, the copy-fit pass's: it puts back the files that pass inserted lines into,
+and no other.
 
 ## 0 — Scope and the user's notes
 
@@ -228,18 +229,21 @@ not reflect changes it (`docs/site/page.md` → 6).
    <scratchpad>/craft-bar-ambition.md --surface <s>`: on exit 3 it names the sites it has no notes
    on, which the capture agent writes before anything else (the same file → „The craft bar's
    ambition"). The capture agent works beside the rest of the job (`docs/engine/deputy.md` → „The
-   rest"), and nothing but those notes waits for it: a builder whose page stands opens the captures
-   that are in by then.
+   rest"), every site's `home` first and then the crops with their films, and nothing but those
+   notes waits for it: a builder whose page stands opens the captures that are in by then. Where it
+   is still at work once the three homepages are ready to be shown, it is stopped, and resumed after
+   the pick with what the snapshot still lacks.
 
 ## 3 — Diagnose
 
 - **A page built whole is not reviewed at the diagnosis.** Neither Assessment A nor Assessment B
   starts at step 3, no section or piece is read, and no before score is recorded: there is no design
   to judge, the site's starter page and a page that carries only its frame included. The page's
-  agents start as their docs say, and none waits for the craft bar's captures. Step 4 prints that it
-  is a new page. Step 6 runs Assessment A on the built page once, with no before captures and no
-  before findings, by its card, the page's idea and what each section shows and does: it scores
-  nothing, no score is recorded, and step 7 prints none.
+  agents start as their docs say, and none waits for the craft bar's captures, but the directions
+  agent for the notes on a site the plugin ships none on (2, item 7). Step 4 prints that it is a new
+  page. Step 6 runs Assessment A on the built page once, with no before captures and no before
+  findings, by its card, the page's idea and what each section shows and does: it scores nothing, no
+  score is recorded, and step 7 prints none.
 - **Assessment A** (an improve run's diagnosis) also gets the product facts (what the visitor
   has today, the benefits and their ranking, what the product never does, the checkable
   numbers), `IDENTITY.md`, whose fixed core binds its proposals, the section and header crops
@@ -822,8 +826,9 @@ Beside the shared report:
   3 → „A round turned down"), these two written in the run's tree and committed with its work, and a
   craft-bar site of the plugin's list replaced (`docs/site/readings.md` → „The craft bar, looked
   at"), committed at once. The copy-fit pass's lines are put in and taken out again. Everything else
-  — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, and the
-  craft-bar store outside the project.
+  — mocks, comps, renders, scratch styles, the craft-bar snapshot — lives in the scratchpad, the
+  craft-bar store outside the project, and the sellers' homepages (`docs/site/page.md` → 3) under
+  `<main tree>/.design-harness/`, which git ignores.
 - **Every picture `design-harness generate-image` makes** has its `out` in the scratchpad; no comp
   folder is kept in the project. Two pictures or more are made in one `--batch`, never as separate
   calls in one message, which run one after another.
