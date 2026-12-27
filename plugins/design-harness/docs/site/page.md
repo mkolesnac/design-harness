@@ -49,8 +49,7 @@ CALLER:` part, in the improve run's report.
     a plain one that is taken says in `page-ideas.md` what it does better here. For the homepage the
     agent writes down five or six and takes the three that would make this visitor want the product
     most, one for each look; for any other page three, and takes one. The facts are what a page must
-    not contradict. They are no list to get through: most of what the product does is left off, and
-    a visitor finds it later.
+    not contradict, and no list to get through: most of what the product does is left off.
   - **Each one taken passes four tests**, its answers beside it in `<scratchpad>/page-ideas.md`; one
     that fails any gives way to another idea, never to the same one mended with words:
     - *easy to follow*, before the other three and before anything `docs/site/look.md` → 3a asks
@@ -87,7 +86,7 @@ CALLER:` part, in the improve run's report.
   builds it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the one
   that builds it (5): for each part, what is seen, what the visitor can do there,
   and its words, if it needs any. What opens the page, how many parts it has and what each one is
-  follow from the idea, and no part is there because pages have one.
+  follow from the idea.
   - **Each part does a job of its own and is laid out for that job.** Things of one kind stand
     together in one part, however many there are, and are never dealt out one to a part. So
     neighbours are not built alike, and a page whose parts are each a heading over a picture is not
@@ -104,7 +103,7 @@ CALLER:` part, in the improve run's report.
   - **What is missing is made.** Where what is shown would be the product's work or its screens and
     there is none yet, it is an example (`docs/site/graphics.md` → „What is real in it"), as many
     and as varied ones as the idea needs.
-  - **The text stands in the page's own code**, and nowhere else.
+  - **The text stands in the page's own code.**
   - **The page's name**, `<name>`, is two to six plain words that say what the page is made of and need
     nothing of the run to be understood, in the language the run speaks with the owner; as a file's
     or an address's, in lower case with hyphens.
@@ -159,10 +158,12 @@ CALLER:` part, in the improve run's report.
     nothing.
   - **The hero's lead** answers „what is this, and why is that good for me?" in one or two
     sentences, twenty-five words at most, and does not say the headline again.
+  - **The headline or the lead says why this visitor would want what the page offers**, save on a
+    page they only look something up on. Answering a doubt does that only where settling it is itself
+    that reason.
   - **What someone must have before they start** is a note beside the button, eight words at most.
     **A free start is said there too**, in the facts' terms, six words at most, where the facts
-    state one and a visitor can start today; while the product is not open yet there is no such
-    note.
+    state one and a visitor can start today.
   - **A heading further down** is what the visitor gains, or what goes wrong for them today, in a
     few words, never the mechanism.
   - **A section may simply show**, where the thing shown is itself the proof: its heading then only
@@ -187,8 +188,8 @@ CALLER:` part, in the improve run's report.
   of it is drawn first: the look stands in the site's code.
 - **Pages may cut.** The page keeps its idea and what carries it; a part that turns out to add
   nothing to it goes, or moves to the page of the site that is about it, and the page's card (5)
-  names each one and where it went. None is kept to make a list complete. What the owner's words ask
-  the page to carry, the customer's quote and the customers named keep their place.
+  names each one and where it went. What the owner's words ask the page to carry, the customer's
+  quote and the customers named keep their place.
 - **Each section makes its point to a visitor who skims, in about three seconds.** Its heading
   states its point, or names what is seen where the section simply shows, and its picture or element
   shows it at a glance; the lead and the body are for the visitor who stopped, never needed to get
@@ -202,7 +203,7 @@ CALLER:` part, in the improve run's report.
   it makes believable (the neighbour's heading kept). A section
   keeps the page's alignment and measure unless its card names why it leaves them. Assessment A
   marks a section that fails either test; the section reader, reading one crop, marks neither.
-- **Length is judged.** A page is as long as its idea needs and no longer: a part goes where the
+- **Length is judged.** A page is as long as its idea needs: a part goes where the
   visitor would want the product as much without it and miss nothing they decide by, whatever pages
   usually have. The report states the built page's height.
 
@@ -329,8 +330,8 @@ any other once its builder is back. All the checks start together, so far as the
 with the checks' words before it: it writes the line again, shows another thing, or takes the part
 out, whichever serves the page's idea (a section the two visitors marked, as `docs/engine/create.md`
 → „No flaw is left for the owner" → 3 says), and never adds words to explain what is seen. Where a
-reader could not say from the first screen what the product is, what they would have and why they
-would want it, the lead changes, or the headline (on the homepage last of all:
+reader could not say from the first screen what the product is, what they would have and, where 3
+asks it, why they would want it, the lead changes, or the headline (on the homepage last of all:
 `docs/engine/create.md` → „No flaw is left for the owner" → „The hero's headline"). A mark no
 wording can answer, such as proof nobody has yet, is an item of the content to make. No rule the
 creation itself wrote into `DESIGN.md` from the look stands in the way of a finish the page lacks:
