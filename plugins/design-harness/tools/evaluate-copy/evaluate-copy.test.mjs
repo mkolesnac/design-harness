@@ -267,10 +267,12 @@ describe('buildSentenceCall', () => {
     expect(call.input).toBe('Context (the whole section — do not judge it):\nOne. Two.\n\nThe sentence to judge:\nTwo.');
   });
 
-  test('keeps the reader blind: no tools, no settings, no saved session', () => {
+  test("keeps the reader blind: no tools, no settings, none of the account's servers, no saved session", () => {
     const { args } = buildSentenceCall({ model: 'm', brief: 'B', job: { sentence: 'a', context: 'a' } });
     expect(after(args, '--tools')).toBe('');
     expect(after(args, '--setting-sources')).toBe('');
+    expect(args).toContain('--strict-mcp-config');
+    expect(buildLabelsCall({ model: 'm', brief: 'B', set: { labels: ['A'], kept: [] } }).args).toContain('--strict-mcp-config');
     expect(args).toContain('--no-session-persistence');
   });
 
