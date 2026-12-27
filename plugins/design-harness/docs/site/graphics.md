@@ -16,12 +16,12 @@ fill it, and a screen never fits the app into a shape drawn without either. One 
 picture, in the scratchpad:
 
 - **The look at a glance**, first: what a visitor sees in one glance before reading a word — the
-  shape the claim takes (a number, a date, a grid of marks, a stack, a document, a map, an illustration with the app's object set into it), the
-  piece's surface (white, tinted, deep, glass, or an illustration inside the piece's own box)
-  and the one thing that makes it this picture rather than a list. A picture's example usually
-  has a shape of its own (a month as a grid of marks, a deadline as a date, the one overdue item in a ledger). Rows of names and states are one
-  shape among these, chosen where the claim is a list and named so. The records below fill this
-  idea; they do not set it. What the piece stands on stays its section's.
+  shape the claim takes (a number, a date, a grid of marks, a stack, a document, a map, an
+  illustration with the app's object set into it), the piece's surface (white, tinted, deep, glass,
+  or an illustration inside the piece's own box) and the one thing that makes it this picture rather
+  than a list. Rows of names and states are one shape among these, chosen where the claim is a list
+  and named so. The records below fill this idea; they do not set it. What the piece stands on stays
+  its section's.
 - **The form**, in one line with its reason, picked for this piece (`PRODUCT.md`'s pictures' rules):
   a generated picture where the piece is a physical thing with few words lying in its scene; a
   designed piece in HTML where it carries a lot of text, shows a screen of the app (an example's:
@@ -454,11 +454,37 @@ down **three other forms of different kinds**, a line each, or a small sketch in
 cannot tell, each grown out of this product, its visitors or what the page already shows; for a
 look's lead or a hero's picture, one of them joins two forms. One that would suit any other product
 as well is dropped. The rest are weighed beside the plain form, and the one that fits this page's
-idea and its visitors best is taken: the plain one where another would be there for its own sake,
-another where it says or does more here. The line beside it says why, the plain one's too, and what
-the others were; „not used here yet" is none. No page needs an unusual form, and no run aims at a
-number of them. The forms a passage lists are examples, none of them the usual one, and one on no
-list is as good; where it tells how to build a form, that holds only once the form is chosen.
+idea and its visitors best (`PRODUCT.md` → Positioning says what they welcome) is taken: the plain
+one where another would be there for its own sake, another where it says or does more here. The line
+beside it says why, the plain one's too, and what the others were; „not used here yet" is none. No
+page needs an unusual form, and no run aims at a number of them. The forms a passage lists are
+examples, none of them the usual one, and one on no list is as good; where it tells how to build a
+form, that holds only once the form is chosen.
+
+### The whole range, weighed for this product
+
+What wins one product's buyers puts another's off, in all that a design is made of. So before the
+directions agent looks for a new site's ideas, it goes through the range, kind by kind:
+
+- **how things stand** (one large thing, a wall, a row off the window's edges, layers, a split);
+- **type** (quiet, or itself the picture);
+- **colour and grounds** (one or several, light or dark, muted or loud);
+- **light and surface** (a gradient, blur, glass, grain, depth);
+- **pictures** (the product, a photograph, a drawing or painting, a rendered object, film, a field
+  drawn in code);
+- **how sections meet**, and whether the hero opens;
+- **what moves** (by itself, coming into view, with the scroll);
+- **what the visitor does** (pulls, compares, tries, points).
+
+For each kind it writes a line at the head of `<scratchpad>/directions.md`: which use of it would
+make these buyers want the product or trust it, which would put them off or stand in their way, and
+how much of it they welcome, with the reason from `PRODUCT.md` → Users and Positioning. A line that
+would suit any product, or rests on the industry alone, is written again. A line turns down a use,
+never a kind. Each direction draws on what the lines speak for as its own idea asks, and uses
+nothing only because a line allows it. A kind all three pass over gets the reason added to its line;
+where the tone is `calm`, a line that welcomes what moves or shines says how it earns their trust. A
+page that goes against a line says why on its card. The lines are this round's: no record takes them
+as a rule.
 
 ### A field drawn in code
 

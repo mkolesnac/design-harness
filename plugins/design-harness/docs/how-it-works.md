@@ -317,10 +317,17 @@ makes, told only what your product is and what the page is about. Claude takes t
 and the layout from it, and may go further. Such a picture can't show movement, so Claude decides for
 each part of the page whether visitors get more from it standing still, moving, or as something they
 can use. One at least starts straight in code and is built around something that happens
-on the page or that visitors do there, unless you or your notes rule movement out. Without an image
+on the page or that visitors do there, unless you or your notes rule out both. Without an image
 key all three start in code. The three differ at a glance, in background, colours, type and
 pictures. How unusual they are depends on your product: for most software, two are familiar and one
 goes further.
+
+Before it designs them, Claude goes through everything a page can be made of: layout, type, colour,
+light and texture, pictures and film, the way sections meet, movement, and things to use. For each
+it writes down what would win your visitors and what would put them off. So a page for people who
+choose a compliance tool may let them try something, with little that moves by itself. A page for
+people who judge you by your design may be far richer. Nothing is banned or required for a kind of
+product.
 
 They are real pages, and each is finished before you see it: once its design stands, Claude holds it
 beside the well-made sites your site is measured by, and mends what looks less finished, without
@@ -597,7 +604,9 @@ them.
 
 For a site, Claude also judges how unusual its look should be, from what your visitors need to see
 to trust you. Most software gets a look they find familiar. A product that sells design, for
-example, gets a more unusual one. The list you are shown says which, and why, so you can change it.
+example, gets a more unusual one. Claude judges in the same way how much film, movement, strong
+colour and other rich design your visitors would welcome, and what would put them off. The list you
+are shown says what it decided, and why, so you can change it.
 
 Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
 The same list names them, and you can name others instead. They set how finished your site must be.
