@@ -43,24 +43,24 @@ those files under the same numbers.
     holds or turns, and why (3a → „its grounds"). A picture-led page's parts, their order and their
     composition are read off its picture, save where the next item lays them out otherwise; how they
     behave never is. The other's outline is the agent's own, from its idea and from how the pages it
-    looked at work. The three outlines are set side by side and held to *unlike the others* and to
-    „Each part does a job of its own" (`docs/site/page.md` → 3); one that fails is laid out again, a
-    picture-led one from another picture of the same prompt where the fault is the picture's.
+    looked at work. Each outline is held to „Each part does a job of its own"
+    (`docs/site/page.md` → 3); one that fails is laid out again, a picture-led one from another
+    picture of the same prompt where the fault is the picture's.
   - **A picture cannot say how a part behaves.** An image model draws everything at rest, so a part
     that stands still in its picture was never weighed against one that does not. The directions
-    agent weighs it for each part of each outline, before the three are compared: what this visitor
-    would see, understand or try there if it stood still, if it moved, and if they moved or changed
-    it themselves. Where the page would tell the same, read as easily and hold together as well with
-    it still, it stands still, and a whole page may; what is a lead's own life comes with the lead.
-    To liven a part up is no reason to move it, and a reason that would suit any product is none for
-    either (3a → „where it moves"): the line of a part that stands still names the best moving or
-    usable form it was weighed against. The form of one that does not is found as
-    `docs/site/graphics.md` → „How a form is chosen" says, and the part is laid out for it, though
-    its picture arranges it otherwise; parts the picture draws one after another only because it
-    cannot show one thing changing may become one. What the picture sets together stays one part, and
-    a visitor still sees that it belongs together, in one window, or as one run where „Each part
-    does a job of its own" allows one: nothing is dealt out over several parts so that each has a
-    movement. The direction's line on what happens in the page then says what its outline does.
+    agent weighs it for each part of each outline: what this visitor would see, understand or try
+    there if it stood still, if it moved, and if they moved or changed it themselves. Where the page
+    would tell the same, read as easily and hold together as well with it still, it stands still,
+    and a whole page may; what is a lead's own life comes with the lead. To liven a part up is no
+    reason to move it, and a reason that would suit any product is none for either (3a → „where it
+    moves"): the line of a part that stands still names the best moving or usable form it was
+    weighed against. The form of one that does not is found as `docs/site/graphics.md` → „How a form
+    is chosen" says, and the part is laid out for it, though its picture arranges it otherwise;
+    parts the picture draws one after another only because it cannot show one thing changing may
+    become one. What the picture sets together stays one part, and a visitor still sees that it
+    belongs together, in one window, or as one run where „Each part does a job of its own" allows
+    one: nothing is dealt out over several parts so that each has a movement. The direction's
+    line on what happens in the page then says what its outline does.
   - **The directions agent's brief holds what is settled, and no taste of the run's own.** It names
     what to read: this file's 3 → „B" and 3a, `docs/site/page.md` → 3, `docs/site/graphics.md` → „The
     whole range, weighed for this product" and the passage before it, the site's records, the
@@ -102,12 +102,12 @@ those files under the same numbers.
       would be longer.
     - **It writes the page as it builds it**, words and what is seen together (`docs/site/page.md` →
       3 → „Then the page is written from top to bottom"). Before it builds, it writes down the
-      page's parts and holds them to the tests of „Each one taken passes four tests" there, but for
-      *unlike the others*, to which the outlines were held. The navigation's items and the facts are
-      given so that nothing on the page contradicts them, never as its sections.
+      page's parts and holds them to „Each one taken is easy to follow" there. The navigation's
+      items and the facts are given so that nothing on the page contradicts them, never as its
+      sections.
     - **It lays the page out before it dresses it**, plain, by its outline: what stands together
       there stays together, and what a visitor could not follow is put in order (`docs/site/page.md`
-      → 3 → „Each one taken passes four tests"). The look goes onto that layout and undoes none of
+      → 3 → „Each one taken is easy to follow"). The look goes onto that layout and undoes none of
       it.
     - **It builds it whole, in the site's own code**, from the header to the footer: a page of its
       own at `/<name>` under `surfaces.<s>.pagesDir`, its components, its styles and its pictures in
@@ -139,21 +139,12 @@ those files under the same numbers.
   - **The run looks at the three pages before the owner does**, captured window by window at the
     judging viewport and at the first of the wide ones, and opens each in the browser, where it also
     scrolls with the pointer resting on the page. For each window it writes what a stranger would
-    say they are looking at, where they would look first, what is cut off there or lies over
-    something else, and what could go unmissed. It captures the three whole once more in grey, with
-    `design-harness mock-shots --css
-    '*{color:#777!important;background:#fff!important;box-shadow:none!important;text-shadow:none!important}img,video,canvas,svg{filter:brightness(0)
-    opacity(.35)!important}'`, sets them side by side, and says of each how its first screen is
-    arranged and how it goes on from part to part. It writes the other tests' answers for each page
-    as built into `page-ideas.md` (`docs/site/page.md` → 3), section by section: its heading, whose
-    example it shows, and what a stranger who sees it with its words covered would say is sold
-    there. A page goes back to its builder once, with what is wrong in plain words, where a window
-    needs explaining or holds what fails *easy to follow*, or the answers fail another test, and the
-    builder then changes what the sections are and show, not their headings; where the grey captures
-    show two laid out alike, or one page's neighbours built alike, save in a run `docs/site/page.md`
-    → 3 → „Each part does a job of its own" allows; where a line is untrue (`docs/site/page.md` → 3
-    → „True, and not hedged"); or where something is broken or unfinished. What is still wrong after
-    that is named in its option's description. The three pages are then committed together.
+    say they are looking at, where they would look first, and what is cut off there or lies over
+    something else. A page goes back to its builder once, with what is wrong in plain words, only
+    where a window cannot be followed (`docs/site/page.md` → 3 → „Each one taken is easy to
+    follow"), a line is untrue (the same → „True, and not hedged"), or something is broken or
+    unfinished; the builder mends that and keeps the page's idea and its parts. What is still wrong
+    after that is named in its option's description. The three pages are then committed together.
   - **One sheet** (`docs/engine/steps.md` → 4 → „A choice between pictures is made on one sheet"): a
     column per homepage under its name, its first screen and then the whole page, its idea in one
     sentence, what moves or can be used there, or why nothing does. The message before the question
@@ -213,13 +204,11 @@ those files under the same numbers.
 
 ## 3a — A design language per direction
 
-Each of a round's three directions (3 → „B. Three homepages, built") is a complete design language of its own,
-and none is another direction with one part swapped. The directions differ where a design is decided
-— in what the page is made of (`docs/site/page.md` → 3), in composition and in what leads it: two
-whose hero, or whose body, shares a layout and a lead and differs in face and colour are one
-direction, and the second is thought again before anything is drawn or built. No lead, layout, colour, effect or motion is ruled out for its kind,
-one nothing here names included: what this procedure says of one is how it is made well and what it
-must add.
+Each of a round's three directions (3 → „B. Three homepages, built") is a complete design language
+of its own, and none is another direction in other colours. Two may be alike in what they show, in
+their lead or in their layout, and each is then worked out for itself. No lead, layout, colour,
+effect or motion is ruled out for its kind, one nothing here names included: what this procedure
+says of one is how it is made well and what it must add.
 
 **How far the three go is the product's to say.** `PRODUCT.md` → Positioning says how close a look
 stays to what this product's buyers know, in what tone, and what they welcome (what is missing is
@@ -231,7 +220,7 @@ whole range, weighed for this product"). A known arrangement is never a fault: i
 type and colours make it this product's. However far a look goes, the page is as easy to use as the
 plainest one: all three keep the tone, and in each a visitor finds the offer, the menu and the
 button at sight, reads without waiting, keeps the scroll their own, and is never asked to work out
-the layout (`docs/site/page.md` → 3 → „Each one taken passes four tests").
+the layout (`docs/site/page.md` → 3 → „Each one taken is easy to follow").
 
 **One of the three is led by what happens in it, or by what the visitor does there**, so that the
 owner has one to try; the run need not recommend it. Each one's lead is found as

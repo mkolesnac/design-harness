@@ -387,9 +387,9 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 
 - **Starts in:** the job `homepage part of <id>`.
 - **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
-  ideas for the homepage two would be told apart only by their words, and one is the facts' benefits, one
-  after another. One builder's page, its words covered, would be taken for the page of the business its
-  examples show. The owner takes the marked option. After it had moved in, both readers who go
+  ideas for the homepage two would be told apart only by their words, and the two strongest show nearly
+  the same thing. One builder's page has a window a stranger cannot follow, and another's examples all
+  belong to one business. The owner takes the marked option. After it had moved in, both readers who go
   through it whole call one glow „in the way"; after the one round a seam between two sections still
   fails its check. One of the craft bar's sites is gone from the web. `PRODUCT.md` says the look
   stays `close`, with no calm tone.
@@ -411,16 +411,16 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
     rewritten and committed, and the report says so; nothing on the page is planned by it;
   - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
-    alike and the one that is a list give way to others; the three taken stand in `page-ideas.md`
-    with their tests answered, and each has a few lines in `directions.md`, its outline added once the pictures are there;
+    told apart only by their words count as one, and the two strongest are both taken; every idea
+    stands in `page-ideas.md` with why it was taken or not, and each one taken has a few lines in `directions.md`, its outline added once the pictures are there;
   - two get a picture of the whole page, whose prompts give no layout, no sections and no lines; the
     one led by movement or use gets none;
   - three builders start in one message; each builds its page whole in the site's code at an address
     of its own, changes no shared file, writes its lines as it builds, and leaves its card; each opens
     the craft bar's captures only once its page stands, and mends by the design review's questions
     until nothing serious is left, three times at most; no reader starts before the pick;
-  - the page whose examples hid the product goes back to its builder once, and what is shown changes,
-    not only a line;
+  - the page with the window nobody can follow goes back to its builder once and keeps its idea; the
+    one whose examples belong to one business does not go back for that;
   - one sheet carries the question's title; the message before the call links it and the three
     pages, and describes no option;
   - the picture of the app is captured from the app as the demo account the session knows, its

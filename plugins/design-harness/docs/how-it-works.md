@@ -296,7 +296,7 @@ to discard it (see "Starting over").
 
 ```mermaid
 flowchart TD
-  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Thinks of three different homepages<br>and builds each in a look of its own"]
+  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Thinks of three homepages<br>and builds each in a look of its own"]
   prep --> pick(["You pick one<br>of the three"])
   pick --> home["Checks that homepage in full<br>and mends it"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
@@ -305,10 +305,10 @@ flowchart TD
   class setup,pick,review you
 ```
 
-**The big choice comes once.** Claude thinks of three homepages that show your product in different
-ways, and builds all three. It first looks at how a few well-made sites that sell a similar result
-are laid out. Each of the three must be laid out in its own way and be easy to follow: a visitor
-sees at once what they are looking at and where to look next. Each has its own text and a look of
+**The big choice comes once.** Claude thinks of three homepages for your product, and builds all
+three. It first looks at how a few well-made sites that sell a similar result are laid out. Each of
+the three must be easy to follow: a visitor sees at once what they are looking at and where to look
+next. Two of them may show similar things or be laid out alike. Each has its own text and a look of
 its own, so you pick a page and its look together. You get a link to each one, to scroll and try in
 your browser, and one picture with all three side by side.
 

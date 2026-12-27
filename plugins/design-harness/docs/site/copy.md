@@ -212,8 +212,8 @@ before it opens the next, and not to change them afterwards:
 In an improve run it reads every heading and lead of the page, kept and changed alike, and its marks
 go to the writer; a section that still says only how the product works is reported. On a page the run
 builds whole they go to its builder (`docs/site/page.md` → 6). An answer to 2 that names another
-trade, or the business of an example, is a mark on the page's idea: what is shown changes, never a
-line.
+trade, or the business of an example, is a mark on the page's pictures, never on its idea: they come
+to show the product's part in them, and no line is changed for it.
 
 ## The words inside a designed piece are copy
 

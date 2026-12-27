@@ -44,44 +44,30 @@ CALLER:` part, in the improve run's report.
     product like this lacks is the first thing to weigh.
   - **An idea says what the page shows a visitor**, from its top to its end, to make them want the
     product. It is understood at sight, as the parts anyone knows from other websites are, never by
-    a rule a visitor has to learn before the page makes sense. Two that differ in their wording,
-    their order or their colours are one. One that would suit any other product as well is dropped;
-    a plain one that is taken says in `page-ideas.md` what it does better here. For the homepage the
-    agent writes down five or six and takes the three that would make this visitor want the product
-    most, one for each look; for any other page three, and takes one. The facts are what a page must
-    not contradict, and no list to get through: most of what the product does is left off.
-  - **Each one taken passes four tests**, its answers beside it in `<scratchpad>/page-ideas.md`; one
-    that fails any gives way to another idea, never to the same one mended with words:
-    - *easy to follow*, before the other three and before anything `docs/site/look.md` → 3a asks
-      for: a page is used first and admired second. A stranger who scrolls in at any point says at a
-      glance what they are looking at, what it has to do with the product, and where to look first.
-      A window may hold one thing or many, where it is seen at once what the many are together and
-      where to look first: each is told from the next, most simply in line and to a size, and
-      nothing is covered or cut that a visitor would want whole, save where their disorder is itself
-      what is told. A row that goes on past the window shows that more follows, and the visitor
-      moves it into view, with a mouse as well as a finger (`docs/site/graphics.md` → „Motion of any
-      other kind"). What the visitor can change or pull is understood before they touch it, and does
-      what it looks made to do. Nothing keeps what is read from being read. An arrangement that
-      fails is put in order, never flattened into one thing after another;
-    - *unlike the others:* with the words and the colours taken away, the pages are still told apart
-      by what is on them and by how it is laid out: no two share their first screen's arrangement,
-      or the way they go on from part to part;
-    - *this product's:* with every word covered, save lettering that is itself what a part shows, a
-      stranger takes the whole page for that of someone who sells this, and never for the page of a
-      business its examples show. Where one example business comes back in part after part, each
-      part is held to this alone, the rest of the page covered too: a first screen that passes does
-      not answer for the parts under it. Where the examples belong to many unlike businesses, the
-      run of them answers;
-    - *no list:* its parts, one after another, are not what the product does, one each, unless this
-      buyer chooses by such a list; its line then says why. The parts are written down and read in
-      their order: where each could be headed with the name of a capability, a command or another
-      page of the site, it is a list, whatever holds them together, unless one taken out breaks what
-      the rest tell.
+    a rule a visitor has to learn before the page makes sense. Two that differ only in their
+    wording, their order or their colours are one. For the homepage the agent writes down five or six
+    and takes the three that would make this visitor want the product most, one for each look; for
+    any other page three, and takes one. Two of the three may be alike in what they show or in how
+    they are laid out: a strong idea is never passed over for being near another. All of them stand
+    in `<scratchpad>/page-ideas.md`, each with why it was taken or not: what this visitor would see
+    or do there that makes them want this product, or what they would miss. The facts are what a page
+    must not contradict, and no list to get through: most of what the product does is left off.
+  - **Each one taken is easy to follow**, before anything `docs/site/look.md` → 3a asks for: a page is
+    used first and admired second. A stranger who scrolls in at any point says at a glance what they
+    are looking at, what it has to do with the product, and where to look first. A window may hold one
+    thing or many, where it is seen at once what the many are together and where to look first: each
+    is told from the next, most simply in line and to a size, and nothing is covered or cut that a
+    visitor would want whole, save where their disorder is itself what is told. A row that goes on
+    past the window shows that more follows, and the visitor moves it into view, with a mouse as well
+    as a finger (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can change or
+    pull is understood before they touch it, and does what it looks made to do. Nothing keeps what is
+    read from being read. An arrangement that fails is put in order, never flattened into one thing
+    after another, and its idea stays.
 
-    They are asked twice: of the idea, and of the page once it stands (any other page's by its
-    builder), since a page can lose on its way down what its idea had. The first is then asked of
-    one window after another, each at its real size: a whole page made small hides both a muddle and
-    letters that are too large.
+    It is asked twice: of the idea, and of the page once it stands (any other page's by its builder),
+    since a page can lose on its way down what its idea had. It is then asked of one window after
+    another, each at its real size: a whole page made small hides both a muddle and letters that are
+    too large.
 - **Then the page is written from top to bottom**, on the homepage by each one's builder as it
   builds it (`docs/site/look.md` → 3 → „B. Three homepages, built"), on any other page by the one
   that builds it (5): for each part, what is seen, what the visitor can do there,
