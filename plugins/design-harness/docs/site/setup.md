@@ -272,8 +272,7 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
    sentence may name it after the outcome. The first answers the first visitor's frustration (topic
    3); where topic 3 leaves the visitor open, the benefits rest on the description alone. Where the
    brief lists benefits, they are the brief's own, in its order and words, unmarked. Which benefits
-   a page leads with (the product facts' „Ranking") is never asked: until the homepage is built,
-   the benefits' order stands in for it.
+   a page leads with (the product facts' „Ranking") is never asked.
 6. **How far the look goes, and the craft bar.** Not asked: each is a line of the found list.
    - **How far the look goes from the usual** is the product's to say, and a draft where the brief
      does not. The usual is what this product's buyers know and trust, which need not be how software
@@ -501,8 +500,7 @@ sold worldwide."); `{{date}}` today.
     <what the customer gets, one sentence>`, a drafted one with its mark at its end (one the brief
     gives in one line is written `- **B<n> — <its line>.**`, in the brief's words, with no sentence
     added); **the Ranking**, where the brief ranks the benefits for a page, `- <page>: B<n>, …` as
-    it says, the homepage's key written `index`; else „None yet: until the homepage is built, the
-    benefits' order stands in for it." — not an Open line, since nobody is asked it.
+    it says, the homepage's key written `index`; else „None yet.", and no Open line.
   - **Checkable numbers** (`None yet.` where the owner named none), and **„Open — needs the
     owner"**: every Open line of the whole setup, one bullet each („None." where there is none), so
     this section is the one list of them.
