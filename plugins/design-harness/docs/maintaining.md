@@ -338,28 +338,32 @@ against a loud set produce a dull one. So:
   after, with whatever else landed. A walker's prompt asks for the report its instructions
   describe and the block of passages below it, and nothing more:
 
-  1. **The rules a change touches are checked when it is committed.** Name each rule
-     of the procedure the change adds to or alters — where a run may stop, what it reads
-     of another surface's records, how a question is asked and which option it marks,
-     what counts as a note, what a creation decides unasked, what the report
-     holds — and search `docs/` and `skills/` for every passage that states it
-     (`grep -rn`); a rule stated in several places is edited in all of them, in the same
-     pass. Then one fresh `general-purpose` agent (Opus at medium effort) is given the diff and only the files
-     those searches found, and asked one thing: does any passage now contradict another,
-     or still name what the change removed? The contradictions and stale names it finds
-     are fixed before the change is committed (in a worktree, before it is landed), and
-     every landing runs it again on the combined text; anything else it suggests is a
-     note, judged and offered to the owner then (in the week's walk, judged and made or
-     dropped, with nobody asked). It reads
-     a handful of files where a walk reads a set, and it is the only check of what a
-     change means until the week's walk.
-  2. **The week's walk walks every set `status` names, in parallel, on `main`'s text.**
-     Each set that reports every run passing is recorded at once, before anything is
-     fixed. The failures are fixed in the procedure together, once every walker has
-     reported, and 1's agent, started afresh on the fixes, says whether a fix contradicts
-     a passage; what it finds is fixed first. No set walks again that week: the sets the
-     fixes touched, and the sets that failed, are owed, and `status` names them to the
-     next week's walk.
+  1. **The rules a change touches are checked when it is committed.** Name each rule of the
+     procedure the change adds to or alters — where a run may stop, what it reads of another
+     surface's records, how a question is asked and which option it marks, what counts as a note,
+     what a creation decides unasked, what the report holds, what a design must or may not be — and
+     search `docs/`, `skills/` and `setup/templates/` for every passage that states it (`grep -rn`);
+     of several, one keeps the rule and the others name it or go, in the same pass („A change
+     replaces text", below). Then one fresh `general-purpose` agent (Opus at medium effort) is given
+     the diff, „A change replaces text", the files those searches found and the docs that govern the
+     same step (those its job or its skill loads, `docs/engine/create.md` → „The jobs", and any doc
+     they send that step's agents to; for a step several jobs take, the doc that holds it), and
+     reads them whole, since no search finds the same demand in other words. It is asked two things.
+     Does any passage now contradict another, or still name what the change removed? And does
+     another passage already ask what a rule the change adds or alters asks, whatever its words, so
+     that a run would be held to it twice, the copies „A change replaces text" allows aside? The
+     contradictions, the stale names and the repeated demands it finds are fixed before the change
+     is committed (in a worktree, before it is landed), a repeated demand by making the two one rule
+     that keeps what each protects; every landing runs it again on the combined text. Anything else
+     it suggests, two older passages that repeat each other included, is a note, judged and offered
+     to the owner then (in the week's walk, judged and made or dropped, with nobody asked). It is
+     the only check of what a change means until the week's walk.
+  2. **The week's walk walks every set `status` names, in parallel, on `main`'s text.** Each set
+     that reports every run passing is recorded at once, before anything is fixed. The failures are
+     fixed in the procedure together, once every walker has reported, and 1's agent, started afresh
+     on the fixes, is asked the same of them, and what 1 says to fix before a commit is fixed first.
+     No set walks again that week: the sets the fixes touched, and the sets that failed, are owed,
+     and `status` names them to the next week's walk.
 
   The week's pull request names the sets walked, their results, the fixes, and the
   follow-ups as judged: the kept ones, and the dropped ones with their reasons.
@@ -393,23 +397,20 @@ against a loud set produce a dull one. So:
   (each run's state says which), though `status` does not name them until those runs have
   passed with the passages they cite.
 
-  **Which runs of a set walk is computed too, once the set has passed with its passages.**
-  A walker lists below its report the passages each run rests on, in the block marked
-  `cited` that its brief asks for, and `pass <set> <stamp> --cites <report>` records them
-  (`tests/dry-runs/passages.mjs`): of the procedure's markdown, the `##` section that holds
-  each heading or bold label cited, with the file's opening and its list of sections; of
-  `scenarios.md`, the shared part, the set's own text, the run and the runs it names;
-  every other file whole. Of a set whose files changed, `status` then names only the runs
-  that rest on a passage that moved, and none where no run does. Every run walks where a
-  file the set reads came or went, a file counted whole changed (the fixture, a tool), or
-  the shared part or the set's own text did. The runs named are walked by one fresh
-  walker, given the set's whole reading and the runs (`reading <set> --runs <ids>`), and
-  recorded as a pass of the set, the other runs keeping their passages; `pass` refuses a
-  run that was to walk and lists no passage of the procedure. A change to a passage no run
-  cites walks nothing: what it contradicts is item 1's agent's to find, which reads the
-  diff and every passage stating the rules it touches when the change is committed. A set the
-  ledger holds without passages walks whole, as every set did before, until a pass
-  records them.
+  **Which runs of a set walk is computed too, once the set has passed with its passages.** A walker
+  lists below its report the passages each run rests on, in the block marked `cited` that its brief
+  asks for, and `pass <set> <stamp> --cites <report>` records them (`tests/dry-runs/passages.mjs`):
+  of the procedure's markdown, the `##` section that holds each heading or bold label cited, with
+  the file's opening and its list of sections; of `scenarios.md`, the shared part, the set's own
+  text, the run and the runs it names; every other file whole. Of a set whose files changed,
+  `status` then names only the runs that rest on a passage that moved, and none where no run does.
+  Every run walks where a file the set reads came or went, a file counted whole changed (the
+  fixture, a tool), or the shared part or the set's own text did. The runs named are walked by one
+  fresh walker, given the set's whole reading and the runs (`reading <set> --runs <ids>`), and
+  recorded as a pass of the set, the other runs keeping their passages; `pass` refuses a run that
+  was to walk and lists no passage of the procedure. A change to a passage no run cites walks
+  nothing: what it contradicts is item 1's agent's to find, when the change is committed. A set the
+  ledger holds without passages walks whole, as every set did before, until a pass records them.
 
   **What the walks cost is logged, walk by walk.** Every walker's report, a failing one
   and a resumed one's included, is logged by `walked` with what the `Agent` tool reported
@@ -459,8 +460,14 @@ against a loud set produce a dull one. So:
   into the session's own branch (`/land --into`), in the order `lanes` prints — never two
   at a time, since each rebases onto the ones before it — and the branch is opened as one
   pull request.
-- **A change replaces text; it does not pile up beside it.** A rule that a new one
-  supersedes is deleted in the same edit.
+- **A change replaces text; it does not pile up beside it.** Before a rule is written, the passages
+  on the same step and the same thing are read for one that already wants what it wants, in whatever
+  words: that one is changed, and a new rule is added only where none covers it. A rule that a new
+  one supersedes is deleted in the same edit. Each rule is written in one place, where the step it
+  governs is, and any other passage that needs it names that place. Written out again are only a
+  prompt or a question whose reader is given nothing else, a dry run's criteria, a rule in a
+  template a project's own record starts from, and what `CLAUDE.md`, the commands and the docs for
+  people say in short.
 - **What a project may rely on changes only in a major release.** Consuming projects
   call the plugin from their own files by what `docs/settings.md` → „What a project may
   rely on" lists, and that section says what may change when. A change that renames,

@@ -103,16 +103,12 @@ settled, once. Where what they mend would change the example, it is made and sho
 
 ### The rules check
 
-Find every passage that states a rule the change touches and edit them together
-(`plugins/design-harness/docs/maintaining.md` → „The dry runs are walked once a week, on
-main" → item 1 says how to find them). Then have one fresh `general-purpose` agent
-(`model: opus`, `effort: medium`: it reads a handful of files), given the staged diff and
-only those files, say whether any passage contradicts another or still names what the
-change removed. Fix and stage the contradictions and stale names it finds, and have the fix
-checked the same way, by a fresh agent on the whole staged diff. What else it suggests is a
-note. The notes are judged now by step 7's agent and bar, and the owner is asked once which
-of the kept ones this change takes, each as a commit of its own; what is taken is checked as
-the change was.
+Run it as `plugins/design-harness/docs/maintaining.md` → „The dry runs are walked once a week, on
+main" → item 1 says, on the staged diff: that item says how the passages are found, who reads them
+and what is asked. Fix and stage what that item says to fix, and have the fix checked the same way,
+by a fresh agent on the whole staged diff. Its notes are judged now by step 7's agent and bar, and
+the owner is asked once which of the kept ones this change takes, each as a commit of its own; what
+is taken is checked as the change was.
 
 ### The design-rule test
 

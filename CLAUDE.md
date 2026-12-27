@@ -219,6 +219,9 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 `docs/ui/`, the skills), running the dry runs, and updating Impeccable's detector follow
 `plugins/design-harness/docs/maintaining.md`.
 
+**One rule for one demand.** Before a rule is written, look for the one that already wants the same,
+in whatever words, and change that one (`maintaining.md` → „A change replaces text").
+
 **A new design ability is shown; nothing waits for a blind comparison.** A change that gives a run
 something new to design, or a new way to design something, lands once the owner has seen one small
 example made by the new text and is happy with it; what they turn down is mended in the
