@@ -278,8 +278,8 @@ crops, tables and the notes on a site, and no run's reading of them.
   diagnosis read is what step 6 reads whatever another run saves meanwhile.
 - **Too few crops** (`defaults.craftBar.minCrops` from `defaults.craftBar.minCropSites` sites), once
   no site has crops left to take: `snapshot` lists each site whose crops came from the store to cut
-  every product picture its slices show again, once per capture, its `crops/frames` emptied first
-  and each graphic caught in motion filmed again. A crop left out as cut is deleted from the
-  snapshot, and `save` drops it from the store.
+  every product picture its slices show again, once per capture, its `crops/done.md` deleted and its
+  `crops/frames` emptied first, each graphic caught in motion filmed again and `done.md` written
+  last. A crop left out as cut is deleted from the snapshot, and `save` drops it from the store.
 - **Where the user's notes say a craft-bar site has changed,** its first `snapshot` takes it
   afresh (`--refresh <site>`).
