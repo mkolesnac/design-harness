@@ -343,6 +343,13 @@ the same fault on the pages the creation has built before and mends it there, wi
 touched and never the headline the owner picked; the run opens each, and `run.md` names them. In an
 improve run the site's other pages stay as they are, and the report names the fault.
 
+**The next page is prepared meanwhile**, in a creation whose queue holds one. Once the round is with
+its builder, the run starts that page's inventory agent (`docs/site/core.md` → 2b) and, once it is
+back, its directions agent (3), with this round's marks as what was turned down here. They write into
+`<the session's scratchpad>/<the creation's id>/next-<page>/`, change no file of the site, and see it
+in captures taken before the round, never on the server while it is edited. That page's job takes
+from there what stands whole, and makes only the rest, or what a later word of the owner's changes.
+
 **Then the new lines alone are read:** the builder runs the page's headings, leads and captions
 through the evaluator (`docs/site/copy.md` → „The copy evaluator"), and the argument agent checks
 every line that changed since it read the page against the facts, once. One it finds untrue is left
