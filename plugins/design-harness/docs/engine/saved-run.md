@@ -121,7 +121,8 @@ owner went on with it there: the run stops at once, with one line saying so.
    folder into this session's scratchpad and the worktree back to what the last finished step left,
    and prints the request, the finished steps, the owner's answers, the worktree and what changed in
    the project meanwhile. Edits the interrupted step had made are put aside under the ref it prints,
-   which the run tells the owner in one line: they may be the owner's own.
+   which the run tells the owner in one line: they may be the owner's own. Its `awake:` line goes to
+   them as at the start (`docs/engine/create.md` → 0, item 4).
 2. Enter the worktree it names (`EnterWorktree` with its `path`), unless the session sits in it.
    Where it says the worktree and its branch are gone, the creation enters a new one and repeats the
    steps it no longer lists as finished.

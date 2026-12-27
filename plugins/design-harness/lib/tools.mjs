@@ -266,7 +266,7 @@ export const TOOLS = [
     name: 'run',
     run: 'node',
     path: 'tools/run/run.mjs',
-    summary: "save a creation's work after each step, so a later session can go on with it: start, save, list, resume, finish, discard; and merge any run's branch into the main tree's",
+    summary: "save a creation's work after each step, so a later session can go on with it, and keep a Mac awake meanwhile: start, save, list, resume, pause, finish, discard; and merge any run's branch into the main tree's",
   },
   {
     name: 'discard',

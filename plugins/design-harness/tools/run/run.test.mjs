@@ -12,7 +12,8 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { addWorktree, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { WITHHELD, ago, answersOf, formatRun, holderOf, isPick, isReported, mayHoldSecret, movePaths, newId, notesHoldStep, otherPluginRoots, parseArgs, withStep } from './runLib.mjs';
-import { copyFolder, processStart } from './runStore.mjs';
+import { processStart } from './awake.mjs';
+import { copyFolder } from './runStore.mjs';
 import { GONE, endAll, folderOf, idOf, note, record, session, start, startPart, windowProcess } from './runTestHelpers.mjs';
 
 afterAll(endAll);

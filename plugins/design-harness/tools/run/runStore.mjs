@@ -7,6 +7,7 @@
  *   earlier.jsonl  the answers of the run this one replaced
  *   files/         a copy of the run's folder in the session's scratchpad
  *   saved          touched at each save
+ *   awake.json     what keeps the machine from sleeping meanwhile (`awake.mjs`); a creation's only
  *
  * The run works in the scratchpad, which the session may write without asking and a
  * worktree's guard does not refuse; the copy outlives the session. `run.json` is written
@@ -29,6 +30,7 @@ import { basename, join, resolve, sep } from 'node:path';
 
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
+import { awakeLine, holdAwake, letSleep, processStart } from './awake.mjs';
 import { COMMANDS, NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
 
 const RUNS = 'runs';
@@ -102,15 +104,6 @@ export function copyFolder(from, to, rewrite = null) {
 }
 
 // ---- the process that holds a run ---------------------------------------------
-
-/** When process `pid` started, as the system prints it, or null where it does not run. */
-export function processStart(pid) {
-  try {
-    return execFileSync('ps', ['-o', 'lstart=', '-p', String(pid)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 }).trim() || null;
-  } catch {
-    return null;
-  }
-}
 
 /** The session a command runs in, from the environment Claude Code gives it. */
 export function sessionOf(env = process.env) {
@@ -254,12 +247,33 @@ export function currentRun(stateDir, session) {
     .sort((a, b) => Date.parse(b.taken) - Date.parse(a.taken))[0] ?? null;
 }
 
+/**
+ * The machine is held awake for a creation, never for one of its jobs, whose saves renew the
+ * creation's hold. A creation that has reported is let go: what is left is the owner's to say.
+ */
+function stayAwake(stateDir, run, pid, { renew = false } = {}) {
+  const whole = run.partOf ? readRun(stateDir, run.partOf) : run;
+  if (!whole) return false;
+  const dir = runDir(stateDir, whole.id);
+  if (!isReported(whole)) return holdAwake(dir, pid, { renew });
+  letSleep(dir);
+  return false;
+}
+
+/** The owner stopped the work: the machine may sleep until the run is gone on with. */
+export function pauseRun(ctx, { id }, me) {
+  const run = heldRun(ctx.stateDir, id, me);
+  letSleep(runDir(ctx.stateDir, run.partOf ?? run.id), { paused: true });
+  return run;
+}
+
 /** What the hook saves beside `run`: the answers, then the files. */
 export function keep(stateDir, run, answers = []) {
   const at = new Date().toISOString();
   if (answers.length) appendFileSync(join(runDir(stateDir, run.id), 'answers.jsonl'), answers.map((a) => `${JSON.stringify({ at, ...a })}\n`).join(''));
   copyFolder(run.folder, join(runDir(stateDir, run.id), 'files'));
   touch(stateDir, run.id);
+  stayAwake(stateDir, run, run.pid, { renew: true });
 }
 
 // ---- git ------------------------------------------------------------------------
@@ -372,7 +386,8 @@ export function startRun(ctx, { command, surface, scope, words, scratch, replace
   };
   writeRun(ctx.stateDir, run);
   if (earlier.length) writeWhole(join(runDir(ctx.stateDir, id), 'earlier.jsonl'), earlier.map((a) => `${JSON.stringify(a)}\n`).join(''));
-  return { run, earlier };
+  const awake = stayAwake(ctx.stateDir, run, me.pid, { renew: Boolean(partOf) });
+  return { run, earlier, awake: partOf ? null : awakeLine(awake) };
 }
 
 export function saveRun(ctx, { id, step, enteredTree }, me) {
@@ -406,6 +421,7 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
   }
   if (step) run.steps = withStep(run.steps, { name: step, at: new Date().toISOString(), head: run.tree?.head ?? null });
   writeRun(ctx.stateDir, run);
+  stayAwake(ctx.stateDir, run, me.pid, { renew: true });
   return { run, copied };
 }
 
@@ -532,12 +548,14 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
   // The copy then holds the new paths too, so a session that ends now can be resumed as well.
   copyFolder(folder, files);
   writeRun(ctx.stateDir, run);
-  return { ...out, answers: readAnswers(ctx.stateDir, id), earlier: readAnswers(ctx.stateDir, id, 'earlier.jsonl') };
+  const awake = stayAwake(ctx.stateDir, run, me.pid);
+  return { ...out, awake: run.partOf || isReported(run) ? null : awakeLine(awake), answers: readAnswers(ctx.stateDir, id), earlier: readAnswers(ctx.stateDir, id, 'earlier.jsonl') };
 }
 
 /** Removes a run's record and its step ref; edits put aside stay under their ref. */
 function drop(ctx, run) {
   tryGit(['update-ref', '-d', stepRef(run.id)], ctx.mainTree);
+  letSleep(runDir(ctx.stateDir, run.id));
   rmSync(runDir(ctx.stateDir, run.id), { recursive: true, force: true });
 }
 

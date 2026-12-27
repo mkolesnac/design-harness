@@ -137,31 +137,32 @@ the site, nothing saved.
    about the one that existed, its folder, and what was settled about a folder. Saved as „0 — The
    start". One line tells the owner what will be made and in what order, how long it takes where it
    is a site (below; an app's is said after setup), and that the work can be stopped at any time and
-   gone on with by typing the command again.
+   gone on with by typing the command again. Where `run start` printed an `awake:` line, a second
+   line says the same in plain words: the computer stays awake while Claude works and its lid is to
+   stay open, or it is theirs to keep awake.
 
 **A word that stops it** („leave the rest for now"), given at any step, a job's too
 (`docs/engine/deputy.md` → „The rest"), stops the work where it is and deletes nothing. Every agent
 that has not returned is stopped (`TaskStop`) and, before „7 — Report" is saved, every background
 command, the site's server and the README's preview among them, and the session leaves the worktree
-(`ExitWorktree` with `keep`). One line says what is done, its branch, that a preview link stops
-answering, and that the command typed again goes on with it. Once the report is saved, the preview
-and the worktree stay, and the line says that the work ends when the owner says it is done. The
-creation is gone on with as any other, even by this session (`docs/engine/saved-run.md` → „Going on
-with a run"), its server or preview started again on the port its `run.md` names.
+(`ExitWorktree` with `keep`). Last, `design-harness run pause` lets the computer go to sleep again.
+One line says what is done, its branch, that a preview link stops answering, and that the command
+typed again goes on with it. Once the report is saved, the preview and the worktree stay, and the
+line says that the work ends when the owner says it is done. The creation is gone on with as any
+other, even by this session (`docs/engine/saved-run.md` → „Going on with a run"), its server or
+preview started again on the port its `run.md` names.
 
 **How long it takes.** A site takes hours, most of them without a word, so the owner is told, as
-rough lengths and never a promise: **at the start**, that setup's questions come at once, that
-Claude then works alone for about an hour, sometimes longer, before it asks which of three homepages
-to keep, that the one picked is then finished in about an hour, sometimes longer, and that each
-other page takes about an hour after it, by itself, and that they can leave meanwhile, since the
-question waits; **once setup has reported**, that nothing is asked for about an hour; **once the
-homepage is picked**, by the homepage's job, that it takes about an hour from here, sometimes
-longer, with nothing to answer. Where the owner signs in to their app themselves, the second says that
-its window opens now. An app's creation says, once setup has what
-the app is for, that Claude works alone from here, for about an hour, sometimes longer, and that
-they can leave meanwhile. A new look for an app says, before its first job, that the screens to
-decide on take about an hour, sometimes longer; once it is taken, how many are left, and that they
-can leave meanwhile. A README's says none of this.
+rough lengths and never a promise, „about an hour, sometimes longer" each. **At the start:** setup's
+questions come at once; Claude then works alone for an hour before it asks which of three homepages
+to keep; the one picked is finished in an hour, and each other page takes an hour after it, by
+itself; and they can leave meanwhile, since the question waits. **Once setup has reported:** nothing
+is asked for an hour; where the owner signs in to their app themselves, that its window opens now.
+**Once the homepage is picked**, by its job: an hour from here, with nothing to answer. An app's
+creation says, once setup has what the app is for, that Claude works alone from here for an hour and
+that they can leave meanwhile. A new look for an app says, before its first job, that the screens to
+decide on take an hour; once it is taken, how many are left, and that they can leave. A README's
+says none of this.
 
 ## 1 — What was there is discarded
 
@@ -376,12 +377,11 @@ finding names its fix (a line that ends in a single word, a gap a few pixels off
 page's misses in the round, where there is one and the fix changes nothing the owner picked; else,
 or where the fix breaks something and is undone, it is left, named only in `run.md`.
 
-**3 — The whole page, gone through as a visitor.** A page can pass every check of its parts and
-still be admired and left, so each page a run builds whole is also read whole. The capture agent
-runs `design-harness page-set --page <the page's full after capture at the judging viewport> --out
-<scratchpad>/visit-<n> --key <scratchpad>/visit-<n>-key.json`, which cuts it into screens for two
-readers; the orchestrator runs them with `design-harness blind-read --question visit`. Each of these
-is a miss of the round:
+**3 — The whole page, gone through as a visitor.** Each page a run builds whole is also read whole.
+The capture agent runs `design-harness page-set --page <the page's full after capture at the judging
+viewport> --out <scratchpad>/visit-<n> --key <scratchpad>/visit-<n>-key.json`, which cuts it into
+screens for two readers; the orchestrator runs them with `design-harness blind-read --question
+visit`. Each of these is a miss of the round:
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
   product facts do not hold. The hero's lead and picture change first, then its headline (below).
@@ -392,7 +392,7 @@ is a miss of the round:
   motion or an effect goes; a picture gives its place to another such thing, or goes, and its
   section stands as words. The ground, the light and the texture the picked look leads with stay:
   they are quieted where a reader calls them `in the way`, and never taken out; a motion it leads
-  with at worst stands still. A page stripped to plain text is not what this asks for.
+  with at worst stands still.
 - **The next step:** a reader cannot say what the page wants them to do, or where. The button's
   words, its place or its contrast change, in the hero and in the close.
 
@@ -450,7 +450,7 @@ where there is any:
 - a page that could not be built;
 - a flaw that stands all the same: a look still less finished than the craft bar's sites, or one for
   which everything above was tried or nothing could be made or checked in its place (no image key, a
-  tool that did not run), with what stopped it. It is never left out to make the report look clean;
+  tool that did not run), with what stopped it;
 - a link to another site's page that refused the automatic visit, for the owner to try;
 - a craft-bar site of the plugin's list that was replaced, with why and by which.
 

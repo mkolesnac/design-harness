@@ -360,6 +360,10 @@ in the words after the command.
 | The homepage you picked is checked in full and mended | about an hour, sometimes longer | no |
 | Each other page | about an hour, sometimes longer, one page after another | no |
 
+On a Mac, Claude keeps the computer from going to sleep by itself until the site is finished. Keep
+the lid open, since closing it still puts the computer to sleep, and the work stands still
+meanwhile.
+
 If your app has a sign-in, setup asks whether Claude may photograph it for the site. You can name a
 demo account, sign in yourself, or have Claude make example pictures. If you sign in yourself, a
 window opens once setup is done, before the long wait starts.
@@ -427,7 +431,8 @@ bothers you, and Claude gives the same screens another one.
 The app is built with the framework your project uses. (A framework is the set of ready-made
 parts an app is programmed with.) If your project has none, it is built with React and Vite, a
 widely used pair. An empty project must be a git repository with one commit. Claude works alone
-for about an hour, sometimes longer, and the work is saved as it goes, like a site's.
+for about an hour, sometimes longer. The work is saved as it goes and your Mac is kept awake, like
+a site's.
 
 ## A new look for an app you have
 
