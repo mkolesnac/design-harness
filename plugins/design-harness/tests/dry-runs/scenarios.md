@@ -314,9 +314,9 @@ One question decides. Each part is walked to where it says.
   and at the lessons „Write them all".
 - **State:** nothing on `main` has changed since. `about` ends well.
 - **Route:** the word reaches the job's deputy, which stops its agents and returns `done`; the
-  creation's deputy stops the server and leaves the worktree, keeping it. Next day: create 0, item 2;
-  the question; `run resume`; the worktree entered by its path; `run.md` read whole; the queue goes on
-  at `about`, a fresh deputy finding the unfinished part by the creation's id; „6 — Links to unbuilt
+  creation's deputy stops the server and leaves the worktree, keeping it. Next day: create 0, item
+  2; the question; `run resume`; the worktree entered by its path; `run.md` read whole; the queue
+  goes on at `about`, a fresh deputy finding the unfinished part by the creation's id; „6 — Unbuilt
   pages"; „7 — Report"; the end.
 - **Stops:** whether to go on with the unfinished work; the lessons.
 - **Passes when:**
