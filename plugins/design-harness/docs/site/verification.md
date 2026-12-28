@@ -29,11 +29,11 @@ every visual change before landing"); a site run's step 6 does it with its reade
   stops short of the edge. Its captures at the widest of those viewports, and as wide in a window a
   third less tall, are looked at: the first screen is whole, what belongs together still reads as
   one, and the eye lands on one thing, the judging viewport's, no section with more to read, nothing
-  that looks zoomed in. A mark the look means, and the captures bear out, stands, save, on any page
-  but the homepage, text that grew and neither is the picture nor stands in one. Any other, sideways
-  scroll, or a page that goes another way than its look is a miss of the fix rounds where the build
-  brought it (`docs/engine/steps.md` → 6, item 4), mended by the look's own way; one there before is
-  reported.
+  that looks zoomed in. A mark the look means, and the captures bear out, stands, save, where the
+  homepage's does not, text that grew and neither is the picture nor stands in one. Any other,
+  sideways scroll, or a page that goes another way than its look is a miss of the fix rounds where
+  the build brought it (`docs/engine/steps.md` → 6, item 4), mended by the look's own way; one there
+  before is reported.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen through
   `design-harness vision <png>...` (in lightness alone, and as the two red–green deficiencies see
   them): what leads, the button and each state a piece shows (a selected tab, a status, a chart's

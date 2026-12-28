@@ -415,17 +415,17 @@ not reflect changes it (`docs/site/page.md` → 6).
   and in an improve run what the site's stylesheet as built does is the incumbent's, though the list
   names some of them (soft rounded cards, icon-heading-text cards) among its defaults
   (`docs/engine/refuse.md` → „Earning an item"). Every other item the project's „Design-run
-  instructions" do not name as earned stays open to a page that names it on
-  its card, with why it uses it, or a first screen that shows it. An item the
-  project bans is earned by nothing: one the instructions ban, or the one `PRODUCT.md` → „What binds
-  every design direction" holds. **A detector finding is the look as picked** where it is on an
-  earned item, or on a treatment of the look being built or kept (a colour, a gradient, a glow, a
-  blur, a face, a ground) where what it faults is that treatment being there and not a reading it
-  fails (contrast, in every state the element can stand in and not only at rest; size; overflow).
-  That look's treatments are those of the build's design record: the card of a page built whole,
-  a first screen, a redrawn piece's brief, comp and mock, and what `IDENTITY.md` records. Such a
-  finding is left unfixed and named in the report, and is never a miss. A finding on an item the
-  project bans is a defect.
+  instructions" do not name as earned stays open to a page that names it on its card, with why it
+  uses it, or a first screen that shows it. An item the project bans is earned by nothing: one the
+  instructions ban, or the one `PRODUCT.md` → „What binds every design direction" holds. **A
+  detector finding is the look as picked** where it is on an earned item, or on a treatment of the
+  look being built or kept (a colour, a gradient, a glow, a blur, a face, a ground) where what it
+  faults is that treatment being there and not a reading it fails (contrast, in every state the
+  element can stand in and not only at rest; size; overflow). That look's treatments are those of
+  the build's design record: the card of a page built whole, a first screen, a redrawn piece's
+  brief, comp and mock, and what `IDENTITY.md` records. Such a finding is left unfixed and named in
+  the report, and is never a miss. A finding on an item the project bans is a defect, but on the
+  homepage a creation's owner picked and in the frame taken from it, where it stays.
 
 ## 4 — The recommendation
 
@@ -668,13 +668,14 @@ Assessment A:
   would mend it: each is a miss, gravest first, but for what is only unlike theirs and no worse made
   (a layout, a lead, a kind of picture, an amount of colour or depth, how closely things stand). It
   says too, those sites set aside, which of its screens looks unfinished or ready-made, wears a
-  costume (`docs/site/look.md` → 3a), is hard to use, or shows the app as a working screen while the
-  product is not open and nothing of it is at hand (`docs/site/graphics.md` → „The screen"): a miss,
-  however well the page holds beside them. An arrangement visitors know from other sites is none,
-  nor is a finished part alike on every site (a form, a price table, the footer). The argument is
-  settled: what it would change in it, it lists apart, marking nothing. Whether the page is about
-  this product is the copy reader's to say (`docs/site/copy.md` → „The copy reader"): on that ground
-  neither its specificity verdict nor an issue it lists marks anything here.
+  costume the homepage does not (`docs/site/look.md` → 3a), is hard to use, or shows the app as a
+  working screen while the product is not open and nothing of it is at hand (`docs/site/graphics.md`
+  → „The screen"): a miss, however well the page holds beside them. An arrangement visitors know
+  from other sites is none, nor is a finished part alike on every site (a form, a price table, the
+  footer). The argument is settled: what it would change in it, it lists apart, marking nothing.
+  Whether the page is about this product is the copy reader's to say (`docs/site/copy.md` → „The
+  copy reader"): on that ground neither its specificity verdict nor an issue it lists marks anything
+  here.
 - **Where the run drew first screens, Assessment A also says, of each, what it dared that the
   build did not** (`docs/engine/directions.md` → „The comp check"), section by section: each
   difference is a miss. It lists the built page's sections again as at the diagnosis, printed

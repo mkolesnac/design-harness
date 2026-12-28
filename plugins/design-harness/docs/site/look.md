@@ -112,9 +112,10 @@ Used once a homepage is picked, and never shown to its three builders. It says w
 the picked page writes down (`docs/site/page.md` → 5), and what the builder of every page after it
 keeps to. **The card describes the homepage as it stands**: where the page does otherwise than a
 rule below asks, the page is right, the card says how it does it, and nothing on it is changed for
-that but by the defect check (5). „The direction" below is the look the owner picked and, on another
-page, what that page brings to it. No lead, layout, colour, effect or motion is ruled out for its
-kind, one nothing here names included.
+that but by the defect check (5). A later page that does the same is as right, but for what that
+check mends. „The direction" below is the look the owner picked and, on another page, what that page
+brings to it. No lead, layout, colour, effect or motion is ruled out for its kind, one nothing here
+names included.
 
 **Loud colour never tires the eye.** Loud colour is strong colour that glows, a vivid blue, an
 orange or a lime at full strength (OKLCH chroma 0.13 or more at lightness 0.40 or more), and never a
@@ -173,11 +174,12 @@ jobs, spacing):
   next. Its letters keep the judging viewport's size on every way, the headline's too, at most a
   tenth larger: a wider window gives a section room, never larger letters, save those that are the
   picture or stand in one, nor more to read, and no page looks like a small one zoomed in. None is
-  the usual one: the card names the one taken and up to which width. Either way a screen stays one
-  composition there (`docs/site/verification.md` → „Wide windows"). The hero is one composed whole,
-  its words and its picture on one ground, or on several whose meeting is itself designed (a light
-  and a dark half, one running into the other), never on a scrim or a panel under the words alone
-  that fades out before a picture set beside them and leaves field showing between;
+  the usual one: the card names the one taken and up to which width, and what a page that leaves the
+  homepage's way gains by it. Either way a screen stays one composition there
+  (`docs/site/verification.md` → „Wide windows"). The hero is one composed whole, its words and its
+  picture on one ground, or on several whose meeting is itself designed (a light and a dark half,
+  one running into the other), never on a scrim or a panel under the words alone that fades out
+  before a picture set beside them and leaves field showing between;
 - **what it leads with** — the product, a photograph, footage (a muted loop that may fill the
   window; of what, and from where: `docs/site/pictures.md` → „Video sections", „App reels"), an
   illustration, a gradient or atmosphere under the type, a field the page draws in code under the
@@ -294,7 +296,8 @@ implementer for the defect check alone.
     against the fill it sits on, or against the picture under it, the header's links and buttons
     too, at the judging and the wide viewports and in the shorter window of each, as
     `docs/site/verification.md` → „Grounds and text, measured" says; the detector's contrast reads
-    name the pairs of flat fills), deepened as 3a → „Measured as it is built" says;
+    name the pairs of flat fills), deepened as 3a → „Measured as it is built" says (the homepage's
+    to the floors only);
   - a page that scrolls sideways, and anything cut at the window's side, or covered, that its look
     does not crop or cover on purpose;
   - on any page but the homepage, loud colour that fails 3a → „Loud colour never tires the eye": the
@@ -307,7 +310,7 @@ implementer for the defect check alone.
   - each detector finding that is a reading the page fails (contrast, size, overflow). A finding
     that faults only a treatment the card names being there, and no reading, is the look and stays;
     one on a treatment the card does not name, or on an item the project bans, is taken off any page
-    but the homepage (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
+    but the homepage and its frame (`docs/site/core.md` → 3 → „The „Refuse" list on this site").
 
     The check moves no element to another place in the layout at the judging viewport. It is run
     once more after the fixes, where it made any, its output into the next folder; each fix and

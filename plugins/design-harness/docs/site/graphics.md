@@ -109,11 +109,8 @@ picture, in the scratchpad:
      the controls a visitor knows from other sites all speak here, and a difference between two
      things is read as meant: a larger one matters more;
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
-     content changes, to fewer things, another thing or none. On a page built whole it is of the
-     kind its outline gives the part, still, moving, used, or moving and used, unless the brief
-     shows that the outline chose wrongly: one of another kind alone is read so, or is clearer or
-     more appealing to this visitor, or the movement gets in the way. Then that one is taken, and
-     the page's card says why.
+     content changes, to fewer things, another thing or none. Where it stands still, moves or is
+     used otherwise than the outline says, the page's card says what this visitor gains by it.
 
   **It is seen, never worked out** (`docs/site/page.md` → 3 → „Each one taken is easy to follow"): a
   point found only by comparing things that look alike, or only by someone who knows the steps the

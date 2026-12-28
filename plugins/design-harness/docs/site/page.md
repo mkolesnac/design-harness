@@ -17,7 +17,6 @@ run's report.
 ## Where a site run stops
 
 - **The homepage**, with its look, in one question: `docs/site/look.md` → „Where a site run stops".
-  No other page stops for anything.
 
 ## 3 — Diagnose
 
@@ -96,11 +95,12 @@ again, „What the owner's words change" how theirs are followed; the rest is an
   - **True, and not hedged.** A line is true where an ordinary customer who reads it and then uses
     the product for what it is for gets what it says. A case it does not cover, a setting it needs
     or a step that can fail is the docs' to say. So no line carries a qualifier or reports what the
-    product may leave undone. Where an ordinary customer would feel misled, the line makes another
-    claim that is true and as strong, or goes. What a visitor could check (a capability, a number, a
-    price, a customer, a testimonial, a guarantee, a date, when they can start) rests on the product
-    facts or on „Trust is content". A page makes no promise the facts or `PRODUCT.md` rule out,
-    promises no measured result, calls no named product worse, and threatens nobody.
+    product may leave undone, save a limit the facts state, said plainly. Where an ordinary customer
+    would feel misled, the line makes another claim that is true and as strong, or goes. What a
+    visitor could check (a capability, a number, a price, a customer, a testimonial, a guarantee, a
+    date, when they can start) rests on the product facts or on „Trust is content". A page makes no
+    promise the facts or `PRODUCT.md` rule out, promises no measured result, calls no named product
+    worse, and threatens nobody.
   - **Nothing is left out without asking.** A capability the facts state may be missing from the
     version a customer gets today. It is used like the rest, unmarked, and each one a page uses that
     the facts, the unreleased part of the product's changelog or the owner's words say is not
@@ -160,18 +160,18 @@ again, „What the owner's words change" how theirs are followed; the rest is an
   the lines and parts their words reach. A line the owner dictates is used as given, its marks only
   reported. A capability or a guess they strike goes with every line that rests on it.
 - **Any other page has one outline, dealt.** A page's outline is a line for each part, saying what
-  the part is for and how what is in it stands. For its page the directions agent writes five to
-  seven, each a truly different way to lay the same idea out, held to „Each part does a job of its
-  own"; one laid out like a page the site has is replaced. Then `design-harness concept-seed`, run
-  from the site's root (`surfaces.<s>.root`), picks which of its first three is built
-  (`docs/engine/directions.md` → „The deal"). It also reads what readers turned down on the pages
-  before, in their own words („Turned down" in a creation's `run.md`): that bans no form, and a part
-  that uses the like says what differs. It returns the page's direction,
-  `<scratchpad>/directions.md`: its name, its idea, what it must leave this visitor believing, what
-  happens in it or what the visitor does there, or why nothing does, whether its ground holds or
-  turns, and why for this visitor (`docs/site/look.md` → 3a → „its grounds"), the outline, the other
-  two of its first three in a line each, and the seed reference. No picture of the page or of a part
-  of it is drawn first: the look stands in the site's code.
+  the part is for, how what is in it stands, and whether it stands still, moves, is used or both.
+  For its page the directions agent writes five to seven, each a truly different way to lay the same
+  idea out, held to „Each part does a job of its own"; one laid out like a page the site has is
+  replaced. Then `design-harness concept-seed`, run from the site's root (`surfaces.<s>.root`),
+  picks which of its first three is built (`docs/engine/directions.md` → „The deal"). It also reads
+  what readers turned down on the pages before, in their own words („Turned down" in a creation's
+  `run.md`): that bans no form, and a part that uses the like says what differs. It returns the
+  page's direction, `<scratchpad>/directions.md`: its name, its idea, what it must leave this
+  visitor believing, what happens in it or what the visitor does there, or why nothing does, whether
+  its ground holds or turns, and why for this visitor (`docs/site/look.md` → 3a → „its grounds"),
+  the outline, the other two of its first three in a line each, and the seed reference. No picture
+  of the page or of a part of it is drawn first: the look stands in the site's code.
 - **Pages may cut.** The page keeps its idea and what carries it; a part that turns out to add
   nothing to it goes, or moves to the page of the site that is about it, and the page's card (5)
   names each one and where it went. What the owner's words ask the page to carry, the customer's
@@ -229,13 +229,12 @@ the homepage `look.md`, written once it is picked from the page as it stands, wi
 `docs/site/look.md` → 3a names, on any other page `page-<page>.md`. It holds what the page is about,
 in a sentence; for each section what is seen there, with every word a picture letters, and what
 moves or answers the visitor, with what that adds; what a wide window does to it; and what the page
-brings that the site did not have, each with its one job. No plan agent runs, and no section is
-planned, sketched or drawn before it is built, but for the lines of a run or a collection (3) and
-the small sketch in code that weighs a form (`docs/site/graphics.md` → „How a form is chosen").
+brings that the site did not have, each with its one job. No section is planned, sketched or drawn
+before it is built, but for the lines of a run or a collection (3) and the small sketch in code that
+weighs a form (`docs/site/graphics.md` → „How a form is chosen").
 
-**The picked homepage moves in, and what the owner picked is what they get** (6). A page picked as
-good and then improved came out worse. A fresh implementer does this, the page's builder from then
-on:
+**The picked homepage moves in, and what the owner picked is what they get** (6). A fresh
+implementer does this, the page's builder from then on:
 
 1. **The card first**, from the page's code and its captures, then **the first commit:** every other
    homepage built for the question goes, with its folders: the others of its round, a round turned
@@ -257,10 +256,9 @@ The page then looks as it did when it was picked: captured at the judging, the p
 of the wide viewports, whole and in slices of one window each (`--slices`), before the move and
 after it, each difference that 3 did not make is closed, and the surface's checks run.
 
-**Any other page is built once, whole, by one builder**, straight in the site's own code, at its
-address and in the frame that stands there, as `docs/site/look.md` → 5 says, and:
+**Any other page is built once, whole, by one builder**, in the site's code, at its address and in
+the frame that stands there, as `docs/site/look.md` → 5 says, and:
 
-- It starts from its direction (3).
 - **The look is the site's.** `IDENTITY.md`'s fixed core binds it, and above it all is open
   (`docs/site/core.md` → 3 → „The identity's open layer"). `DESIGN.md`'s compositions and the other
   pages' header comments are not handed to it: the page is no copy of one of them. It reads them
@@ -272,21 +270,21 @@ address and in the frame that stands there, as `docs/site/look.md` → 5 says, a
 - A shared file is changed only for a class or a token another page will use, or to join the page to
   the site (`docs/site/improve.md` → „It is joined to the site"). A change to the frame is built on
   every page.
-- It is given its direction; the product facts, `PRODUCT.md` and the persona cards; the navigation's
-  items; the owner's words about the page, and what they left out or struck; „3 — Diagnose" and „5 —
-  Build" of this file; `docs/site/look.md` → 3a and 5; `docs/site/persuade.md` → „Directions",
-  „Drawing", which bind the outline; `docs/site/graphics.md`, and what of `docs/site/pictures.md`
-  its pictures need; the path of the craft bar's captures, opened only once its page stands, for how
-  finished a page is and never for how it is laid out; the rules under the steps it works in,
-  verbatim (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where the project has a
-  `ui` surface, how to capture the app (`docs/site/app-pictures.md`).
+- It is given its direction (3); the product facts, `PRODUCT.md` and the persona cards; the
+  navigation's items; the owner's words about the page, and what they left out or struck; „3 —
+  Diagnose" and „5 — Build" of this file; `docs/site/look.md` → 3a and 5; `docs/site/persuade.md` →
+  „Directions", „Drawing", which bind the outline; `docs/site/graphics.md`, and what of
+  `docs/site/pictures.md` its pictures need; the path of the craft bar's captures, opened only once
+  its page stands, for how finished a page is and never for how it is laid out; the rules under the
+  steps it works in, verbatim (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where
+  the project has a `ui` surface, how to capture the app (`docs/site/app-pictures.md`).
 
 **The implementer** of either is that builder: beside this it reads what every implementer reads
 (`docs/site/core.md` → 5), `docs/engine/assessments.md` → „The craft floor" and, but for the
 homepage's, `docs/engine/refuse.md`, is bound by the three rules of `docs/engine/steps.md` → „Who
 does what", builds what the card says, checks each motion once (`docs/site/graphics.md` → „How a
 motion is filmed" → „On a page made whole"), and closes with `docs/engine/assessments.md` →
-„Polish", once, on any other page before it hands it on; the homepage gets no polish.
+„Polish", once, before it hands any other page on; the homepage gets none.
 
 ## 6 — Verify: one round
 
@@ -300,12 +298,12 @@ any other once its builder is back. All the checks start together, so far as the
   address it was picked at, what is seen in each section noted by the run from its captures, so that
   both read while it moves in; the heads and leads of the other pages (`docs/site/structure.md`) go
   to the argument agent with them.
-- **Each window of the homepage, by the run itself**, which looked through none of the three before
-  the pick. It reads the captures taken before the move (5) at the judging viewport and the first of
-  the wide ones while the page moves in, then opens the page and scrolls it with the pointer resting
-  on it. For each window it writes what a stranger would say they are looking at, and what is cut
-  off there, lies over something else, cannot be read or does not work: each of these is a mark.
-  What it would do otherwise is none.
+- **Each window of the homepage, by the run itself.** It reads the captures taken before the move
+  (5) at the judging viewport and the first of the wide ones while the page moves in, then opens the
+  page and scrolls it with the pointer resting on it. For each window it writes what a stranger
+  would say they are looking at, and what is cut off there, lies over something else, cannot be read
+  or does not work: each is a mark, a crop or an overlap only where it hides what a visitor would
+  want whole, save where disorder is the point.
 - **What it looks like, where it leads and what is measured:** `docs/site/core.md` → 6 → „A page
   made whole is checked once".
 - **In a creation, the next page to build is captured with it**, and its siblings (`docs/site/core.md`
@@ -317,14 +315,14 @@ any other once its builder is back. All the checks start together, so far as the
 **On the homepage a mark changes words, or mends what is broken, and nothing else**: its
 composition, its pictures, its colours, its type and what moves on it stay. A line that is untrue,
 or that a reader did not understand, is written again at its length and in its place; a slip, a
-link, a text's contrast, a cut or a covered part is put right where it stands; a made-up quote or
-customer goes, with the part that holds nothing else. What a visitor needs and the page lacks (3 →
-„What every page holds to": the price, the questions, the way to start, the customers' own words) is
-added in the page's own manner, built like the part nearest to it. A picture is changed only where
-it shows something untrue of the product, or letters a wrong word, and then for one of the same
-kind, size and place. A mark that asks for more, and one that still fails after the round, is left,
-and named in `run.md`. The means of the next paragraph, and „4 — After the round", are any other
-page's.
+link, a text's contrast, a part so cut or covered is put right where it stands, slow loading by how
+things are delivered; a made-up quote or customer goes, with the part that holds nothing else. What
+a visitor needs and the page lacks (3 → „What every page holds to": the price, the questions, the
+way to start, the customers' own words) is added in the page's own type, colours and components,
+laid out as „Each part does a job of its own" (3) says. A picture is changed only where it shows
+something untrue of the product, or letters a wrong word, and then for one of the same kind, size
+and place. A mark that asks for more, and one that still fails after the round, is left, and named
+in `run.md`. The means of the next paragraph, and „4 — After the round", are any other page's.
 
 **Every mark goes on one list, and the page's builder, resumed, answers them all in one round**,
 with the checks' words before it: it writes the line again, shows another thing, or takes the part
@@ -338,10 +336,9 @@ are used further, and the rule is written again to fit; one from the owner's wor
 
 **The run then opens each changed part**, holds it against the words it was changed for, and sets it
 beside the parts like it on the page: what does the same small job in each (a caption, a label, a
-control) stands in the same place, size and manner, or differs for a reason a visitor sees; the
-parts themselves stay as unlike as 3 asks. One that only stands unlike its like is put right at
-once; one that still fails the words it was changed for goes on to `docs/engine/create.md` → „No
-flaw is left for the owner" → „4 — After the round".
+control) stands in the same place, size and manner, or differs for a reason a visitor sees. One that
+only stands unlike its like is put right at once; one that still fails the words it was changed for
+goes on to `docs/engine/create.md` → „No flaw is left for the owner" → „4 — After the round".
 
 **A fault other pages share is mended on them in the same round.** For each mark the builder looks
 for the same fault on the pages the creation has built before and mends it there, with nothing else
@@ -362,9 +359,8 @@ says.
 **Then the new lines alone are read:** the builder runs the page's headings, leads and captions (on
 the homepage only the lines written again) through the evaluator (`docs/site/copy.md` → „The copy
 evaluator"), and the argument agent checks every line that changed since it read the page against
-the facts, once. One it finds untrue is left out, or the earlier line stands where that was true.
-What becomes of a flaw that is left: `docs/engine/create.md` → „No flaw is left for the owner" → „4
-— After the round".
+the facts, once. One it finds untrue is left out, or the earlier line stands where that was true. A
+flaw that is left goes on as above.
 
 ## 7 — Report
 
