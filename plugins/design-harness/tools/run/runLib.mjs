@@ -7,7 +7,7 @@ import { dirname } from 'node:path';
 
 /** The creations, the runs that are saved. */
 export const CREATIONS = ['create-site', 'create-app', 'create-readme'];
-/** A creation's jobs, each saved as a part of it. */
+/** A creation's jobs, each saved as a part of it. `homepage` and `page` stand only in runs saved before 11.0. */
 export const PARTS = ['setup', 'homepage', 'page', 'app', 'new-look', 'screens', 'readme'];
 export const COMMANDS = [...CREATIONS, ...PARTS];
 

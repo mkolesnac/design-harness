@@ -1,6 +1,7 @@
 # The conductor — the main session of a command
 
-Read by the session the owner typed a command in, once its skill has sent it here, and by nothing
+Read by the session the owner typed a command in (any but `/design-harness:create-site`, which
+conducts nothing: `docs/site/create.md`), once its skill has sent it here, and by nothing
 else. That session is **the conductor**. It does none of the command's work: each job of it is done
 by a **deputy**, a background agent that reads the procedure and follows it
 (`docs/engine/deputy.md`), and the conductor starts the deputies, carries what they hand back to the
@@ -28,34 +29,6 @@ folder this session sits in: once it has entered a worktree, they work there.
 session follows the skill's text itself, as the deputy was to, for this job and every later one of
 the session, and this doc no further.
 
-## The first question of a new site
-
-A new site in an empty repository needs one answer before anything else: where the product can be
-read about. For `/design-harness:create-site` typed with nothing
-after it, the conductor first runs, in one Bash call:
-
-```
-git ls-files -co --exclude-standard; git branch --list '*create-site*'; design-harness run list --command create-site
-```
-
-Where that lists no file but those whose path starts with a dot and a licence (`LICENSE`,
-`LICENSE.md`), no branch, and ends with „no unfinished run", the conductor starts the first deputy
-as below and, in the same message, calls `AskUserQuestion` with this, unchanged:
-
-```json
-{"questions": [{"header": "Your product", "multiSelect": false,
-  "question": "Where can I read about your product? Paste its repository (a folder on this computer or a link) or any file about it under Other. If there is none, type its name, what it does and who it is for.",
-  "options": [
-    {"label": "I'll type it under Other", "description": "Picking this answers \"Nowhere yet\": type or paste under Other instead. I read a repository's README and docs, and the files at its top a visitor opens, never its code."},
-    {"label": "Nowhere yet", "description": "I ask you for a sentence or two next."}]}]}
-```
-
-The answer is for the setup alone. The conductor keeps it until a deputy returns `NEXT: start
-setup …` (or, after `no-agents`, until it does the setup itself), and that deputy's prompt then ends
-with one more line, `Answered already: <the question> → <the option's label, or the owner's
-own words, verbatim>`. Anywhere else (the check lists more, a command of it fails, words were typed)
-nothing is asked here: the deputies ask where the procedure does.
-
 ## Starting a deputy
 
 One `Agent` call, `subagent_type: general-purpose`, `run_in_background: true`, whose prompt is these
@@ -72,7 +45,7 @@ Scratchpad: <this session's scratchpad folder>
 ```
 
 The command typed is the first job, and an improve command's only one. The others are a creation's
-(`setup`, `homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`), each asked for by the creation's deputy with
+(`setup`, `app`, `new-look`, `screens`, `readme`), each asked for by the creation's deputy with
 `start` (below). One deputy works at a time: the one that asked for another waits for it, and works
 again only once that one is done.
 
@@ -142,9 +115,8 @@ creation, or, for any other command, starts it over.
 
 ## Never, while it conducts
 
-- Run a `design-harness` command, but `docs path engine/conduct`, the check of „The first question
-  of a new site" and the `wait` command a `start-server` file gives; start an agent other than a
-  deputy.
+- Run a `design-harness` command, but `docs path engine/conduct` and the `wait` command a
+  `start-server` file gives; start an agent other than a deputy.
 - Answer a question for the owner, or take an option on their behalf.
 - Set a timed wake-up (`ScheduleWakeup`): the deputies' completion notices wake the session.
 - Stop a deputy (`TaskStop`), but where the owner, having said to stop, says it again before the

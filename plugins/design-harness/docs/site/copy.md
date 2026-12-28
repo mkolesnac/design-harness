@@ -3,10 +3,8 @@
 Read by the agents that write and check the site's lines: the argument agent, the writer, and an
 agent that draws a picture with words in it; and by the orchestrator, „The copy reader" alone,
 to write that reader's files and questions. Each reads the sections its prompt names; when each
-starts, and what is done with what it returns, is `docs/site/core.md` → 3 → „The copy path". On
-a page the run builds whole its builder writes the lines with the page (`docs/site/page.md`
-→ 3): no writer starts there, the argument agent only checks, and the copy reader reads, once the
-page is built (`docs/site/page.md` → 6). `<s>` is the run's surface; the page's language is
+starts, and what is done with what it returns, is `docs/site/core.md` → 3 → „The copy path". None of it holds
+for a page made whole (`docs/site/create.md`), whose builder writes its words freely. `<s>` is the run's surface; the page's language is
 `surfaces.<s>.language`.
 
 ## The argument agent
@@ -33,7 +31,7 @@ examples where they are missing (below, „A language without examples").
     of the app by default: a benefit the visitor believes from one sentence needs no screen of
     the app, and the app is shown where seeing it is the proof. A picture is named by what a
     visitor sees in it, in one sentence („the invoice sent this morning, its total large"), which its section's note carries. A customer's quote and the customers named
-    are placed as `docs/site/page.md` → 3 → „Proof from peers always has a place" says.
+    are placed as `docs/site/page.md` → „Proof from peers always has a place" says.
   - **One proof per thing shown.** Two proofs whose best carrier is the same thing of the app —
     the same screen, record or object, such as the report one click sends, a report for each
     client and what a report holds — are one proof with one section, kept where the
@@ -53,7 +51,7 @@ examples where they are missing (below, „A language without examples").
   kind, the cold read below, a FAIL of the copy evaluator (which reads the final text, once
   every other check is done), a flag of the copy reader, a proof of the argument it should carry
   and does not, or a lead that only repeats what its heading and its section's picture or
-  element already show (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who
+  element already show (`docs/site/page.md` → „Each section makes its point to a visitor who
   skims"), read from the captures here and by the section reader at C, which is cut and not
   rewritten — and its note names the failure. „Flat" or „could be stronger" is not a failure,
   and nor is the form of today's headline (a problem named, what does not work, more than eight
@@ -75,10 +73,8 @@ literal English back-translation beside its section's note (a line that claims w
 not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and the product
 facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is
 content" (a line not quite true gets a smaller claim named, and the sentence is not bent to fit the
-fact). On a page the run builds whole there are no notes: it is given the page's words with what is
-seen in each section, `PRODUCT.md` and the product facts, and marks a line, or a thing shown, only
-where an ordinary customer would feel misled by it, naming another true claim as strong, never a
-condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is
+fact). It never names a condition to add
+(`docs/site/page.md` → „True, and not hedged"). A precise but awkward line is
 what the evaluator is there to catch. After the fix round it checks only the lines that round
 changed, against the product facts and the trust slots alone, a pain or a result read as just said.
 
@@ -86,8 +82,7 @@ changed, against the product facts and the trust slots alone, a pain or a result
 
 Before the first evaluator run in a language whose
 `<surfaces.<s>.records.copyExamples>/<language>.md` is missing or quotes no heading and lead,
-the argument agent (in a creation's homepage job a fresh agent started for this alone, beside the
-structure agent) fills it, finding the sites by a web search and reading each in a named
+the argument agent fills it, finding the sites by a web search and reading each in a named
 `playwright-cli` session of its own (`docs/engine/steps.md` → 2 → „The browser"), quoting its
 headings and leads as rendered, never from a summarised fetch: a dozen or more headings and
 leads quoted from three or more sites first written in that language (a company founded where it
@@ -124,19 +119,7 @@ text (below).
 through the checks and the evaluator for marks in the report only, and none rewrites it. The
 orchestrator puts a dictated line in place after the argument agent returns, drops any writer
 round spent on that line, and resumes the argument agent once for its check on it; the reader
-and the evaluator read it with the rest. A page of a new
-site that the owner combines or changes: `docs/site/page.md` → 3 → „What the owner's words change".
-
-## A page's description
-
-The page's `description`, the sentence or two a search engine prints under its link; without one
-the engine picks some text of the page. The writer, or on a page built whole the agent that
-wrote the page, writes it in the page's language once the
-page's lines are final: at most 155 characters that say what the product is and what the visitor
-gets. It says only what the page's own lines say, so nobody checks it against the facts again;
-it answers to Voice, and goes through `design-harness evaluate-copy` once; on a FAIL it is
-written again once and used as it then stands. One the page has already is kept where it is
-still true of the page.
+and the evaluator read it with the rest.
 
 ## The copy evaluator
 
@@ -145,7 +128,7 @@ another language word for word, or one with a language model's turns (a contrast
 run of three for its rhythm, a stock word of generated copy), as readily as it was written. So the
 final text goes through `design-harness evaluate-copy --surface <s>` (`--lang` names another
 language than the surface's) **once, when every other check and its fix round are done**, since a
-line another check still changes would be read for nothing. The writer runs it (on a page built whole the agent that wrote the page; where a review of a
+line another check still changes would be read for nothing. The writer runs it (where a review of a
 page started none, the argument agent, and a writer is started only for what it marks) on the lines
 that would ship — each heading, lead and caption the step names — and on a heading's next runner-up
 only where the one above it FAILs. It sends each sentence on its own to a blind Claude call that
@@ -153,7 +136,7 @@ sees only the brief and the sentence's section: one run, and two more only for a
 run flags, so a majority decides every flag.
 
 **Its files.** One copy file per page, each line in a section of its own with the lines rendered
-beside it and its note (on a page built whole, what is seen there) as
+beside it and its note as
 the section's `>` line, so no sentence is judged beside its rivals. Several pages go in one
 command, with an `--out` for each in their order:
 `<scratchpad>/copy-<page>-<round>.json`, which is the handoff. A file whose worst
@@ -186,7 +169,6 @@ It is calibrated for a language by its native examples: a native line there shou
 
 What each section tells a visitor, read by one fresh agent per page. It has seen neither the
 product facts, the notes, the app nor the pictures. It gets only the page's words in rendered order,
-on a page the run builds whole with what is seen in each section, from the page's card, in brackets,
 and it is told only what the site's visitor does and which tools they know, taken from the section
 reader's paragraph of `surfaces.<s>.records.reader` (its `## section`; with no such record, one
 sentence written from `PRODUCT.md` → Users) with what they need, lack or are bothered by left out: a
@@ -200,19 +182,13 @@ before it opens the next, and not to change them afterwards:
    screen, what this is, what the visitor would have with it and why they would want that; from each
    heading, read by itself, what they would get, which trouble of theirs it names or what it says is
    there to see, or „I cannot tell".
-2. **Of a page the run builds whole, what is seen, with every word covered**: what stands in
-   those brackets alone, in order. What does the company whose page this is sell?
-3. **Every section whole**, for each: in one sentence, what the visitor gets or sees; why they would
+2. **Every section whole**, for each: in one sentence, what the visitor gets or sees; why they would
    want it, or „it tells me how it works"; whether what is seen and what is said are one thing; every
    phrase it had to read twice, cannot explain or could take in another sense; and the first section
    where it would have stopped reading, with why.
 
-In an improve run it reads every heading and lead of the page, kept and changed alike, and its marks
-go to the writer; a section that still says only how the product works is reported. On a page the
-run builds whole they go to its builder (`docs/site/page.md` → 6). An answer to 2 that names another
-trade, or the business of an example, is a mark on the page's pictures, never on its idea: they come
-to show the product's part in them, and no line is changed for it; on the homepage, which the owner
-picked with its pictures, it is none.
+It reads every heading and lead of the page, kept and changed alike, and its marks
+go to the writer; a section that still says only how the product works is reported.
 
 ## The words inside a designed piece are copy
 
@@ -235,10 +211,7 @@ evaluator's or the argument agent's words, once — the app's own label included
 piece says in everyday words of the page's language while keeping what the app means
 (`PRODUCT.md`'s pictures' rules: honest about capability, plain in its words; true to the app in
 what it claims, free in how it looks). A title lettered on a document is not reworded: where it
-fails, the piece shows another of the account's documents whose title passes. **On a page the run
-builds whole** its builder holds the strings to `PRODUCT.md` and the product facts itself, runs no
-evaluator on them, writes no copy file, and renders without returning; the argument agent reads the
-strings with the page (`docs/site/page.md` → 6). A string still failing is printed beside its
+fails, the piece shows another of the account's documents whose title passes. A string still failing is printed beside its
 picture with the check's words; when the `claude` CLI cannot run the strings are marked „not
 evaluated". A composed capture is neither reworded nor sent through these checks
 (`docs/site/app-pictures.md` → „Its words"). Nor is a real thing the product made: words in it a

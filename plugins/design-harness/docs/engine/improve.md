@@ -26,8 +26,7 @@ says so.
    description. A folder that holds such a surface and is missing from the settings (`design-harness
    setup --dry-run --json` finds it) counts as one not set up yet.
 3. **Where there is none**, nothing is made, and the run ends with one line:
-   - no website, or only the starter page a setup made (`docs/engine/create.md` → „What a creation
-     makes" tells which): „There is no website to improve yet:
+   - no website, or only the starter page a setup made (`docs/site/create.md` → 0, item 3, tells which): „There is no website to improve yet:
      `/design-harness:create-site` makes one.";
    - no README, or one that holds nothing yet (`docs/engine/create.md` → „What a creation makes"):
      the same with `/design-harness:create-readme`;

@@ -1,13 +1,15 @@
 # Setup — a marketing site's records
 
 Read by a setup at its step 4 (`docs/engine/setup.md` → „Step 4 — The records") for a surface
-of kind `site`, or the new site a creation makes: S1 to S5, in order. „The brief" and
-„Step 1" to „Step 5" below are that doc's.
+of kind `site`: S1 to S5, in order. „The brief" and „Step 1" to „Step 5" below are that doc's. Read
+too by the agent that writes a new site's records while its pages are built (`docs/site/create.md` →
+3): **it asks nothing.** The creation has asked what only the owner knows, its prompt holds the
+answers, and each question below still open is a line `Open — needs the owner`. It makes no call,
+prints no list, and otherwise does what these sections say.
 
-The site's folder, `<folder>`, is its root (`surfaces.<s>.root`, or a creation's folder for a
-new site); its records folder, where every record S2 writes goes, is `<folder>` too
-unless setup found it elsewhere. A creation's site is always a new one; an improve command's
-is a site that exists.
+The site's folder, `<folder>`, is its root (`surfaces.<s>.root`, or the new
+site's); its records folder, where every record S2 writes goes, is `<folder>` too
+unless setup found it elsewhere.
 
 ## S1 — The interview
 
@@ -21,12 +23,9 @@ those of these questions that apply:
    the product is (who it is for is then read or inferred: topic 1).
 2. **Quotes** (topic 7): whether the people quoted agreed, where quotes were found.
 3. **What the site may show** (topic 8), where something was found.
-4. **The app's pictures** (topic 8), in a creation, where the project's app has a sign-in.
 
 Where none applies, there is no call. Where nothing describes the product, the call holds the first,
-and the fourth where it applies, and is made before anything is read (in an empty repository the
-conductor has often made it already: its answer, `Answered already:` in your prompt, is read as
-below). Otherwise what describes the product is read first, and what the next paragraph's call would
+and is made before anything is read. Otherwise what describes the product is read first, and what the next paragraph's call would
 ask joins this one.
 
 **One more call is made only where the site could not be written without it**: where the first
@@ -94,8 +93,7 @@ free answer. Of the answers and the options:
   option>">`: to answer, type under Other instead."; picked, it is answered as that one option.
 - **A question with set answers** offers the ones its topic names, and nothing else.
 - **Every question offers „Leave it open" as its last option**, which writes the `Open — needs the
-  owner` line — save topic 1's source question, whose last is „Nowhere yet", topic 8's of the app's
-  pictures, whose two hold every answer, and topic 1's question of what a visitor can do today,
+  owner` line — save topic 1's source question, whose last is „Nowhere yet", and topic 1's question of what a visitor can do today,
   whose four set answers are all the tool holds: there, text typed under „Other" that only declines
   („I don't know", „not decided") leaves it open.
 - **Plain words.** Every question and option is in words a person who has never
@@ -274,8 +272,7 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
    brief lists benefits, they are the brief's own, in its order and words, unmarked. Which benefits
    a page leads with (the product facts' „Ranking") is never asked.
 6. **How far the look goes, and the craft bar.** Not asked: each is a line of the found list.
-   - **How far the look goes from the usual**, on the pages after a new site's homepage and in an
-     improve run, is the product's to say, and a draft where the brief does not. The usual is what
+   - **How far the look goes from the usual** in an improve run is the product's to say, and a draft where the brief does not. The usual is what
      this product's buyers know and trust, which need not be how software sites look. It is `close`
      where they come to judge the product, and a page they can use at sight lets them: most
      software. It is `own` where the look is itself part of what they buy (whoever sells design is
@@ -287,7 +284,7 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
      why, from topics 1 and 3, as no other product's could („close, calm: a clinic's manager is
      choosing who handles patients' records; trying the search on a made-up patient wins them, and a
      page that performs makes them doubt who guards the files"). The found list's line: „how unusual
-     the pages after the homepage are: their own, warm and lively; film of the work welcome, nothing
+     the pages are: their own, warm and lively; film of the work welcome, nothing
      to wait for (drafted by Claude: `<why>`)".
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
@@ -298,8 +295,8 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
      Two that suit the line above are taken: both quiet where the tone is calm, else one quiet and
      one bold, at least one of its reach, never the product's own, nor one for selling the same or
      for being the best known. Each is a bullet of „The craft bar": `- https://example.com/ (from
-     the plugin's list, <today>: <why it suits>)`. They say how finished the site's pages must be,
-     but for a new homepage, which the owner picks, and never how they look. The found list's line:
+     the plugin's list, <today>: <why it suits>)`. They say how finished what an improve
+     run draws must be, and never how it looks. The found list's line:
      „sites to match for finish: `<site>` and `<site>`, from a fixed list of very well-made ones:
      name others, or „none", to change them".
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
@@ -361,25 +358,12 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
    public. So the run looks for some: in the brief, the repository and the existing site's pages, the pictures and finished examples
    their README, guide and docs show or link (for this topic alone a folder's pictures are looked
    at). None is needed, and none is made with the product. The screens of an app in this project are
-   settled by the account they are photographed in (below; `docs/site/app-pictures.md`).
+   settled by the account they are photographed in (`docs/site/app-pictures.md`).
    - **Something found** is one question: „May the site show
      these real things your product made? <each in a few words, with where it is>" — „Yes, show them", „No" (its description: „Claude makes pictures of invented ones instead, for you to replace"), then „Leave it open". What the
      owner types under „Other" names what may be shown and what may not.
    - **Nothing found:** no question. Where the project has no app whose screens can be shown, the
      found list's line of what was not found names it, „real things your product made (Claude makes examples in their place, for you to replace)", and one the owner gives by correcting that line may be shown.
-   - **The app's pictures**, in a creation, where a `ui` surface `<u>` of the settings names a
-     sign-in page (`surfaces.<u>.signIn`), and its „Design-run instructions" name no demo account
-     under `### 2 — Capture` whose variables are set. It is asked here because the homepage is made
-     with nobody at hand: „Your app needs a sign-in. May Claude photograph it for the website?
-     Visitors see whatever is in the account, so choose one with made-up data. To name a demo
-     account, type its e-mail and the environment variable that holds its password under Other." —
-     „I'll sign in myself in the browser" (its description: „A window opens once the setup is done,
-     in about a quarter of an hour. It is the one more thing you are needed for before you pick a
-     homepage."), then „Make example pictures instead" (its description: „Claude draws your app's
-     screens itself, for you to replace if you like"). No password is asked for or written anywhere.
-     The answer goes under `FOR THE CALLER:`, for the creation's notes: the homepage's job signs in
-     by it, or takes no picture in the app (`docs/site/app-pictures.md` → „Which account"). A
-     variable that is not set is said in the report, and is no account.
 
 A question the setup asked that stays open is a line `Open — needs the owner: <what is missing, in a
 few words>`.
@@ -415,7 +399,7 @@ sold worldwide."); `{{date}}` today.
   from that answer too (then anything else the owner ranks); Positioning from the brief's own
   statement of what the product is sold as, else topic 4's draft, with topic 6's reach, tone and
   what buyers welcome (`{{positioning.reach}}`); today's homepage argument (`{{positioning.today}}`),
-  for a new site „none yet — `/design-harness:create-site` writes it with the homepage it builds.",
+  for a new site „the page speaks for itself: see it.",
   for a site that exists its homepage's own: „„`<its headline>`" — `<what its lead says, in one
   sentence>`."; the parts a visitor works in (`{{workedIn}}`), of a site that
   exists: each tool or form its pages hold, by its page's path and what it is for; who runs the site
@@ -446,10 +430,8 @@ sold worldwide."); `{{date}}` today.
     `<folder>/CLAUDE.md` as the file of the site's mechanics every run reads at step 0, and no rule
     under a step's heading yet.
 - **`<folder>/IDENTITY.md`** from `IDENTITY.template.md`:
-  - for a new site, no row in „Pages"; `{{fixed}}` „nothing yet: `/design-harness:create-site`
-    writes here, with the homepage it builds, what every page keeps." and `{{open}}` „nothing yet,
-    for the same reason."; `{{builtSoFar}}` „Nothing built in a look yet: `<the index page's path>`
-    holds one placeholder section.";
+  - for a new site, no row in „Pages", `{{fixed}}` and `{{open}}` „nothing yet: written once the
+    pages stand.", and `{{builtSoFar}}` „Nothing built yet." (`docs/site/create.md` → 7 fills them);
   - for a site that exists, the look it has: `{{pages}}` one row per page of
     `surfaces.<s>.pagesDir`, with its path and what it argues, as its own headline and lead say it
     (pages that share one body template share a row); `{{fixed}}` what its pages share, as the pages
@@ -462,7 +444,7 @@ sold worldwide."); `{{date}}` today.
   `docs/engine/setup.md` → „`DESIGN.md`" (the doc's absolute path and that section named), given
   `<folder>`, the path to write and the stylesheet that defines its tokens; it writes that
   file and nothing else and returns its assumptions, for the report's „What Claude understood". A
-  new site has none: the homepage's build writes it.
+  new site's is written once its pages stand (`docs/site/create.md` → 7).
 - **`<folder>/product-facts.md`** from `product-facts.template.md`: minimal.
   - **The stamp** is the owner's dated word, `Verified by the owner: <today>.` (where the repository
     holds the product's own app, `Verified against the code: <today>, at commit <git
@@ -534,31 +516,17 @@ sold worldwide."); `{{date}}` today.
   it holds a picture, and its `README.md` from `gallery-README.template.md`.
 - **No copy examples and no image styles**: the first run that needs them writes them.
 
-## S3 — The scaffold
+## S3 — The starter
 
-Only for a new site. Copy `setup/scaffold/` into `<folder>` (`gitignore` becomes `.gitignore`; a
-file of the same name already there is kept) and replace its `{{…}}`: `{{packageName}}` — the
-product's name in lower-case kebab-case with `-site`; `{{language}}` — topic 2's code;
-`{{productName}}` and `{{productParagraph}}` — in `src/pages/index.astro`, escaped for Astro markup
-(`{` and `}` as `&#123;` and `&#125;`, `<` as `&lt;`, `&` as `&amp;`). It holds:
-
-- `src/pages/index.astro` — one placeholder section (the name and the paragraph), its
-  header comment the page's composition record;
-- `src/layouts/Base.astro` — the page frame (the document's `lang`, the stylesheet);
-- `src/styles/global.css` — the token layer with the cleared palette (`--color-*:
-  initial`, two placeholder tokens, each documented) and the component layer, whose
-  head comment is the role index;
-- `astro.config.mjs` (Tailwind's Vite plugin) and `package.json` (`dev`, `build`,
-  `preview`).
-
-Then `npm --prefix <folder> install --no-audit --no-fund astro tailwindcss
-@tailwindcss/vite` (the current versions, written to the site's `package.json` and
-lock file) and `npm --prefix <folder> run build`. A failing build is fixed in the
-scaffold before going on, and the failure and its fix go to the report.
+A new site's starter page is already there: `docs/site/create.md` → 3 copies it from `setup/scaffold/`
+and installs it. It is Astro with Tailwind's Vite plugin: `src/pages/index.astro`, one placeholder
+section; `src/layouts/Base.astro`, the page frame; `src/styles/global.css`, the token layer with the
+cleared palette and the component layer, whose head comment is the role index; `astro.config.mjs` and
+`package.json` (`dev`, `build`, `preview`). For a site that exists there is nothing to do here.
 
 ## S4 — The site's own files, once the settings name it
 
-An existing site's settings name it from the start, a new one's are written after S3 (Step 3):
+An existing site's settings name it from the start; for a new one this is done once its pages stand:
 
 1. Run `design-harness config show --surface <s>` once to see that the settings resolve; a failure
    is fixed by setup again, never by hand.
@@ -566,15 +534,14 @@ An existing site's settings name it from the start, a new one's are written afte
    `PRODUCT.md` → „Design-run instructions" names: `{{mechanics}}` says how the site is installed
    (`npm --prefix <folder> ci`, from the project root, once in every new worktree before its server
    starts), served (`surfaces.<s>.start`, its URL `surfaces.<s>.url`), checked and built (each of
-   `surfaces.<s>.checks`), what the build emits and where, and the scaffold's files (S3);
+   `surfaces.<s>.checks`), what the build emits and where, and the starter's files (S3);
    `{{paths.publicDir}}` is `<folder>/public/`, `{{paths.sourcesDir}}` `<folder>/sources/`,
    `{{paths.stylesheet}}` `<folder>/src/styles/global.css`; `{{glyphSubset}}` is
    `surfaces.<s>.languagePreset.glyphSubset`; `{{frameworkNotes}}`
    `surfaces.<s>.frameworkPreset.notes`, one bullet each, copied as they stand; `{{mark}}` says how
    the product's mark is drawn in a build and in a mock: the owner's logo file and its place where
    the brief or the owner names one, else „None fixed yet: the mark is the product's name set in
-   text in the header's logo link, which the homepage's build adds to the page frame; a mock sets
-   the same markup." For a site that exists, each of these is read from its code instead (its routes
+   text in the header's logo link; a mock sets the same markup." For a site that exists, each of these is read from its code instead (its routes
    and layouts, the stylesheet that defines its tokens, the folder its framework serves as it
    stands, its logo), and a line of the template that does not hold of it — a cleared palette or a
    role index it does not have — is written as its code has it, or left out where it has nothing of
@@ -587,11 +554,10 @@ With no site in `PRODUCT.md` → „The craft bar", skip the rest: `references/`
 that runs look at no craft bar until the owner lists sites there. Whatever `{{references}}` is
 filled with, grep the `README.md` for `{{` as in S2.
 
-**In a creation's setup** no agent is started and nothing waits here: the homepage's job captures
-the sites and cuts their pictures while its texts are being written. `{{references}}` is „Not cut
-yet: the homepage's build files the craft bar's pictures here.", and the `.gitkeep` stays.
+**For a new site** nothing is captured: `{{references}}` is „Not cut yet: the first improve run files
+the craft bar's pictures here.", and the `.gitkeep` stays.
 
-**In an improve command's setup** one `general-purpose` agent takes the captures in the background,
+**For a site that exists** one `general-purpose` agent takes the captures in the background,
 while the setup goes on with the everyday section; Step 5 waits for it. Give it, written out in its
 prompt: the project root; the surface's name `<s>`; the snapshot folder `<scratchpad>/craft-bar`
 (absolute); the sites, each bullet whole, and the absolute path of the `PRODUCT.md` that

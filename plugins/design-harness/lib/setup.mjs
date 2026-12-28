@@ -875,8 +875,8 @@ export async function runSetup(args, io) {
 
 /**
  * The folders runs write into a tree that git must not track: the plugin's state
- * folder (`.design-harness/`, at the root and in a surface's root, where the deal and
- * the critiques keep theirs), playwright-cli's (`.playwright-cli/`, in the folder a browser tool runs from) and
+ * folder (`.design-harness/`, at the root and in a surface's root, where the
+ * critiques are kept), playwright-cli's (`.playwright-cli/`, in the folder a browser tool runs from) and
  * Claude Code's worktrees (`.claude/worktrees/`, where EnterWorktree makes a run's tree).
  */
 export const UNTRACKED_FOLDERS = ['.design-harness/', '.playwright-cli/', '.claude/worktrees/'];

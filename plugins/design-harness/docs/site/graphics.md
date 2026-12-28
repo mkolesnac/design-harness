@@ -1,6 +1,6 @@
 # The site's pictures and motion — what the agents that draw follow
 
-Read by whoever draws or builds a picture or a motion of the site: a new page's builder, the agent
+Read by whoever draws or builds a picture or a motion of the site in an improve run: the agent
 that draws an improve run's first screens, its picture agent, and the implementer for a motion it
 builds. Each reads the sections its prompt
 names. The files, records and code behind each kind of picture are `docs/site/pictures.md`'s;
@@ -28,15 +28,15 @@ picture, in the scratchpad:
   below) or states words the site holds in one place, laid on a generated render where the object's
   material is its appeal; and, where the project has a `ui` surface, a composed capture where the
   real screen says it best. A real thing or an example („What is real in it", below) is shown as
-  itself: a crop of its file or of a capture of it, redrawn only in a material its card names.
-  Content takes a real object for its frame only as `docs/site/look.md` → 3a → „A page is not
+  itself: a crop of its file or of a capture of it, redrawn only in a material its brief names.
+  Content takes a real object for its frame only as `docs/site/look.md` → „A page is not
   dressed up as a thing" says. A thing made of text whose small lines show is the generated form
   only where its render letters them clean; garbled, they are set in HTML, on a generated render
   where the material is its appeal. A look at a glance whose appeal is rendered material — light,
   depth, glass — leans to the generated form or a generated render, since that material redrawn in
   CSS comes out as flat boxes and HTML words fitted onto a rendered surface's angles overlap its
   edges. In a picture drawn for a direction that appeal
-  is the thing's own material, or another where that is understood at once (`docs/site/look.md` → 3a
+  is the thing's own material, or another where that is understood at once (`docs/site/look.md`
   → „A direction's pictures are understood at once"). A generated picture's brief lists each word it
   letters, verbatim, with the template or screen it comes from. Without the picture maker (below,
   „Without image generation"), or where the blind call cannot run and the piece letters words, the
@@ -81,8 +81,7 @@ picture, in the scratchpad:
   **Whose it is must be seen.** A thing the product made for another business is easily taken for
   the page's own subject: a florist's page alone says flowers. The page as a whole shows what this
   company does with it: what it started from, the change happening to it, the body of work it stands
-  in, or another way found for this product. On a page made whole this is asked once, of the
-  finished page (`docs/site/copy.md` → „The copy reader"). The heading or the lead still says once
+  in, or another way found for this product. The heading or the lead still says once
   that the product makes it, or, of a real one, made it, and for whom where the „May be shown" line
   names them. Where sections show such things one at a time, the brief says why one business is
   followed down the page or a new one taken.
@@ -110,9 +109,9 @@ picture, in the scratchpad:
      things is read as meant: a larger one matters more;
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
      content changes, to fewer things, another thing or none. Where it stands still, moves or is
-     used otherwise than the outline says, the page's card says what this visitor gains by it.
+     used otherwise than before, the brief says what this visitor gains by it.
 
-  **It is seen, never worked out** (`docs/site/page.md` → 3 → „Each one taken is easy to follow"): a
+  **It is seen, never worked out** (`docs/site/page.md` → „A section is easy to follow"): a
   point found only by comparing things that look alike, or only by someone who knows the steps the
   product works in, is not in the picture yet. A claim that is itself such a step is first said,
   where the copy path runs, as what the visitor ends up with. A blind reader works out what a
@@ -176,18 +175,15 @@ picture, in the scratchpad:
   capture's staging: `docs/site/app-pictures.md` → „Its staging". The ground every form stands
   on is its section's.
 
-  On a page built whole, and on a first screen drawn at C, how much of the
-  screen the picture shows, its form and its treatment are the page's or the
-  screen's: the agent that makes it writes the brief's look at a glance from them and
+  On a first screen drawn at C, how much of the
+  screen the picture shows, its form and its treatment are the screen's: the agent that makes it writes the brief's look at a glance from them and
   leaves the staging out, never the arrangement.
 
-**No two pictures of a page show the same thing.** The agent that builds a page or draws its screens
+**No two pictures of a page show the same thing.** The agent that draws a page's screens
 reads its pictures side by side twice: as briefs before any is drawn, and as drawn pieces, from the
 screens' crops, once every redraw is done.
 A picture that draws another's records (another part of one business followed on aside) or the same thing, the hero's included, is redrawn with
-another thing or another part of it, or goes, its section standing as words; on a page the run
-builds whole the section is cut where the other already carries that proof, its lines leaving with it
-(in an improve run the finding goes to the report). In an improve run a piece redrawn here goes to
+another thing or another part of it, or goes, its section standing as words. A piece redrawn here goes to
 the picture reader once more and its screen to the section reader once more
 (`docs/site/readings.md`).
 
@@ -233,14 +229,14 @@ no reader's word that they cannot be read, no lettering check (but for garbled l
 floor fails the piece for them, while the part that stands large answers to all three. Cropped, it
 shows no more lines than its claim takes, whatever the visitor does with them.
 
-A screen's picture asks for no more reading than those above it, save one its card names to win
+A screen's picture asks for no more reading than those above it, save one its brief names to win
 attention back.
 A point that no picture can show without being read is carried by a number, a quote or a display
 line instead.
 
 ## A picture of the app on a first screen
 
-On a page built whole and on a first screen the picture is built from its brief in its form: a
+On a first screen the picture is built from its brief in its form: a
 designed piece in HTML; a generated picture of the app's output, that render the asset (next
 section); a real thing the product made, cropped from its file or a capture of it; or, where the
 project has a `ui` surface, a composed capture. Its words and states are the brief's, checked
@@ -251,8 +247,7 @@ interface as small, approximate fragments, so no piece of a comp is ever cut out
 
 A **plate**: a picture of the app in the generated form, or the render a designed piece's HTML
 lies on. It is the comp's region regenerated as a picture with `design-harness generate-image
---ref <crop>` (where no comp covers the section, the mock of the screen it stands in or, on a page
-built whole, the section as built, with the piece hidden, is the reference), always as a cutout with
+--ref <crop>` (where no comp covers the section, the mock of the screen it stands in, with the piece hidden, is the reference), always as a cutout with
 `--background transparent` — the object with what it hangs or lies on, where that is part of it (a
 sign with the wall it hangs on) — so it stands on its section's ground; its short in-scene words
 lettered in it, each given verbatim in the prompt, which names them as the picture's only words;
@@ -300,16 +295,15 @@ calls `design-harness image generate`, `train` or `animate` where `imageKeys.FAL
 (`styles` and `adopt`, which send nothing to fal, still run). This is the one statement of the
 fallback; every step that makes a comp or a generated picture follows it.
 
-- **Without the picture maker**, a new homepage's builder is offered no pictures
-  (`docs/site/look.md` → 3), a picture agent's comp is skipped, a piece whose brief would pick the
+- **Without the picture maker**, a picture agent's comp is skipped, a piece whose brief would pick the
   generated form or a generated render is drawn in HTML, and a painting, a photograph or an
   atmosphere is made with `design-harness image generate` in a scratch style
   (`docs/site/pictures.md` → „Styles").
 - **Without the image tool's key**, nothing is made with `design-harness image`: an illustration
   inside a piece is built in the page from the tokens; a painting, a photograph or an atmosphere
-  it would have made is not made — on a screen the run draws, the ground its direction's card or
-  its brief names stands in its place, drawn in CSS, flat where the card names a texture
-  (`docs/site/look.md` → 3a → „its texture"), and a section the run does not draw keeps today's
+  it would have made is not made — on a screen the run draws, the ground its brief names stands in
+  its place, drawn in CSS, flat where it names a texture
+  (`docs/site/look.md` → „its texture"), and a section the run does not draw keeps today's
   picture; and no clip and no depth map is made, so a hero's painting, illustration or
   photograph the picture maker made takes a form that needs neither (`docs/site/pictures.md` → „Depth
   pictures"). A field drawn in code needs no key, and is built all the same, its texture with
@@ -326,12 +320,12 @@ picture that is not the app (a generated picture of the app's output, a document
 picture of the app: above). It is made for its screen and judged there, on a screenshot of the
 screen it stands in, never as a bare file, at most two renders per picture. A picture of the app
 stays honest about capability (`PRODUCT.md`'s pictures' rules). Nothing of it enters the repo before
-step 5, save on a new site's three homepages.
+step 5.
 
 - **On a screen the run draws,** it is rendered at the size the page shows it with `design-harness
   generate-image --background opaque`, its `--out` in the scratchpad, and a prompt naming the
   subject and the calm stretch the page lays its content on, with no sheet, card, screen or word in
-  it. One of the visitor's world that leads the hero then takes the form its card names
+  it. One of the visitor's world that leads the hero then takes the form its brief names
   (`docs/site/pictures.md` → „Depth pictures").
 - **In a section whose first screen the run does not draw,** the picture agent makes it after
   the synthesis with `design-harness image generate`, in the style the site's photographs are
@@ -417,20 +411,21 @@ page states (`PRODUCT.md` → Voice: a picture that claims something shows a fac
 („How much a screen asks the visitor to read", above), never as labels and arrows between empty
 shapes, and is true in its words: the visitor's own material and questions, or a data source the
 product really reads, named in text. A field drawn in code and a seam
-between two sections (below) are atmosphere, and so is a motion its card names for the screen's
+between two sections (below) are atmosphere, and so is a motion its brief names for the screen's
 composition alone: they show no fact and claim none.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture and
-a video section (`docs/site/pictures.md`) are the forms whose making is written down; a card may
-name any other („Motion of any other kind", below). Such a part, named by a page's
-card or a picture's brief („its card" below is whichever names it), is built with its screen. One
+a video section (`docs/site/pictures.md`) are the forms whose making is written down; a brief may
+name any other („Motion of any other kind", below). Such a part, named by a picture's
+brief or, where it is no picture, in the line the agent that draws its screen returns with it („its
+brief" below is whichever names it), is built with its screen. One
 that answers the visitor — the pointer moving over it, a press, a drag —, is no ordinary control, no
 tool worked through to a result, and was named by none is an interactive element, which only an
 improve run makes, once its screens are done (`docs/site/interactive.md`).
 
 **Forms may be joined:** a film with a drawing that grows over it, type standing inside a depth
 picture, a thing of the product's set in a field. They are joined where together they tell, or make
-of the screen, what none does alone, and the card says what is lost without each. One leads; the
+of the screen, what none does alone, and the brief says what is lost without each. One leads; the
 others answer it, matched to it or set against it on purpose, so the eye follows one thing at a
 time. What marks a place in the picture stays on it at every window size and in each cut of a film.
 One control pauses all that plays by itself, and under reduced motion all stand whole on the still.
@@ -442,7 +437,7 @@ Left to itself a run draws what most generated sites have: flat blocks of colour
 a picture beside the words, tabs over a panel. These plain forms are often the right ones; the fault
 is to take one because nothing else was looked at. So for each place a passage sends here (how a
 section shows things, how sections meet, a hero's picture, whether a hero opens, an interactive
-element), whoever writes the direction, the outline, the page or the brief first sets down **three
+element), whoever draws the screen or writes the brief first sets down **three
 other forms of different kinds**, a line each, or a small sketch in code where a line cannot tell,
 each grown out of this product, its visitors or what the page already shows; for a hero's picture,
 one of them joins two forms. They are weighed beside the plain form, and the one that fits this
@@ -455,7 +450,7 @@ good; where it tells how to build a form, that holds only once the form is chose
 
 ### A field drawn in code
 
-It stands under the type (`docs/site/look.md` → 3a → „what it leads with"): a gradient set in
+It stands under the type (`docs/site/look.md` → „what it leads with"): a gradient set in
 characters, dots or a dither, or light from a shader. It is no generated picture, and a hero it
 leads is read as one led by an atmosphere is.
 
@@ -469,7 +464,7 @@ leads is read as one led by an atmosphere is.
   frame the scroll moves it, never left to the next of its own frames. The hero's ground under
   the `<canvas>` is set in CSS, so a field that never draws leaves the words on that ground.
 - **How it moves:** slowly, with no seam or jump, leaving a calm stretch under the words. It
-  answers the pointer only where its card names what that adds. Under reduced motion it draws one
+  answers the pointer only where its brief names what that adds. Under reduced motion it draws one
   whole frame once, after the fonts have loaded, and never again: that frame is its final frame for
   the spec and the films.
 - **The text on it, the header's too,** is measured on a second filmstrip of the field, taken as it
@@ -500,7 +495,7 @@ seam keeps to its kind.
   strip laid between them. One that mixes or dissolves has room, an eighth of the judging viewport's
   height or more; a cut edge is as deep as its shape asks. There is no step, hard line or stair of
   pixels nobody drew. Where colours mix, no tone is passed that belongs to neither ground nor the
-  palette, and a window in the middle of it does not tire the eye (`docs/site/look.md` → 3a).
+  palette, and a window in the middle of it does not tire the eye (`docs/site/look.md`).
 - **What is read stays clear of it:** no line of text lies in it and no picture is cut by it, save
   one that makes the seam. No window shows two; a section with one at both ends is that much
   taller, and none stands where a hero opens into the next section.
@@ -516,7 +511,7 @@ seam keeps to its kind.
   slowest 5 %, over 25 ms: a page the visitor sees jerk; where the browser draws without a graphics
   processor, as a cloud container's does, `(not judged: …)` stands there instead, which is no miss
   and is named in the report), and once more with `--reduced-motion`, where it keeps one shape in
-  every frame. Its pictures are judged by what its card or plan says it adds, beside no craft-bar
+  every frame. Its pictures are judged by what its brief says it adds, beside no craft-bar
   piece. One that breaks a line of this list, or is blank where it should stand, is built once more
   in a mock, then becomes a straight edge; on the built page it is a miss of the fix rounds.
 
@@ -540,8 +535,8 @@ product, type, a field drawn in code) may instead open, as the page scrolls, int
 it, in a form chosen as „How a form is chosen" (above) says: the scroll goes into a place or a
 screen the scene holds; a thing in the hero grows into the next section's picture; the headline
 parts, or its letters become windows; a field's marks leave a gap; or something nobody has listed.
-It is taken where the card names in „where it moves" what the opening does for the visitor
-(`docs/site/look.md` → 3a), and grows out of what the hero already holds, never a shape or a panel
+It is taken where its brief names what the opening does for the visitor
+(`docs/site/look.md`), and grows out of what the hero already holds, never a shape or a panel
 laid over it for the purpose. A page has one at most, on its hero alone, and the picture it carries
 is the next section's own, never one made for the opening. What follows holds for every form; „the
 field" is whatever leads the hero.
@@ -595,11 +590,11 @@ field" is whatever leads the hero.
 
 ### Motion of any other kind
 
-A card may name a form no passage describes, the hero's included: a row of things the visitor pulls
+A brief may name a form no passage describes, the hero's included: a row of things the visitor pulls
 along, a picture that bends, blurs or turns as it moves, a thing that stays in the window while the
 page's scroll changes what it shows, a part that follows the pointer, a field further down the page,
 a depth picture outside the hero, or one nobody has listed. It is taken as every motion is
-(`docs/site/look.md` → 3a → „where it moves"); from then on it is judged by how it works, never for
+(`docs/site/look.md` → „where it moves"); from then on it is judged by how it works, never for
 the kind of thing it is.
 
 - **It is whole before it moves.** Its first frame is a finished picture, and so is what stands
@@ -633,7 +628,7 @@ the kind of thing it is.
   interaction-check --moves`, its states file holding a drag and a button's press, each with its
   keyboard way, and `--pause <its pause control's selector>` where it plays by itself, must print
   no miss, each `look` answered. One that follows the pointer, a field that answers it included: `design-harness
-  mock-shots --element <its selector> --sweep` shows in its three shots what its card says it adds,
+  mock-shots --element <its selector> --sweep` shows in its three shots what its brief says it adds,
   and `--frames 4 --reduced-motion` in place of `--sweep` prints `stands still`. One the scroll
   changes: `design-harness mock-shots --scroll-frames 12` at each of the surface's viewports prints
   a hold of 0.50 screens or more for each of its states (outside 0.75 to 1.00 it is watched again),
@@ -649,10 +644,10 @@ the kind of thing it is.
 Motion built this way is never deferred as a paid clip is. The agent that builds a motion in a mock
 films it and returns it in one line: what moves, what starts it (the page's load, its coming into
 view, the page's scroll, the pointer resting on a part, or the press) and what it does for the
-visitor or, for a seam or a motion for the composition alone, what its card says it adds. Every one
+visitor or, for a seam or a motion for the composition alone, what its brief says it adds. Every one
 is filmed and judged from its frames beside the craft bar's moving pieces, save a field, judged by
-the atmosphere its direction names, a seam and a motion its card names for the screen's composition
-alone, by what its card says it adds, and a depth picture, by its own checks
+the atmosphere its direction names, a seam and a motion its brief names for the screen's composition
+alone, by what its brief says it adds, and a depth picture, by its own checks
 (`docs/site/pictures.md` → „Depth pictures").
 
 - **One that plays as the page loads or comes into view** is captured as a filmstrip
@@ -677,15 +672,7 @@ the animations the press started, none where it stands still. On a scratchpad mo
 URL `design-harness static-server <the mock's folder>` prints, started in the background by the
 agent that films and stopped before it returns; on the built page it is this tree's dev server's.
 
-**On a page made whole**, in the site's build, nothing is filmed for a reviewer. The builder of a
-motion checks it once, as it builds it: a seam that moves, an opening hero and a part the visitor
-moves or the scroll changes by the command its section above gives; any other by a capture once it
-has played and one with `--reduced-motion`, both of which must show it whole; a field that moves is
-still taken as a filmstrip with its words hidden, for the contrast of the text on it („A field drawn
-in code"). A miss is mended once, then, on any page but the homepage, the part is built in its plain
-form or stands still.
-
-Elsewhere, in a mock, a motion whose frames do not show what its line says it does, or whose
+In a mock, a motion whose frames do not show what its line says it does, or whose
 reduced-motion film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped,
 or built as its own section above says; on the built page it is a miss of the fix rounds. Each
 motion built is named in the report by its line, with a link to the page so the owner can watch it.

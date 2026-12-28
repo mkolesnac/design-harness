@@ -7,7 +7,7 @@
  * more) at a lightness that glows (0.40 or more) — a vivid blue, an orange, a
  * lime at full strength — and not a deep dark of a hue nor a pale or muted tint.
  * A screen that is mostly loud can leave the eye nowhere to rest
- * (`docs/site/look.md` → 3a → „Loud colour never tires the eye").
+ * (`docs/site/look.md` → „Loud colour never tires the eye").
  *
  * It exists because a screen that glares passes every contrast floor: white
  * text on a vivid blue clears 4.5 : 1, and only the share of the screen the

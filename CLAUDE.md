@@ -32,19 +32,19 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   schema/design-harness.schema.json the settings file's schema (version 2)
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
-  tools/context/ … tools/generate-image/   context, concept-seed, critique-storage, generate-image: ported from Impeccable's engine 0.1.18 (each header says what changed); lib/target/ the project resolution they share
+  tools/context/ … tools/generate-image/   context, critique-storage, generate-image: ported from Impeccable's engine 0.1.18 (each header says what changed); lib/target/ the project resolution they share
   tools/detect-overlay/detect.js    Impeccable's in-page detector, carried unchanged (docs/maintaining.md → „Impeccable's detector")
   hooks/                            the hooks that guard Claude's own tool use
   skills/improve-site/, improve-app/, improve-readme/   what a project has, made better in the look it has: one skill per kind of surface
   skills/lessons/                   files a session's design lessons by step 8's routing
-  skills/create-site/, create-app/, create-readme/   make a new site, a new app's look and main screens, a new README, in one go, always from nothing: a site or README that exists is discarded first or left, an app is given a new look, what it does kept (all: docs/engine/create.md)
+  skills/create-site/, create-app/, create-readme/   make a new site, a new app's look and main screens, a new README, in one go, always from nothing: a site or README that exists is discarded first or left, an app is given a new look, what it does kept (docs/engine/create.md; a site: docs/site/create.md alone)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  agents/                           the dry-run walker; the builder of a new site's three homepages
-  docs/engine/conduct.md, deputy.md   the session a command is typed in, which conducts; the background agent that does each job, its deputy
-  docs/engine/create.md, improve.md   how a creation goes, job by job; how an improve run starts and what it may ask
-  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a new page's outline is dealt and a comp is drawn; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
+  agents/                           the dry-run walker; the builder of a new site's pages
+  docs/engine/conduct.md, deputy.md   the session a command other than create-site is typed in, which conducts; the background agent that does each job, its deputy
+  docs/engine/create.md, improve.md   how an app's or a README's creation goes, job by job (a site's: docs/site/create.md); how an improve run starts and what it may ask
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a comp is drawn; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
   docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
-  docs/site/                        the marketing-site procedure: core.md, what every run takes; improve.md and sync.md, a site made better and brought back in step; structure.md, look.md, page.md, a new one, and last-pass.md, its small faults mended once it can be used; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
+  docs/site/                        the marketing-site procedure: create.md, a new site, whole, read by the session itself, and last-pass.md, its small faults mended once it can be used; core.md, what every improve run takes; improve.md and sync.md, a site made better and brought back in step; look.md and page.md, what a page holds to; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
   docs/ui/                          the product-UI procedure; create.md, a new app's screens and look; new-look.md and new-look-screens.md, an app that exists in a new look
   docs/readme/                      the README procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
@@ -120,10 +120,9 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, the captures
   of the craft bar's sites in one store for every project, `~/.cache/design-harness/craft-bar/`, a
   session's record of the sheets it made and showed the owner under
-  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). Two tools keep theirs where
-  they run: `critique-storage` under the `.design-harness/` of the project root it resolves from its
-  working folder, `concept-seed` under that of its working folder (a surface's root or a worktree),
-  with the seed salt at `~/.cache/design-harness/seed-salt` (else beside the ledger).
+  `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). One tool keeps its
+  state where it runs: `critique-storage`, under the `.design-harness/` of the project root it resolves
+  from its working folder.
 - **A session's scratch goes in one folder.** What a session working on the plugin makes
   for its own work and does not commit (a showcase's or a trial's folder, a copy of the repository to try a
   change in, a patch set aside, the output of a background command, a server's log, a page

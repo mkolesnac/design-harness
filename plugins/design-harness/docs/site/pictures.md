@@ -157,7 +157,7 @@ as it stands.
 by how near it is, so that as the pointer crosses the hero its near parts move more than its far
 ones, as a view does when the head moves; and it plays its scene's own motion, a loop the run makes.
 A picture of the app, or of what the product makes, is not one: its words would swim. A picture
-further down the page is one only where its card says what the depth adds there. Both its map and
+further down the page is one only where its brief says what the depth adds there. Both its map and
 its loop need `imageKeys.FAL_KEY`: without it the hero takes a form that needs neither
 (`docs/site/graphics.md` → „Without image generation"), and the report says what the key would add.
 
@@ -387,7 +387,7 @@ function drawWithDepth(gl, section, canvas, picture, video) {
 
 ## Video sections
 
-A video section is a section whose ground is a muted loop of footage, its words, and what its card
+A video section is a section whose ground is a muted loop of footage, its words, and what its brief
 joins to it, laid over it or beside it: a hero, or a band further down the page. A clip stays in its
 picture's frame; what else may move across the window: `docs/site/graphics.md` → „Graphics built in
 the page, and their motion".
@@ -395,20 +395,19 @@ the page, and their motion".
 - **When a run proposes one.** Where the product has a real place, thing or people a visitor would
   want to see moving — where it is made, grown, served or used, the thing itself in use, the people
   who do the work — and footage of it is at hand or can honestly be had (below). A direction may
-  lead with it as with a photograph (`docs/site/look.md` → 3a, „what it leads with"), and any
-  page's builder may give a section it as its ground; no stop asks for it, and it is judged with the
+  lead with it as with a photograph (`docs/site/look.md`, „what it leads with"), and a section may take it as its ground; no stop asks for it, and it is judged with the
   rest of the page. A product that is software has two subjects worth seeing
   move. One is the app at work, its literal footage: the owner's own recording of the app, else an
   app reel recorded from its `ui` surface (below, „App reels"), each where `PRODUCT.md`'s pictures'
   rules let the app be shown so. The other is its visitors' own world: the place where they do the
   work the product serves, their desk, their counter, their tools, the people at that work, as a
-  photograph of the visitor's world may show it (`docs/site/look.md` → 3a, „A direction's pictures
+  photograph of the visitor's world may show it (`docs/site/look.md`, „A direction's pictures
   are understood at once"), from a stock or a generated loop (below, 2 and 3). A run proposes a
   video section for it on the same terms as for any product. Scenery (a landscape, a sky, a street)
-  says nothing of the visitors' work by itself, so a card that takes it for software names what the
+  says nothing of the visitors' work by itself, so a brief that takes it for software names what the
   scene tells this audience. A screen whose ground is the visitors' world still shows the app on it,
   as a panel or a piece of the app on or beside that ground, where seeing the app is the proof
-  (`docs/site/look.md` → 3a, „what it leads with"): the loop sets the scene and never stands for the
+  (`docs/site/look.md`, „what it leads with"): the loop sets the scene and never stands for the
   product.
 - **Where the footage comes from, in this order.**
   1. **The owner's own** — a file the run's note names, one in the repository (the served
@@ -416,7 +415,7 @@ the page, and their motion".
      instructions" name. It is the real thing and costs nothing, so a run uses it without
      asking.
   2. **A stock clip of a general scene** — water, a street, a kitchen, a field, or, for software,
-     its visitors' world or the scenery its card names — under the stock photograph's rule (below,
+     its visitors' world or the scenery its brief names — under the stock photograph's rule (below,
      „Photographs" → „A stock photograph"): one that earned its place on a rendered screenshot,
      fetched under its licence, its source, author and licence recorded, credited where the licence
      asks. It is found and fetched so, and cut with the footage tool, when
@@ -424,7 +423,7 @@ the page, and their motion".
      that screen. A video section is proposed only on a screen the run draws, so a section the run
      does not draw keeps the ground it has: what it stands on is layout.
   3. **A generated loop of a general scene**, or, for software, of its visitors' world or the
-     scenery its card names — its still made first, as a photograph in the site's photograph style
+     scenery its brief names — its still made first, as a photograph in the site's photograph style
      (below, „Photographs"), and its loop made in the run, the owner's word not asked, as a depth
      picture's is (above, „Depth pictures"; `docs/engine/steps.md` → 4 → „What the run decides
      itself" → „A generated moving picture is built as its still"), when the screen that carries it
@@ -438,7 +437,7 @@ the page, and their motion".
      moves in that scene by itself (steam rising, a curtain stirring, rain running down a window),
      or, with `--scene` in place of `--natural-pace`, all that happens in it, the camera's own move
      too: a hand turning a page, a slow way into a room and back. It is chosen for what it tells here,
-     which its card says, never for motion's sake, and no visitor has to work it out. It must look
+     which its brief says, never for motion's sake, and no visitor has to work it out. It must look
      real: a model often gets a walk or a wing wrong, and a clip whose sheet shows it is made again,
      calmer. The footage tool closes the clip `animate` wrote (its `NN.mp4`) into a loop with
      `--find-loop --length 9` (below, „Prepared with"). Where the cut's frame sheet shows the
@@ -458,7 +457,7 @@ the page, and their motion".
   For a product that is software, footage of the app is the owner's own recording of the
   app, else an app reel (below, „App reels"), made where a stock clip would be found, its
   poster standing in the same screens; footage of its visitors' world is the second or
-  the third. Where a section's card asks for the app at work and neither can be had (no
+  the third. Where a section's brief asks for the app at work and neither can be had (no
   `ui` surface, no saved sign-in, the app not running), the section takes no video ground:
   its picture is what `docs/site/graphics.md` → „What is real in it" allows, or the section stands as words, and „Content to make" names the
   recording to make (the task, at the app's own window size).
@@ -610,9 +609,7 @@ sections" says.
   1`, its cuts judged and placed as „Video sections" says; cut again under a budget, it takes
   `--tall-source` again. The script, the commands and the demo account's name (never its
   sign-in) go into the sources record of the site's footage; the script is kept beside it, so a
-  later run records it again when the app changes. A creation's job, which is saved to be picked
-  up later, keeps the script and the reel's `reel.*.mp4`, `reel.*.frames.jpg` and `reel.json`
-  with the cuts.
+  later run records it again when the app changes.
 
 ## Photographs
 

@@ -23,12 +23,6 @@ export const TOOLS = [
     summary: "a surface's PRODUCT.md and DESIGN.md for an agent at a run's start, where they resolved from, and what the machine offers for pictures",
   },
   {
-    name: 'concept-seed',
-    run: 'node',
-    path: 'tools/concept-seed/concept-seed.mjs',
-    summary: "the deal: which of an agent's best three candidate structures for a site's page is drawn, reproducible from its key",
-  },
-  {
     name: 'critique-storage',
     run: 'node',
     path: 'tools/critique-storage/critique-storage.mjs',
@@ -131,12 +125,6 @@ export const TOOLS = [
     summary: 'follow every link of a running site: pages, pictures and files that do not answer, jump links that land nowhere, and (--external) addresses on other sites',
   },
   {
-    name: 'page-set',
-    run: 'node',
-    path: 'tools/page-set/page-set.mjs',
-    summary: 'the reading folders of a whole-page reading: one to three full pages cut into screens, in every order, keyed outside',
-  },
-  {
     name: 'option-sheet',
     run: 'node',
     path: 'tools/option-sheet/option-sheet.mjs',
@@ -219,12 +207,6 @@ export const TOOLS = [
     run: 'node',
     path: 'tools/craft-bar/craft-bar.mjs',
     summary: "the plugin's list of reference sites (list), how far a surface's reference sites go (ambition), and the computer's store of their captures: snapshot what is fresh, save what a run took, status",
-  },
-  {
-    name: 'sellers',
-    run: 'node',
-    path: 'tools/sellers/sellers.mjs',
-    summary: "the homepages of sellers like the project's, kept in the project with what an agent noted on each: list those still fresh, save what a run took",
   },
   {
     name: 'openai-usage',

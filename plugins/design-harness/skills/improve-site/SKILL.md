@@ -35,7 +35,7 @@ product, then reviewed whole.
 2. Once these have the scope, those it needs, in one message: **`docs/site/core.md`** where the run
    reviews or draws anything; for the catch-up, **`docs/site/sync.md`** with
    **`docs/site/facts.md`**; for exports, **`docs/site/voice.md`**; for a page the site does not
-   have, **`docs/site/page.md`** with **`docs/engine/directions.md`**.
+   have, **`docs/site/create.md`** (its sections 6 and 7) with **`docs/site/last-pass.md`**.
 3. **`docs/engine/setup.md`** with **`docs/site/setup.md`**, before item 2, where the site is not set
    up yet.
 

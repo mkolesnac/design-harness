@@ -412,8 +412,8 @@ records".
   naming no code. The frontmatter colour `canvas` (else `background`, `surface`, `paper`
   or `ground`, `defaults.canvasTokens`) is the page's ground, `surfaces.<s>.canvasHex`.
 - **Written by:** on a `ui` surface, and on a site that exists before the plugin comes
-  to it, its setup, from what is built; on a site the plugin makes, the homepage's
-  build, and of an app it makes, that app's; then every build that changes it
+  to it, its setup, from what is built; on a site the plugin makes, once its
+  pages stand (`docs/site/create.md` → 7), and of an app it makes, that app's build; then every build that changes it
   (`docs/site/records.md` → „`DESIGN.md`"); `/design-harness:lessons`, a token the owner
   approves.
 - **Read by:** the implementer and every fix within the look; Assessment A, as the design
@@ -428,8 +428,9 @@ records".
 - **Holds:** site surfaces only: „Pages", one row per page with its path and what it
   argues; „Fixed and open", what every page of the site keeps and what one may vary; „Built
   so far"; the look by part (`docs/site/records.md` → „`IDENTITY.md`").
-- **Written by:** setup — of an existing site, the look it has; of a new one, a stub —,
-  the homepage's build in a creation, then every build that adds or takes down a page.
+- **Written by:** setup — of an existing site, the look it has; of a new one, a stub
+  filled in once the pages stand (`docs/site/create.md` → 7) —, then every build that adds or takes
+  down a page.
 - **Read by:** every site run; setup (its presence makes a surface a `site`).
 - **When absent:** a warning in `config show`; the look is read from the pages as they are built.
 
@@ -449,9 +450,8 @@ records".
 - **Written by:** setup on a site (minimal, an owner-dated stamp); then the catch-up of
   `/design-harness:improve-site` (`docs/site/sync.md`), together with the pages that state them,
   which also writes under the stamp the line that says what its site was last checked against
-  (`defaults.facts.sitePattern`). A creation adds two things with its builds: the homepage's
-  „Ranking" line where none is set (`docs/site/facts.md` → „The ranking of the homepage"), and what
-  the owner corrected at the homepage's question (`docs/site/page.md` → 5).
+  (`defaults.facts.sitePattern`). A site's creation adds what the owner corrects while it
+  works (`docs/site/create.md` → 3).
 - **Read by:** the facts check (`docs/site/core.md` → 1), by which a run that is not the
   catch-up reports the facts' staleness and goes on: their stamp's commit is older than
   commits touching a `ui` surface's root, or, with no `ui` surface, the stamp is older than
@@ -470,11 +470,11 @@ records".
   answers to one of them a bullet each. „A lens, not evidence": no page cites a card as
   evidence.
 - **Written by:** setup; the owner.
-- **Read by:** the directions agent of a new page but the homepage (`docs/site/page.md` → 3: the
-  cards of the market the site is for) and the voice digest, for its segments. A `ui` surface's runs
+- **Read by:** an improve run of the site, the cards of the market the site is for, and the voice
+  digest, for its segments. A `ui` surface's runs
   read none of the audience records: their readers' paragraph is the instructions' or `PRODUCT.md` →
   Users'.
-- **When absent:** a warning in `config show` on a `site` surface; a new page
+- **When absent:** a warning in `config show` on a `site` surface; the run
   rests on „Users" in `PRODUCT.md`.
 
 ### The voice digest, `audience/voice.md` (`voice`)
@@ -487,10 +487,9 @@ records".
   registry numbers.
 - **Written by:** `/design-harness:improve-site` where its note names exports of what
   customers said (`docs/site/voice.md`), and nothing else.
-- **Read by:** the directions agent of a new page but the homepage, as committed in the run's own
-  tree (`docs/site/page.md` → 3).
+- **Read by:** an improve run of the site, as committed in the run's own tree.
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
-  show` (it is optional). A new page rests on the product facts and the persona cards
+  show` (it is optional). The run rests on the product facts and the persona cards
   only, and the report says so.
 
 ### The blind readers' paragraphs, `audience/reader.md` (`reader`)
@@ -519,7 +518,7 @@ Not a record of its own: the folder of `personas.md`, `voice.md` and `reader.md`
   reads; and any folder a run or `/design-harness:lessons` names for a reaction none of them names
   (`docs/engine/steps.md` → 8). A `liked/` folder an earlier version made is read as `approved/`.
 - **Written by:** setup (on a `site` surface the folders, the README and the craft bar's
-  crops, which in a creation the homepage's build files; on a `ui` surface the README
+  crops, which for a new site the first improve run files; on a `ui` surface the README
   alone); a site run, as `docs/site/core.md` → 5 → „The owner's reactions" says, and where it
   replaces a craft-bar site taken from the plugin's list (`docs/site/readings.md`);
   `/design-harness:lessons`, on the owner's yes.
@@ -621,10 +620,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `sells`, its `tone` (`quiet` or `bold`, how strong its colour is), its `reach` (`close` to what
   visitors know, or its `own`) and, where its capture needs it, the `css` that hides a dialog.
   `design-harness craft-bar list` prints them; a setup takes two that suit, where the owner names
-  none. They measure how finished the pages after the homepage and an improved page are, and are no
-  source of a style. The plugin ships none of their pictures.
-- **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again, a seller's homepage
-  kept in the project too; **`defaults.craftBar.minCrops`** — `6`, and
+  none. They measure how finished an improved page is, and are no source of a style. The plugin ships none of their pictures.
+- **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again; **`defaults.craftBar.minCrops`** — `6`, and
   **`defaults.craftBar.minCropSites`** — `2`: the crops' floor, that many crops from at least that
   many sites, under which `design-harness craft-bar` has a site's pictures cut again.
 - **`defaults.copy.model`** — `claude-opus-5-5`; **`defaults.copy.maxRequests`** — `150`,
@@ -693,7 +690,7 @@ file; deleting it signs the tree out.
 
 ## The saved runs
 
-`design-harness run` keeps each creation that is not over yet, and each of its jobs, in
+`design-harness run` keeps each creation that is not over yet, and each job of one that has some, in
 `<main tree>/.design-harness/runs/<id>/`, so a later session can go on with it
 (`docs/engine/saved-run.md`): the request in the owner's words, the finished steps, the owner's
 answers, the worktree and branch, and a copy of the run's folder in the session's
@@ -755,9 +752,8 @@ The owner starts skills; the skills, their agents and the hooks call `design-har
 
 Besides every key of the file, resolved: `settingsPath`, `projectRoot`, `mainTree` (the
 parent of the git common dir), `tree` (the worktree's name, `main` in the main tree), `stateDir`
-(`<main tree>/.design-harness/`, the tools' project state: the homepages of sellers like the
-project's, the spend ledger, the pending image generations, what each site and README was last
-checked against, the saved sign-ins and creations; `critique-storage` and `concept-seed` keep theirs
+(`<main tree>/.design-harness/`, the tools' project state: the spend ledger, the pending image generations, what each site and README was last
+checked against, the saved sign-ins and creations; `critique-storage` keeps its own
 in the `.design-harness/` of the folder they run for, which git ignores too), `userStateDir`
 (`~/.cache/design-harness/<project-slug>/`; the captures of the craft bar's sites are in
 `~/.cache/design-harness/craft-bar/`, one store for every project), `port` (with `--port`),
@@ -816,31 +812,32 @@ list here and the plugin disagree.
   reports: what it built, the branch, that it merged or why it could not, a preview link,
   and „what needs the owner". Once the owner says the work is done, a run that merged
   everything removes its worktree. A run started in a worktree the session already sat in
-  merges nothing. A creation merges once, at its own report: each of its jobs commits on
-  the creation's branch and returns to it, under `FOR THE CALLER:`, what the creation needs
-  to go on.
+  merges nothing. A creation merges once, at its own report, and a new site's last pass once more after it;
+  the jobs of an app's or a README's commit on the creation's branch and return to it, under
+  `FOR THE CALLER:`, what the creation needs to go on.
 - **The commands**, `design-harness <command>`, each with the options its `--help`
   prints: `setup`, `config`, `docs`, `doctor`, `help`; and the tools `context`,
-  `concept-seed`, `critique-storage`, `generate-image`, `static-server`, `md-preview`,
+  `critique-storage`, `generate-image`, `static-server`, `md-preview`,
   `doc-rules`, `readme-pictures`, `mock-shots`, `login`, `app-shots`, `app-reel`,
   `interaction-check`, `measure`, `load-speed`, `crop`, `page-mock`, `page-text`,
-  `link-check`, `page-set`, `option-sheet`, `show`, `lightest-pixel`,
+  `link-check`, `option-sheet`, `show`, `lightest-pixel`,
   `contrast`, `glare`, `vision`, `detect-overlay`, `site-walks`, `blind-read`, `find-path`,
-  `blind-set`, `evaluate-copy`, `craft-bar`, `sellers`, `openai-usage`, `image`, `prepare-web`,
+  `blind-set`, `evaluate-copy`, `craft-bar`, `openai-usage`, `image`, `prepare-web`,
   `footage`, `depth`, `composite-masked`, `nbsp-diff`, `sync-check`, `run`, `discard`,
   `wait-files`.
 - **Kept, and used by no run of the plugin any more**, for a project that calls them, until a later
-  major release: the command `blind-set`, the questions `rank`, `section-rank`, `likeness` and
-  `headline` of `blind-read` with the paragraph `## headline` of `reader.md`, the parts `sections`,
+  major release: the command `blind-set`, the questions `rank`, `section-rank`, `likeness`,
+  `headline` and `understand` of `blind-read` with the paragraphs `## headline` and `## understand` of
+  `reader.md`, `option-sheet`'s `--numbered`, the parts `sections`,
   `section-crops` and `page:<kind>` of `craft-bar`, its `ambition` with the notes it reads, and the
   gallery's `anchors/`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent whole:
   `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`, `engine/directions`,
   `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`,
   `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
-  `readme/setup`, `settings`, `site/app-pictures`, `site/copy`, `site/core`, `site/facts`,
+  `readme/setup`, `settings`, `site/app-pictures`, `site/copy`, `site/core`, `site/create`, `site/facts`,
   `site/graphics`, `site/improve`, `site/interactive`, `site/last-pass`, `site/look`, `site/page`,
-  `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/structure`, `site/sync`,
+  `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/sync`,
   `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
   `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is
   stable; a heading or a step number inside the doc is not.

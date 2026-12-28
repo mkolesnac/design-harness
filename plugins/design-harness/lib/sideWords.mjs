@@ -1,8 +1,7 @@
 /**
  * Words in a file or folder path that would tell a blind reader which picture
  * or page is which side of a comparison (ours, a craft-bar crop, today's page,
- * a new one). `page-set` refuses an output folder that holds one; `blind-set`
- * shares the same list and tokeniser.
+ * a new one). `blind-set` refuses an output folder that holds one.
  */
 
 /** Words that name a side of a picture comparison. */

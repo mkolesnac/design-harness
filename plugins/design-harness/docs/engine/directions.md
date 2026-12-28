@@ -1,49 +1,15 @@
-# Proposing directions
+# Drawing a comp
 
-How the outline of a site's new page is dealt (`docs/site/page.md` → 3 → „Any other page has one
-outline, dealt") and how a comp is drawn, the picture a picture agent makes before the piece.
-`PRODUCT.md` and the standing decisions it records outrank every rule here they contradict.
+How a comp is drawn, the picture a picture agent makes before the piece
+(`docs/site/graphics.md`), and how what is built is held against it. `PRODUCT.md` and the standing
+decisions it records outrank every rule here they contradict.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its guides
 `new-work.md`, `shape.md` and `visualize.md`, rewritten as the plugin's own text, the parts no run
 uses left out. A project's „Design-run instructions" that cite one of them, or its
-`mode-persuade.md`, or the plugin's own `docs/site/persuade.md`, mean what took it over: the roll
-and the comp discipline here, and what every page holds to and how a page is built in
-`docs/site/page.md`. A cited passage that neither doc kept binds nothing.
-
-## The deal
-
-An outline brings another structure, never another look: the lead first reads the look
-(`IDENTITY.md` → „Fixed and open", `DESIGN.md`) and the site's code, tokens, components and
-assets. A missing `DESIGN.md` does not erase a look the code holds: that look is the one kept.
-
-**What it is for.** Left to itself, a run draws its favourite structure every time. So the lead
-lists its own five to seven candidate structures for the page, truly different from each other, each
-derived from the content, the task and how the site's visitors behave, ordered by how well each
-carries the task, its favourite first, the first three mixed as below. None stands lower for taking
-more to build. A die then picks which of its first three is built.
-
-**Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope surface
---mode persuade` (`experience` where the page is there for the work itself), and follows what it
-prints: the dealt place in its own ordered list. The deal brings no new palette, type or material,
-nor a control its visitors would have to learn.
-
-**Every candidate is viable and true before the deal.** A candidate that would show a figure the
-product does not store, a claim it cannot make or data the site lacks is replaced before the deal,
-never rescued by it. Each must also work across the whole page with the assets, tools and
-performance the project has.
-
-**A decision the owner or the brief pinned beats the deal, always**; the rest follows the deal.
-
-**Dealing again.** The run deals again only when the dealt structure fails the audience or the
-product on facts it names; taste is never grounds: `--from <the seed reference> --reroll <n>`, n
-counting up from 1. Every structure dealt earlier is out of the new hand.
-
-**What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never the
-key, with the outline; an outline without one was not dealt and is redone. Nothing
-takes the dealt structure's place, the run's own favourite included. On a site, two of the first
-three are arrangements its visitors know, one where `PRODUCT.md` → Positioning says `own`, the list
-saying what in this content each suits; the rest go further.
+`mode-persuade.md`, or the plugin's own `docs/site/persuade.md`, mean what took it over: the comp
+discipline here, and what a page holds to in `docs/site/page.md`. A cited passage that neither doc
+kept binds nothing.
 
 ## The comp check
 
@@ -97,7 +63,7 @@ did not name.
 - **Code or picture.** What a region of a comp is decides how it is built, never what feels
   buildable. A figure, a product object, any illustration with perspective, shading or drawing
   skill, and any texture by name (brushed metal, a film grain over a gradient; the grain, dots or
-  dither of a field drawn in code under the type is that field's own, `docs/site/look.md` → 3a →
+  dither of a field drawn in code under the type is that field's own, `docs/site/look.md` →
   „its texture") is a picture and ships as one, made from the comp's region as
   `docs/site/graphics.md` → „A generated picture of the app" makes plates: the region's crop is the
   reference the picture is generated from, never the shipped picture itself. Text, controls, chrome,

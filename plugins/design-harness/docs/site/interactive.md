@@ -10,7 +10,7 @@ pointer moving over it, a press, a drag, a choice. A page's ordinary controls ar
 button, a menu, a form, a fold, the tabs a drawn screen is laid out in; nor is a tool the visitor
 works through to a result of their own (a question flow, an estimate), which is walked as a sequence
 (`docs/site/core.md` → 2 → „The interactive parts are sequences") — and neither is motion that plays
-by itself and answers nothing, or that a page's card or a picture's brief named
+by itself and answers nothing, or that a picture's brief named
 (`docs/site/graphics.md` → „Graphics built in the page, and their motion").
 
 **It is worth what is in it.** An element starts from something the product has or makes to show,
@@ -19,10 +19,8 @@ the page gets none, and that is an ordinary result; a weak one is the worst.
 
 ## When it runs
 
-In an improve run alone, once its first screens are done and before the spec is written, for the
-sections those screens draw and the run builds. A page built whole gets none: what a visitor can use
-on it is named on its card, and built with its
-section (`docs/site/graphics.md` → „Motion of any other kind").
+Once a run's first screens are done and before the spec is written, for the
+sections those screens draw and the run builds.
 Nothing is asked: the run decides, and the report says what it decided
 and why. A run that builds no first screen skips it, save for a note that asks for one, or a catch-up that
 marks the one on the page to redraw (`docs/site/sync.md` → Step 4).
@@ -62,8 +60,7 @@ section, and builds the element: the one who knows the material chooses the form
 this doc; the sections it may take (those the run draws and builds; the one a note names; any,
 where a note names none); the stills' mock with its captures; the product facts, `PRODUCT.md`
 and the persona cards; the page's argument; the briefs of the pictures its sections carry; the
-look the screens were drawn in (the mock's stylesheet, with the direction's or composition's
-card where there is one, else with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of the
+look the screens were drawn in (the mock's stylesheet, with `DESIGN.md` and `IDENTITY.md`); the craft bar's slices of the
 run's snapshot (where „The craft bar" names no site, none: it judges its drawing without them
 and says so in its return); and where the product's material may be: what the product facts'
 „Read from" line names — a file, a folder, or a link, cloned as `docs/site/setup.md` → S1 →
@@ -121,7 +118,7 @@ may be handsome: depth, an angle, fine lines, light on the one thing in use.
 Among the sections it may take, the one whose heading the material proves; the element takes the
 place of its picture. The heading and the lead stay word for word, but for a lead that only
 repeats what the element now shows, which goes, taking no copy path since it only leaves
-(`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims"), the cut named
+(`docs/site/page.md` → „Each section makes its point to a visitor who skims"), the cut named
 in the spec and printed in the report beside the element. Nothing else in that section moves by
 itself. Another section gets one too only where it has material of its own that a buyer would lean
 in to as much; each is then made, checked and named as the first is.

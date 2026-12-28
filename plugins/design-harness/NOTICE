@@ -26,7 +26,7 @@ docs/engine/refuse.md (critique, polish, craft floor), docs/site/last-pass.md
 with docs/ui/core.md -> "An app's screens" (new-work, shape, visualize, a mode
 guide), docs/engine/fixes.md (the fix playbooks clarify, layout, typeset,
 distill, quieter, bolder, colorize, adapt, harden, onboard, animate, delight,
-optimize) and docs/engine/setup.md -> "DESIGN.md" (document). The code of tools/context/, tools/concept-seed/,
+optimize) and docs/engine/setup.md -> "DESIGN.md" (document). The code of tools/context/,
 tools/critique-storage/, tools/generate-image/ and lib/target/ is ported from
 the engine's source; each file's header says what it was derived from and what
 changed.

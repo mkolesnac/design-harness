@@ -20,8 +20,7 @@ every visual change before landing"); a site run's step 6 does it with its reade
   dev server" names; every ground and every text at its floor, measured (below, „Grounds and
   text, measured"); no horizontal scroll at any width from 320 to 1920 (`design-harness measure
   --overflow --sweep 320-1920:8`).
-- **Wide windows:** a page takes a wide window as its look says (`DESIGN.md` → „One measure"; its
-  card, while it is made) and stays one composition there. `design-harness measure --surface <s>
+- **Wide windows:** a page takes a wide window as its look says (`DESIGN.md` → „One measure") and stays one composition there. `design-harness measure --surface <s>
   --base <url> --pages <the pages> --hold --overflow --viewports <the viewports of
   surfaces.<s>.viewports.wide>` says which way each page takes up to 3840 px and marks what goes
   wrong by accident: a gap between two things that takes more of the window than it did, a thing
@@ -40,8 +39,7 @@ every visual change before landing"); a site run's step 6 does it with its reade
   series) still read and are told apart in every view; a ground's edge against what it sits on is
   „Sections and text"'s, held to its floor as on any build. One that only hue carries is fixed where
   the run itself drew the thing, and otherwise reported with the view that shows it
-  (`docs/site/core.md` → 6, which runs this check in an improve run, and the next two on every page:
-  on a page made whole their misses are the fix round's, `docs/site/page.md` → 6).
+  (`docs/site/core.md` → 6).
 - **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or more) are
   never a second strong hue, whose edge flickers whatever the ratio, and two strong fields that
   meet side by side clear the ground floor against each other, so they differ in lightness and
@@ -51,7 +49,7 @@ every visual change before landing"); a site run's step 6 does it with its reade
   printed, as above. A field that sits on another is not this bullet's: „Sections and text"
   holds every ground to its floor against what it sits on, as on any build.
 - **Loud colour:** no screen of a capture at the judging viewport tires the eye, and no running text
-  (more than two lines) sits on a loud ground (`docs/site/look.md` → 3a → „Loud colour never tires
+  (more than two lines) sits on a loud ground (`docs/site/look.md` → „Loud colour never tires
   the eye") — the captures read with `design-harness glare`, the text pairs with `design-harness
   contrast`'s `running text` mark (`docs/site/core.md` → 6). A screen marked `look again` that tires
   once opened, and a text pair of running text marked `running text ✗`, are reported with the line

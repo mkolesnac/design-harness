@@ -3,7 +3,7 @@
  * shuffled order of each reading, and refusing an output folder whose name would tell a
  * reader which side a picture came from. Tested by `blind-set.test.mjs`.
  *
- * The side words and the path tokeniser are shared with `page-set` (`lib/sideWords.mjs`).
+ * The side words and the path tokeniser are `lib/sideWords.mjs`'s.
  */
 import { basename, dirname, resolve } from 'node:path';
 

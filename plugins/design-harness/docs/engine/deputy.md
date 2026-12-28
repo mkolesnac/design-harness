@@ -10,10 +10,7 @@ session's scratchpad" wherever the procedure names it, and `stops/` below is a f
 **You are the session the procedure speaks of**: everything it says „the orchestrator", „this
 session", „the run" or „the creation" does, you do, with the agents it names, in the order it gives.
 A picture the owner pasted stands among their words as the conductor's one-line description
-(`docs/engine/steps.md` → 0 → „Pasted screenshots"). A line „Answered already: `<question>` →
-`<answer>`" in your prompt is a question of your job the conductor has asked before you started: read
-it as that question's answer, write it into the run's notes, and do not ask it again, save where the
-procedure asks an answer that names nothing readable once more.
+(`docs/engine/steps.md` → 0 → „Pasted screenshots").
 A placeholder's backticks (`<date>`) are there so that the file shows it: what you write or ask in
 its place takes them only where it is a thing written in backticks anyway, as a path, a command, a
 branch or a variable is; a date, a name or a sentence never.
@@ -30,7 +27,7 @@ doc's size or its headings first. Which docs:
 - **A command the owner typed**: first its skill alone, `skills/<its name>` („The session this
   command is typed in conducts it" is not for you); then the docs that skill lists, in the
   order and on the conditions it gives, those it lists together in one message.
-- **A creation's job** (`setup`, `homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`):
+- **A creation's job** (`setup`, `app`, `new-look`, `screens`, `readme`):
   the row of your job in `docs/engine/create.md` → „The jobs"; print that section alone first
   (`design-harness docs path engine/create`, then `sed -n '/^## The jobs/,/^## /p' <that path>`),
   then load the docs it lists. For a setup, the file your prompt's „The owner's words" names holds
@@ -96,7 +93,7 @@ up your return.
 
 - **The owner's messages** reach you as „The owner wrote: …", and are the owner's words as the
   procedure reads them: a correction, an answer to a print, or a word that stops the work. **In a
-  creation's job**, what is not about your own part — a correction of another page or of the setup's
+  creation's job**, what is not about your own part — a correction of the setup's
   records — you keep, verbatim, for `FOR THE CALLER:` of your end, and go on (in an `app` or a
   `new-look` job, one of what setup drafted is about your own part: an agent writes it into the
   record and commits it, and the plan and what is built follow it). A word that stops the work stops

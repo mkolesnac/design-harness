@@ -1,7 +1,8 @@
 # The saved run — what outlives a session, and how a creation goes on
 
 Read by every creation (`/design-harness:create-site`, `/design-harness:create-app`,
-`/design-harness:create-readme`) and by each of its jobs. A creation is long, and the session it
+`/design-harness:create-readme`) and by each of its jobs, that of a site where it finds work to go
+on with. A creation is long, and the session it
 runs in can end anywhere: a limit reached, a window closed, an owner who answers tomorrow.
 `design-harness run` (`--help` prints its commands) keeps what it has, so the same command typed
 again goes on with it instead of starting over. An improve run, and a setup it starts, are not
@@ -48,13 +49,12 @@ and „Go on here instead", whose description says the other window must not go 
 **One this session holds** whose work is in the conversation is not asked about and not resumed: the
 session goes on with it, in its worktree, entered again by its path (`EnterWorktree`) where the
 session has left it. Where the conversation no longer holds it (it was cleared or summarised), it is
-asked about and resumed as any other. One the owner stopped is resumed all the same, asked nothing
-(`docs/engine/create.md` → 0).
+asked about and resumed as any other. One the owner stopped is resumed all the same, asked nothing.
 
 ## A creation's jobs
 
-Each job (`setup`, `homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`:
-`docs/engine/create.md` → „The jobs") is saved as a part of its creation, with `--part-of <the
+A site's creation has none: it does its steps itself (`docs/site/create.md`). Each job of another
+(`setup`, `app`, `new-look`, `screens`, `readme`: `docs/engine/create.md` → „The jobs") is saved as a part of its creation, with `--part-of <the
 creation's id>`, and asks nothing about unfinished work. `run list` names it only beside that id
 (`run list --part-of <id>`): it is gone on with through the creation. Where the creation goes on, an
 unfinished job for the same thing is continued („Going on with a run", below), and any other is
@@ -62,13 +62,14 @@ thrown away (`design-harness run discard <id>`).
 
 ## Saving as the run goes
 
-**Where it starts saving:** a creation where `docs/engine/create.md` → 0 says; a `setup` job where
+**Where it starts saving:** a creation where `docs/engine/create.md` → 0
+says, a site's where `docs/site/create.md` → 0 does; a `setup` job where
 `docs/engine/setup.md` → „Step 1 — The machine" does; any other job at its step 1, before anything
 is captured. The words it was given are written to a file in the session's scratchpad, then:
 
 ```
 design-harness run start --command <create-site|create-app|create-readme> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>]
-design-harness run start --command <setup|homepage|page|app|new-look|screens|readme> --part-of <the creation's id> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>] [--scope <the page>]
+design-harness run start --command <setup|app|new-look|screens|readme> --part-of <the creation's id> --scratch <the session's scratchpad> --words-file <that file> [--surface <s>]
 ```
 
 `save` and `finish` without an id act on the run this session took up last: a job, while it runs;
@@ -122,7 +123,7 @@ owner went on with it there: the run stops at once, with one line saying so.
    and prints the request, the finished steps, the owner's answers, the worktree and what changed in
    the project meanwhile. Edits the interrupted step had made are put aside under the ref it prints,
    which the run tells the owner in one line: they may be the owner's own. Its `awake:` line goes to
-   them as at the start (`docs/engine/create.md` → 0, item 4).
+   them as at the start.
 2. Enter the worktree it names (`EnterWorktree` with its `path`), unless the session sits in it.
    Where it says the worktree and its branch are gone, the creation enters a new one and repeats the
    steps it no longer lists as finished.
@@ -139,6 +140,8 @@ owner went on with it there: the run stops at once, with one line saying so.
    rests on them, checked against the new captures. What the owner picked stands; where a change
    leaves a pick nothing to stand on (its section is gone), the report says so.
 4. Read what the run reads: its docs in their order, the settings resolved once more in the worktree
+   (a new site's once they are written; until then its server is started as `docs/site/create.md` → 3
+   says)
    (`docs/engine/steps.md` → 0 → „Resolve the settings once"; a `setup` job reads them as
    `docs/engine/setup.md` → „Step 3 — The settings" says), then `run.md` whole.
 5. Start again what did not outlive the session, when a step first needs it: the dev server
@@ -158,10 +161,10 @@ The run then says in one line what it goes on with, and saves as before.
 
 - **A job** runs `design-harness run finish` right after its report: the creation goes on, and holds
   what the job found in its own notes.
-- **A creation** is saved at its report as „7 — Report": by that name it is no longer offered as
+- **A creation** is saved at its report („5 — Report", a site's „8 — Report"): by that name it is no longer offered as
   unfinished (a site's last pass, cut short, is not made again; where the owner waits for it, one
   line says so, and that the site is whole without it). When the owner says the work is done, it is
-  finished as `docs/engine/create.md` → „The end" says, which removes the record of each job still
+  finished as „The end" of its own doc says, which removes the record of each job still
   saved; thrown away, it takes its jobs, its worktree and its branch with it.
 - **One that stops for something the owner must put right first** (a server that does not start, a
   sign-in that fails) is left saved: the same command goes on from there.

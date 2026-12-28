@@ -128,7 +128,7 @@ export async function runDoctor({
   onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
   const playwrightCli = onPath('playwright-cli', {
     status: 'missing',
-    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, page-set, detect-overlay, site-walks, find-path, craft-bar)',
+    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, detect-overlay, site-walks, find-path, craft-bar)',
     versionArgs: ['--version'],
   });
   // The skill playwright-cli ships, installed where Claude Code finds skills: the

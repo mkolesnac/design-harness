@@ -97,7 +97,7 @@ With words after it, it does only what the words ask:
 | `pricing`, or `the pricing page doesn't convince` | That page is reviewed, and every problem found on it is fixed |
 | `the price card's text is too small` | Only that is changed. Claude finds the page and says which one it chose. Anything else it notices goes into the report |
 | `let people try the two prices` | Claude makes something on the page that visitors can click and try |
-| `add a pricing page` | The page is written, designed in your site's look, built and linked from the menu, without a question. If there is too little to say on it, such as a price list with no price, it is not built, and the report says what it needs from you |
+| `add a pricing page` | The page is designed and built the way a new site's pages are, to match your homepage, and linked from the menu, without a question. If there is too little to say on it, such as a price list with no price, it is not built, and the report says what it needs from you |
 | `take down the old beta page` | The page goes, and its visitors are sent to the nearest page |
 | the path of a file with what customers said | The customers' words are counted and summarised (see "Give it your customers' words") |
 
@@ -296,87 +296,69 @@ to discard it (see "Starting over").
 
 ```mermaid
 flowchart TD
-  setup(["Setup<br>you say where to read<br>about your product"]) --> prep["Builds three homepages,<br>each designed on its own"]
+  setup(["You answer<br>a few questions"]) --> prep["Builds three homepages<br>at the same time"]
   prep --> pick(["You pick one<br>of the three"])
-  pick --> home["Checks its words<br>and mends what is broken"]
-  home --> pages["Builds every other page,<br>one after another, asking nothing"]
-  pages --> review(["You look at the whole site<br>and ask for changes"])
-  pages --> last["Meanwhile, mends small<br>faults on every page"]
+  pick --> pages["Builds every other page<br>at the same time,<br>in the look you picked"]
+  pages --> check["Checks all pages once<br>and mends what is<br>broken or untrue"]
+  check --> review(["You look at the whole site<br>and ask for changes"])
+  check --> last["Meanwhile, mends small<br>faults on every page"]
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class setup,pick,review you
 ```
 
+**It starts with a few questions**, all at once, and only what your project can't answer: where to
+read about your product, what a visitor can do today, whether quotes and examples it found may be
+shown, and whether it may photograph your app. If your app has a sign-in, you can name a demo
+account, sign in yourself in a window it opens, or have Claude make example pictures. Then Claude
+tells you in about five lines what it understood, which pages the site will have and what it
+guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work goes on.
+
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
-one. You get a link to each, to scroll and try in your browser, and one picture with all three side
-by side. Each has its own text and its own look, so you pick a page and its look together.
+one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
+look, so you pick a page and its look together.
 
 The three are designed freely. Claude first writes a short description of your product: what a
 customer gets, what it costs, how to start, what it doesn't do and where to get help. Three separate
 helpers (other Claudes in the background) then each get that description and the same short request:
 make the homepage look professional, polished and beautiful. They get no rules about colours, layout
-or pictures, because in our tests such rules made homepages worse. If you asked for something
-yourself, such as a brand colour, they get your words as you wrote them. Because the three work
-apart, two of them may turn out alike, and they can differ in quality. If none suits you, ask for
-three new ones.
+or pictures, because in our tests such rules made homepages worse. Because the three work apart, two
+of them may turn out alike, and they can differ in quality.
 
-Before you see them, Claude checks only that each page loads and that nothing is missing or sticks
-out at the side. **The one you pick keeps its design:** Claude rearranges and redraws nothing in it,
-and no reviewer judges its look. It then checks that every line is true and easy to understand, adds
-what a visitor needs and the page lacks, such as the price, and mends what is broken: text that is
-too pale to read, a link that leads nowhere, a part that is cut off.
+Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
+three new ones. The choice is asked at most three times, and the third time what you type is built
+as you say it.
+
+**The other pages follow the one you picked.** Its header, its footer and its styles become the
+site's, and it stays as you saw it. One helper per page then builds the rest, all at the same time.
+Each gets the finished homepage, the facts its page needs and the same short request. You aren't
+asked anything, and there are no versions to choose from. If you want to decide the pages yourself,
+name them in the words after the command.
+
+**One check, one round of repairs.** Claude checks all pages together, for what is broken or untrue:
+links, errors, text too pale to read, a page that runs over the edge of a phone, slow loading.
+One reader who has seen nothing of the work compares every page with what is true of your product,
+and marks spelling mistakes and what a stranger wouldn't understand. The helper that built a page mends what is marked on
+it. A part that is still broken is taken out. No reviewer judges the design of any page, so if a
+page looks weaker to you than the homepage, say so.
 
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
-customer or quote is made up. The report lists them, so you can replace them with real ones. Without
-an image key, the homepages come without generated pictures.
-
-Claude marks the one it recommends. You can also type under "Other": combine two, ask for a change,
-or ask for three new ones. The choice is asked at most three times, and the third time what you type
-is built as you say it. The look you pick is your site's look from then on, for every page and every
-later improve run.
-
-The question also names what Claude guessed about your visitors, and any feature that customers
-can't get yet. If a guess is wrong, or a feature should stay off the site, type that beside your
-pick.
-
-**What Claude decides without asking.** It decides which pages the site has, each other page's text
-and layout, and every picture. The homepage you picked becomes your site's, and the other two are
-deleted. Each other page is planned with more rules than the homepage, so that it matches the look
-you picked. It is built once, straight in that look, then checked and mended, without versions to
-choose from. A fault found on one page is also mended on the finished pages that have the same
-fault. The report says what it chose for each page and what else it thought of, so you can ask for
-that instead. If you want to decide the pages yourself, name them in the words after the command.
+customer or quote is made up. The report lists the examples, so you can replace them with real ones.
+Without an image key (your own key to a paid picture service, see "The first time: setup"), the pages
+come without generated pictures.
 
 **How long it takes.** These are rough lengths, not promises:
 
 | When | How long | Are you needed? |
 |---|---|---|
-| Setup's questions | the first minutes | yes |
-| Setup's notes are written, then three homepages are built | up to an hour, sometimes longer | no |
+| The questions | the first minutes | yes |
+| Three homepages are built | about twenty minutes | no |
 | You pick one of the three | a few minutes | yes |
-| The homepage you picked is checked and mended | up to an hour, sometimes longer | no |
-| Each other page | about an hour, sometimes longer, one page after another | no |
+| The other pages are built, checked and mended | about another hour, sometimes longer | no |
 | Small faults are mended on every page, once you have the site | about ten minutes | no |
 
-On a Mac, Claude keeps the computer from going to sleep by itself until all of this is done. Keep
+You can do other things meanwhile, but leave Claude Code open. On a Mac, Claude keeps the computer from going to sleep by itself until all of this is done. Keep
 the lid open, since closing it still puts the computer to sleep, and the work stands still
 meanwhile.
-
-If your app has a sign-in, setup asks whether Claude may photograph it for the site. You can name a
-demo account, sign in yourself, or have Claude make example pictures. If you sign in yourself, a
-window opens once setup is done, before the long wait starts.
-
-**No list of flaws to correct.** What Claude's checks find on a page is fixed before the site is
-handed to you. Each page is checked once, when it is built. One test reader (a Claude that knows
-nothing of your product) reads its words, and a second Claude compares them with what is true of
-your product. Claude measures the rest: links, contrast, loading, and how the page holds on a phone
-and on a wide screen. After that only a part that failed is changed.
-
-Every page but the homepage gets two checks more, since you haven't chosen its design yourself. One
-reviewer judges the design. Two more test readers go through the page and say what the product does,
-where they got lost and which pictures told them nothing. If one fix doesn't solve a fault there,
-that part gets a simpler version, such as a still picture in place of an animation, or is taken out.
-If such a page still looks less finished than the well-made sites it is measured by, the report says
-so.
 
 **At the end** you get one preview link to the whole site. The report says what to publish
 before the site goes live, and lists what only you can give, such as a real customer's quote.
@@ -384,19 +366,18 @@ The whole site is merged into your branch when the report comes, and you can use
 
 **One last look follows, without you.** Once you have the site, Claude goes over every page at the
 same time and mends small faults: a gap that is too wide, an edge that is slightly off, a label that
-is too small, text that covers a picture. The words, the pictures and the layout stay. It takes about
-ten minutes. The preview may reload by itself meanwhile. Then the fixes are merged too, and one
-message tells you what is better. If you ask for a change in the meantime, it is made right after,
-so your word is the last one. If you close Claude Code before that, you still have the whole site,
-only without these fixes. A page that an improve run adds to your site gets the same look before
-that run's report.
+is too small, text that covers a picture. The words, the pictures and the layout stay. The preview
+may reload by itself meanwhile. Then the fixes are merged too, and one message tells you what is
+better. If you ask for a change in the meantime, it is made right after, so your word is the last
+one. If you close Claude Code before that, you still have the whole site, only without these fixes.
 
 **If the work is cut short**, or you say "leave the rest for now", nothing finished is lost.
 Claude saves each step and your answers as it goes. Type the same command again, and choose:
 
 - **Continue** goes on from the last finished step, with what you picked.
 - **Start fresh** throws away the unfinished work and its branch, and begins again.
-- **Something else** keeps the unfinished work for later and starts another creation.
+- **Something else** keeps the unfinished work for later and starts a new site beside it. The next time
+  you type the command, it offers the unfinished one again.
 
 ## Making a new app
 
@@ -561,8 +542,7 @@ title and a line or two. Neither is asked about.
 ## The first time: setup
 
 Setup is no command of its own. It runs by itself the first time you ask for something on your
-site, your app or your README, and only for that one. `/design-harness:create-site` also sets up
-an app that is there, so the new site can show its screens. Setup writes a few text files that
+site, your app or your README, and only for that one. Setup writes a few text files that
 describe your product, commits them to the branch you are on (or, when an old site or README is
 discarded, to the new one's branch) and goes on with your request. It asks only what your
 project can't tell it.
@@ -580,7 +560,9 @@ project can't tell it.
    if the site can't be written without it. The rest Claude finds in your files or drafts.
 4. **The files are written and committed**, and Claude shows you one numbered list of what it
    understood, with what it guessed and what only you can give. If a line is wrong, type its number
-   and the right answer. Claude goes on meanwhile and works your answer in. You confirm nothing.
+   and the right answer. Claude goes on meanwhile and works your answer in. You confirm nothing. For
+   a new site the files are written while its pages are built, and you get about five lines in place of
+   the list.
 
 What you are asked depends on what is set up:
 
@@ -588,18 +570,14 @@ What you are asked depends on what is set up:
   You are asked only whether the people quoted on it agreed to that, if it quotes any.
 - **A new site**: where Claude can read about your product (a folder, a file or a link), if your
   project doesn't say. If your app has a sign-in, you are also asked whether its screens may be
-  photographed. If what you gave doesn't say it, you are
-  asked once more for the product's name, what it is and what a visitor can do today (start using
-  it, ask for early access, join a waitlist or book a demo).
+  photographed. You are asked what a visitor can do today (start using it, ask for early access, join
+  a waitlist or book a demo) and for the product's name only if nothing you gave says it.
 - **Customers' quotes**: Claude doesn't ask for any. If it finds none, the site is built without
   them and the list says so. Send some whenever you like, from people who agreed to be on the site.
 - **What the site may show**: if Claude finds real things your product made, such as a
-  finished document, it asks whether the site's pictures may show them. If it finds them only after
-  you have answered its questions, it leaves them out and the list says so: one word from you puts
-  them in. You never have to provide
-  any. Where there are none, or too few, Claude makes pictures of invented examples to stand in
-  their place, such as an image of a finished screen. The report lists each example and recommends putting real ones in before
-  the site goes live. That is your decision.
+  finished document, it asks whether the site's pictures may show them. You never have to provide any. Where there are
+  none, or too few, the pages may show invented examples in their place, such as an image of a
+  finished screen. The report lists each example, and whether you put real ones in is your decision.
 - **An app**: who uses it and what it is for are read from the code. You are asked which
   account Claude may sign in with, if it has a sign-in.
 - **A new app**: what it is for and who uses it, only if nothing says so. The image keys are not
@@ -614,17 +592,15 @@ visitors are, what bothers them today and what your product gives them, and mark
 by Claude". Correct these as soon as you can, in your next message, since the pages are built on
 them.
 
-For a site, Claude also judges how unusual its pages after the homepage may be laid out, from what
-your visitors need to see to trust you. Most software gets pages they find familiar. A product that
+For a site, Claude also judges how unusual a section that an improve run draws may be, from what
+your visitors need to see to trust you. Most software gets sections they find familiar. A product that
 sells design, for example, may get more unusual ones. Claude judges in the same way how much film,
 movement, strong colour and other rich design your visitors would welcome, and what would put them
 off. The list you are shown says what it decided, and why, so you can change it.
 
 Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
-The same list names them, and you can name others instead. They set how finished your pages must be,
-apart from the homepage, which you pick yourself. They are never copied, and a page fails even if it
-holds up beside them where it looks unfinished or ready-made, is dressed up as an object, is hard to
-use or says nothing about your product.
+The same list names them, and you can name others instead. They set how finished what an improve
+run draws must be. They are never copied. A new site is made without either of the two.
 
 ## What it keeps in your project
 
@@ -636,9 +612,9 @@ and edit all of them, but for the two marked as the plugin's own.
 | `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed. A run replaces a well-made site it chose itself, if that site is gone or no longer well made |
 | `DESIGN.md` | The look as built: colours, type, parts | Runs that change what it describes |
 | `IDENTITY.md` | For a site: its pages, and what every page keeps | The build of a new site, and runs that add or remove a page |
-| `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | The catch-up, and the build of a new page |
+| `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | Setup, and the catch-up |
 | `audience/` | For a site: short portraits of typical visitors, and the summary of what customers said, if you gave any | Setup, and a run you give a file to |
-| `calibration/` | Pictures from the well-made sites yours is measured against, and of what you turned down | The build of a new site, and Learn |
+| `calibration/` | Pictures from the well-made sites yours is measured against, and of what you turned down | The first improve run, and Learn |
 | `copy-examples/` | Real headings and labels written in your language by others, so new text doesn't sound translated | The first run that needs them |
 | `image-styles/` | A saved style for each kind of generated picture | Runs that make pictures |
 | `design-harness.json` | Where your site and app are and how to start them. **The plugin's own:** if something is wrong in it, tell Claude | The plugin |
@@ -660,7 +636,7 @@ you have not dictated word for word.
 
 ## How it learns
 
-When you say the work is done, Claude lists what you corrected or turned down in the session,
+When you say the work of an improve run, a new app or a new README is done, Claude lists what you corrected or turned down in the session,
 each with the place where it would write it. You answer once: write them all, leave them all, or
 the numbers of those to leave. Only what you approve is written, in your words.
 
@@ -672,6 +648,7 @@ the numbers of those to leave. Only what you approve is written, in your words.
 | A reaction to a picture or a screen of your app: "too loud" | `calibration/`, as the picture itself |
 | A section or picture of your site you called cheap or unfinished | `calibration/wireframe-like/`, as the picture itself. Later runs use it as an example of what is not good enough |
 
+After a new site nothing is asked about lessons: type `/design-harness:lessons` if you want some kept.
 Picking one of the homepages never becomes a rule about design in general. If you go on changing the
 design after the report and end the session without saying that the work is done, type
 `/design-harness:lessons` first. It does the same for the whole session.
@@ -680,36 +657,19 @@ design after the report and end the session without saying that the work is done
 
 ### Who does the work
 
-The chat you type in does none of the work itself. It hands each job to a **helper**, another
+In every command but `/design-harness:create-site`, the chat you type in does none of the work itself. It hands each job to a **helper**, another
 Claude in the background, and only passes on its questions, pictures and report. The helper in
 turn starts reviewers, writers and builders of its own. Each of them sees only what it is given,
-which keeps the reviewers honest. A new site's homepage and each of its other pages get a fresh
-helper.
+which keeps the reviewers honest.
 
 You notice this only in that your answers are quick and cheap, because the long instructions are
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-### How a new page's text is made
+A new site is simpler. The chat leads the work itself, and starts one helper for each page (three for the homepages you pick from), one that
+writes the notes about your product, and one reader at the end.
 
-This is how a page made from nothing gets its text. The homepage is written freely by the helper
-that designs it, so for the homepage you pick only steps 3 and 4 apply:
-
-1. **Claude thinks of the whole page first.** It asks who comes, what they judge such a product by,
-   and what they would have to see or try to want it. It writes down several ideas for the page and
-   keeps the best one. Most of what your product does is left off, so the page doesn't become a list
-   of features.
-2. **It writes the page from top to bottom**, the words and what is seen together, so that each
-   picture and its text say one thing. It does this while it builds the page.
-3. **Test readers read the built page.** One reads the words alone and says what the product is and
-   why they would want it, then says what the company sells from a list of what the pictures show.
-   Another checks every line against your product facts. Claude mends what they mark, once.
-4. **It gets one last check**, which marks sentences that sound translated or written by an AI.
-
-A test reader is a guess at a visitor, not evidence. What your real customers said counts for more,
-where you give any.
-
-#### Give it your customers' words
+### Give it your customers' words
 
 Export your calls, demos, interviews or support messages as a CSV file or text, without names and
 phone numbers. Then type `/design-harness:improve-site` and the path of the file. Claude shows you
@@ -718,14 +678,12 @@ them buy. The summary holds no names. Claude commits it and brings it into your 
 other change. Each new file replaces the summary, so export the whole period each time. After two
 months a report tells you it is too old.
 
-### What a page can hold
+### What an improve run can add to a page
 
-Claude uses the things below only where they make the page clearer or more appealing, and a page may
-stand completely still. For each place, and for the way each section shows its pictures, it first
-thinks of several unusual forms beside the plain one, and takes whichever suits your product. It
-writes down why, also where it leaves something still. When a new site is made, Claude decides on
-them itself, and on the homepage without these steps. An improve run adds one only where it draws a
-section or you ask for it.
+An improve run adds one of the things below only where it draws a section or you ask for it, and only
+where it makes the page clearer or more appealing. It first thinks of several unusual forms beside
+the plain one, takes whichever suits your product, and writes down why. The pages of a new site may
+hold such things too: there each page's helper decides freely.
 
 | Element | What it is |
 |---|---|
@@ -742,7 +700,7 @@ see a still. A generated film never claims to show your place or your customers.
 
 ### The last checks on a page
 
-Before a site's page is handed over, Claude also checks:
+Before a page of your site is handed over by an improve run, Claude also checks:
 
 - **Spelling**, in every word on the page. Your customers' words, and words you dictated, are
   reported and never changed.
@@ -750,18 +708,17 @@ Before a site's page is handed over, Claude also checks:
 - **Speed**, as a phone on a slow connection loads the page. This needs a `build` script in your
   project. Without one the report says that speed wasn't measured, which doesn't mean anything
   is wrong.
-- **Wide windows and contrast**, and, in an improve run, how the page looks to colour-blind eyes.
+- **Wide windows and contrast**, and how the page looks to colour-blind eyes.
   Each look says what the page does in a wide window: it can stay in the middle, spread to its edges
   or give its pictures more room. Its letters usually stay the same size. The page is looked at up
   to the full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there. Text,
   links and buttons that stand on a picture or a film are checked in windows of several sizes,
   because the picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
-  picture of a shared link. A page made from nothing gets all three, the picture only where your
-  site says what its public address is.
+  picture of a shared link.
 
-A creation fixes what these find. An improve run fixes what it caused and spelling mistakes, and
-reports the rest.
+The run fixes what it caused and spelling mistakes, and reports the rest. A new site is checked as
+"Making a new site" says.
 
 ### What an app run looks at beyond pictures
 
@@ -801,7 +758,7 @@ it attaches the picture to its message instead.
 | After the diagnosis | A fix that a rule of yours forbids | the improve commands |
 | In a catch-up | Whether to take down a page or a quote | `improve-site` |
 | Before counting | Whether a file of customers' words is read right | `improve-site` |
-| When you say you are done | Which lessons to keep | all |
+| When you say you are done | Which lessons to keep | all but `create-site` |
 
 ### Safety
 
@@ -826,7 +783,8 @@ it attaches the picture to its message instead.
 
 The stages above are the numbered steps of `docs/engine/steps.md`: steps 0 and 1 are Understand,
 2 to 2d Look, 3 Diagnose, 4 Propose, 5 Build, 6 Check, 7 Hand over and 8 Learn. What an improve
-run adds is in `docs/engine/improve.md`, and a creation in `docs/engine/create.md`.
+run adds is in `docs/engine/improve.md`, a new app and a new README in `docs/engine/create.md`, and
+a new site, which takes none of these steps, in `docs/site/create.md`.
 `docs/site/`, `docs/ui/` and `docs/readme/` hold what is particular to sites, apps and READMEs.
 Behind the commands is one tool, `design-harness`, which only Claude calls. `docs/settings.md`
 lists what a project's own files may rely on.
