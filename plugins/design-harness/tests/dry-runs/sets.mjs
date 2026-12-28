@@ -90,6 +90,8 @@ export const SETS = {
       'skills/create-site/SKILL.md',
       'skills/improve-site/SKILL.md',
       'docs/site/create.md',
+      'docs/site/homepages.md',
+      'docs/site/homepage-build.md',
       'agents/page-builder.md',
       'docs/engine/saved-run.md',
       'docs/site/last-pass.md',

@@ -412,7 +412,9 @@ page states (`PRODUCT.md` → Voice: a picture that claims something shows a fac
 shapes, and is true in its words: the visitor's own material and questions, or a data source the
 product really reads, named in text. A field drawn in code and a seam
 between two sections (below) are atmosphere, and so is a motion its brief names for the screen's
-composition alone: they show no fact and claim none.
+composition alone: they show no fact and claim none. How each of these is built is said once more,
+in short, for the builder of a new site's homepage, in `docs/site/homepage-build.md`: a change here
+is made there too.
 
 **No form of motion is ruled out.** A field, a seam and an opening hero (below), a depth picture and
 a video section (`docs/site/pictures.md`) are the forms whose making is written down; a brief may
@@ -613,9 +615,9 @@ the kind of thing it is.
   steps, stops and is paused as an interactive element is (`docs/site/interactive.md` → „4. How it
   behaves").
 - **A part the scroll changes** leaves the scroll to the visitor: no script or package takes it
-  over or smooths it. It goes through two to four states, each read at a glance; where the page
-  holds it for them, mostly about a screen of scroll for each. The change from one state to the next
-  is spread, over 300 px of scroll or more, so no wheel notch carries a visitor through it, and what
+  over or smooths it. Where it goes through states, they are two to four, each read at a glance;
+  where the page holds it for them, mostly about a screen of scroll for each. The change from one
+  state to the next is spread, over 300 px of scroll or more, so no wheel notch carries a visitor through it, and what
   is drawn eases toward the scroll position as a seam's does; between two changes the state stands
   whole and still, and the last one does before the hold ends. No frame of the hold is empty.
 - **It may run the window's full width,** off both edges too. A wider window may show more of a row,

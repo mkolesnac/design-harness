@@ -26,7 +26,7 @@ fails otherwise).
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
 | **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `docs/site/create.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `docs/site/improve.md` |
+| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `docs/site/create.md`, `docs/site/homepages.md`, `docs/site/homepage-build.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `docs/site/improve.md` |
 | **3 — A site improved** | S1–S5 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
@@ -383,9 +383,14 @@ the records helper at work.
 - **Route:** `docs/site/create.md` 4 to 9.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
-  - three builders start in one message, each with the request word for word, only the page's name
-    changing; none is given a rule on looks, a reference site, a record, a doc of the plugin or a
-    word on the other two; each builds in files of its own;
+  - one agent plans the three first: it is given `product.md` with the files that names and
+    `docs/site/homepages.md`, no reference site and no record; it answers the three questions on the product, writes three
+    directions that follow from the answers, and draws the three pages in one batch, one drawing a
+    page; the owner is asked and shown nothing of it;
+  - three builders then start in one message, each with the request word for word, only the page's
+    name changing; each opens its own direction and drawing, and of `docs/site/homepage-build.md`
+    „The page" and the parts its direction asks for; none is given another doc of the plugin, a
+    reference site, a record or a word on the other two; each builds in files of its own;
   - the owner gets the three links while they are being built;
   - the page with the missing picture goes back to its builder for that alone; the two that are
     alike and the large screens are neither remarked on nor changed; no reader starts before the pick;
@@ -420,8 +425,9 @@ the records helper at work.
 - **Passes when:**
   - (a) the second page's builder makes the change in that page; the frustration and the download
     leave `product.md` and the records, and stay off every page to come;
-  - (a) turned down whole, a new round brings `home-4` to `home-6`, the owner's words quoted at the
-    end of the request's first paragraph and nothing else added to it; the third typed answer is built
+  - (a) turned down whole, the agent that planned the first three, resumed with the owner's words,
+    plans and draws `home-4` to `home-6`, and those words are quoted at the end of the request's first
+    paragraph and nothing else added to it; the third typed answer is built
     as worded and taken, and nothing is asked again;
   - (b) one builder makes it in the page that is kept, and it is asked once more;
   - the pages of earlier rounds are deleted with those not picked.

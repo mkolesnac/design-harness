@@ -127,7 +127,8 @@ in to as much; each is then made, checked and named as the first is.
 
 A figure here is where well-made elements mostly lie. The check prints a `MISS`, which is mended,
 and a `look`, a figure overstepped: the maker watches that moment again, and mends it or says why it
-stays.
+stays. What of this holds for a new site's homepage is said in short in
+`docs/site/homepage-build.md`: a change here is made there too.
 
 - **It has a frame,** as wide as its form asks, the window's full width too. Nothing leaves the
   frame, and nothing grows over a neighbour. One whose use moves the thing itself (a row pulled
