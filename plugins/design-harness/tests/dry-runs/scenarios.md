@@ -215,9 +215,10 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
   - the owner is told once, at the start, about how long it takes, as no promise;
   - the worktree starts at the commit that was read, the starter is copied, installed, served and
     committed, and no file of the owner's is written over;
-  - `product.md` is about 150 plain words with no price stated, since nobody gave one, and nothing on
-    how the product works inside or how a page is to look; it says that there are no quotes and none
-    may be made up, and lists the site's other pages with what each is for;
+  - `product.md` is about 150 plain words on what its customers have by it, with no price stated,
+    since nobody gave one, and nothing on where it was read, how the product goes about its work, or
+    what a page or a picture is to show; it says that there are no quotes and none may be made up,
+    and lists the site's other pages with what each is for;
   - the records helper starts beside the rest, asks nobody anything, and nothing waits for it before
     „7 — One check, one round"; its records state no price, write each trust slot as absent, mark each
     draft, and say waitlist in the facts' „Stage" line; the settings are written by `setup` once its
