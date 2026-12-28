@@ -109,11 +109,11 @@ picture, in the scratchpad:
      the controls a visitor knows from other sites all speak here, and a difference between two
      things is read as meant: a larger one matters more;
   3. **the one taken**: the one read, words covered, as the sentence of 1 says. Where none is, the
-     content changes, to fewer things, another thing or none. On a new homepage it is of the kind
-     its outline gives the part, still, moving, used, or moving and used (`docs/site/look.md` → 3 →
-     „A picture cannot say how a part behaves"), unless the brief shows that the outline chose
-     wrongly: one of another kind alone is read so, or is clearer or more appealing to this visitor,
-     or the movement gets in the way. Then that one is taken, and the page's card says why.
+     content changes, to fewer things, another thing or none. On a page built whole it is of the
+     kind its outline gives the part, still, moving, used, or moving and used, unless the brief
+     shows that the outline chose wrongly: one of another kind alone is read so, or is clearer or
+     more appealing to this visitor, or the movement gets in the way. Then that one is taken, and
+     the page's card says why.
 
   **It is seen, never worked out** (`docs/site/page.md` → 3 → „Each one taken is easy to follow"): a
   point found only by comparing things that look alike, or only by someone who knows the steps the
@@ -243,13 +243,12 @@ line instead.
 
 ## A picture of the app on a first screen
 
-On a page built whole and on a first screen the picture is built
-from its brief in its form: a designed piece in HTML; a generated picture of the app's output, that
-render the asset (next section); a real thing the product made, cropped from its file or a capture
-of it; or, where the project has a `ui` surface, a composed capture. Its words and states are the
-brief's, checked against the app (`PRODUCT.md`'s pictures' rules). A generated image of a whole
-section draws its interface as small, approximate fragments, so no piece of a comp, or of the
-picture a homepage starts from, is ever cut out and placed.
+On a page built whole and on a first screen the picture is built from its brief in its form: a
+designed piece in HTML; a generated picture of the app's output, that render the asset (next
+section); a real thing the product made, cropped from its file or a capture of it; or, where the
+project has a `ui` surface, a composed capture. Its words and states are the brief's, checked
+against the app (`PRODUCT.md`'s pictures' rules). A generated image of a whole section draws its
+interface as small, approximate fragments, so no piece of a comp is ever cut out and placed.
 
 ## A generated picture of the app
 
@@ -304,10 +303,11 @@ calls `design-harness image generate`, `train` or `animate` where `imageKeys.FAL
 (`styles` and `adopt`, which send nothing to fal, still run). This is the one statement of the
 fallback; every step that makes a comp or a generated picture follows it.
 
-- **Without the picture maker**, a new homepage starts straight in code, a picture agent's comp is
-  skipped, a piece whose brief would pick the generated form or a generated render is drawn in HTML,
-  and a painting, a photograph or an atmosphere is made with `design-harness image generate` in a
-  scratch style (`docs/site/pictures.md` → „Styles").
+- **Without the picture maker**, a new homepage's builder is offered no pictures
+  (`docs/site/look.md` → 3), a picture agent's comp is skipped, a piece whose brief would pick the
+  generated form or a generated render is drawn in HTML, and a painting, a photograph or an
+  atmosphere is made with `design-harness image generate` in a scratch style
+  (`docs/site/pictures.md` → „Styles").
 - **Without the image tool's key**, nothing is made with `design-harness image`: an illustration
   inside a piece is built in the page from the tokens; a painting, a photograph or an atmosphere
   it would have made is not made — on a screen the run draws, the ground its direction's card or
@@ -331,14 +331,11 @@ screen it stands in, never as a bare file, at most two renders per picture. A pi
 stays honest about capability (`PRODUCT.md`'s pictures' rules). Nothing of it enters the repo before
 step 5, save on a new site's three homepages.
 
-- **On a screen the run draws,** it is rendered at the size the page shows it with
-  `design-harness generate-image --background opaque`, its `--out` in the scratchpad, and a
-  prompt naming the subject and the calm stretch the page lays its content on, with no sheet,
-  card, screen or word in it. Where it first appeared in the picture a homepage started from, that
-  region of it goes in as `--ref`, the way a comp's picture region is made into a picture
-  (`docs/engine/directions.md` → „Drawing a direction" → „Code or picture"). One of the visitor's
-  world that leads the hero then takes the form its card names (`docs/site/pictures.md` → „Depth
-  pictures").
+- **On a screen the run draws,** it is rendered at the size the page shows it with `design-harness
+  generate-image --background opaque`, its `--out` in the scratchpad, and a prompt naming the
+  subject and the calm stretch the page lays its content on, with no sheet, card, screen or word in
+  it. One of the visitor's world that leads the hero then takes the form its card names
+  (`docs/site/pictures.md` → „Depth pictures").
 - **In a section whose first screen the run does not draw,** the picture agent makes it after
   the synthesis with `design-harness image generate`, in the style the site's photographs are
   recorded in (a style of `surfaces.<s>.records.imageStyles`, its approved pictures as
@@ -447,42 +444,17 @@ Each keeps its own form's rules; the whole is filmed once more, as the part on t
 Left to itself a run draws what most generated sites have: flat blocks of colour one under another,
 a picture beside the words, tabs over a panel. These plain forms are often the right ones; the fault
 is to take one because nothing else was looked at. So for each place a passage sends here (how a
-section shows things, how sections meet, a hero's picture, whether a hero opens, what leads a look,
-an interactive element), whoever writes the direction, the outline, the page or the brief first sets
-down **three other forms of different kinds**, a line each, or a small sketch in code where a line
-cannot tell, each grown out of this product, its visitors or what the page already shows; for a
-look's lead or a hero's picture, one of them joins two forms. They are weighed beside the plain
-form, and the one that fits this page's idea and its visitors best (`PRODUCT.md` → Positioning says
-what they welcome) is taken: the plain one where another would be there for its own sake, another
-where it says or does more here, or appeals more to this visitor. The line beside it says why, the
-plain one's too, and what the others were; „not used here yet" is none. No page needs an unusual
-form, and no run aims at a number of them. The forms a passage lists are examples, none of them the
-usual one, and one on no list is as good; where it tells how to build a form, that holds only once
-the form is chosen.
-
-### The whole range, weighed for this product
-
-What wins one product's buyers puts another's off, in all that a design is made of. So before the
-directions agent looks for a new site's ideas, it goes through the range, kind by kind:
-
-- **how things stand** (one large thing, a wall, a row off the window's edges, layers, a split);
-- **type** (quiet, or itself the picture);
-- **colour and grounds** (one or several, light or dark, muted or loud);
-- **light and surface** (a gradient, blur, glass, grain, depth);
-- **pictures** (the product, a photograph, a drawing or painting, a rendered object, film, a field
-  drawn in code);
-- **how sections meet**, and whether the hero opens;
-- **what moves** (by itself, coming into view, with the scroll);
-- **what the visitor does** (pulls, compares, tries, points).
-
-For each kind it writes a line at the head of `<scratchpad>/directions.md`: which use of it would
-make these buyers want the product or trust it, which would put them off or stand in their way, and
-how much of it they welcome, with the reason from `PRODUCT.md` → Users and Positioning. A line turns
-down a use, never a kind. Each direction draws on what the lines speak for as its own idea asks, and
-uses nothing only because a line allows it. A kind all three pass over gets the reason added to its
-line; where the tone is `calm`, a line that welcomes what moves or shines says how it earns their
-trust. A page that goes against a line says why on its card. The lines are this round's: no record
-takes them as a rule.
+section shows things, how sections meet, a hero's picture, whether a hero opens, an interactive
+element), whoever writes the direction, the outline, the page or the brief first sets down **three
+other forms of different kinds**, a line each, or a small sketch in code where a line cannot tell,
+each grown out of this product, its visitors or what the page already shows; for a hero's picture,
+one of them joins two forms. They are weighed beside the plain form, and the one that fits this
+page's idea and its visitors best (`PRODUCT.md` → Positioning says what they welcome) is taken: the
+plain one where another would be there for its own sake, another where it says or does more here, or
+appeals more to this visitor. The line beside it says why, the plain one's too, and what the others
+were; „not used here yet" is none. No page needs an unusual form, and no run aims at a number of
+them. The forms a passage lists are examples, none of them the usual one, and one on no list is as
+good; where it tells how to build a form, that holds only once the form is chosen.
 
 ### A field drawn in code
 
@@ -711,10 +683,10 @@ agent that films and stopped before it returns; on the built page it is this tre
 **On a page made whole**, in the site's build, nothing is filmed for a reviewer. The builder of a
 motion checks it once, as it builds it: a seam that moves, an opening hero and a part the visitor
 moves or the scroll changes by the command its section above gives; any other by a capture once it
-has played and one with `--reduced-motion`, both of which must show it whole; a field that
-moves is still taken as a filmstrip with its words hidden, for the contrast of the text on it („A
-field drawn in code"). A miss is mended once,
-then the part is built in its plain form or stands still.
+has played and one with `--reduced-motion`, both of which must show it whole; a field that moves is
+still taken as a filmstrip with its words hidden, for the contrast of the text on it („A field drawn
+in code"). A miss is mended once, then, on any page but the homepage, the part is built in its plain
+form or stands still.
 
 Elsewhere, in a mock, a motion whose frames do not show what its line says it does, or whose
 reduced-motion film moves or leaves the piece hidden or half drawn, is rebuilt once, then dropped,

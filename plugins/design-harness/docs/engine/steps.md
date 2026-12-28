@@ -192,10 +192,11 @@ Then:
   this conversation, so every agent prompt carries the section's whole-run bullets verbatim, and the
   rules under the headings of the steps the agent works in, with the files they name by path — save
   a blind agent's: an agent whose prompt the procedure lists whole, as one that „gets only" what it
-  reads (the site's copy reader and writer, `docs/site/copy.md`; the agent that checks the before
-  findings, 6, item 2; every reader run through `design-harness blind-read`) gets only what its
-  passage gives it, since a rule it has read is what its reading must not have seen. A rule reaches
-  a blind reading only where the rule names that reading.
+  reads (the site's copy reader and writer, `docs/site/copy.md`; the builders of a new site's
+  homepages, `docs/site/look.md` → 3; the agent that checks the before findings, 6, item 2; every
+  reader run through `design-harness blind-read`) gets only what its passage gives it, since a rule
+  it has read is what its reading must not have seen. A rule reaches a blind reading only where the
+  rule names that reading.
 - **The route is the entry point, not the boundary**, for a run on the whole surface: merging a page
   with another, removing one, moving a block to another page, renaming a navigation entry are
   legitimate outputs; step 4 keeps them in their own tier, each built only when the run recommends
@@ -826,8 +827,9 @@ When the build reports:
    detector again over the pages it changed. **Two fix rounds at most**; a residual miss, and one
    whose fix would change the surface's look itself, is reported, not looped on; where the run
    itself drew or rewrote what still fails and today's was sound, today's is put back. On a site's
-   page made whole there is one round, a fix that changes what was drawn is built, and what still fails
-   goes as `docs/engine/create.md` → „No flaw is left for the owner" says.
+   page made whole there is one round, a fix that changes what was drawn is built, and what still
+   fails goes as `docs/engine/create.md` → „No flaw is left for the owner" says; on a new site's
+   homepage, as `docs/site/page.md` → 6 does.
 
 **A correction the owner makes**, once the result is before them, is a new dated section of the
 spec, built by a fresh agent from that section (split into consecutive builders, one per area, when

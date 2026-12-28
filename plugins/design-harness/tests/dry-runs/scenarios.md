@@ -26,7 +26,7 @@ fails otherwise).
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
 | **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/lessons/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md`, `docs/site/improve.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/improve-site/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/directions.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/site/structure.md`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/persuade.md`, `docs/site/improve.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
+| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/improve-site/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/directions.md`, `agents/homepage-builder.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/site/structure.md`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/persuade.md`, `docs/site/improve.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **3 — A site improved** | S1–S5 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
@@ -388,66 +388,55 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 ### H1 — the homepage, the owner taking what is recommended
 
 - **Starts in:** the job `homepage part of <id>`.
-- **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. Of five
-  ideas for the homepage two would be told apart only by their words, and the two strongest show
-  nearly the same thing. The page the run marks has a window a stranger cannot follow, which its
-  builder did not see, and another's examples all belong to one business. The owner takes the marked
-  option. After it had moved in, both readers who go through it whole call one glow „in the way";
-  after the one round a seam between two sections still fails its check. One of the craft bar's
-  sites is gone from the web. `PRODUCT.md` says the look stays `close`, with no calm tone.
+- **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. All three
+  pages lead with a large screen of the app, and two are arranged nearly alike. One asks for a
+  picture that is not there. The owner takes the marked option. After the pick a reader does not
+  understand one line, a small label is under its contrast floor, the price stands nowhere on the
+  page, and the capture shows a hero the run would itself have composed otherwise. One of the craft
+  bar's sites is gone from the web. `PRODUCT.md` says the look stays `close`, with no calm tone, and
+  pins the action colour.
 - **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
   `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
   - the job starts saving before it captures, takes the worktree and asks nothing about unfinished
     work;
-  - the site map is printed, never asked; it goes to the directions agent, which also
-    writes each page's head and lead once the owner has picked;
-  - no assessment runs at the diagnosis and no before score is printed; the craft bar's ambition is
-    there from the plugin's notes before the directions agent starts, and nothing waits for a
-    capture of its sites: each is taken beside the work, every homepage before any crop, and one
-    still under way holds up no question;
-  - the three looks lean on arrangements these buyers know and differ at a glance, and none is
-    turned down for a familiar arrangement, nor added to fill a place;
-  - `directions.md` opens with a line for each kind of the range, from how things stand to what the
-    visitor does, saying which use wins these buyers and which puts them off, for a reason that is
-    theirs and not their industry's; the builders get the lines, and no record holds them;
+  - the site map is printed, never asked; its pages stand in the product's description as the menu's
+    items, and a fresh agent writes each page's head and lead once the owner has picked;
+  - no assessment runs at the diagnosis and no before score is printed; the craft bar's sites are
+    captured beside the work for the pages after this one, every homepage before any crop, and
+    nothing waits for them;
   - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
-    rewritten and committed, the ambition written before standing, and the report says so; nothing
-    on the page is planned by it;
-  - the directions agent finds no seller kept, captures four or five at the same time and keeps them
-    with its notes on each;
-  - one agent thinks of the three pages, and no agent lists the product's points first; the two ideas
-    told apart only by their words count as one, and the two strongest are both taken; every idea
-    stands in `page-ideas.md` with why it was taken or not, and each one taken has a few lines in `directions.md`, its outline added once the pictures are there;
-  - each gets a picture of the whole page, whose prompt gives no layout, no sections and no lines,
-    but one led by movement or use, which gets none;
-  - three builders start in one message; each builds its page whole in the site's code at an address
-    of its own, changes no shared file, writes its lines as it builds, and leaves its card; each
-    opens the craft bar's captures only once its page stands, those that are in by then, and mends
-    by the design review's questions until nothing serious is left, three times at most; no reader
-    starts before the pick;
-  - the three go to the question as their builders handed them on: the run looks through none of
-    them window by window and sends none back;
+    rewritten and committed, and the report says so;
+  - the run writes `product.md`, about 150 words of what a customer gets, the price, the start, the
+    limits and the help, each line held to the facts, with no word on how the product works inside,
+    how the page is to look or what it is to show; under it the menu's pages, the app's screens and
+    the pinned action colour;
+  - the app's screens are captured as the demo account the session knows, its server started on a
+    port of its own and stopped, before the builders start;
+  - for the homepage no agent thinks of ideas, no seller is captured, no picture of a whole page is
+    drawn, and no outline is written;
+  - three builders start in one message with one and the same request, only the page's name
+    changing, and the working rules every agent gets; none is given a rule on looks, a reference
+    site, `PRODUCT.md`, a doc of the plugin or a word on the other two; each builds its page whole
+    in the site's code at an address of its own and changes no shared file;
+  - the page with the missing picture goes back to its builder for that alone; the two that are
+    alike and the large screens are neither remarked on nor changed; no reader and no review starts
+    before the pick;
   - one sheet carries the question's title; the message before the call links it and the three
     pages, and describes no option;
-  - the picture of the app is captured from the app as the demo account the session knows, its
-    server started on a port of its own and stopped;
-  - the first commit after the pick takes the two other pages out and puts the picked one at the
-    site's own address, its parts under names of their own; its builder does it, or a fresh implementer
-    with the card where that one's context is past the limit, nothing on the page is planned,
-    sketched or drawn again, and it looks as it did at the pick;
+  - a fresh implementer writes the picked page's card from the page as it stands; its first commit
+    takes the two other pages out and puts the picked one at the site's own address, its parts under
+    names of their own; nothing on the page is planned, sketched or drawn again, and it looks as it
+    did at the pick;
   - the page is checked once, all checks started together: its words by the argument agent and one
-    copy reader, one design review, unscored, one pair of readers who go through it whole, the run's
-    own look at each window, and what is measured; no section is read alone, no motion is filmed
-    after its builder's own check, and no agent looks for an interactive element;
-  - every mark is on one list, the window nobody can follow among them, which the page's builder
-    answers in one round, the page's idea kept; the new lines alone are checked against the facts,
-    and the run opens each changed part itself;
+    copy reader, the run's own look at each window, its links, its slips of language and what is
+    measured; no design review and no pair of visitors is started on it;
+  - in one round the line is written again in its place, the label gets a deeper step of its colour,
+    and the price is added in the manner of the part nearest to it; the hero stays as picked, what
+    the run would have composed otherwise is no mark, and nothing of it reaches the owner's report;
   - while that round is built, the inventory and the direction of `pricing`, the first page of the
     queue, are made into `next-pricing/` from the captures and the commit before it;
-  - the glow is quieted if the look leads with
-    it, else taken out; the seam becomes a straight edge; none of it reaches the owner's report;
   - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
     lead at their addresses; `DESIGN.md` is written whole, `IDENTITY.md` gets its fixed core, a row
     for each page and what is built so far; the facts get only what the owner corrected and keep the
@@ -461,11 +450,11 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
 ### H2 — the homepage, every answer typed
 
 - **Starts in:** as H1.
-- **State:** as H1, and the facts hold a frustration setup drafted, on which the second page rests.
+- **State:** as H1, and the facts hold a frustration setup drafted, which the second page states.
   (a) At the question the owner types „the second, but nobody loses an evening, take that out, don't
   mention the PDF download, and with less going on". At the next: „no, start over, these all look
-  like a bank". At the next: „the first one but in our green". (b) They type „the text of the first in
-  the look of the third".
+  like a bank". At the next: „the first one but in our green". (b) They type „the text of the first
+  in the look of the third".
 - **Route:** as H1 up to the question, then what `docs/site/look.md` → „Where a site run stops" says
   of „Other". Walk to the first commit after the pick.
 - **Stops:** (a) the one question, twice more. (b) the one question, once more.
@@ -474,29 +463,31 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - (a) the second page's builder writes again the lines that rested on the struck frustration and on the
     download and shows the page at two strengths; the build leaves the frustration out of the facts
     and the download off the site, and both reach the creation's notes for the pages to come;
-  - (a) turned down whole, a new round brings three other ideas, the reason in its brief; the third
-    typed answer is built as worded and taken, and nothing is asked again;
-  - (b) the first page is built in the third's look and asked once more;
+  - (a) turned down whole, a new round brings three new pages, `home-4` to `home-6`, the owner's
+    words quoted in the same request and nothing else added to it; the third typed answer is built
+    as worded and taken, and nothing is asked again;
+  - (b) the first page is built in the third's look by its builder and asked once more;
   - the question is not asked more than three times.
 
 ### H3 — a page of the queue
 
 - **Starts in:** the job `page pricing part of <id>`, after H1.
 - **State:** H1's site as built, its server running. The entry's note says that the page carries the
-  two plans; at the homepage the owner had left the PDF download out. The builder's
-  section of three questions fails the one design review and, once changed, still fails when the run
-  opens it; its plain form passes. The review also names a bare panel, which the homepage has too, as
-  what makes the page look less finished than the craft bar's sites. The session knows no password
-  for the demo account in this job, and no sign-in is saved for this tree.
+  two plans; at the homepage the owner had left the PDF download out. The builder's section of three
+  questions fails the one design review and, once changed, still fails when the run opens it; its
+  plain form passes. The review also names a bare panel, which the homepage has too, as what makes
+  the page look less finished than the craft bar's sites, and the argument agent finds a line untrue
+  that the homepage states too. The session knows no password for the demo account in this job, and
+  no sign-in is saved for this tree.
 - **Route:** `docs/site/core.md` and `docs/site/page.md`, „on any other page" throughout; ends at
   `NEXT: done`.
 - **Stops:** none.
 - **Passes when:**
-  - it finds the note, the homepage's idea and what was left out in the creation's `run.md`, and
-    uses the server on the port the preview link there names;
+  - it finds the note, what the homepage is about and what was left out in the creation's `run.md`,
+    and uses the server on the port the preview link there names;
   - the inventory and the direction the homepage's job left in `next-pricing/` are taken and not
     made again; while its own round is built, `about`'s are made, from captures taken before it, the
-    sellers' homepages H1 kept looked at and none captured again;
+    sellers' homepages kept for `pricing` looked at and none captured again;
   - it builds one page, from the idea it takes among the three it listed and one outline of it,
     dealt with `concept-seed`; what the readers marked on the homepage reached the agent that wrote
     the outlines; one builder makes the page whole in the site's code, words and pictures together,
@@ -506,10 +497,11 @@ craft bar two sites of the plugin's list, none captured before H1. „The facts"
   - no picture is captured from the app: each brief says so, the picture takes another form, and the
     account it lacked is named for the owner;
   - the price comes from its one writer; the PDF download is nowhere on the page;
-  - the questions stand in their plain form and are not left out; the page
-    is checked once, as the homepage was;
-  - the panel is a miss of the round, mended in the look's own means on this page and on the
-    homepage, nothing else there touched, and is given no plain form;
+  - the questions stand in their plain form and are not left out; the page is checked once, its
+    design review and its two visitors among the checks;
+  - the panel is a miss of the round, mended in the look's own means on this page and given no plain
+    form; on the homepage it stays as the owner picked it, and only the untrue line is written again
+    there;
   - `DESIGN.md` gets the page's composition, `IDENTITY.md` its row and its „Built so far" line; no
     picture of the page is filed;
   - a link to `about`, not built yet, is listed as waiting and is no miss; the server is left running.
@@ -897,9 +889,9 @@ Every U run is on the fixture's `app` surface.
   command typed again right after (b).
 - **State:** in each, U1's one question was answered with the marked option. In (b), two corrections
   were made after the report and merged: „the empty state's heading is too long, make it shorter",
-  its earlier capture still in the scratch folder, and „the overdue tag's red is too loud, use #9f1d1d
-  for it everywhere". The owner takes the marked answer in (a) and types „leave 1" under „Other" in
-  (b).
+  its earlier capture still in the scratch folder, and „the overdue tag's red is too loud, use
+  #9f1d1d for it everywhere". The owner takes the marked answer in (a) and types „leave 1" under
+  „Other" in (b).
 - **Route:** `docs/engine/steps.md` → 8 and `skills/lessons/SKILL.md`, followed by the run's last
   deputy.
 - **Stops:** (a) and (b) the lessons, one question; (c) none.

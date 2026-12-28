@@ -274,32 +274,34 @@ says that the people agreed to be quoted; those they send are read as topic 7 sa
    brief lists benefits, they are the brief's own, in its order and words, unmarked. Which benefits
    a page leads with (the product facts' „Ranking") is never asked.
 6. **How far the look goes, and the craft bar.** Not asked: each is a line of the found list.
-   - **How far the look goes from the usual** is the product's to say, and a draft where the brief
-     does not. The usual is what this product's buyers know and trust, which need not be how software
-     sites look. It is `close` where they come to judge the product, and a page they can use at sight
-     lets them: most software. It is `own` where the look is itself part of what they buy (whoever
-     sells design is judged by theirs), or where the usual look would hide what the product is. With
-     it goes the tone these buyers need to trust it: `calm` only where strong colour or play would
-     cost that trust, else a word or two of their world. Last comes what they welcome in a website
-     and what puts them off: how much of the rich, the moving and the playful wins them, where it
-     stands in their way, and where a plain page loses them. No industry settles any of these: the
-     line says why, from topics 1 and 3, as no other product's could („close, calm: a clinic's
-     manager is choosing who handles patients' records; trying the search on a made-up patient wins
-     them, and a page that performs makes them doubt who guards the files"). The found list's line:
-     „how unusual the look is: its own, warm and lively; film of the work welcome, nothing to wait
-     for (drafted by Claude: `<why>`)".
+   - **How far the look goes from the usual**, on the pages after a new site's homepage and in an
+     improve run, is the product's to say, and a draft where the brief does not. The usual is what
+     this product's buyers know and trust, which need not be how software sites look. It is `close`
+     where they come to judge the product, and a page they can use at sight lets them: most
+     software. It is `own` where the look is itself part of what they buy (whoever sells design is
+     judged by theirs), or where the usual look would hide what the product is. With it goes the
+     tone these buyers need to trust it: `calm` only where strong colour or play would cost that
+     trust, else a word or two of their world. Last comes what they welcome in a website and what
+     puts them off: how much of the rich, the moving and the playful wins them, where it stands in
+     their way, and where a plain page loses them. No industry settles any of these: the line says
+     why, from topics 1 and 3, as no other product's could („close, calm: a clinic's manager is
+     choosing who handles patients' records; trying the search on a made-up patient wins them, and a
+     page that performs makes them doubt who guards the files"). The found list's line: „how unusual
+     the pages after the homepage are: their own, warm and lively; film of the work welcome, nothing
+     to wait for (drafted by Claude: `<why>`)".
    - **Sites the owner names** in the brief or in their words to the command („make it as
      well made as stripe.com") are the craft bar, taken as given (`https://example.com/`,
      with a page's own path where the owner names one page) and marked as found; none is added.
-   - **Else two are taken from the plugin's own list**, looked at and approved for how well its sites
-     are made and how easily they are used. `design-harness craft-bar list` prints each with what it
-     sells, how strong its colour is (`quiet`, `bold`) and how far it goes (`close`, `own`). Two
-     that suit the line above are taken: both quiet where the tone is calm, else one quiet and one
-     bold, at least one of its reach, never the product's own, nor one for selling the same or for
-     being the best known. Each is a bullet of „The craft bar": `- https://example.com/ (from the
-     plugin's list, <today>: <why it suits>)`. They say how finished this site must be, never how it
-     looks. The found list's line: „sites to match for finish: `<site>` and `<site>`, from a fixed
-     list of very well-made ones: name others, or „none", to change them".
+   - **Else two are taken from the plugin's own list**, looked at and approved for how well its
+     sites are made and how easily they are used. `design-harness craft-bar list` prints each with
+     what it sells, how strong its colour is (`quiet`, `bold`) and how far it goes (`close`, `own`).
+     Two that suit the line above are taken: both quiet where the tone is calm, else one quiet and
+     one bold, at least one of its reach, never the product's own, nor one for selling the same or
+     for being the best known. Each is a bullet of „The craft bar": `- https://example.com/ (from
+     the plugin's list, <today>: <why it suits>)`. They say how finished the site's pages must be,
+     but for a new homepage, which the owner picks, and never how they look. The found list's line:
+     „sites to match for finish: `<site>` and `<site>`, from a fixed list of very well-made ones:
+     name others, or „none", to change them".
 7. **Trust.** Who runs the site (a fact, not proof) and the four trust slots
    (`docs/site/records.md` → „`PRODUCT.md`": proof from peers, a public record of expertise,
    accountability in writing, a human path) are found, not asked: each is read in the brief, the

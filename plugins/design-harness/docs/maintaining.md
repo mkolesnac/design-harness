@@ -14,17 +14,17 @@ records"), and `design-harness setup` writes its settings file. Text of this kin
 corners: rules written against a dull set of directions produce a loud one, and rules written
 against a loud set produce a dull one. So:
 
-- **A reaction to one run is recorded as pictures in the project's gallery, never as a
-  plugin rule.** A sheet the owner rejects and supplies or names goes into that
-  project's calibration gallery (the record `calibration`,
-  `surfaces.<s>.records.calibration`), under the verdict folder that names the reaction (too quiet, too loud, too
-  analogue, wireframe-like …), with the owner's words in the gallery's `README.md`
-  (`docs/site/look.md` → 3 → „B. Three homepages, built"). A standing rule is written only when the owner asks
-  for one in so many words — or answers „Write it" to one `/design-harness:lessons` proposes
-  (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the
-  owner's words and credited, or its „Design-run instructions" under the step it binds — never into
-  the plugin. The plugin changes for a gap in the method that holds for any product's site (the rule
-  „No project content in the plugin" of the repository's `CLAUDE.md`), never for one owner's taste.
+- **A reaction to one run is recorded as pictures in the project's gallery, never as a plugin
+  rule.** A sheet the owner rejects and supplies or names goes into that project's calibration
+  gallery (the record `calibration`, `surfaces.<s>.records.calibration`), under the verdict folder
+  that names the reaction (too quiet, too loud, too analogue, wireframe-like …), with the owner's
+  words in the gallery's `README.md` (`docs/site/look.md` → 3 → „A round turned down"). A standing
+  rule is written only when the owner asks for one in so many words — or answers „Write it" to one
+  `/design-harness:lessons` proposes (`docs/engine/steps.md` → 8) —, and then into that project's
+  records — its `PRODUCT.md`, in the owner's words and credited, or its „Design-run instructions"
+  under the step it binds — never into the plugin. The plugin changes for a gap in the method that
+  holds for any product's site (the rule „No project content in the plugin" of the repository's
+  `CLAUDE.md`), never for one owner's taste.
 - **What the owner says about a design is sorted before any of it becomes text.** This is the
   plugin's own owner, while the plugin is being changed; a project's owner's reaction to a run goes
   where the bullet above says. It is about the idea (what the page should do for its visitor), about
@@ -68,10 +68,10 @@ against a loud set produce a dull one. So:
   First the idea is taken from the example, as the bullets above say: what it does for its visitor,
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
-  whatever the age of a passage (for a site, from the looks proposed in `docs/site/look.md` and
-  `docs/engine/directions.md` through the page's outline and card, the readers' questions,
-  `docs/engine/refuse.md` and the build of that form, to the records the next page starts from),
-  with these questions:
+  whatever the age of a passage (for a site, from the request in `docs/site/look.md` and the ideas
+  of `docs/site/page.md` and `docs/engine/directions.md` through the page's outline and card, the
+  readers' questions, `docs/engine/refuse.md` and the build of that form, to the records the next
+  page starts from), with these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
   - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
     parts together, or does it stand there as a plain still?
@@ -240,13 +240,12 @@ against a loud set produce a dull one. So:
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change that alters what a new homepage's idea or direction must be or keep, how the
-      three homepages are thought of or written (`docs/site/page.md` → 3), how a picture of one is
-      briefed, or how one is built before the owner sees it: stage B alone
-      (`docs/site/look.md` → 3 → „B. Three homepages, built"), from the directions' brief to the
-      sheet the owner would pick from, and no further: no pick, no second round. Its `sheet/` holds
-      one entry per homepage, the recommended one first: the page as it stands built, live, and no
-      sheet of them combined. The question tells the owner which entries move.
+    - `look`, a change to the product's description, to the request the three homepages are built
+      from, or to what is done to one before the owner sees it: stage B alone (`docs/site/look.md` →
+      3 → „B. Three homepages, built"), from the description to the sheet the owner would pick from,
+      and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the
+      recommended one first: the page as it stands built, live, and no sheet of them combined. The
+      question tells the owner which entries move.
     - `page`, a change to how any other page than the homepage is laid out, written or built in the
       site's look (`docs/site/page.md` → 3, 5), or to the rules a page's lines answer to
       (`PRODUCT.md` → Voice): from its idea to the page as its builder hands it

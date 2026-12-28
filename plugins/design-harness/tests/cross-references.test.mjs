@@ -32,7 +32,8 @@ const SCANNED = [
   'skills/improve-readme',
   'skills/improve-site',
   'skills/lessons',
-  'agents/dry-run-walker.md',
+    'agents/dry-run-walker.md',
+  'agents/homepage-builder.md',
   'tests/dry-runs',
 ];
 

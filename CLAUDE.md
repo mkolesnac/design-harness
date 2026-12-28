@@ -39,10 +39,10 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   skills/lessons/                   files a session's design lessons by step 8's routing
   skills/create-site/, create-app/, create-readme/   make a new site, a new app's look and main screens, a new README, in one go, always from nothing: a site or README that exists is discarded first or left, an app is given a new look, what it does kept (all: docs/engine/create.md)
   setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
-  agents/                           the dry-run walker
+  agents/                           the dry-run walker; the builder of a new site's three homepages
   docs/engine/conduct.md, deputy.md   the session a command is typed in, which conducts; the background agent that does each job, its deputy
   docs/engine/create.md, improve.md   how a creation goes, job by job; how an improve run starts and what it may ask
-  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a new site's looks and pages are proposed; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a new page's outline is dealt and a comp is drawn; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
   docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
   docs/site/                        the marketing-site procedure: core.md, what every run takes; improve.md and sync.md, a site made better and brought back in step; structure.md, look.md, page.md, a new one; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
   docs/ui/                          the product-UI procedure; create.md, a new app's screens and look; new-look.md and new-look-screens.md, an app that exists in a new look
