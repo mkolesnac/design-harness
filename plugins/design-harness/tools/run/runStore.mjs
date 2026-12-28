@@ -249,13 +249,14 @@ export function currentRun(stateDir, session) {
 
 /**
  * The machine is held awake for a creation, never for one of its jobs, whose saves renew the
- * creation's hold. A creation that has reported is let go: what is left is the owner's to say.
+ * creation's hold. A creation that has reported is let go, since what is left is the owner's to
+ * say, unless its report was saved with `--goes-on`: then once the next step is.
  */
 function stayAwake(stateDir, run, pid, { renew = false } = {}) {
   const whole = run.partOf ? readRun(stateDir, run.partOf) : run;
   if (!whole) return false;
   const dir = runDir(stateDir, whole.id);
-  if (!isReported(whole)) return holdAwake(dir, pid, { renew });
+  if (!isReported(whole) || whole.goesOn) return holdAwake(dir, pid, { renew });
   letSleep(dir);
   return false;
 }
@@ -390,7 +391,7 @@ export function startRun(ctx, { command, surface, scope, words, scratch, replace
   return { run, earlier, awake: partOf ? null : awakeLine(awake) };
 }
 
-export function saveRun(ctx, { id, step, enteredTree }, me) {
+export function saveRun(ctx, { id, step, enteredTree, goesOn }, me) {
   const run = heldRun(ctx.stateDir, id, me);
   if (step) {
     const notes = readText(join(run.folder, NOTES_FILE));
@@ -419,6 +420,7 @@ export function saveRun(ctx, { id, step, enteredTree }, me) {
       writeRun(ctx.stateDir, whole);
     }
   }
+  if (step) run.goesOn = Boolean(goesOn);
   if (step) run.steps = withStep(run.steps, { name: step, at: new Date().toISOString(), head: run.tree?.head ?? null });
   writeRun(ctx.stateDir, run);
   stayAwake(ctx.stateDir, run, me.pid, { renew: true });
@@ -544,6 +546,8 @@ export function resumeRun(ctx, { id, scratch, takeOver }, me, now = new Date()) 
   Object.assign(run, {
     session: me.session, pid: me.pid, pidStart: me.pidStart,
     folder, folders: [folder, realpathSync(folder)], taken: now.toISOString(),
+    // What followed the report ended with its session.
+    goesOn: false,
   });
   // The copy then holds the new paths too, so a session that ends now can be resumed as well.
   copyFolder(folder, files);

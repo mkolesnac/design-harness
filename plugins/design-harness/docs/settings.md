@@ -706,9 +706,10 @@ or once its branch is gone or merged, and that expiry never touches the branch. 
 run is not saved: cut short, it is typed again and starts over.
 
 **The computer stays awake while a creation works.** On a Mac `run` keeps it from going to sleep by
-itself (`caffeinate`), from the creation's start until its report is saved, the owner stops it, or
-the Claude session that works on it ends, and never for more than 12 hours after it last saved
-anything. A closed lid still puts it to sleep. On any other machine nothing is held.
+itself (`caffeinate`), from the creation's start until its report is saved (for a new site, until
+the last pass that follows is: `docs/site/last-pass.md`), the owner stops it, or the Claude session
+that works on it ends, and never for more than 12 hours after it last saved anything. A closed lid
+still puts it to sleep. On any other machine nothing is held.
 `DESIGN_HARNESS_KEEP_AWAKE=0` in the environment switches it off.
 
 ## The image keys
@@ -838,11 +839,11 @@ list here and the plugin disagree.
   `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`,
   `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `readme/setup`, `settings`, `site/app-pictures`, `site/copy`, `site/core`, `site/facts`,
-  `site/graphics`, `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/pictures`,
-  `site/readings`, `site/records`, `site/setup`, `site/structure`, `site/sync`, `site/verification`,
-  `site/voice`, `ui/core`, `ui/create`, `ui/new-look`, `ui/new-look-screens`, `ui/run`,
-  `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a step number
-  inside the doc is not.
+  `site/graphics`, `site/improve`, `site/interactive`, `site/last-pass`, `site/look`, `site/page`,
+  `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/structure`, `site/sync`,
+  `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
+  `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is
+  stable; a heading or a step number inside the doc is not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone,
   save that `discard` takes out the entry of what it discards; a project reads it
   through `design-harness config show`, whose output this doc describes („What
