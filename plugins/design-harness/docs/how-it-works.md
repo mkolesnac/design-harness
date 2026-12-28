@@ -296,7 +296,8 @@ to discard it (see "Starting over").
 
 ```mermaid
 flowchart TD
-  setup(["You answer<br>a few questions"]) --> prep["Builds three homepages<br>at the same time"]
+  setup(["You answer<br>a few questions"]) --> plan["Plans three homepages<br>and draws each once"]
+  plan --> prep["Builds the three<br>at the same time"]
   prep --> pick(["You pick one<br>of the three"])
   pick --> pages["Builds every other page<br>at the same time,<br>in the look you picked"]
   pages --> check["Checks all pages once<br>and mends what is<br>broken or untrue"]
@@ -317,12 +318,17 @@ guessed. You confirm nothing. If a line is wrong, say so, and it is corrected wh
 one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
 look, so you pick a page and its look together.
 
-The three are designed freely. Claude first writes a short description of your product: what a
-customer gets, what it costs, how to start, what it doesn't do and where to get help. Three separate
-helpers (other Claudes in the background) then each get that description and the same short request:
-make the homepage look professional, polished and beautiful. They get no rules about colours, layout
-or pictures, because in our tests such rules made homepages worse. Because the three work apart, two
-of them may turn out alike, and they can differ in quality.
+The three follow from your product. Claude first writes a short description of it: what a customer
+gets, what it costs, how to start, what it doesn't do and where to get help. One helper (another
+Claude in the background) then works out what makes people want your product, what there is to show
+of it, and how its buyers choose. From that it plans three different homepages: what the visitor
+goes through, the look, what is seen in each part and what moves. It has each page drawn once, as one
+tall picture. You aren't shown the plans or the drawings.
+
+Three more helpers then build one page each, all at the same time. Each gets the description, its own
+plan and drawing, and the same short request: make the homepage look professional, polished and
+beautiful. None gets a fixed rule about which colours, layout or pictures to use, because what suits
+one product can be wrong for another. The three can still differ in quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
 three new ones. The choice is asked at most three times, and the third time what you type is built
@@ -344,14 +350,14 @@ page looks weaker to you than the homepage, say so.
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
 customer or quote is made up. The report lists the examples, so you can replace them with real ones.
 Without an image key (your own key to a paid picture service, see "The first time: setup"), the pages
-come without generated pictures.
+come without generated pictures, and the homepages are planned without a drawing.
 
 **How long it takes.** These are rough lengths, not promises:
 
 | When | How long | Are you needed? |
 |---|---|---|
 | The questions | the first minutes | yes |
-| Three homepages are built | about twenty minutes | no |
+| Three homepages are planned, drawn and built | about twenty-five minutes | no |
 | You pick one of the three | a few minutes | yes |
 | The other pages are built, checked and mended | about another hour, sometimes longer | no |
 | Small faults are mended on every page, once you have the site | about ten minutes | no |
@@ -666,8 +672,9 @@ You notice this only in that your answers are quick and cheap, because the long 
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-A new site is simpler. The chat leads the work itself, and starts one helper for each page (three for the homepages you pick from), one that
-writes the notes about your product, and one reader at the end.
+A new site is simpler. The chat leads the work itself. It starts one helper that plans the homepages,
+one for each page (three for the homepages you pick from), one that writes the notes about your
+product, and one reader at the end.
 
 ### Give it your customers' words
 

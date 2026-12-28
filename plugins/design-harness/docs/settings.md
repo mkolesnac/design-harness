@@ -836,7 +836,8 @@ list here and the plugin disagree.
   `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`,
   `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
   `readme/setup`, `settings`, `site/app-pictures`, `site/copy`, `site/core`, `site/create`, `site/facts`,
-  `site/graphics`, `site/improve`, `site/interactive`, `site/last-pass`, `site/look`, `site/page`,
+  `site/graphics`, `site/homepage-build`, `site/homepages`, `site/improve`, `site/interactive`,
+  `site/last-pass`, `site/look`, `site/page`,
   `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/sync`,
   `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
   `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is

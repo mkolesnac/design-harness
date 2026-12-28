@@ -19,7 +19,7 @@ asks for one". Before anything runs, tell the owner in one line about how long i
 sample that draws a page has taken 30 to 90 minutes, and the sides run at the same time).
 
 **Which kind the change is.** Read its diff against that passage's six kinds:
-`look` (the request and the product's description the three homepages are built from, or what is done to one before the pick), `page`
+`look` (the product's description, the directions and the request the three homepages are built from, or what is done to one before the pick), `page`
 (what a new page must be or keep, or how one is laid out, built, checked and mended, or what becomes of a flaw found on a finished page, or the Voice rules a page's lines answer to), `picture` (what a picture drawn alone must be or keep), `interactive` (what
 makes a page get an interactive element, or how it is found, made or checked), `sections` (the
 section reader, Assessment A's section or header verdicts) and `readme` (what the two first screens

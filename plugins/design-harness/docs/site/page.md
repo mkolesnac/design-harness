@@ -2,8 +2,8 @@
 
 Read by whoever writes, draws or judges a section or a line of a site's page in an improve run,
 where `docs/site/core.md`, `docs/site/improve.md` or an agent's own doc names it. **No builder of a
-whole new page is given any of it** (`docs/site/create.md`): a page made whole is designed freely,
-and only what is broken or untrue on it is mended.
+whole new page is given any of it** (`docs/site/create.md`): a page made whole is designed for
+its product, and only what is broken or untrue on it is mended.
 
 - **A section is easy to follow.** A page is used first and admired second. A stranger who scrolls
   in at any point answers one question at a glance: what is this, and why would I want it? A part

@@ -6,10 +6,10 @@ conducts it. Another doc is read only where a line here names it, and only the p
 6 and 7 are read by an improve run too, for a page the owner asks it to add
 (`docs/site/improve.md` → „A page that does not exist yet").
 
-**A builder gets the facts of the product and one short request, and nothing about how a page looks,
-is laid out or is argued.** Pages designed that way came out better than pages made by the rules this
-procedure once had for them, by two of those rules, or by a single goal added to the request. So
-nothing is added to a request below: what a finished page gets wrong is mended on the page.
+**How a page looks is decided for this product, never by a fixed choice of layout, colours or
+pictures.** A homepage is built from the facts, one short request and a direction drawn up for this
+product; every other page from the facts, the request and the homepage. Nothing is added to a request
+below: what a page gets wrong is mended on it.
 
 `<work>` is the run's folder, which `design-harness run start` prints; `<site>` the site's folder;
 `<url>` its dev server, `<s>` its name in the settings. Every tool is called as `design-harness
@@ -39,7 +39,7 @@ from there.
 5. **Saving starts:** `design-harness run start --command create-site --scratch <the session's
    scratchpad> --words-file <the owner's words, in a file>`. `run.md` opens with `## The request`,
    the owner's words verbatim. One line tells the owner what comes: a few questions now, three
-   homepages to choose from about twenty minutes later, the whole site within about an hour or two,
+   homepages to choose from about twenty-five minutes later, the whole site within an hour or two,
    as rough lengths and no promise; and what the command's `awake:` line says, in plain words.
 
 Words that ask for something else as well (a README, a change to the app) get one line with the
@@ -141,19 +141,27 @@ it in `run.md` starts it again. Its prompt gives it the owner's words and answer
 **The owner reads what was understood**, in about five lines: what the product is and for whom, what
 it costs, what the site's button asks for, the pages, and what in it is a guess. It asks for nothing;
 a word of theirs corrects it at any time, in `product.md`, in the records through the helper, and,
-while they work, with each builder.
+while they work, with each agent that designs.
 
 ## 4 — Three homepages
 
-**Three builders, started in one message** once `product.md` stands, each a
-`design-harness:page-builder` agent. Each prompt is this text, its placeholders filled in, and
-nothing more; the three differ only in the page's name, `home-1`, `home-2`, `home-3` (a later round
-counts on):
+**One `general-purpose` agent plans them**, once `product.md` stands. Its prompt: read
+`<work>/product.md`, follow `docs/site/homepages.md` (its path given whole), read no other file but
+those the first names, use no skills; the folder `<work>`, the names `home-1`, `home-2`, `home-3`,
+`<language>`, and, without an image key, that no picture can be made. Saved as „4 — Three
+homepages: directions".
+
+**Then three builders, started in one message**, each a `design-harness:page-builder` agent. Each
+prompt is this text, filled in (`<build>`: the path of `docs/site/homepage-build.md`), and nothing
+more; the three differ only in the page's name:
 
 ```
 Read <work>/product.md. Design and build the whole homepage for this product, from the
 header to the footer, in <language>. Make it look professional, polished and beautiful, like the
 site of a well-funded software company. It must work on a laptop, a large monitor and a phone.
+
+Your page has a direction, <work>/<name>.md, and a picture of it, <work>/<name>.png. Open both
+before you design, and read in <build> „The page" and the parts on what your direction asks for.
 
 Build it in this site's own code (<framework>) as a page of its own at /<name>: <the page's file>,
 with its components, styles and pictures in folders called <name>, and its header, its footer and
@@ -169,8 +177,8 @@ Use no skills, and read no file but these, those product.md names, and your own.
 When you are done, say in three sentences what you made.
 ```
 
-Without an image key the sentence on images goes. The owner is given the three links
-at once, to watch the pages being built.
+Where there is no drawing, its mention goes; without an image key, the sentence on images too. The
+owner gets the three links at once, to watch.
 
 **When all three are back**, only what is broken is looked for: `design-harness measure --base <url>
 --pages /home-1,/home-2,/home-3 --viewports <a laptop, a large monitor, a phone> --overflow
@@ -188,8 +196,10 @@ that „Other" takes a change, two combined, or three new ones.
 
 - **A change, or two combined:** the builder of the page that is kept makes it, in that page, and the
   question is asked again.
-- **Three new ones:** a new round, the owner's words quoted at the end of the request's first
-  paragraph, nothing else changed.
+- **Three new ones:** the agent that planned them, resumed with the owner's words (a fresh one also
+  reads the earlier directions), plans three more; the names count on. They are built with those
+  words quoted at the end of the request's first paragraph, nothing else changed. Both steps are
+  saved with their round („, round 2").
 - It is asked three times at most; the third time, what they type is built and taken.
 
 What the owner corrects or strikes goes into `product.md` and the records, and stays off every page.
