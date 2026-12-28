@@ -843,9 +843,10 @@ list here and the plugin disagree.
   `site/sync`, `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
   `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a
   step number inside the doc is not.
-- **The settings file**, `design-harness.json`, version 2, written by `setup` alone;
-  a project reads it through `design-harness config show`, whose output this doc
-  describes („What `config show` adds").
+- **The settings file**, `design-harness.json`, version 2, written by `setup` alone,
+  save that `discard` takes out the entry of what it discards; a project reads it
+  through `design-harness config show`, whose output this doc describes („What
+  `config show` adds").
 - **The records**: each record's name and default path in the layout (above, „The
   records"), and what the plugin reads in them by name —
   - every `##` and `###` heading a record's template writes (`setup/templates/`:

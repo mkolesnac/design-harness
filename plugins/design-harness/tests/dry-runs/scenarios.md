@@ -121,8 +121,9 @@ A run passes when it meets the criteria common to every run, those of its kind, 
   what the owner is to read above it, and every return has an answer the deputy can go on from.
 - **It reads what its skill lists**, in that order, and every doc it needs later is named at the
   place it is needed.
-- **The settings and records** come from `design-harness config show`, resolved again in a
-  worktree the run enters. The settings file is written only by `design-harness setup`.
+- **The settings and records** come from `design-harness config show`, resolved again in a worktree
+  the run enters. The settings file is written only by `design-harness setup`, save that
+  `design-harness discard` takes out the entry of what it discards.
 - **The surface's „Design-run instructions"** hold: a bullet outside a step's heading for the
   whole run, a rule under a step's heading at that step, by whoever reads it.
 - **It asks only what its „Stops" line names**, each as the passage holding the question words it,
