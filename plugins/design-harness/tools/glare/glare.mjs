@@ -15,7 +15,7 @@
  * or more (`contrast`'s `running text ✗` mark reads a ground by the same line):
  * a vivid blue, an orange, a lime at full strength, never a deep dark of a hue
  * nor a pale or muted tint. A screen is marked `look again` where loud colour
- * covers more than half of it: no fault, but worth opening. What decides is `docs/site/look.md` → 3a →
+ * covers more than half of it: no fault, but worth opening. What decides is `docs/site/look.md` →
  * „Loud colour never tires the eye". `--json` prints the readings as one
  * JSON array instead.
  *

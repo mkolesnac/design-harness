@@ -134,13 +134,13 @@ sections:
   1. **Proof from peers** — named, consented testimonials, specific (what it was like before, what
      changed), each with the person's photograph where the owner gave one, and customers who
      agreed to be named (with their logos where the owner gave them), never invented (below,
-     „Testimonials are real or unpublished"). Held, it has a place in every new homepage
-     (`docs/site/page.md` → 3 → „Proof from peers always has a place").
+     „Testimonials are real or unpublished"). Held, it has a place on the homepage
+     (`docs/site/page.md` → „Proof from peers always has a place").
   2. **A public record of expertise** — things the company has demonstrably done, shown as a
      record with dates, never as a claim.
   3. **Accountability in writing** — the guarantee in the owner's wording and the price as a plain
      fact, each stated once on a page, where the visitor decides (a free plan or trial is also
-     said in the note beside the hero's button: `docs/site/page.md` → 3 → „How a line is
+     said in the note beside the hero's button: `docs/site/page.md` → „How a line is
      said").
   4. **A human path** — a way to reach a person, and what it promises.
 
@@ -276,7 +276,7 @@ A rule the owner wrote in their own words, or dated as theirs, stands as written
 
 ## `IDENTITY.md`
 
-The look the site is built in: it binds every page from the homepage's build on. In a file an
+The look the site is built in: it binds every page once a new site's stand. In a file an
 earlier version wrote, a first line `look: …` and each `composition: …` are passed over.
 
 - **Pages** — which pages the site has, one row each in a table: the page, its path, what it
@@ -307,13 +307,13 @@ pictures.
 
 ## `DESIGN.md`
 
-The look as built, by kind, written by a creation's homepage build. Each named rule says how
+The look as built, by kind, first written when a new site's pages stand. Each named rule says how
 today's look does it; a picture, a composition or a treatment a run builds is built as drawn, and
 the rule is rewritten from it. Every site's `DESIGN.md` records these, whatever its look:
 
 - **One measure.** On every page the header's edges, every block's content and the footer share two
   edges, which a ground, a picture or a row may run past; a part the look sets otherwise is named.
-  What a wider window does to them, and up to which width, is the look's (`docs/site/look.md` → 3a →
+  What a wider window does to them, and up to which width, is the look's (`docs/site/look.md` →
   „its composition and spacing"). A page that grows does so past the judging width: its space and
   pictures (a capture within its band) with the window, by its height too; its letters keep their
   size, as the look says there. One that spreads keeps its inset, its running text a measure.
@@ -375,8 +375,8 @@ Kept by every build, and stated where the site keeps its mechanics, for the site
 
 ## What a new site's records hold
 
-Setup writes them (`docs/site/setup.md` → „S2 — The records"); the homepage's build writes
-`IDENTITY.md`, a stub until then, and `DESIGN.md`. **The mechanics** stand in `PRODUCT.md` →
+Setup writes them (`docs/site/setup.md` → „S2 — The records"); once its pages stand,
+`IDENTITY.md`, a stub until then, and `DESIGN.md` are written from them (`docs/site/create.md` → 7). **The mechanics** stand in `PRODUCT.md` →
 „Design-run instructions" or a file of the site's own it names: how the site loads, builds, tests
 and is served; how the product's mark is drawn in a build and in a mock; where its pictures and
 their sources records live; its writers and their contracts; its scratch pages; and the code's

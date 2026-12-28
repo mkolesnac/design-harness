@@ -2,7 +2,7 @@
  * Where a product's records are: the project root a command run from `cwd` (and
  * an optional `--target`) works on, the repository or monorepo root above it,
  * the PRODUCT.md and DESIGN.md that apply, and a target's stable slug. Shared by
- * `design-harness context`, `concept-seed` and `critique-storage`.
+ * `design-harness context` and `critique-storage`.
  *
  * Derived from Impeccable 0.1.18 (github.com/pbakaus/impeccable, Apache-2.0):
  * crates/context/src/context.rs, target_slug.rs and target_args.rs, ported to

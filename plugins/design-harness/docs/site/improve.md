@@ -181,11 +181,12 @@ stand on count as layout). The marks past three go to the report with A's words 
 has each drawn (`/design-harness:improve-site <page>: redraw the <section> section`).
 
 One version is drawn at C (`docs/site/core.md` → 3 → „C. The page's first screens"), once the copy
-path is done, with A's words or the owner's on what is wrong. It stands in the page's order, and
-its arrangement differs from its neighbours'. Its pictures are drawn in it. The
-readers read it blind, it is mended once from all their words together (a picture with a stock idea, or one that misses its heading, replaced or dropped, one of the app first drawn again from its brief: `docs/site/readings.md` → „A section fails"), and
-they read it once more
-(„The readings, and who acts on them", there).
+path is done, with A's words or the owner's on what is wrong. It stands in the page's order, and its
+arrangement differs from its neighbours'. Its pictures are drawn in it. The readers read it blind,
+it is mended once from all their words together (a picture with a stock idea, or one that misses its
+heading, replaced or dropped, one of the app first drawn again from its brief:
+`docs/site/readings.md` → „A section fails"), and they read it once more („The readings, and who
+acts on them", there).
 
 **It is built where they pass it; where one still fails it, today's section stays**, its
 page-local fixes built, and the report shows the version that was not kept with the readers'
@@ -224,14 +225,15 @@ argument rests on goes only where it is untrue. The report names each with the r
 ## A picture, redrawn once
 
 For a marked picture of the app, or a marked photograph, in a section the run does not draw. The
-picture agent makes one version of it, which is read blind, mended once from the readers' words
-(a photograph with a stock idea, or one that misses its heading, made of another thing, a picture of the app drawn again from its brief:
-`docs/site/readings.md` → „A section fails") and read again (`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built;
-failing again, today's picture stays**, and the report shows the version not kept with the
-reader's words. Today's cannot stay where it claims what is not true (`PRODUCT.md`'s
-pictures: true to the app, a person, footage) or shows what the app no longer does: then the
-section stands on its words. One that is true and only shows its heading's point weakly stays. The report shows each new
-picture beside the one it replaced.
+picture agent makes one version of it, which is read blind, mended once from the readers' words (a
+photograph with a stock idea, or one that misses its heading, made of another thing, a picture of
+the app drawn again from its brief: `docs/site/readings.md` → „A section fails") and read again
+(`docs/site/core.md` → 3 → „A picture marked to redraw"). **Passing, it is built; failing again,
+today's picture stays**, and the report shows the version not kept with the reader's words. Today's
+cannot stay where it claims what is not true (`PRODUCT.md`'s pictures: true to the app, a person,
+footage) or shows what the app no longer does: then the section stands on its words. One that is
+true and only shows its heading's point weakly stays. The report shows each new picture beside the
+one it replaced.
 
 **Photographs** marked as a set are made as one set, one of each, and each is judged in its own
 section; one that fails twice leaves today's in its place, so a set is built whole or in part, and
@@ -249,24 +251,24 @@ draws.
 The owner's note is its brief. Nothing is asked: every choice the procedure leaves the owner is
 taken as recommended.
 
-- **It is made by `docs/site/page.md`**, read with `docs/engine/directions.md` once step 0 finds the
-  page missing, in the site's own look (`IDENTITY.md`) and the frame of the nearest kind of page the
-  site has. Where that file speaks of the site's structure, the rows of `IDENTITY.md` → „Pages", the
-  navigation as it is and the owner's note stand for it. No version of today's can stand in for it,
-  so it is held to `docs/engine/create.md` → „No flaw is left for the owner", like every page made
-  whole.
+- **It is made as a new site's pages are**, from a short request and nothing more:
+  `docs/site/create.md` → „6 — The other pages", read once step 0 finds the page missing, for this
+  one page beside the homepage as it is. First the run writes the two files the request names:
+  `<scratchpad>/product.md`, from the product facts, as that doc's „The product, described" has it,
+  and `<scratchpad>/pages.md`, what this page is for, the owner's words, and the facts it needs
+  beyond that. None of steps 2 to 6 is taken for it.
 - **It needs something to say.** Where the product facts and the trust slots hold too little for
   it (a price list with no price, customers' stories with no customer), it is not built, and the
   report names what the owner has to give for it. A page whose only content would be proof the
   company lacks is not made (`docs/site/records.md` → „Trust is content").
-- **It is joined to the site**: its address in the pattern of the others, its navigation entry
-  where a visitor would look for it, a door from each page whose argument it carries further, the
-  sitemap where the site keeps one by hand, and its row in `IDENTITY.md` → „Pages" and „Built so
-  far". What another page now says at length that belongs on it is reported, not moved. The
-  page's builder does all of it with the page, and is given this bullet: a door takes the form
-  that page's doors of its kind have, most simply a line with its link where it has none, its
-  words said as `docs/site/page.md` → 3 → „How a line is said" has it, and the argument agent
-  (there, 6) gets it beside the page's words, with the section it stands in.
+- **It is joined to the site** by its builder, resumed once the page stands: its navigation entry
+  where a visitor would look for it, a door from each page whose argument it carries further, in the
+  form that page's doors have (most simply a line with its link), the sitemap where the site keeps
+  one by hand, and its row in `IDENTITY.md` → „Pages" and „Built so far". What another page now says
+  at length that belongs on it is reported, not moved.
+- **It is checked once and mended once**, as `docs/site/create.md` → „7 — One check, one round"
+  says, on this page and the doors to it, by its builder; what the check finds elsewhere is
+  reported. Then it gets its last pass (`docs/site/last-pass.md`).
 
 ## 7 — The report
 

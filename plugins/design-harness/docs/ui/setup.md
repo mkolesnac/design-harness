@@ -33,10 +33,7 @@ reading.
 
 One `AskUserQuestion` call, or none where nothing is left to ask. A question the code has a reading
 for (items 1 and 2) is not asked: its reading, marked „(from the code)", stands in the setup's
-report, where a word of the owner's corrects it. In a creation of a site nothing here is asked: an
-item with no reading is an Open line, and item 3 is what the owner answered of the app's pictures
-(`docs/site/setup.md` → S1 → topic 8), open where the app has a sign-in page and that was not asked or was „Make
-example pictures instead". The questions offer „Leave it open" last. Typing goes under „Other", as
+report, where a word of the owner's corrects it. The questions offer „Leave it open" last. Typing goes under „Other", as
 `docs/site/setup.md` → S1 → „Typing goes under Other" says: each question's text says what to type
 there, and a question with no reading and no other option offers „I'll type it under Other" before
 „Leave it open".

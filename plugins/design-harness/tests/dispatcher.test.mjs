@@ -115,7 +115,7 @@ describe('the tool table', () => {
   test('no tool is Impeccable\'s: no `impeccable` command and no vendored folder', () => {
     expect(TOOLS.find((t) => t.name === 'impeccable')).toBeUndefined();
     expect(existsSync(join(PLUGIN_ROOT, 'skills/impeccable'))).toBe(false);
-    for (const name of ['context', 'concept-seed', 'critique-storage', 'generate-image']) {
+    for (const name of ['context', 'critique-storage', 'generate-image']) {
       expect(TOOLS.find((t) => t.name === name)).toMatchObject({ run: 'node', path: `tools/${name}/${name}.mjs` });
     }
   });

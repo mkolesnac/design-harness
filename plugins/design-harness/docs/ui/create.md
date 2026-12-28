@@ -201,14 +201,14 @@ screen's ordinary day at 1920x1080 too. Then, side by side:
   control once, what sends and saves too, since nothing leaves the browser: one that does nothing is
   a miss.
 
-**No flaw is left for the owner**, by these rules in place of `docs/engine/create.md`'s, which are a
-site's, and of what `docs/ui/core.md` → 6 reports open: a colour's value may still change. Every P0
+**No flaw is left for the owner**, by these rules in place
+of what `docs/ui/core.md` → 6 reports open: a colour's value may still change. Every P0
 to P2 finding, failed reading, missed floor and detector finding that is no false positive is a miss
 of the fix rounds, at most two. What still fails then takes its plain form: the look's thing of its
 own gives way to the standard form, a motion goes; a part goes back to the standard control; a
 secondary control or panel is taken out, with every way to it. The job's own way always stands. The
 checks that failed read it once more. No finding is handed to the owner but a flaw that stands all
-the same, with what stopped it (`docs/engine/create.md` → „What the report carries").
+the same, with what stopped it.
 
 ## 7 — Records and report
 

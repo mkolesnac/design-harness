@@ -26,14 +26,10 @@ surface.
   surfaces stay as they are: each is set up by the first command that is about it. It is not saved:
   cut short, the command is typed again and the setup starts over, with the records it had written
   kept and the missing ones written.
-- **A creation's**: the README alone (`/design-harness:create-readme`), the new app or the app that
-  gets a new look alone (`/design-harness:create-app`), or the new site and every `ui` surface the
-  settings name that has no records yet, since a new site shows the app's screens as the app's
-  records say (`/design-harness:create-site`). It starts from nothing on the site's side. The new
-  site goes in the folder a discarded one stood in, where the brief's last line names it, beside the
-  files that stayed there; else in `site`, unless the owner's words name another, or, where that one
-  holds anything but what a setup wrote, in the first free one of `website`, `website-2` and so on:
-  the owner's files are never written over.
+- **A creation's**: the README alone (`/design-harness:create-readme`), or the new app or the app
+  that gets a new look alone (`/design-harness:create-app`). A new site's records are written by an
+  agent of its own creation, which follows the parts of this doc its prompt names
+  (`docs/site/create.md` → 3).
 
 A setup works in the tree the session sits in, a creation's worktree included, and enters none.
 
@@ -105,7 +101,7 @@ project needs one (`git init` and a first commit are the owner's).
   settings: `design-harness setup --yes --surface readme` where the settings name other surfaces,
   which keeps them as they are, else `design-harness setup --yes` (nothing is unsure), with a
   `--drop <s>` for each folder the owner left out.
-- **A new site** is written to the settings once its records and scaffold are in place: setup
+- **A new site** is written to the settings once its records and its starter are in place: setup
   reads its folder from its `package.json`, its records folder from its `PRODUCT.md`, its kind
   from its `IDENTITY.md` and its language from its pages. Then `docs/settings.md` → „Writing the
   settings", with `--surface <the folder's name>` where the settings name other surfaces, its
@@ -125,11 +121,10 @@ after what it holds; nothing else of it changes.
 ## Step 4 — The records
 
 Each surface the setup covers, by its kind, where it has no `PRODUCT.md`, or one git does not hold
-yet (a setup cut short wrote it: a `{{…}}` left in a file is then filled); several (a creation's
-site, and an app) one at a time, the site first:
+yet (a setup cut short wrote it: a `{{…}}` left in a file is then filled); several
+one at a time:
 
-- **a marketing site** (kind `site`, or a new one): `docs/site/setup.md`, S1 to S5 in order;
-  for a new site its settings (step 3) are written between S3 and S4;
+- **a marketing site** (kind `site`): `docs/site/setup.md`, S1 to S5 in order;
 - **a product UI** (kind `ui`): `docs/ui/setup.md`, U1 to U3, a new app's as its „A new app" says,
   its settings (step 3) written after its records;
 - **a README** (kind `readme`, or one the settings do not name): `docs/readme/setup.md`, R1 to
@@ -153,7 +148,7 @@ Nothing is asked for it.
      `{{unit}}` — „page" or „screen"; `{{improve}}` — „improve-site" or „improve-app";
    - `{{design}}` and `{{product}}` — `surfaces.<s>.records.design` and
      `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is
-     absent, „ (once written: the homepage's build, or the new app's, writes it; until then, the look
+     absent, „ (once written: once the new site or app stands, it is written from it; until then, the look
      the code has)", else nothing;
    - **the token source** — the file that defines the surface's tokens: an app's from the notes of
      `docs/ui/setup.md` → U1, a site's the stylesheet its mechanics name as the token layer (a new
@@ -209,8 +204,8 @@ the section would point at records that are not there.
 ## `DESIGN.md`
 
 The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as built,
-and how it is written from the code: by the setup of an app or a site that is built, by a creation's
-homepage build, by a creation's `app` and `screens` jobs, and by a build that changes the look
+and how it is written from the code: by the setup of an app or a site that is built, once a new
+site's pages stand, by a creation's `app` and `screens` jobs, and by a build that changes the look
 (`docs/engine/steps.md` → 5 → „Named deviations"). A README's is its template's. It follows the
 DESIGN.md format (github.com/google-labs-code/design.md): YAML frontmatter holding the tokens, then
 the body. **The frontmatter is normative; the body says where and why each token is used.** What a

@@ -61,8 +61,7 @@ or, for a project with no site, no app or no README yet:
 ```
 
 The first time a command is about your site, your app or your README, it sets that one
-up before it starts, then goes on with your request. `create-site` also sets up an app
-that is there, so the new site can show its screens. It works in an existing project or,
+up before it starts, then goes on with your request. It works in an existing project or,
 with the three create commands, in an empty one. Setup:
 
 1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
@@ -78,8 +77,8 @@ with the three create commands, in an empty one. Setup:
    only what it cannot tell from the code, for example what a folder is that holds both a
    marketing site and an app;
 4. **writes the records** of the surface you asked about. A marketing site's come from
-   its own pages and a few questions, a new one's from a short interview; `create-site`
-   also scaffolds an Astro site where there is none yet. An app's are drafted from its
+   its own pages and a few questions, a new one's from a few questions, while its
+   pages are built on an Astro site `create-site` starts. An app's are drafted from its
    code (who uses it, what it is for, its design system as built), and the report lists what
    it understood, for you to correct.
    A new app's are drafted from what you typed, and `create-app` starts one with React
@@ -174,34 +173,39 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 9.x
+## Upgrading from 10.x
 
-10.0.0 removes one of the plugin's instruction files. The settings file and the records stay as they
-are.
+11.0.0 makes a new site in a much shorter way. The settings file and the records stay as they are.
 
-- **What is different:** the file with the design principles of a site's pages is gone. Its name was
-  `site/persuade` for the command `design-harness docs path`. The rules for a site's pages are in
-  `site/page`, and most of the removed text was already covered by the plugin's other instructions.
-  The command `design-harness concept-seed`, which picks the layout of a new page, no longer prints
-  those principles under the heading "SURFACE RULES".
-- **What to change:** if a command, a skill, an agent or a hook of yours names `site/persuade`, name
-  `site/page` instead. If the "Design-run instructions" of your site's `PRODUCT.md` replace a
-  passage of the removed file, delete that instruction or write it for `site/page`. If a script of
-  yours reads the "SURFACE RULES" part of what `concept-seed` prints, take that out. Nothing else
-  needs a change.
-- **To upgrade:** move the pin to `10.0.0`, if your project has one ("Pin a version", below), and
+- **What is different:**
+  - `create-site` builds three homepages, you pick one, and all other pages are then built at the same
+    time to match it. Before, each page was planned, built and reviewed one after another. Pages are
+    now checked once, for what is broken or untrue, and nobody reviews their design. `improve-site`
+    adds a page to a site the same way.
+  - One instruction file is gone. Its name for the command `design-harness docs path` was
+    `site/structure`. The new one is `site/create`.
+  - Three commands that only the old way used are gone: `design-harness concept-seed`,
+    `design-harness sellers` and `design-harness page-set`. So is the question `visit` of
+    `design-harness blind-read`.
+- **What to change:** if a command, a skill, an agent or a hook of yours names something from that
+  list, take it out. If the "Design-run instructions" of your site's `PRODUCT.md` say how a new page
+  is to be made, know that a new page no longer follows them: say it in your words when you type the
+  command. Nothing else needs a change.
+- **An unfinished new site** that 10.x saved can't be continued. Finish it before you upgrade, or
+  start it fresh.
+- **To upgrade:** move the pin to `11.0.0`, if your project has one ("Pin a version", below), and
   fetch the new version ("Update", below).
 
-### From 8.x or earlier
+### From 9.x or earlier
 
-The step from 8.x to 9.x is described in the README of the last 9.x version. On the repository's
-GitHub page, open "Tags", pick the newest tag that starts with `9.` and follow "Upgrading from 8.x"
+The step from 9.x to 10.x is described in the README of the last 10.x version. On the repository's
+GitHub page, open "Tags", pick the newest tag that starts with `10.` and follow "Upgrading from 9.x"
 in its README, then come back here. That section also says where the steps before it are.
 
 ## Choose how your project gets new versions
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version tag, such
-as `10.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a GitHub workflow
+as `11.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a GitHub workflow
 (`.github/workflows/tag-version.yml`) runs the plugin's tests on every push and adds the tag once
 they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub
 page, under "Tags".
@@ -211,9 +215,9 @@ The numbers work like this:
 - **The middle number** goes up with every push.
 - **The first number** goes up when a push breaks something a project may rely on, which is the list
   "Pin a version" (below) points to. The person who makes such a change also writes a section in
-  this README, named after the version it replaces, like "Upgrading from 9.x" above. That new
+  this README, named after the version it replaces, like "Upgrading from 10.x" above. That new
   section is what tells the workflow to raise the first number. The middle number then starts again
-  at 0, as in `10.0.0`.
+  at 0, as in `11.0.0`.
 - **The last number** is always 0.
 
 A project chooses one of three ways to take the plugin:
@@ -241,7 +245,7 @@ here) or to a full commit ID:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "10.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "11.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }
@@ -367,7 +371,7 @@ Apache-2.0, with a `NOTICE` that says what was taken and what changed
 
 - the page checker, `plugins/design-harness/tools/detect-overlay/detect.js`, Impeccable's
   own file, unchanged;
-- the tools `context`, `concept-seed`, `critique-storage` and `generate-image`, and the
+- the tools `context`, `critique-storage` and `generate-image`, and the
   project resolution they share (`plugins/design-harness/lib/target/project.mjs`),
   ported from Impeccable's engine; each file says what it was derived from and what
   changed;

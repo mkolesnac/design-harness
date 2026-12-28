@@ -4,8 +4,7 @@ The category's defaults a builder does not reach for unless the brief, or the lo
 build keeps, earns them, the
 craft habits that go with them, and two rules of direction. The builder of a `site` or
 `ui` surface reads this doc whole, with `docs/engine/assessments.md` → „The craft floor"
-(`docs/engine/steps.md` → 5); a README's builder reads neither, and that of a site's page made
-whole the floor alone (`docs/site/page.md` → 5). How a site earns an item
+(`docs/engine/steps.md` → 5); a README's builder reads neither. How a site earns an item
 is its own rule, `docs/site/core.md` → 3 → „The „Refuse" list on this site".
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): the

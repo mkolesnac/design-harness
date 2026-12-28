@@ -11,7 +11,7 @@
 Every claim a page of the site makes rests on a line of this file. It is brought up to date by
 `/design-harness:improve-site`, typed with nothing after it or with what changed, together with the
 pages that state it, on a branch merged into the owner's when it reports; no other session edits it,
-save what `/design-harness:create-site` adds: the „Ranking" of the homepage it builds, and the
+save that `/design-harness:create-site` adds the
 owner's own words where they corrected a draft here, one they struck being taken out. A line marked
 „Open — needs the owner" is a slot no page fills with a stand-in. A line marked „(proposed, picked
 by the owner, `<date>`)", an older setup's mark, is a guess the owner chose from the proposals that

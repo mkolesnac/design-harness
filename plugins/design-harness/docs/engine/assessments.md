@@ -5,8 +5,7 @@ the diagnosis, what each returns, the synthesis, the score and its record, sever
 the two passes a builder makes on its own work, the craft floor and polish. The steps
 say when each runs, who runs it and what it is handed (`docs/engine/steps.md` → 3, 5
 and 6); a surface's procedure adds to a return or leaves a part out (a README runs no
-Assessment B, and a site's page built whole gets Assessment A alone, at step 6:
-`docs/site/core.md` → 3). Each section is read by whoever the step that uses it hands it to,
+Assessment B). Each section is read by whoever the step that uses it hands it to,
 and „Assessment A — design review" comes with „The score", „Severity", „Heuristics",
 „Cognitive load" and „Personas". `PRODUCT.md` and the standing decisions it records outrank
 every rule here they contradict, and a page is looked at only as „Who does what" says
@@ -436,7 +435,7 @@ attention and patience, types as little as possible and prefers taps and selecti
 ## The craft floor
 
 The checks the builder of a `site` or `ui` surface runs on what it built (`docs/engine/steps.md` →
-5), beside `docs/engine/refuse.md` and its „Craft habits" but on a site's page made whole; a
+5), beside `docs/engine/refuse.md` and its „Craft habits"; a
 README's builder runs neither. All are checked together on the result in each look at a render,
 never one trip each. The spec's direction and its named deviations outrank a check; the builder's
 own habit does not.
@@ -457,7 +456,7 @@ own habit does not.
 ## Polish
 
 The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over what it
-built, but on a site's page made whole (`docs/site/last-pass.md`). Where a procedure narrows it (a
+built. Where a procedure narrows it (a
 piece alone, a README), the procedure's words hold; on a piece alone (`docs/site/graphics.md` → „A
 picture redrawn in an improve run") its brief, with the readers' words on that piece, stands for the
 spec wherever this section names the spec.

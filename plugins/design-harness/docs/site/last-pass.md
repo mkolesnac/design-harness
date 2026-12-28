@@ -1,8 +1,9 @@
 # The last pass — a finished page's small faults, mended once
 
-How the small faults of a page made whole are mended, once it stands checked and can be used: one
-look at the whole page and one round of fixes. Read by a creation's deputy before it reports a new
-site (`docs/engine/create.md` → 8) and by an improve run that made a page (`docs/site/page.md` → 6).
+How the small faults of a new page are mended, once it stands checked and can be used: one look at
+the whole page and one round of fixes. Read by the session that makes a new site, before it reports
+(`docs/site/create.md` → 8), and by an improve run that made a page (`docs/site/improve.md` → „A page
+that does not exist yet").
 The agent that makes the pass reads „One look, one round of fixes" alone.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its checks on a
@@ -12,43 +13,39 @@ finished page, chosen and rewritten as the plugin's own text.
 
 The owner has the whole site, merged, and uses it while this goes on. Nothing is asked.
 
-1. **The report says so.** After its lessons line: „I'm now going over every page once more for
+1. **The report says so.** Its last line: „I'm now going over every page once more for
    small faults, such as a gap or an edge that is slightly off. It takes about ten minutes. You can
    use the site meanwhile, though the preview may reload by itself, and I merge the fixes when they
-   are done." The report is saved with `design-harness run save --step "7 — Report" --goes-on`,
-   which keeps the computer awake until the next step is saved, then returned with `NEXT: go on`.
+   are done." The report is saved with `design-harness run save --step "8 — Report" --goes-on`,
+   which keeps the computer awake until the next step is saved.
 2. **One agent per page built**, all started in one message, once `design-harness page-text` has
    printed every page's words into a folder. Each gets the section below, its page's address on the
-   running server, the page's files, its card where that is still there, the P3 issues its review
-   left (`run.md`), `IDENTITY.md` for the look, and what every implementer is bound by
-   (`docs/engine/steps.md` → „Who does what"). It changes only files no other page uses. The
-   homepage's agent alone changes what pages share (the header, the footer, the stylesheet, a shared
-   component), with the line `DESIGN.md` has of a value it changes; the others name a fault they
-   find there. None commits.
+   running server, the page's files, and `IDENTITY.md` for the look. It changes only files no other
+   page uses. The homepage's agent alone changes what pages share (the header, the footer, the
+   stylesheet, a shared component), with the line `DESIGN.md` has of a value it changes; the others
+   name a fault they find there. None commits.
 3. **Once all are back**, the faults named in shared parts go to the homepage's agent, resumed once,
    which looks at every page its fixes reach.
 4. **One check:** the words printed again are the same, no page scrolls sideways (`design-harness
    measure --surface <s> --base <the server's address> --pages <every page> --overflow --sweep
    320-1920:8`), and the surface's checks pass. Where one fails, the files that made it fail go back
-   to how they were reported. Nothing is mended a second time. The shared link's picture of a page
-   whose first screen changed is taken again (`docs/site/core.md` → 6 → „What stands for each page
-   outside the site is checked").
-5. **Committed in one commit, and merged** (`docs/engine/steps.md` → 7 → „The merge"). Where the
+   to how they were reported. Nothing is mended a second time.
+5. **Committed in one commit, and merged** (`design-harness run merge`). Where the
    owner changed a file meanwhile and the merge stops at it, theirs stands: the pass's changes to
    that file are taken back, and the merge is made once more.
 6. **One message to the owner:** in a sentence or two what is better now, on which pages, and that
    it is merged or why not, or that nothing needed mending. A fault that was left is named in
-   `run.md` alone. Saved as „8 — The last pass".
+   `run.md` alone. Saved as „9 — The last pass".
 
 **What the owner writes meanwhile** is taken up once the pass is merged and made on top of it, so
-their word is the last one. A word that stops the work is followed as `docs/engine/create.md` → 0
-says, save that the pass's uncommitted edits are undone.
+their word is the last one. A word that stops the work is followed as `docs/site/create.md` → „The
+end" says, save that the pass's uncommitted edits are undone.
 
 ## In an improve run that made a page
 
-The page's builder, resumed, makes the pass on that page once, after its one round
-(`docs/site/page.md` → 6), with the P3 issues its review left, commits it and runs the surface's
-checks again. A fault in a part other pages share is named in the report, not mended.
+The page's builder, resumed, makes the pass on that page once, after its one round of repairs,
+before the run reports; then the surface's checks run again and the pass is committed. A fault in a
+part other pages share is named in the report, not mended.
 
 ## One look, one round of fixes
 
@@ -60,7 +57,7 @@ picture shows, what moves, the words, the typefaces and the colours of the look,
 colour too weak to read takes a deeper or paler step of itself, or the tint named below. Make no new
 picture, and add no section, effect, decoration or motion. A fault that only a change to one of
 these would solve is left, and named in your return. **What is meant is no fault**, though a line
-below would call it one: what the page's card names, and whatever a visitor would take as intended.
+below would call it one: whatever a visitor would take as intended.
 
 **Look for** what slipped:
 

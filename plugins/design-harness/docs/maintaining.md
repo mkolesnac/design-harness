@@ -18,7 +18,7 @@ against a loud set produce a dull one. So:
   rule.** A sheet the owner rejects and supplies or names goes into that project's calibration
   gallery (the record `calibration`, `surfaces.<s>.records.calibration`), under the verdict folder
   that names the reaction (too quiet, too loud, too analogue, wireframe-like …), with the owner's
-  words in the gallery's `README.md` (`docs/site/look.md` → 3 → „A round turned down"). A standing
+  words in the gallery's `README.md`. A standing
   rule is written only when the owner asks for one in so many words — or answers „Write it" to one
   `/design-harness:lessons` proposes (`docs/engine/steps.md` → 8) —, and then into that project's
   records — its `PRODUCT.md`, in the owner's words and credited, or its „Design-run instructions"
@@ -68,9 +68,9 @@ against a loud set produce a dull one. So:
   First the idea is taken from the example, as the bullets above say: what it does for its visitor,
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
-  whatever the age of a passage (for a site, from the request in `docs/site/look.md` and the ideas
-  of `docs/site/page.md` and `docs/engine/directions.md` through the page's outline and card, the
-  readers' questions, `docs/engine/refuse.md` and the build of that form, to the records the next
+  whatever the age of a passage (for a new site, the two requests in `docs/site/create.md` and
+  its check; for one that is improved, `docs/site/core.md` with the docs it names, the readers'
+  questions, `docs/engine/refuse.md` and the build of that form, to the records the next
   page starts from), with these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
   - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
@@ -190,10 +190,10 @@ against a loud set produce a dull one. So:
     `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
     snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
     what the kind's entry leaves to this trial (the sections to build) said
-    in it too: for a new homepage, the site's structure; what the `page` entry has the input
+    in it too: for a new homepage, the product's description; what the `page` entry has the input
     name; a picture's brief; for `interactive`, the homepage, drawn once
-    by a fresh agent as the base's text has it and saved with `page-mock`, with the picked
-    direction's card, the argument they make and where the product's material may be; for
+    by a fresh agent as the base's text has it and saved with `page-mock`, with the
+    argument it makes and where the product's material may be; for
     `sections`, the homepage's captures, taken once and named by their paths; for `readme`, the README's new
     outline and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
@@ -241,30 +241,18 @@ against a loud set produce a dull one. So:
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change to the product's description, to the request the three homepages are built
-      from, or to what is done to one before the owner sees it: stage B alone (`docs/site/look.md` →
-      3 → „B. Three homepages, built"), from the description to the sheet the owner would pick from,
+      from, or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three homepages"
+      alone, from the description to the three pages the owner would pick from,
       and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the
-      recommended one first: the page as it stands built, live, and no sheet of them combined. The
+      recommended one first: the page as it stands built, live. The
       question tells the owner which entries move.
-    - `page`, a change to how any other page than the homepage is laid out, written or built in the
-      site's look (`docs/site/page.md` → 3, 5), or to the rules a page's lines answer to
-      (`PRODUCT.md` → Voice): from its idea to the page as its builder hands it
-      on, for the page the input names, no round after it. Where the change can show in one to three
-      sections alone, the input holds the outline, names them with their place in it, and no other
-      is built. Its `sheet/` holds the page as it stands, live.
-
-      A change to what the checks find on a finished page, or to what becomes of a flaw, is tried on
-      one built page known to have some: its source and its card are the input, given as a page a
-      creation has just built, and step 6 alone runs on it, with its round and what follows it. Its
-      `sheet/` holds the page as it then stands, as a live page.
-
-      **A change to the way a page is made** (its stages, how many rounds it takes) is tried whole,
-      on one page, one sample per arm (`--samples 1`): from its idea, or for the homepage from the
-      pick, to the end of step 6, with every reading, round and commit the arm's own text has, made
-      in the scratch project. The input gives the material and the notes of the pages before it, and
-      the project stands as the page before it left it. The `sheet/` holds the page as built, as a
-      live page's folder, and nothing else. `run`'s minutes per sample are part of the result, and
-      the owner hears them only once they have judged.
+    - `page`, a change to the request another page is built from, or to how the pages of a site are
+      checked and mended (`docs/site/create.md` → 6, 7): one page, for the finished homepage and the
+      `product.md` and `pages.md` the input holds, from the request to the page as its builder hands
+      it on. A change to the check is tried on one built page known to have flaws, given in the
+      input, on which that step alone runs. Its `sheet/` holds the page as it then stands, live.
+      `run`'s minutes per sample are part of the result, and the owner hears them only once they
+      have judged.
     - `picture`, a change to what a picture drawn alone must be or keep: one picture of the
       homepage, redrawn from its brief (`docs/site/graphics.md`).
     - `interactive`, a change to what makes a page get an interactive element, or to how it
@@ -503,13 +491,12 @@ on the page as it is, and only then draws the overlay with `window.impeccableSca
 for its screenshot, so the overlay's labels are never judged as the page's text. Never
 edit the file: what the plugin changes, it changes in that config or in the tool.
 
-**The jobs are the plugin's own.** `design-harness context`, `concept-seed`,
+**The jobs are the plugin's own.** `design-harness context`,
 `critique-storage` and `generate-image` run in the plugin's Node code, ported from the
 engine 0.1.18's source (Apache-2.0; each file's header names its source and what
 changed, with the shared project resolution in `lib/target/`). They follow no new
-release. Their state is the plugin's: the deal's ledger in `.design-harness/questions/`
-and the critiques in `.design-harness/critique/` of the folder each runs in, the seed
-salt in `~/.cache/design-harness/seed-salt`. Up to 4.x the plugin carried Impeccable's
+release. Their state is the plugin's: the critiques in `.design-harness/critique/` of the folder
+`critique-storage` runs in. Up to 4.x the plugin carried Impeccable's
 launcher, which downloaded the engine for detection (`detect`, `live-server`), and the
 jobs kept Impeccable's folders; 5.0.0 removed both.
 
@@ -531,8 +518,8 @@ the plugin's to change like any other procedure text.
 2026-12-18 the parts the runs read were rewritten as the plugin's own text,
 `docs/engine/directions.md`, a doc of a site page's principles and `docs/ui/core.md` → „An app's
 screens", the rest left out, and the copies removed. `directions.md` names its source. The
-principles went on 2026-12-28: a page's own rules (`docs/site/page.md`) cover what was needed of
-them.
+principles went on 2026-12-28, and so did the deal of a page's outline (`concept-seed`): a new page
+is designed freely, from a short request (`docs/site/create.md`).
 
 **Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On
 2026-12-18 the thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`,

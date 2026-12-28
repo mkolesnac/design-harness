@@ -43,7 +43,7 @@ const SITE = [
   'tests/fixtures/site/estimate/',
 ];
 
-/** How a section or a picture is drawn, read by blind readers and checked (sets 2 and 3). */
+/** How a section or a picture is drawn, read by blind readers and checked (set 3). */
 const DRAWING = [
   'docs/engine/assessments.md',
   'docs/engine/refuse.md',
@@ -63,15 +63,17 @@ export const SETS = {
     reads: [
       ...COMMON,
       'skills/create-site/SKILL.md',
+      'skills/create-readme/SKILL.md',
       'skills/improve-site/SKILL.md',
-      'skills/lessons/SKILL.md',
+      'docs/site/create.md',
       'docs/engine/create.md',
       'docs/engine/saved-run.md',
       'docs/engine/setup.md',
       'docs/site/setup.md',
+      'docs/readme/setup.md',
+      'docs/site/app-pictures.md',
       'docs/site/improve.md',
       'docs/site/last-pass.md',
-      'docs/ui/setup.md',
       'docs/settings.md',
       'setup/templates/',
       'setup/scaffold/',
@@ -85,15 +87,11 @@ export const SETS = {
     reads: [
       ...COMMON,
       ...SITE,
-      ...DRAWING,
+      'skills/create-site/SKILL.md',
       'skills/improve-site/SKILL.md',
-      'docs/engine/create.md',
+      'docs/site/create.md',
+      'agents/page-builder.md',
       'docs/engine/saved-run.md',
-      'docs/engine/directions.md',
-      'agents/homepage-builder.md',
-      'docs/site/structure.md',
-      'docs/site/page.md',
-      'docs/site/look.md',
       'docs/site/last-pass.md',
       'docs/site/improve.md',
     ],

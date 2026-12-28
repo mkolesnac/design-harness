@@ -108,16 +108,6 @@ describe('through the dispatcher, on the fixture', () => {
     expect(r.stdout).not.toMatch(/UPDATE_AVAILABLE|impeccable\.style|scripts\/impeccable|design-harness impeccable/);
   });
 
-  test('concept-seed, on a copy of the fixture site, deals and leaves its ledger in the copy', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'seed-fixture-'));
-    cpSync(join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), dir, { recursive: true });
-    const home = mkdtempSync(join(tmpdir(), 'seed-home-'));
-    const r = spawnSync(process.execPath, [BIN, 'concept-seed', '--scope', 'surface', '--mode', 'persuade', '--from', 'k1'], { cwd: dir, env: { ...env, HOME: home }, encoding: 'utf8' });
-    expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/^DEAL \(key: k1; mode: persuade; rerun with/);
-    expect(r.stdout).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\./);
-  });
-
   test('critique-storage slug runs in the plugin', () => {
     const r = spawnSync(process.execPath, [BIN, 'critique-storage', 'slug', 'src/pages/index.astro'], { cwd: join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), env, encoding: 'utf8' });
     expect(r.status).toBe(0);

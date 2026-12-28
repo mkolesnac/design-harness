@@ -73,7 +73,7 @@ for ten seconds, answers the eight items of its question file, which the tests b
 - it cannot say what the section tells the visitor;
 - it proves something its heading and lead do not say and that has no heading of its own (a second
   and a third proof standing under the first one's heading), but for what a section that simply
-  shows proves by the thing its heading names (`docs/site/page.md` → 3 → „A section may simply
+  shows proves by the thing its heading names (`docs/site/page.md` → „A section may simply
   show");
 - a block stands apart: the reader cannot connect it to the heading and lead or to another block
   (a second picture with nothing leading to it, a caption far from what it explains);
@@ -106,7 +106,7 @@ misses the heading.
 
 **A picture with a stock idea, or one that misses its heading, is not mended**, dimmed, cropped or
 cleared of words: the redraw takes another picture, of another thing, or none, the section then
-standing as words on no such picture (`docs/site/page.md` → 3 → „Each section makes its point to a
+standing as words on no such picture (`docs/site/page.md` → „Each section makes its point to a
 visitor who skims"). A picture of the app, or one taken for another business's, is arranged anew
 from its brief so that it shows what the reader missed (the product's part in it:
 `docs/site/graphics.md` → „Whose it is must be seen"), and gives way likewise where it fails again.
@@ -154,7 +154,7 @@ screen goes on as drawn, its place and the reader's reason printed.
 
 **A section of words alone placed so in an improve run gets no picture**: it is drawn again in type,
 space and ground alone, larger or drawn together with the section beside it, or its point goes to a
-neighbour (`docs/site/page.md` → 3 → „Each section makes its point to a visitor who skims").
+neighbour (`docs/site/page.md` → „Each section makes its point to a visitor who skims").
 
 ## The craft bar, looked at
 
@@ -212,13 +212,12 @@ every part below is skipped, and step 4 says so.
 
 **What a page takes from them** is how much — how strong the sites' colour is, how much depth they
 carry, how finished their pictures are —, in the run's own words, and never what a page is
-made of (`docs/site/page.md` → 3).
+made of.
 
 **They are a floor, never an excuse.** A screen that looks unfinished, ready-made or dressed up as
 an object, or is hard to use, fails where a reader or a review finds it so, as that reading's own
 passage says and with its exceptions, though it holds beside every site of the craft bar; and no
-finding is answered by pointing at one. What any other page's builder than the homepage's takes from
-them: `docs/site/page.md` → 5.
+finding is answered by pointing at one.
 
 ## The craft bar's ambition
 

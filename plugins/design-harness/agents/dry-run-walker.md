@@ -67,11 +67,12 @@ For each run of your set, in the order the set lists them:
    answer at a question, the owner takes the option marked „(Recommended)". A run in several parts,
    (a), (b) …, is walked part by part, a part from where it leaves the others.
 2. **Start it as its command does.** The session the command is typed in follows
-   `docs/engine/conduct.md`; the deputy it starts, `docs/engine/deputy.md`, then the skill, its „The
+   `docs/engine/conduct.md` (that of `/design-harness:create-site` its skill and
+   `docs/site/create.md` alone, with no deputy); the deputy it starts, `docs/engine/deputy.md`, then the skill, its „The
    files a run reads" in order. An improve run starts by `docs/engine/improve.md` → „Starting", item by
    item, then by its kind's scope: `docs/site/improve.md` → „What the owner typed", `docs/ui/run.md` →
-   „The scope" or `docs/readme/run.md` → „The scope". A creation starts by `docs/engine/create.md` → „0 —
-   The start"; a run that is one of its jobs, by its row of „The jobs" and „A job's start and end"
+   „The scope" or `docs/readme/run.md` → „The scope". A creation of an app or a
+   README starts by `docs/engine/create.md` → „0 — The start"; a run that is one of its jobs, by its row of „The jobs" and „A job's start and end"
    there. Name the surface, the scope, and the passage that settles each.
 3. **Walk the steps** its docs give, in the order the run meets them — those of
    `docs/engine/steps.md` as the docs of the surface's kind and its „Design-run instructions" extend

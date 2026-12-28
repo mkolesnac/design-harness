@@ -8,8 +8,8 @@
  *       [--surface <s>] [--words "<the owner's words>" | --words-file <file>] [--replace <id>]
  *       starts a creation's record and makes its folder in the scratchpad, which it prints;
  *       --replace throws that run away first (as `discard`) and prints its answers
- *   design-harness run start --command setup|homepage|page|app|new-look|screens|readme --part-of <id>
- *       --scratch <the session's scratchpad> [--surface <s>] [--scope <page>] [--words … ] [--replace <id>]
+ *   design-harness run start --command setup|app|new-look|screens|readme --part-of <id>
+ *       --scratch <the session's scratchpad> [--surface <s>] [--words … ] [--replace <id>]
  *       the same for one job of the creation <id>: it is listed only with that run's id, and
  *       goes when that run is finished or thrown away
  *   design-harness run save [--step "<step>"] [--entered-tree] [--goes-on] [--id <id>]

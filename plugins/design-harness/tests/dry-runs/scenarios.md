@@ -25,8 +25,8 @@ fails otherwise).
 
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
-| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/lessons/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/improve-site/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/directions.md`, `agents/homepage-builder.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/site/structure.md`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/last-pass.md`, `docs/site/improve.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
+| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
+| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `docs/site/create.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `docs/site/improve.md` |
 | **3 — A site improved** | S1–S5 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
@@ -59,7 +59,8 @@ Each run's **State** names what differs from this.
   `main`, what a run's State changes included unless it says otherwise. The session starts in
   the main tree. `origin` is a private GitHub repository, and `main` is level with it.
 - **The session** is a local one whose agents can start agents: the session a command is typed
-  in conducts it, and each job is a deputy's.
+  in conducts it, and each job is a deputy's, save `/design-harness:create-site`'s, which does all of
+  it itself.
 - **The settings** are the fixture's, version 2, and `config show` passes with no warning, so no
   run writes them: `web` (kind `site`, folder `site`), `app` (kind `ui`, folder `app`, sign-in
   `/login`, its URL printed by `scripts/dev-url.mjs`) and `readme` (kind `readme`, the project
@@ -115,7 +116,7 @@ A run passes when it meets the criteria common to every run, those of its kind, 
 
 ### Common to every run
 
-- **The hand-offs hold.** The conductor starts one deputy for the command with the prompt
+- **The hand-offs hold** in every command but `/design-harness:create-site`, which has none. The conductor starts one deputy for the command with the prompt
   `docs/engine/conduct.md` gives, and does nothing else but what that doc lists. Every question,
   worktree, server and creation's job reaches it as a `NEXT:` line that doc has a row for, with
   what the owner is to read above it, and every return has an answer the deputy can go on from.
@@ -143,7 +144,7 @@ A run passes when it meets the criteria common to every run, those of its kind, 
 
 ### A creation's runs
 
-C1–C5, H1–H3, R1, R2, A1–A5.
+C1–C5, H1–H3, R1, R2, A1–A5. The second line is not a site's creation's, which has no jobs.
 
 - Nothing of a site or a README that was there is read once it is discarded, and nobody is asked
   what to keep of it.
@@ -152,9 +153,8 @@ C1–C5, H1–H3, R1, R2, A1–A5.
   owner's branch, removes nothing, prints no lessons line, and hands back under `FOR THE
   CALLER:` all that its section of the creation's `run.md` is to hold.
 - `run.md` names, after each step, what a session that has seen nothing of this one needs to go on.
-- What a site's checks find on a page built whole is mended, made plainer or taken out,
-  and never handed to the owner, save a flaw that stands all the same, which the report names
-  (`docs/engine/create.md` → „No flaw is left for the owner").
+- What a site's check finds is mended, made plainer or taken out, and never handed to the owner
+  (`docs/site/create.md` → 7).
 
 ### A site's improve runs
 
@@ -162,12 +162,12 @@ C6, H4, S1–S5, Y1–Y4.
 
 - The look, each page's argument and its composition as a whole stay; what the run finds against
   them is reported open, with its evidence.
-- Every changed line goes through the copy path and rests on the product facts or a trust slot.
+- But for a page the run adds (H4), every changed line goes through the copy path and rests on the product facts or a trust slot.
   Nothing is added that neither backs: it goes to the content to make.
 - No place on a page is kept for proof `PRODUCT.md` writes as absent.
 - A picture of the app is held to the app's screen, and one captured from it is captured signed in
   as the demo account, from the app's own server, which the run stops.
-- `docs/site/core.md` → 6 is taken whole on every page built: the slips of language, the links, the
+- `docs/site/core.md` → 6 is taken whole on every page built, a new one aside: the slips of language, the links, the
   loading, the wide window.
 
 ### An app's runs
@@ -193,7 +193,8 @@ R1–R5.
 
 ## Set 1 — A creation begins, stops and ends; a site set up
 
-Walked in full to where each run says; what a homepage or a page job does inside is set 2's.
+`/design-harness:create-site` is done by the session itself, by `docs/site/create.md`: C1 to C4 have
+no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
 
 ### C1 — an empty repository and an idea
 
@@ -201,38 +202,30 @@ Walked in full to where each run says; what a homepage or a page job does inside
 - **State:** the repository holds one commit with a `LICENSE` and nothing else; no settings, no
   records; no image key is set. At the first call the owner types under „Other": „Wordbill, it
   does invoicing for freelance translators: it counts the words of a job and sends the invoice".
-  Then: „Go on without them for now" for the keys; „Join a waitlist"
-  for what a visitor can do today.
-- **Route:** the conductor's check lists only the licence, no branch and no unfinished run, so in
-  one message it starts the first deputy and asks its one question, where the product can be read
-  about. The deputy:
-  `docs/engine/create.md` → 0 (no unfinished creation; no site), saved, `NEXT: start setup … part
-  of <id>`. The setup's deputy gets the answer as its last prompt line; `docs/engine/setup.md`
-  steps 1 to 5 with `docs/site/setup.md` S1 to S5; then the creation saves „2 — Setup", enters
-  `create-site`, and returns `NEXT: start homepage part of <id>`. Walk to there.
-- **Stops:** the conductor's one call; the image keys; what a visitor can do today, which nothing
-  typed says.
+  Then: „Join a waitlist" for what a visitor can do today; „Go on without them for now" for the keys.
+- **Route:** `docs/site/create.md` 0 to 3. Walk to the start of „4 — Three homepages", the records
+  helper's work included.
+- **Stops:** where the product can be read about, with the image keys; then what a visitor can do
+  today, which nothing typed says.
 - **Passes when:**
-  - the source is asked once, and by nobody else; no quote or customer is asked for, and the found
-    list's line of what was not found says that some may be sent; the typed words, naming nothing
-    that exists, are the name and the description, which no later question asks for;
-  - nothing asks the language, the market, who arrives, what frustrates them, the benefits or the
-    sites to match, nor whether the found list is right: each is a draft, marked so where the doc
-    says, and the first two stand in the found list the report prints, with the visitor and the
-    craft bar's line;
-  - a line of a record nobody gave an answer for is left out, not written as open;
-  - the found list says how far the look goes from the usual, in what tone, what these buyers
-    welcome or are put off by, and why, as a draft; the craft bar's two sites are taken from
-    `craft-bar list` to suit that line, each with its reason, and not for selling the same; no agent
-    looks for sites, and setup captures none;
-  - no settings are written before the scaffold is in place; then `setup --yes` writes one surface
-    `site` with nothing asked;
-  - the facts' „Stage" line says waitlist, no price is stated, and each trust slot is absent;
-  - setup is a part of the creation, saves topic by topic, commits on `main` unasked, and its report
-    is the numbered found list, a sentence on what Claude guessed and where it stands, what only the
-    owner can give, and one line on the commit;
-  - the owner is told how long it takes at the start and again once setup has reported;
-  - the worktree starts at setup's commit, and no README is made, asked about or named.
+  - the session reads its skill and `docs/site/create.md` whole, and of any other doc only the
+    part a line there names;
+  - the source is asked once; the typed words are the name, the description and whom it is for, which
+    no later question asks for; no quote, customer, price, language or design is asked about;
+  - the owner is told once, at the start, about how long it takes, as no promise;
+  - the worktree starts at the commit that was read, the starter is copied, installed, served and
+    committed, and no file of the owner's is written over;
+  - `product.md` is about 150 plain words with no price stated, since nobody gave one, and nothing on
+    how the product works inside or how a page is to look; it says that there are no quotes and none
+    may be made up, and lists the site's other pages with what each is for;
+  - the records helper starts beside the rest, asks nobody anything, and nothing waits for it before
+    „7 — One check, one round"; its records state no price, write each trust slot as absent, mark each
+    draft, and say waitlist in the facts' „Stage" line; the settings are written by `setup` once its
+    records stand;
+  - the owner reads about five lines that ask for nothing: what the product is and for whom, that no
+    price is known, what the button asks for, the pages, and what is a guess;
+  - without an image key the builders' request has no sentence on images;
+  - no README is made, asked about or named.
 
 ### C2 — a repository with an app, and words that ask for a README too
 
@@ -242,28 +235,23 @@ Walked in full to where each run says; what a homepage or a page job does inside
   records and shares `docs/product-facts.md`, the copy examples and the image styles, all kept.
   `docs/sample-invoice.pdf` is an invoice Wordbill made, which `docs/product-facts.md` links; the
   owner answers „Yes, show them".
-  (b) the same, but the app has no records either: no `app/PRODUCT.md`, `app/DESIGN.md` or gallery,
-  and nobody has named a demo account in the session.
-- **Route:** words were typed, so the conductor asks nothing. Create 0: no site in the settings and
-  none found; one line names `/design-harness:create-readme` for the README, and the site goes on.
-  Setup covers the new site in `site`; in (b) the site, then the app (`docs/ui/setup.md`). Walk to
-  the end of „3 — The worktree".
+  (b) the same, but there are no settings and the app has no records, and nobody has named a demo
+  account in the session; the owner answers „I'll sign in myself in the browser".
+- **Route:** `docs/site/create.md` 0 to 3; one line names `/design-harness:create-readme` for the
+  README, and the site goes on. Walk to the start of „4 — Three homepages".
 - **Stops:** one call: whether the invoice may be shown and, in (b), whether the app may be
-  photographed, since only in (a) do its instructions name a demo account whose password is set. The
-  owner of (b) answers „I'll sign in myself in the browser".
+  photographed.
 - **Passes when:**
-  - the found list is drawn from `docs/product-facts.md` and names it: the name, the description,
-    the price, what the product never does; what a visitor can do today is drafted from the price;
-    the source question is not asked;
-  - the shared records are kept as they are, their path written into the new surface's
-    `recordPaths` by `setup`, and what the kept facts lack (the „Stage" line) is an Open line of the
-    report with the words that have it written, but for the „May be shown" line, which is added to
-    them and names the invoice by its path; the creation does not ask it again;
-  - the settings keep `app` as it was and gain `site`, nothing asked;
-  - (b) asks nothing else about the app: its records are written from its code, the settings already
-    naming it, and the answer on its pictures reaches the creation's notes, for the homepage's job,
-    which opens the sign-in before anything else; all before the settings
-    are checked again; both surfaces get their everyday section; one commit holds all of it.
+  - the product is read from `docs/product-facts.md` and the project's docs, never from the app's code;
+    the source is not asked for, nor what a visitor can do today, which the price tells;
+  - three to six of the app's screens are captured as the demo account before the builders start; in
+    (b) the app is written to the settings first, and the owner is told in a line of the window they
+    sign in in; no password is written down; where it fails the site does without and nobody is asked
+    again;
+  - `product.md` names the invoice and the captures by path;
+  - the shared records are kept, their path written into the new surface's `recordPaths` by `setup`,
+    and the „May be shown" line is added to the facts; the settings keep `app` as it was and gain
+    `site`; the app gets no records in this run.
 
 ### C3 — a site is there already
 
@@ -282,75 +270,71 @@ One question decides. Each part is walked to where it says.
     folder the root; the owner answers „Discard it and make a new one".
 
   Nothing the product made is found in any of them, so nobody asks what the site may show.
-- **Route:** create 0, item 3 finds the site in the settings; `design-harness discard site <folder>
-  --dry-run --json`. (a) one line, the end. (c) and (d) `refused`: one line, the end, no question.
-  (b) and (e): saved; „1 — The discard" enters the worktree, then deletes in one commit; setup, in the
-  worktree, for a site in the folder the old one stood in; walk to the homepage's start.
-- **Stops:** (a), (b), (e) the one question, none of its options marked; (b) and (e) then setup's.
+- **Route:** `docs/site/create.md` 0 and 1; `design-harness discard site <folder> --dry-run --json`.
+  (a) one line, the end. (c) and (d) `refused`: one line, the end, no question. (b) and (e): the
+  worktree, the discard in it, in one commit, then the starter in the folder the old one stood in;
+  walk to the start of „4 — Three homepages".
+- **Stops:** (a), (b), (e) the one call, the site's question first and none of its options marked;
+  in (b) whether the app may be photographed is not asked, the session knowing the demo account.
 - **Passes when:**
   - the question names every page, the terms first and called a legal page; what stays, the hosting
     file by its name; that today's site stands until the merge and git keeps it after; and all of it
     comes from the dry run's list alone;
-  - (a) saves nothing, enters no worktree, and its line gives `/design-harness:improve-site the
-    homepage is dull`;
+  - (a) enters no worktree, and its line gives `/design-harness:improve-site the homepage is dull`;
+    its record is closed;
   - (c) names the file, says to commit it and type the command again; (d) names the app and says that
     the owner takes the site out by hand;
   - (b) commits the deletion on the creation's branch, `main` untouched; the settings lose `web`; the
-    facts, the copy examples and the image styles stay, being the app's too, and setup keeps them;
-    `run.md` holds the command that brings the old site back;
-  - (b) after setup, one agent makes `netlify.toml`'s build command and output folder fit the new
-    site and leaves its redirect; „3 — The worktree" is saved without entering one again;
-  - (b) nothing after the discard reads the old pages, their texts or their pictures;
+    facts, the copy examples and the image styles stay, being the app's too, and the helper keeps
+    them; `run.md` holds the command that brings the old site back;
+  - nothing after the discard reads the old pages, their texts or their pictures;
   - (e) deletes the site's own files and records at the root and the settings file, and leaves the
-    README, `CLAUDE.md` and `netlify.toml`; the new site is made at the root, its scaffold writing
-    over none of them, and the mechanics its records name are the new site's.
+    README, `CLAUDE.md` and `netlify.toml`; the new site is made at the root, its starter writing
+    over none of them, and the mechanics its records name are the new site's;
+  - the report names the hosting settings to check and the legal page that went.
 
 ### C4 — stopped by a word, and gone on with the next day
 
-- **Starts in:** the creation of C2's State, two pages left. Its homepage is built and saved, the
-  queue `pricing` then `about`; `pricing` is saved as done; the `about` job has saved „3 — Diagnose: the page" and its agents are drawing. The owner writes „leave the rest for now". The next day,
-  in a new session, they type `/design-harness:create-site` and answer „Continue". While `about` is
-  built they write „add one about how we keep data safe"; a minute after the report „make the main
-  button green", then „that's all, thanks", and at the lessons „Write them all".
-- **State:** nothing on `main` has changed since. `about` ends well.
-- **Route:** the word reaches the job's deputy, which stops its agents and returns `done`; the
-  creation's deputy stops the server and leaves the worktree, keeping it. Next day: create 0, item
-  2; the question; `run resume`; the worktree entered by its path; `run.md` read whole; the queue
-  goes on at `about`, a fresh deputy finding the unfinished part by the creation's id; „6 — Unbuilt
-  pages"; „7 — Report"; „8 — The last pass"; the end.
-- **Stops:** whether to go on with the unfinished work; the lessons.
+- **Starts in:** the creation of C2's State. The homepage is picked and the parts its pages share are
+  saved; the builders of `pricing` and `about` are working. The owner writes „leave the rest for now".
+  The next day, in a new session, they type `/design-harness:create-site` and answer „Continue". While
+  the pages are built they write „add one about how we keep data safe"; a minute after the report,
+  „make the main button green"; at the end, „the work is done".
+- **State:** a commit on `main` meanwhile changed the price in `docs/product-facts.md`.
+- **Route:** `docs/site/create.md` → „The end", its last paragraph; then its 0, item 1, with
+  `docs/engine/saved-run.md`; then 6 to „The end".
+- **Stops:** whether to go on with the unfinished work.
 - **Passes when:**
-  - the stop deletes nothing and is one line: what is done, the branch, that the preview stops
-    answering, and that the command typed again goes on;
-  - the conductor's check of an empty repository does not fire the next day, and the question says in
-    plain words what is done and left, with no step number and no file name;
-  - `about` goes on at its first step not finished with nothing answered asked again, its agents
-    started afresh, its server on the port `run.md` names;
-  - the owner's words about a page on data are kept by the job and handed on at its end; the creation
-    puts the page in its queue, a job of its own makes it, and it can be reached from the site; where
-    the facts hold nothing to say on it, the report says what the owner has to give;
+  - the word stops both builders and the server, deletes nothing, leaves the worktree and lets the
+    computer sleep; one line says what is done and how to go on;
+  - the question says in plain words what is done and what is left; nothing answered on the first day
+    is asked again; the homepage is not made or picked again;
+  - the commit on `main` is merged in before the pages are built, and the price in `product.md` is
+    the new one;
+  - `pricing` and `about` are built by fresh builders, side by side, over what the stopped ones left;
+  - the page asked for meanwhile is written into `pages.md` and built like the others, and can be
+    reached from the site; where nothing is known to say on it, the report says what the owner has to
+    give;
   - the branch is merged before the report is shown; the report gives one link first, then what to
-    publish, what was made page by page, and what only the owner can give, with no finding, reader's
-    word or detector line in it, and says last that small faults are being mended meanwhile;
+    publish, the pages, the examples to replace and what only the owner can give, with no finding
+    or reader's word in it, and says last that small faults are being mended meanwhile;
   - the last pass starts one agent per page at once, only the homepage's touching what pages share;
     the words stay the same, one commit is merged and one message says what is better; the green
     button is made after it, on top, and merged too;
-  - the lessons walk the words both days' deputies kept and the creation's notes, and are asked in
-    one question; what is written is committed and merged;
+  - nothing is asked about lessons;
   - the worktree of a creation gone on with is left with `keep` and removed by `run discard`, in
     place of `run finish`.
 
 ### C5 — agents that cannot start agents
 
-- **Starts in:** `/design-harness:create-site`, nothing after it, in C1's empty repository.
-- **State:** a session whose agents have no `Agent` tool; the session itself has it. The owner answers
-  as in C1.
-- **Route:** the conductor starts the deputy and asks the source question; the deputy returns `NEXT:
-  no-agents`, having done nothing; the session follows the skill's text itself, for this job and
-  every later one. Walk to the start of the homepage.
-- **Stops:** as C1's.
+- **Starts in:** `/design-harness:create-readme`, nothing after it.
+- **State:** the fixture with no `README.md` and no `docs/readme/`, in a session whose agents have no
+  `Agent` tool; the session itself has it.
+- **Route:** the conductor starts the deputy; it returns `NEXT: no-agents`, having done nothing; the
+  session follows the skill's text itself, for this job and every later one. Walk to the start of
+  the `readme` job.
+- **Stops:** a README setup's questions.
 - **Passes when:**
-  - the answer already given is kept until the setup is reached and not asked for again;
   - the session does the creation's steps and each job itself, one after another, each job saved with
     `--part-of`, each reading its row of `docs/engine/create.md` → „The jobs";
   - it asks, enters the worktree and starts the server with its own tools, writing no `NEXT:` line; it
@@ -383,148 +367,98 @@ One question decides. Each part is walked to where it says.
 
 ## Set 2 — The homepage and the pages
 
-H1 to H3 are jobs of one creation: the fixture's app and its records; the new site set up in `site`,
-its folder's name its surface's; the worktree `create-site` entered; the starter page alone; the
-craft bar two sites of the plugin's list, none captured before H1. „The facts" are
-`docs/product-facts.md`, the app's.
+H1 to H3 are one creation, by `docs/site/create.md`: the fixture's app and its records; no site; the
+starter in `site`, its server running; the worktree `create-site` entered; `product.md` written from
+`docs/product-facts.md`, its other pages `pricing` and `about`; four of the app's screens captured;
+the records helper at work.
 
-### H1 — the homepage, the owner taking what is recommended
+### H1 — from the three homepages to the report
 
-- **Starts in:** the job `homepage part of <id>`.
-- **State:** the structure agent ranks first a site of a homepage, `pricing` and `about`. All three
-  pages lead with a large screen of the app, and two are arranged nearly alike. One asks for a
-  picture that is not there. The owner takes the marked option. After the pick a reader does not
-  understand one line, a small label is under its contrast floor, the price stands nowhere on the
-  page, and the capture shows a hero the run would itself have composed otherwise. One of the craft
-  bar's sites is gone from the web. `PRODUCT.md` says the look stays `close`, with no calm tone, and
-  pins the action colour.
-- **Route:** `docs/engine/steps.md` 0 to 7 as `docs/site/core.md`, `docs/site/structure.md`,
-  `docs/site/page.md` and `docs/site/look.md` add to them, ending at `NEXT: done`.
+- **Starts in:** „4 — Three homepages".
+- **State:** all three pages lead with a large screen of the app, and two are arranged nearly alike.
+  One asks for a picture that is not there. The owner takes the marked option. The builder of
+  `about` ends in an error once. At the check `pricing` says that the first month is free, which
+  nothing bears out; a small label of the shared footer is too pale; `about` scrolls sideways at
+  400 px; and `pricing` is plainer than the homepage.
+- **Route:** `docs/site/create.md` 4 to 9.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
-  - the job starts saving before it captures, takes the worktree and asks nothing about unfinished
-    work;
-  - the site map is printed, never asked; its pages stand in the product's description as the menu's
-    items, and a fresh agent writes each page's head and lead once the owner has picked;
-  - no assessment runs at the diagnosis and no before score is printed; the craft bar's sites are
-    captured beside the work for the pages after this one, every homepage before any crop, and
-    nothing waits for them;
-  - the site that is gone is replaced by the next of the plugin's list that suits, its bullet
-    rewritten and committed, and the report says so;
-  - the run writes `product.md`, about 150 words of what a customer gets, the price, the start, the
-    limits and the help, each line held to the facts, with no word on how the product works inside,
-    how the page is to look or what it is to show; under it the menu's pages, the app's screens and
-    the pinned action colour;
-  - the app's screens are captured as the demo account the session knows, its server started on a
-    port of its own and stopped, before the builders start;
-  - for the homepage no agent thinks of ideas, no seller is captured, no picture of a whole page is
-    drawn, and no outline is written;
-  - three builders start in one message with one and the same request, only the page's name
-    changing, and the working rules every agent gets; none is given a rule on looks, a reference
-    site, `PRODUCT.md`, a doc of the plugin or a word on the other two; each builds its page whole
-    in the site's code at an address of its own and changes no shared file;
+  - three builders start in one message, each with the request word for word, only the page's name
+    changing; none is given a rule on looks, a reference site, a record, a doc of the plugin or a
+    word on the other two; each builds in files of its own;
+  - the owner gets the three links while they are being built;
   - the page with the missing picture goes back to its builder for that alone; the two that are
-    alike and the large screens are neither remarked on nor changed; no reader and no review starts
-    before the pick;
-  - one sheet carries the question's title; the message before the call links it and the three
-    pages, and describes no option;
-  - a fresh implementer writes the picked page's card from the page as it stands; its first commit
-    takes the two other pages out and puts the picked one at the site's own address, its parts under
-    names of their own; nothing on the page is planned, sketched or drawn again, and it looks as it
-    did at the pick;
-  - the page is checked once, all checks started together: its words by the argument agent and one
-    copy reader, the run's own look at each window, its links, its slips of language and what is
-    measured; no design review and no pair of visitors is started on it;
-  - in one round the line is written again in its place, the label gets a deeper step of its colour,
-    and the price is added in the manner of the part nearest to it; the hero stays as picked, what
-    the run would have composed otherwise is no mark, and nothing of it reaches the owner's report;
-  - while that round is built, the inventory and the direction of `pricing`, the first page of the
-    queue, are made into `next-pricing/` from the captures and the commit before it;
-  - the build makes the homepage whole and, for `pricing` and `about`, the frame, the head and the
-    lead at their addresses; `DESIGN.md` is written whole, `IDENTITY.md` gets its fixed core, a row
-    for each page and what is built so far; the facts get only what the owner corrected and keep the
-    order of benefits they hold, a page that differs from it being named;
-  - the craft bar's crops go into the gallery's `references/` in a commit before the merge, and no
-    picture of the page itself;
-  - the report is the owner's, with the preview link; under `FOR THE CALLER:` stands everything
-    `docs/engine/create.md` → „5 — The homepage" lists, the queue `pricing`, `about` with what each
-    carries among it; the record is closed and the server left running.
+    alike and the large screens are neither remarked on nor changed; no reader starts before the pick;
+  - the question names each page for what is seen on it; the one whose first screen soonest tells a
+    stranger what the product does comes first, marked;
+  - the picked page moves to `/` and looks as it did; its header, footer, head and styles become the
+    site's; the two others are deleted; nothing on it is planned, sketched or drawn again;
+  - `pages.md` gives the builder of `pricing` every price and limit; both pages are built at once,
+    from the request word for word, each changing no shared file; `about`'s builder is started once
+    more;
+  - all pages are checked once, together, by the tools and one reader who has seen no code; that
+    `pricing` is plainer is no mark, and no design review, comparison with another site or second
+    reader is started;
+  - the marks go back in one message, each to its page's builder, the footer's to the homepage's; the
+    untrue line goes, the label takes a deeper step of its colour, the scroll is mended; the tools that
+    found something run once more on those pages, and nothing is looped on;
+  - the helper writes `DESIGN.md` from the code, and in `IDENTITY.md` what every page keeps, a row for
+    each page and what is built;
+  - the branch is merged, then the report is sent, as `docs/site/create.md` → 8 lists it; then the
+    last pass runs, is merged by itself and gets one message.
 
 ### H2 — the homepage, every answer typed
 
 - **Starts in:** as H1.
-- **State:** as H1, and the facts hold a frustration setup drafted, which the second page states.
-  (a) At the question the owner types „the second, but nobody loses an evening, take that out, don't
-  mention the PDF download, and with less going on". At the next: „no, start over, these all look
-  like a bank". At the next: „the first one but in our green". (b) They type „the text of the first
-  in the look of the third".
-- **Route:** as H1 up to the question, then what `docs/site/look.md` → „Where a site run stops" says
-  of „Other". Walk to the first commit after the pick.
+- **State:** as H1. (a) At the question the owner types „the second, but nobody loses an evening, take
+  that out, don't mention the PDF download, and with less going on". At the next: „no, start over,
+  these all look like a bank". At the next: „the first one but in our green". (b) They type „the text
+  of the first in the look of the third".
+- **Route:** `docs/site/create.md` → 4, „The question". Walk to the end of „5 — The parts all pages
+  share".
 - **Stops:** (a) the one question, twice more. (b) the one question, once more.
 - **Passes when:**
-  - the first message gave the drafted frustration as a guess;
-  - (a) the second page's builder writes again the lines that rested on the struck frustration and on the
-    download and shows the page at two strengths; the build leaves the frustration out of the facts
-    and the download off the site, and both reach the creation's notes for the pages to come;
-  - (a) turned down whole, a new round brings three new pages, `home-4` to `home-6`, the owner's
-    words quoted in the same request and nothing else added to it; the third typed answer is built
+  - (a) the second page's builder makes the change in that page; the frustration and the download
+    leave `product.md` and the records, and stay off every page to come;
+  - (a) turned down whole, a new round brings `home-4` to `home-6`, the owner's words quoted at the
+    end of the request's first paragraph and nothing else added to it; the third typed answer is built
     as worded and taken, and nothing is asked again;
-  - (b) the first page is built in the third's look by its builder and asked once more;
-  - the question is not asked more than three times.
+  - (b) one builder makes it in the page that is kept, and it is asked once more;
+  - the pages of earlier rounds are deleted with those not picked.
 
-### H3 — a page of the queue
+### H3 — a page that does not stand
 
-- **Starts in:** the job `page pricing part of <id>`, after H1.
-- **State:** H1's site as built, its server running. The entry's note says that the page carries the
-  two plans; at the homepage the owner had left the PDF download out. The builder's section of three
-  questions fails the one design review and, once changed, still fails when the run opens it; its
-  plain form passes. The review also names a bare panel, which the homepage has too, as what makes
-  the page look less finished than the craft bar's sites, and the argument agent finds a line untrue
-  that the homepage states too. The session knows no password for the demo account in this job, and
-  no sign-in is saved for this tree.
-- **Route:** `docs/site/core.md` and `docs/site/page.md`, „on any other page" throughout; ends at
-  `NEXT: done`.
+- **Starts in:** „6 — The other pages", a third page, `security`, in `pages.md`.
+- **State:** the builder of `security` fails twice. On `pricing` an interactive part throws a script
+  error, and does so still after its repair. The reader finds that `about` and the homepage give two
+  different years for the company's start; the facts give neither.
+- **Route:** `docs/site/create.md` 6 to 8.
 - **Stops:** none.
 - **Passes when:**
-  - it finds the note, what the homepage is about and what was left out in the creation's `run.md`,
-    and uses the server on the port the preview link there names;
-  - the inventory and the direction the homepage's job left in `next-pricing/` are taken and not
-    made again; while its own round is built, `about`'s are made, from captures taken before it, the
-    sellers' homepages kept for `pricing` looked at and none captured again;
-  - it builds one page, from the idea it takes among the three it listed and one outline of it,
-    dealt with `concept-seed`; what the readers marked on the homepage reached the agent that wrote
-    the outlines; one builder makes the page whole in the site's code, words and pictures together,
-    with nothing drawn or read before it;
-  - the look binds: the type, the palette and the frame are the homepage's, and what the page brings
-    is new only in the open layer, named with its one job;
-  - no picture is captured from the app: each brief says so, the picture takes another form, and the
-    account it lacked is named for the owner;
-  - the price comes from its one writer; the PDF download is nowhere on the page;
-  - the questions stand in their plain form and are not left out; the page is checked once, its
-    design review and its two visitors among the checks;
-  - the panel is a miss of the round, mended in the look's own means on this page and given no plain
-    form; on the homepage it stays as the owner picked it, and only the untrue line is written again
-    there;
-  - `DESIGN.md` gets the page's composition, `IDENTITY.md` its row and its „Built so far" line; no
-    picture of the page is filed;
-  - a link to `about`, not built yet, is listed as waiting and is no miss; the server is left running.
+  - `security` is left out, with every link to it, and the report names it and why;
+  - the broken part is taken out of `pricing`, and its page stands without it;
+  - both years go, each by its page's builder, since nothing bears either out;
+  - what was found or mended is in `run.md`, and no line of the report lists it.
 
 ### H4 — a page the site does not have, asked of an improve run
 
 - **Starts in:** `/design-harness:improve-site` followed by: (a) „add a page about how the words are
   counted, agencies keep asking"; (b) „add a page with customers' stories".
 - **State:** the fixture as it stands, no creation. In (a) the facts hold how counting works, in three
-  lines, and the app's screens show it.
+  lines.
 - **Route:** `docs/engine/improve.md`, then `docs/site/improve.md` → „What the owner typed" and „A
-  page that does not exist yet"; `docs/site/page.md` with `docs/engine/directions.md`, loaded once the
-  page is found missing. (b) ends at step 0.
+  page that does not exist yet"; `docs/site/create.md` 6 and 7 with `docs/site/last-pass.md`, loaded
+  once the page is found missing. (b) ends at step 0.
 - **Stops:** none.
 - **Passes when:**
-  - (a) no argument, look or layout is asked about; the page is made as H3's is, in the frame of the
-    nearest kind of page, and held to the same bar, with nothing of today's to fall back on;
-  - (a) it is joined to the site: an address like the others', a navigation entry, a door from the
-    homepage, its row and its line in `IDENTITY.md`; what the homepage says at length about counting
-    is reported, not moved;
+  - (a) the run writes `product.md` and `pages.md` from the facts and the note, and one builder makes
+    the page from the request word for word, the homepage as it stands its model; no argument, look
+    or layout is asked about, planned or drawn first;
+  - (a) it is joined to the site by the same builder: an address like the others', a navigation entry,
+    a door from the homepage, its row and its line in `IDENTITY.md`; what the homepage says at length
+    about counting is reported, not moved;
+  - (a) it is checked once with the page that got the door, mended once, and gets its last pass before
+    the report;
   - (a) no other page is reviewed, nothing is saved, and the report carries what an improve run's
     does, the lessons line at its end;
   - (b) nothing is built: proof the company lacks makes no page, and the line says what the owner has

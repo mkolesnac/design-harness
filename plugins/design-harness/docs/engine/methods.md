@@ -9,9 +9,7 @@ section: whoever is handed a section is handed them with it. Nothing here is a s
 its own.
 
 - **What a method finds goes into the return the passage that hands it asks for**:
-  Assessment A's as a finding in its return like any other; the structure agent's as
-  its site maps and ranked structures (`docs/site/structure.md` → „The structure pass");
-  the state catalogue's as states the orchestrator writes onto the capture list
+  Assessment A's as a finding in its return like any other; the state catalogue's as states the orchestrator writes onto the capture list
   (`docs/engine/steps.md` → 2). The design health score stays the before → after measure. No method here
   writes a file into the project or gives a severity of its own: the walkthrough's
   „passes", „hesitates" and „fails" say which steps are findings, and how much each

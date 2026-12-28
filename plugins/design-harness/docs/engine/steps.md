@@ -30,11 +30,10 @@ with the three rules that open its file. Judging rules live there and in the sur
 
 ## A creation's jobs
 
-A job of a creation (`homepage`, `page <page>`, `app`, `new-look`, `screens`, `readme`) takes these
+A job of a creation (`app`, `new-look`, `screens`, `readme`) takes these
 steps too, and differs from an improve run only here and as `docs/engine/create.md` says. It asks
-nothing but the one question its creation gives it (which of three homepages, for `homepage`;
-whether the whole app gets the look, for `new-look`; whose screens a screenshot shows, for `readme`)
-and a sign-in the session lacks (2; a site's jobs and an `app` job not even that): wherever else a
+nothing but the one question its creation gives it (whether the whole app gets the look, for
+`new-look`; whose screens a screenshot shows, for `readme`) and a sign-in the session lacks (2; an `app` job not even that): wherever else a
 step asks or leaves a choice open, it takes its recommended answer and says so in its report, with
 the runner-up. What only the owner can decide or give goes into its report's `FOR THE CALLER:` part
 (`docs/engine/deputy.md`), one „what needs the owner" line each: the decision, the job's
@@ -192,8 +191,7 @@ Then:
   this conversation, so every agent prompt carries the section's whole-run bullets verbatim, and the
   rules under the headings of the steps the agent works in, with the files they name by path — save
   a blind agent's: an agent whose prompt the procedure lists whole, as one that „gets only" what it
-  reads (the site's copy reader and writer, `docs/site/copy.md`; the builders of a new site's
-  homepages, `docs/site/look.md` → 3; the agent that checks the before findings, 6, item 2; every
+  reads (the site's copy reader and writer, `docs/site/copy.md`; the agent that checks the before findings, 6, item 2; every
   reader run through `design-harness blind-read`) gets only what its passage gives it, since a rule
   it has read is what its reading must not have seen. A rule reaches a blind reading only where the
   rule names that reading.
@@ -356,23 +354,23 @@ in: every tool above run with `--surface <s>` against its server loads the surfa
 for this tree (`docs/settings.md` → „The saved sign-ins") before its first page. Before any agent
 that captures this surface is spawned, the orchestrator makes sure one is saved, once per tree and
 surface; where `<stateDir>/sign-in/<tree>/<s>.json` exists (`config show` gives `stateDir` and
-`tree`), nothing is asked — save where the procedure asks whose sign-in it is and neither this
-session nor the saved run's notes say (a site's pictures of the product: `docs/site/app-pictures.md`
+`tree`), nothing is asked — save where the procedure asks whose sign-in it is and this session
+does not say (a site's pictures of the product: `docs/site/app-pictures.md`
 → „Its sign-in"):
 
 - **The account** is the one the procedure names (for a site's pictures of the product, the demo
   account the owner names). Its credentials come from the session: the variables of the environment
   the captured surface's „Design-run instructions" name for that account (under `### 2 — Capture`),
   or what the owner told the session for this tree. Where the session has none, ask the owner once
-  (`AskUserQuestion`: the account's e-mail and password, or „I'll sign in myself in the browser"); a
-  site creation's jobs ask nobody. Never write the credentials down — not in the scratchpad, a states file, the report or a record; where the
-  session has them as variables, pass the variables, not their values (`--user "$<VAR>" --password
+  (`AskUserQuestion`: the account's e-mail and password, or „I'll sign in myself in the browser").
+  Never write the credentials down — not in the scratchpad, a states file, the report or a record;
+  where the session has them as variables, pass the variables, not their values (`--user "$<VAR>" --password
   "$<VAR>"`).
 - **Sign in** with `design-harness login <s> --base <the surface's URL> --user <u> --password <p>`;
   with the owner's „I'll sign in myself", `design-harness login <s> --base <URL>` run in the
   background — a headed browser opens on the sign-in page, and the state is saved once the owner has
   signed in. A failed sign-in exits 2 with the page's text and its error message: show it to the
-  owner and, save in a site creation, ask again once. Where no sign-in was saved for this tree before, the run's report (7)
+  owner and ask again once. Where no sign-in was saved for this tree before, the run's report (7)
   says in one line that one was saved, and as which accounts (each by its e-mail; never a password).
 - **A tool that stops with exit 3** has no saved sign-in for this tree, or the app has expired it (a
   page went to the sign-in page): sign in again as above, then run the tool again. The sign-in page
@@ -500,8 +498,7 @@ yet.
     pattern, it returns a **page-level finding** that stands above the per-section findings, and
     proposes the body anew from what each section holds — several parallel items as a grid or tabs,
     a sequence as steps, one proof as one picture or one number, a claim believed from a sentence as
-    type alone (on a site, only where its heading makes the point on its own: `docs/site/page.md` →
-    3 → „Each section makes its point to a visitor who skims") — merging or splitting sections where
+    type alone (on a site, only where its heading makes the point on its own: `docs/site/page.md` → „Each section makes its point to a visitor who skims") — merging or splitting sections where
     the content asks for it. A section that claims more than its heading says is a finding of its
     own: each claim gets a heading of its own, or moves to the section that is its.
   - **It looks for improvements, not only defects**: a different layout, section order, structure or
@@ -561,8 +558,8 @@ narrower fix is built, and the rule named under „what needs the owner".
 - **Rework** — a part, or the whole page or screen, needs another composition than the one it has,
   which no local fix gives it. One version is drawn, in the look the surface has, as the procedure
   says; where its checks fail it is mended once, and failing again, today's stays and the report
-  says so. In doubt between fixes and a rework, the fixes. A page a creation makes, or a new page of
-  a site, is made whole instead (`docs/site/page.md`; a README, `docs/readme/core.md`).
+  says so. In doubt between fixes and a rework, the fixes. A new page of a site is
+  made as `docs/site/create.md` → 6 says, a new README as `docs/readme/core.md` does.
 - **Structural** — at least one structural proposal is worth building. Its build goes through step
   5's structural route, built in the run phase by phase.
 
@@ -616,37 +613,13 @@ reads when they like, not a question the run waits on:
 
 Every one of these is the owner's to undo after seeing the result.
 
-**A choice between pictures is made on one sheet**, a site's three homepages alone
-(`docs/site/look.md`). The sheet, the message and the question each say what the other two do not,
-save what a stop has two of them say, since the question may be all the owner sees:
-
-- **The sheet shows the options.** `design-harness option-sheet --numbered --out
-  <scratchpad>/<name>.png --title "<the question's first sentence>" --note "<what a column is, and
-  that these are sketches where they are>" --option "<name>" <abs path>::<caption> … [--recommended]
-  --about "<one sentence>" …`, a column per option, in the question's order (the tool refuses an
-  option without a picture), every column's pictures in the same order and one that only some
-  options have last. `--about` says what kind the option is and, where its card or its mock settles
-  that by then, what a still cannot show: where it moves, or why it stays still. What the procedure
-  has reach the owner beside a picture — a reader's mark, a place — goes into that picture's
-  caption, in plain words. The orchestrator makes the sheet once what its recommendation rests on is
-  back, save where the procedure says otherwise.
-- **The message links the sheet,** right before the call: first `design-harness show <the sheet's
-  absolute path>`, which opens the sheet on the owner's screen and prints its link line, then that
-  line pasted as the reply's own text (in a cloud session, the sheet attached to that message
-  instead, as `show` says there). The `require-sheet-link` hook refuses the question about a sheet
-  `option-sheet --numbered` made, the one that carries its title, until the sheet
-  has been through `show`; a sheet a redraw under another name replaced is forgotten with
-  `design-harness show --drop <path>`. Beside it stands, a line each, only what holds whichever
-  option is picked and is on neither the sheet nor the question (an example that is made up). It
-  describes no option and links none of the captures and mocks behind the sheet, but for the page of
-  an option that stands built, with what to try there in a line. An owner who asks to see one
-  larger gets its capture's link.
-- **The question decides.** Its first sentence is the sheet's title, word for word (the hook knows
-  the question's sheet by it), and it is worded as the owner reads it, never in the procedure's own
-  („look", not „design language"; „layout", not „composition"), and its text says what „Other" takes
-  and what its stop has it say, with no file's path. An option carries its column's number and name;
-  its description is one plain sentence on what speaks for it and what against it, which repeats
-  nothing of `--about`, and what its stop has it say besides.
+**The message links the sheet.** Where the owner is to judge from a side-by-side sheet (an app's new
+look: `docs/ui/new-look.md`), the message right before the question links it: first `design-harness
+show <the sheet's absolute path>`, which opens the sheet on the owner's screen and prints its link
+line, then that line pasted as the reply's own text (in a cloud session, the sheet attached to that
+message instead, as `show` says there). A question is worded as the owner reads it, never in the
+procedure's own terms („look", not „design language"; „layout", not „composition"), and names no
+file's path; an option's description is one plain sentence on what speaks for it and what against.
 
 Never open a browser or a window for the user, but for the sheet or picture `design-harness show`
 opens in the system's picture viewer and the sign-in window of 2 → „Signing in"; never hand over an
@@ -826,10 +799,7 @@ When the build reports:
    changes the others — and after a round that changed markup or styles the builder runs the
    detector again over the pages it changed. **Two fix rounds at most**; a residual miss, and one
    whose fix would change the surface's look itself, is reported, not looped on; where the run
-   itself drew or rewrote what still fails and today's was sound, today's is put back. On a site's
-   page made whole there is one round, a fix that changes what was drawn is built, and what still
-   fails goes as `docs/engine/create.md` → „No flaw is left for the owner" says; on a new site's
-   homepage, as `docs/site/page.md` → 6 does.
+   itself drew or rewrote what still fails and today's was sound, today's is put back.
 
 **A correction the owner makes**, once the result is before them, is a new dated section of the
 spec, built by a fresh agent from that section (split into consecutive builders, one per area, when

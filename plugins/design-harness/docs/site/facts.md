@@ -7,8 +7,7 @@ catch-up brings it up to date together with the pages that state it (`docs/site/
 follow this file. Sessions working on the product never edit the facts: each would draw its own
 line between a feature and a detail, so the file would bloat and still go stale.
 
-Every other run reads the facts as they stand and reports their staleness. A creation's build adds
-to them only what the owner corrected (`docs/site/page.md` → 5).
+Every other run reads the facts as they stand and reports their staleness.
 
 **The code the facts are checked against** is the roots of the project's surfaces of kind `ui`
 (`surfaces.<u>.root` of each — the product's own code), read from `design-harness config show` run
@@ -188,15 +187,9 @@ from it:
   they say no, the benefits — is taken as `PRODUCT.md`, a card or the owner states it, with the
   mark it carries there or none. Only what none of them states is drafted, as setup drafts it, and
   marked „(drafted by Claude, `<date>`)".
-- **The „May be shown" line** is left out, unless the owner said what may be shown: a creation asks
-  for it where it is missing (`docs/engine/create.md` → „2 — Setup").
+- **The „May be shown" line** is left out, unless the owner said what may be shown.
 - **A fact none of these holds is left open, never asked and never guessed**: the price, what a
   visitor can do today (the „Stage" line), what the product never does, each a line under „Open —
   needs the owner".
 - **The report** says that the file is new, and lists its drafted and its open lines for the owner
   to correct or fill.
-
-## The ranking of the homepage
-
-Where the facts' „Ranking" holds no line for the homepage, the creation that builds the homepage
-writes it from the page as built, in the form `docs/site/page.md` → 5 gives.
