@@ -12,10 +12,11 @@
  *       --scratch <the session's scratchpad> [--surface <s>] [--scope <page>] [--words … ] [--replace <id>]
  *       the same for one job of the creation <id>: it is listed only with that run's id, and
  *       goes when that run is finished or thrown away
- *   design-harness run save [--step "<step>"] [--entered-tree] [--id <id>]
+ *   design-harness run save [--step "<step>"] [--entered-tree] [--goes-on] [--id <id>]
  *       saves the run's folder; with --step, records the step as finished, once run.md in
  *       that folder has a section headed with the step's name; --entered-tree says that
- *       the worktree this runs in was made by the run
+ *       the worktree this runs in was made by the run; --goes-on, with the report's step, says
+ *       that work follows it, so the computer is kept awake until the next step is saved
  *   design-harness run list [--command <c>] [--all] [--part-of <id>]
  *       the unfinished creations, the last saved first (--all: the reported ones too): each
  *       one's request, finished steps, answers and branch; with --part-of, that one's jobs
@@ -43,7 +44,8 @@
  *       drops a reported run whose branch the owner merged, where the run merged none)
  *
  * While a creation works, a Mac is kept from going to sleep by itself (`awake.mjs`): from `start` or
- * `resume` until its report is saved, `pause`, `finish`, `discard`, or the end of the Claude session.
+ * `resume` until its report is saved (without `--goes-on`), `pause`, `finish`, `discard`, or the end
+ * of the Claude session.
  * `start` and `resume` say in a line whether it is.
  *
  * The record is <main tree>/.design-harness/runs/<id>/ (`runStore.mjs`). The session is
@@ -113,7 +115,7 @@ function main() {
     console.log([`run: ${run.id}`, `folder: ${run.folder}`, `notes: ${join(run.folder, NOTES_FILE)}`, ...(awake ? [awake] : [])].join('\n'));
     if (earlier.length) console.log(['answers of the run this one replaced:', ...answerLines(earlier)].join('\n'));
   } else if (opts.verb === 'save') {
-    const { run, copied } = saveRun(ctx, { id: opts.id, step: opts.step, enteredTree: opts['entered-tree'] }, me);
+    const { run, copied } = saveRun(ctx, { id: opts.id, step: opts.step, enteredTree: opts['entered-tree'], goesOn: opts['goes-on'] }, me);
     console.log(`saved ${run.id}${opts.step ? ` after „${opts.step}"` : ''} (${copied} file${copied === 1 ? '' : 's'} new or changed)`);
   } else if (opts.verb === 'list') {
     const rows = listRuns(ctx, opts, me);

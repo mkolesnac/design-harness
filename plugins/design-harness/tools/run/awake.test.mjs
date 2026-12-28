@@ -9,7 +9,7 @@ import { afterAll, beforeEach, describe, expect, test } from 'vitest';
 
 import { makeRepo, tempDir } from '../../tests/helpers.mjs';
 import { HOLD_HOURS, awakeLine, holdAwake, letSleep, processStart } from './awake.mjs';
-import { endAll, record, session, start, windowProcess } from './runTestHelpers.mjs';
+import { endAll, note, record, session, start, windowProcess } from './runTestHelpers.mjs';
 
 afterAll(endAll);
 
@@ -94,4 +94,32 @@ test('`run pause` keeps the run saved, from the creation and from one of its job
   expect(s.run(repo, 'pause').out).toContain(`run ${id} is paused`);
   expect(JSON.parse(readFileSync(join(record(repo, id), 'awake.json'), 'utf8'))).toEqual({ paused: true });
   expect(s.run(repo, 'list').out).toContain(id);
+});
+
+test('a report saved with `--goes-on` lets go only once the next step is saved', () => {
+  const repo = makeRepo();
+  const s = session('sess-goes-on', { pid: windowProcess() });
+  const { id, folder } = start(s, repo);
+  const file = join(record(repo, id), 'awake.json');
+  // A hold whose process has ended: what is tested is whether a save drops it.
+  writeFileSync(file, JSON.stringify({ pid: 2 ** 22 + 77, start: 'gone' }));
+  note(folder, '7 — Report', '8 — The last pass');
+  expect(s.run(repo, 'save', '--step', '7 — Report', '--goes-on').err).toBe('');
+  expect(s.run(repo, 'save').err).toBe('');
+  expect(existsSync(file)).toBe(true);
+  expect(s.run(repo, 'list').out).toContain('no unfinished run');
+  expect(s.run(repo, 'save', '--step', '8 — The last pass').err).toBe('');
+  expect(existsSync(file)).toBe(false);
+});
+
+test('a run gone on with after its report is not held for what followed it', () => {
+  const repo = makeRepo();
+  const s = session('sess-back', { pid: windowProcess() });
+  const { id, folder } = start(s, repo);
+  note(folder, '7 — Report');
+  s.run(repo, 'save', '--step', '7 — Report', '--goes-on');
+  const file = join(record(repo, id), 'awake.json');
+  writeFileSync(file, JSON.stringify({ pid: 2 ** 22 + 77, start: 'gone' }));
+  expect(s.run(repo, 'resume', id, '--scratch', s.scratch).err).toBe('');
+  expect(existsSync(file)).toBe(false);
 });

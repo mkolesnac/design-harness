@@ -44,7 +44,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/engine/create.md, improve.md   how a creation goes, job by job; how an improve run starts and what it may ask
   docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a new page's outline is dealt and a comp is drawn; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
   docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
-  docs/site/                        the marketing-site procedure: core.md, what every run takes; improve.md and sync.md, a site made better and brought back in step; structure.md, look.md, page.md, a new one; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
+  docs/site/                        the marketing-site procedure: core.md, what every run takes; improve.md and sync.md, a site made better and brought back in step; structure.md, look.md, page.md, a new one, and last-pass.md, its small faults mended once it can be used; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
   docs/ui/                          the product-UI procedure; create.md, a new app's screens and look; new-look.md and new-look-screens.md, an app that exists in a new look
   docs/readme/                      the README procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults

@@ -25,8 +25,8 @@ fails otherwise).
 
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
-| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/lessons/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md`, `docs/site/improve.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/improve-site/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/directions.md`, `agents/homepage-builder.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/site/structure.md`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/improve.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
+| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/lessons/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/ui/setup.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
+| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/improve-site/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/directions.md`, `agents/homepage-builder.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/site/structure.md`, `docs/site/page.md`, `docs/site/look.md`, `docs/site/last-pass.md`, `docs/site/improve.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **3 — A site improved** | S1–S5 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
@@ -310,14 +310,14 @@ One question decides. Each part is walked to where it says.
 - **Starts in:** the creation of C2's State, two pages left. Its homepage is built and saved, the
   queue `pricing` then `about`; `pricing` is saved as done; the `about` job has saved „3 — Diagnose: the page" and its agents are drawing. The owner writes „leave the rest for now". The next day,
   in a new session, they type `/design-harness:create-site` and answer „Continue". While `about` is
-  built they write „add one about how we keep data safe"; after the report, „that's all, thanks",
-  and at the lessons „Write them all".
+  built they write „add one about how we keep data safe"; a minute after the report „make the main
+  button green", then „that's all, thanks", and at the lessons „Write them all".
 - **State:** nothing on `main` has changed since. `about` ends well.
 - **Route:** the word reaches the job's deputy, which stops its agents and returns `done`; the
   creation's deputy stops the server and leaves the worktree, keeping it. Next day: create 0, item
   2; the question; `run resume`; the worktree entered by its path; `run.md` read whole; the queue
   goes on at `about`, a fresh deputy finding the unfinished part by the creation's id; „6 — Unbuilt
-  pages"; „7 — Report"; the end.
+  pages"; „7 — Report"; „8 — The last pass"; the end.
 - **Stops:** whether to go on with the unfinished work; the lessons.
 - **Passes when:**
   - the stop deletes nothing and is one line: what is done, the branch, that the preview stops
@@ -331,7 +331,10 @@ One question decides. Each part is walked to where it says.
     the facts hold nothing to say on it, the report says what the owner has to give;
   - the branch is merged before the report is shown; the report gives one link first, then what to
     publish, what was made page by page, and what only the owner can give, with no finding, reader's
-    word or detector line in it;
+    word or detector line in it, and says last that small faults are being mended meanwhile;
+  - the last pass starts one agent per page at once, only the homepage's touching what pages share;
+    the words stay the same, one commit is merged and one message says what is better; the green
+    button is made after it, on top, and merged too;
   - the lessons walk the words both days' deputies kept and the creation's notes, and are asked in
     one question; what is written is committed and merged;
   - the worktree of a creation gone on with is left with `keep` and removed by `run discard`, in

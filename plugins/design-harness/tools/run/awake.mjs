@@ -89,7 +89,7 @@ export function letSleep(dir, { paused = false } = {}) {
 
 /** What `run start` and `run resume` print of it, for the run to tell the owner; null where there is nothing to say. */
 export function awakeLine(held, { env = process.env } = {}) {
-  if (held) return 'awake: this computer is kept from going to sleep by itself until the creation has reported or this session ends; closing its lid still puts it to sleep';
+  if (held) return 'awake: this computer is kept from going to sleep by itself until the creation is finished or this session ends; closing its lid still puts it to sleep';
   if (env.CLAUDE_CODE_REMOTE === 'true' || env.DESIGN_HARNESS_KEEP_AWAKE === '0') return null;
   return 'awake: nothing here keeps this computer from going to sleep, and the work stands still while it sleeps';
 }

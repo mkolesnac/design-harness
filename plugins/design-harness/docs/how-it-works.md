@@ -301,6 +301,7 @@ flowchart TD
   pick --> home["Checks its words<br>and mends what is broken"]
   home --> pages["Builds every other page,<br>one after another, asking nothing"]
   pages --> review(["You look at the whole site<br>and ask for changes"])
+  pages --> last["Meanwhile, mends small<br>faults on every page"]
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
   class setup,pick,review you
 ```
@@ -354,8 +355,9 @@ that instead. If you want to decide the pages yourself, name them in the words a
 | You pick one of the three | a few minutes | yes |
 | The homepage you picked is checked and mended | up to an hour, sometimes longer | no |
 | Each other page | about an hour, sometimes longer, one page after another | no |
+| Small faults are mended on every page, once you have the site | about ten minutes | no |
 
-On a Mac, Claude keeps the computer from going to sleep by itself until the site is finished. Keep
+On a Mac, Claude keeps the computer from going to sleep by itself until all of this is done. Keep
 the lid open, since closing it still puts the computer to sleep, and the work stands still
 meanwhile.
 
@@ -378,7 +380,16 @@ so.
 
 **At the end** you get one preview link to the whole site. The report says what to publish
 before the site goes live, and lists what only you can give, such as a real customer's quote.
-The site is merged into your branch once, whole, when the report comes.
+The whole site is merged into your branch when the report comes, and you can use it from then on.
+
+**One last look follows, without you.** Once you have the site, Claude goes over every page at the
+same time and mends small faults: a gap that is too wide, an edge that is slightly off, a label that
+is too small, text that covers a picture. The words, the pictures and the layout stay. It takes about
+ten minutes. The preview may reload by itself meanwhile. Then the fixes are merged too, and one
+message tells you what is better. If you ask for a change in the meantime, it is made right after,
+so your word is the last one. If you close Claude Code before that, you still have the whole site,
+only without these fixes. A page that an improve run adds to your site gets the same look before
+that run's report.
 
 **If the work is cut short**, or you say "leave the rest for now", nothing finished is lost.
 Claude saves each step and your answers as it goes. Type the same command again, and choose:

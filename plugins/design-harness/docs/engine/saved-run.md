@@ -159,9 +159,10 @@ The run then says in one line what it goes on with, and saves as before.
 - **A job** runs `design-harness run finish` right after its report: the creation goes on, and holds
   what the job found in its own notes.
 - **A creation** is saved at its report as „7 — Report": by that name it is no longer offered as
-  unfinished. When the owner says the work is done, it is finished as `docs/engine/create.md` → „The
-  end" says, which removes the record of each job still saved; thrown away, it takes its jobs, its
-  worktree and its branch with it.
+  unfinished (a site's last pass, cut short, is not made again; where the owner waits for it, one
+  line says so, and that the site is whole without it). When the owner says the work is done, it is
+  finished as `docs/engine/create.md` → „The end" says, which removes the record of each job still
+  saved; thrown away, it takes its jobs, its worktree and its branch with it.
 - **One that stops for something the owner must put right first** (a server that does not start, a
   sign-in that fails) is left saved: the same command goes on from there.
 - **A worktree to remove.** `ExitWorktree` removes only a worktree entered by name in this session.

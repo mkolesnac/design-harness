@@ -620,7 +620,7 @@ measurement finds is mended as `docs/site/page.md` → 6 says.
   <scratchpad>/share --surface <s> --base <url> --pages <those pages> --viewports 1200x630`,
   writes each first screen into the site with `design-harness crop <its -first.png> <the served
   public folder>/share/<stem>.jpg --rect 0,0,1200,630`, and commits the pictures on the run's
-  branch by their paths. A correction made after that which changes a page's first screen takes
+  branch by their paths. A change made after that which changes a page's first screen takes
   its picture again.
 - **The site's every link is followed**, on every page and not only the built ones, since a page
   renamed or a section gone breaks the links of pages the run never opened: `design-harness

@@ -21,7 +21,8 @@ on an app's pages) and reads its findings; the file itself is not edited
 Derived works, changed: the guides the plugin's runs used were rewritten as the
 plugin's own text, under the same license, each naming the guides it was
 derived from and what it left out: docs/engine/assessments.md and
-docs/engine/refuse.md (critique, polish, craft floor), docs/engine/directions.md
+docs/engine/refuse.md (critique, polish, craft floor), docs/site/last-pass.md
+(polish, craft floor), docs/engine/directions.md
 with docs/ui/core.md -> "An app's screens" (new-work, shape, visualize, a mode
 guide), docs/engine/fixes.md (the fix playbooks clarify, layout, typeset,
 distill, quieter, bolder, colorize, adapt, harden, onboard, animate, delight,

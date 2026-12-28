@@ -33,7 +33,7 @@ const VALUE_OPTIONS = {
   discard: [],
   merge: [],
 };
-const FLAGS = { start: [], save: ['--entered-tree'], list: ['--all'], resume: ['--take-over'], pause: [], finish: [], discard: [], merge: [] };
+const FLAGS = { start: [], save: ['--entered-tree', '--goes-on'], list: ['--all'], resume: ['--take-over'], pause: [], finish: [], discard: [], merge: [] };
 const TAKES_ID = { resume: true, pause: false, finish: false, discard: true };
 
 /** `{ verb, id, … }` with each option under its name without dashes, or `{ error }`. */
@@ -67,6 +67,7 @@ export function parseArgs(argv) {
   if (verb === 'start' && PARTS.includes(opts.command) && !opts['part-of']) return { error: `--command ${opts.command} is a part of a creation: it needs --part-of <the creation's id>` };
   if (verb === 'start' && CREATIONS.includes(opts.command) && opts['part-of']) return { error: `--command ${opts.command} is a creation, and part of no other run` };
   if (verb === 'start' && opts.words !== undefined && opts['words-file'] !== undefined) return { error: '--words and --words-file are given together' };
+  if (opts['goes-on'] && opts.step === undefined) return { error: '--goes-on goes with --step' };
   if (opts.step !== undefined && !opts.step.trim()) return { error: '--step needs the step\'s name' };
   return opts;
 }

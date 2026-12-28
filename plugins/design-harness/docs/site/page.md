@@ -246,9 +246,8 @@ implementer does this, the page's builder from then on:
    the frame. The other pages of the structure are made in it (`docs/site/structure.md` → 5).
 3. **What nobody checked before the pick:** the page goes through the defect check
    (`docs/site/look.md` → 5), and of `docs/engine/assessments.md` → „The craft floor" what a visitor
-   cannot read, reach or use is put right; the rest of that floor and `docs/engine/refuse.md` are
-   not asked of it. The detector is run once over every page made in its frame
-   (`docs/engine/steps.md` → 5).
+   cannot read, reach or use is put right; the rest of that floor is the last pass's. The detector
+   is run once over every page made in its frame (`docs/engine/steps.md` → 5).
 4. **What stands beside the page:** what a search result, a browser tab and a shared link show
    (`docs/site/core.md` → 5), and the records.
 
@@ -280,11 +279,9 @@ the frame that stands there, as `docs/site/look.md` → 5 says, and:
   surface, how to capture the app (`docs/site/app-pictures.md`).
 
 **The implementer** of either is that builder: beside this it reads what every implementer reads
-(`docs/site/core.md` → 5), `docs/engine/assessments.md` → „The craft floor" and, but for the
-homepage's, `docs/engine/refuse.md`, is bound by the three rules of `docs/engine/steps.md` → „Who
-does what", builds what the card says, checks each motion once (`docs/site/graphics.md` → „How a
-motion is filmed" → „On a page made whole"), and closes with `docs/engine/assessments.md` →
-„Polish", once, before it hands any other page on; the homepage gets none.
+(`docs/site/core.md` → 5) and `docs/engine/assessments.md` → „The craft floor", is bound by the
+three rules of `docs/engine/steps.md` → „Who does what", builds what the card says and checks each
+motion once (`docs/site/graphics.md` → „How a motion is filmed" → „On a page made whole").
 
 ## 6 — Verify: one round
 
@@ -361,6 +358,9 @@ the homepage only the lines written again) through the evaluator (`docs/site/cop
 evaluator"), and the argument agent checks every line that changed since it read the page against
 the facts, once. One it finds untrue is left out, or the earlier line stands where that was true. A
 flaw that is left goes on as above.
+
+**The last pass** (`docs/site/last-pass.md`) follows: now in an improve run, in a creation after
+its report.
 
 ## 7 — Report
 

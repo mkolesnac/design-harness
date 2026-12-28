@@ -436,9 +436,10 @@ attention and patience, types as little as possible and prefers taps and selecti
 ## The craft floor
 
 The checks the builder of a `site` or `ui` surface runs on what it built (`docs/engine/steps.md` →
-5), beside `docs/engine/refuse.md` and its „Craft habits"; a README's builder runs neither. All are
-checked together on the result in each look at a render, never one trip each. The
-spec's direction and its named deviations outrank a check; the builder's own habit does not.
+5), beside `docs/engine/refuse.md` and its „Craft habits" but on a site's page made whole; a
+README's builder runs neither. All are checked together on the result in each look at a render,
+never one trip each. The spec's direction and its named deviations outrank a check; the builder's
+own habit does not.
 
 - **Contrast** — body and placeholder text at least 4.5:1, large text 3:1.
 - **Spacing** — tight within a group, generous between groups, more space above a
@@ -455,11 +456,11 @@ spec's direction and its named deviations outrank a check; the builder's own hab
 
 ## Polish
 
-The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over what
-it built. Where a procedure narrows it (a piece alone, a README), the procedure's words
-hold; on a piece alone (`docs/site/graphics.md` → „A picture redrawn in an improve run") its
-brief, with the readers' words on that piece, stands for the spec wherever this section
-names the spec.
+The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over what it
+built, but on a site's page made whole (`docs/site/last-pass.md`). Where a procedure narrows it (a
+piece alone, a README), the procedure's words hold; on a piece alone (`docs/site/graphics.md` → „A
+picture redrawn in an improve run") its brief, with the readers' words on that piece, stands for the
+spec wherever this section names the spec.
 
 - **Refinement, never a hidden redesign.** It keeps the incumbent look, content,
   behaviour and everything outside the spec's scope. The incumbent is the surface's

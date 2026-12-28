@@ -34,7 +34,7 @@ describe('the arguments', () => {
     [['start', '--command', 'improve', '--scratch', '/s'], '--command'], [['start', '--command', 'sync', '--scratch', '/s'], '--command'],
     [['start', '--command', 'create-site', '--scratch', '/s', '--auto'], 'unknown option'],
     [['start', '--command', 'homepage', '--scratch', '/s'], 'needs --part-of'], [['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a'], 'part of no other run'],
-    [['start', '--command', 'create-site'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
+    [['save', '--goes-on'], '--step'], [['start', '--command', 'create-site'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
     [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'create-readme', '--scratch', '/s', '--replace', '..'], 'not a run'],
     [['list', '--part-of', 'x'], 'not a run'],
   ])('%j is refused', (argv, message) => {

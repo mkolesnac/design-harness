@@ -40,4 +40,5 @@ already") or to go on with an unfinished creation, at setup's questions, once at
 homepages, before them at the app's sign-in where the owner chose at setup to do it themselves, and,
 once the owner says the work is done, at the lessons. It
 ends with its work committed on its worktree's branch and merged into the owner's, the report saying
-so (or why not, naming the branch) beside the preview link.
+so (or why not, naming the branch) beside the preview link. The owner can use the site from then on;
+the run then mends each page's small faults and merges that by itself.

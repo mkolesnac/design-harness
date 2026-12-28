@@ -373,6 +373,7 @@ Apache-2.0, with a `NOTICE` that says what was taken and what changed
   changed;
 - the docs rewritten from Impeccable's guides, each saying what it was derived from:
   `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and `fixes.md`,
+  the last look at a finished page (`plugins/design-harness/docs/site/last-pass.md`),
   the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design principles of an app's screens
   (the section "An app's screens" of `docs/ui/core.md`).
 

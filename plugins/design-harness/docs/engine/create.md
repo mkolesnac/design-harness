@@ -308,6 +308,11 @@ When the last page is done, or, for a README or an app, step 4 has reported:
 
 Saved as „7 — Report": from then on it is no longer offered as unfinished.
 
+## 8 — The last pass
+
+`create-site` alone: each page's small faults are mended (`docs/site/last-pass.md`, read before the
+report).
+
 ## The end
 
 What the owner asks for after the report is made on the branch as `docs/engine/steps.md` → 6 → „A
@@ -363,8 +368,7 @@ the site's that leads nowhere. These are none:
   site's page that refuses automatic visits.
 
 **1 — As the page is built.** Its builder tries, measures and finishes it before it hands it on
-(`docs/site/look.md` → 5), so the round starts from a finished page. The homepage goes through the
-defect check there as it moves in.
+(`docs/site/look.md` → 5). The homepage goes through the defect check there as it moves in.
 
 **2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
 reported only, and all are fixed together in one round. **Only the part that failed changes**: a
@@ -378,10 +382,8 @@ change the ground, a picture or the staging of a page is built like any other, n
 variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
 what it leads with. **A part changed under this section is judged from then on by what its fix was
 to do**, and no longer against its card's line: that it now differs from it is no miss. A P3 issue
-that is nothing else on the list above is no flaw and opens no round. One whose finding names its
-fix (a line that ends in a single word, a gap a few pixels off) is built with the page's misses in
-the round, where there is one and the fix changes nothing the owner picked; else, or where the fix
-breaks something and is undone, it is left, named only in `run.md`.
+that is nothing else on the list above is no flaw and opens no round. It is left to the
+last pass (`docs/site/last-pass.md`).
 
 **3 — The whole page, gone through as a visitor.** Each page a run builds whole is also read whole.
 The capture agent runs `design-harness page-set --page <the page's full after capture at the judging
