@@ -271,9 +271,9 @@ start together, once the records helper is back:
   every page, `product.md`, `pages.md` and the product facts, and no page's code, it lists, line by
   line: what a page says that these do not bear out, a made-up customer, quote or number first (one
   inside something plainly shown as an example is no mark, unless the owner ruled examples out);
-  where two pages contradict each other; what someone who never heard of the product would not
-  understand; and each certain slip of spelling or grammar. It names nothing it would merely word
-  otherwise.
+  where two pages contradict each other; what one of the people the product is for, new to it, would
+  not understand; and each certain slip of spelling or grammar. It names nothing it would merely
+  word otherwise.
 
 **The marks go back to each page's builder**, resumed, all in one message, each with its own page's,
 those of the shared parts to the homepage's. It mends exactly these: an untrue line is made true or

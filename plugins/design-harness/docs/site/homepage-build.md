@@ -13,8 +13,8 @@ composed. It is far shorter than a page, and yours gives each part the room it n
 says what the page is made of, what moves and what can be used, and it holds where a still picture
 cannot show that: a row to pull along is drawn as a grid, a moving thing as one frame of it. The
 picture's lettering and small details are the image model's: the typefaces are those the direction
-names, and the words the direction's or yours, each true to `product.md`. Without a picture, the
-direction is where you start.
+names, and the words the direction's or yours, each true to `product.md` and plain to the people the
+page is for. Without a picture, the direction is where you start.
 
 **The page is rich to look at and light to read.** What the direction wants seen in each part is
 made first, before the layout, and made finished: as a generated picture, a drawing, or in code

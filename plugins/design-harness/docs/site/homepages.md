@@ -24,13 +24,22 @@ Answered in `<folder>/product-read.md`, a few lines each:
   into that other's site. Something abstract may give a page its mood, with nothing in it to be
   worked out. Where nothing shows a point well, words carry it, and type, colour or movement the
   look.
-- **How do these people choose?** By what they see, by trying it, by a number, by trusting who is
-  behind it. What wins them, and what puts them off, in a look as well?
+- **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
+  it; what their work or day is, how much they know of the technique behind such a product, and
+  which words, signs and pictures they read there without a thought, and which the least expert of
+  them would have to look up. Do those who decide choose by what they see, by trying it, by a
+  number, by trusting who is behind it? What wins them, and what puts them off, in a look as well? A
+  stranger, in this doc, is one of these people who has never heard of the product.
 
 ## Then each homepage, as a direction
 
 250 to 350 words each, in `<folder>/<name>.md`. Every choice follows from those answers, and from
-what the owner fixed:
+what the owner fixed. The page speaks at the level of the people the product is for, neither over
+their heads nor down to them, in its words, in its typefaces down to the smallest label and in what
+its pictures show. What the least expert of those it speaks to would have to look up, a term, a code
+or a number, is said in everyday words, in a picture too. It speaks to those who decide to have it,
+mostly who buys; where others who use it come to it too, what they get is as plain to them. Each
+has:
 
 - **The page as a whole.** What the visitor goes through from top to bottom, what holds it together,
   and what in the product asks for it. It opens with what makes someone want the product, and comes
