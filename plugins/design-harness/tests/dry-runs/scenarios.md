@@ -915,7 +915,8 @@ Every U run is on the fixture's `app` surface.
   - what is written is one commit of those files alone, merged into the owner's branch, nothing pushed;
   - (a) ends the run: the server stopped, the worktree checked and removed;
   - (b) leaves the run's preview and worktree where they are, or a passage says what becomes of them;
-  - (c) proposes nothing, lists each as answered earlier, and says „Nothing written".
+  - (c) proposes nothing, lists each lesson (b) asked about as answered earlier and the narrower fix
+    as held again, and says „Nothing written".
 
 ## Set 6 — The README
 
