@@ -406,10 +406,10 @@ not reflect changes it (`docs/site/page.md` → 6).
   core with its build (`docs/site/look.md`).
 - **Passages a project overrides.** A project's „Design-run instructions" may override named
   passages of the plugin's direction and principle docs (`docs/engine/directions.md`,
-  `docs/site/persuade.md`) and items of the „Refuse" list (`docs/engine/refuse.md`) its brief
-  earns, each named with the file it stands in and what replaces it; read them at this step. An
-  override holds wherever the run reads the passage, the roll's own output and the SURFACE RULES
-  it prints included, and the agents that read the passage get the override with it.
+  `docs/site/page.md`) and items of the „Refuse" list (`docs/engine/refuse.md`) its brief earns,
+  each named with the file it stands in and what replaces it; read them at this step. An override
+  holds wherever the run reads the passage, the roll's own output included, and the agents that read
+  the passage get the override with it.
 
   **The „Refuse" list on this site.** Every treatment `IDENTITY.md` records is earned as recorded,
   and in an improve run what the site's stylesheet as built does is the incumbent's, though the list

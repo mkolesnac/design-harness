@@ -833,17 +833,16 @@ list here and the plugin disagree.
   `headline` of `blind-read` with the paragraph `## headline` of `reader.md`, the parts `sections`,
   `section-crops` and `page:<kind>` of `craft-bar`, its `ambition` with the notes it reads, and the
   gallery's `anchors/`.
-- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
-  whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
-  `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`,
-  `engine/refuse`, `engine/saved-run`, `engine/setup`, `engine/steps`, `how-it-works`,
-  `maintaining`, `readme/core`, `readme/run`, `readme/setup`, `settings`,
-  `site/app-pictures`, `site/copy`, `site/core`, `site/facts`, `site/graphics`,
-  `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/persuade`,
-  `site/pictures`, `site/readings`, `site/records`, `site/setup`, `site/structure`,
-  `site/sync`, `site/verification`, `site/voice`, `ui/core`, `ui/create`, `ui/new-look`,
-  `ui/new-look-screens`, `ui/run`, `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a
-  step number inside the doc is not.
+- **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent whole:
+  `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`, `engine/directions`,
+  `engine/fixes`, `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`,
+  `engine/setup`, `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`,
+  `readme/setup`, `settings`, `site/app-pictures`, `site/copy`, `site/core`, `site/facts`,
+  `site/graphics`, `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/pictures`,
+  `site/readings`, `site/records`, `site/setup`, `site/structure`, `site/sync`, `site/verification`,
+  `site/voice`, `ui/core`, `ui/create`, `ui/new-look`, `ui/new-look-screens`, `ui/run`,
+  `ui/second-area`, `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a step number
+  inside the doc is not.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone,
   save that `discard` takes out the entry of what it discards; a project reads it
   through `design-harness config show`, whose output this doc describes („What

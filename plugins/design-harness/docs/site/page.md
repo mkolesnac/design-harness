@@ -66,9 +66,9 @@ again, „What the owner's words change" how theirs are followed; the rest is an
     visitor would want whole, save where their disorder is itself what is told. A row that goes on
     past the window shows that more follows, and the visitor moves it into view, with a mouse as
     well as a finger (`docs/site/graphics.md` → „Motion of any other kind"). What the visitor can
-    change or pull is understood before they touch it, and does what it looks made to do. Nothing
-    keeps what is read from being read. An arrangement that fails is put in order, never flattened
-    into one thing after another, and its idea stays.
+    change or pull is understood before they touch it, and does what it looks made to do; a link
+    reads as a link, a button as one. Nothing keeps what is read from being read. An arrangement
+    that fails is put in order, never flattened into one thing after another, and its idea stays.
 
     It is asked twice: of the idea, and by its builder of the page once it stands, since a page can
     lose on its way down what its idea had. It is then asked of one window after another, each at
@@ -270,14 +270,14 @@ the frame that stands there, as `docs/site/look.md` → 5 says, and:
 - A shared file is changed only for a class or a token another page will use, or to join the page to
   the site (`docs/site/improve.md` → „It is joined to the site"). A change to the frame is built on
   every page.
-- It is given its direction (3); the product facts, `PRODUCT.md` and the persona cards; the
-  navigation's items; the owner's words about the page, and what they left out or struck; „3 —
-  Diagnose" and „5 — Build" of this file; `docs/site/look.md` → 3a and 5; `docs/site/persuade.md` →
-  „Directions", „Drawing", which bind the outline; `docs/site/graphics.md`, and what of
-  `docs/site/pictures.md` its pictures need; the path of the craft bar's captures, opened only once
-  its page stands, for how finished a page is and never for how it is laid out; the rules under the
-  steps it works in, verbatim (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where
-  the project has a `ui` surface, how to capture the app (`docs/site/app-pictures.md`).
+- It is given its direction (3), whose outline no other layout replaces; the product facts,
+  `PRODUCT.md` and the persona cards; the navigation's items; the owner's words about the page, and
+  what they left out or struck; „3 — Diagnose" and „5 — Build" of this file; `docs/site/look.md` →
+  3a and 5; `docs/site/graphics.md`, and what of `docs/site/pictures.md` its pictures need; the path
+  of the craft bar's captures, opened only once its page stands, for how finished a page is and
+  never for how it is laid out; the rules under the steps it works in, verbatim
+  (`docs/engine/steps.md` → 0 → „The surface's own rules"); and, where the project has a `ui`
+  surface, how to capture the app (`docs/site/app-pictures.md`).
 
 **The implementer** of either is that builder: beside this it reads what every implementer reads
 (`docs/site/core.md` → 5), `docs/engine/assessments.md` → „The craft floor" and, but for the

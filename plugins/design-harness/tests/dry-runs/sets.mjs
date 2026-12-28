@@ -93,7 +93,6 @@ export const SETS = {
       'docs/site/structure.md',
       'docs/site/page.md',
       'docs/site/look.md',
-      'docs/site/persuade.md',
       'docs/site/improve.md',
     ],
   },

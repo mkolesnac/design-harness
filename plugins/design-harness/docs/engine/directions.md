@@ -7,9 +7,9 @@ outline, dealt") and how a comp is drawn, the picture a picture agent makes befo
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its guides
 `new-work.md`, `shape.md` and `visualize.md`, rewritten as the plugin's own text, the parts no run
 uses left out. A project's „Design-run instructions" that cite one of them, or its
-`mode-persuade.md`, mean what took it over: the roll and the comp discipline here, and
-the „Directions" and „Drawing" of `docs/site/persuade.md`. A cited passage that neither doc kept
-binds nothing.
+`mode-persuade.md`, or the plugin's own `docs/site/persuade.md`, mean what took it over: the roll
+and the comp discipline here, and what every page holds to and how a page is built in
+`docs/site/page.md`. A cited passage that neither doc kept binds nothing.
 
 ## The deal
 
@@ -23,12 +23,10 @@ derived from the content, the task and how the site's visitors behave, ordered b
 carries the task, its favourite first, the first three mixed as below. None stands lower for taking
 more to build. A die then picks which of its first three is built.
 
-**Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope
-surface --mode persuade` (`experience` where the page is there for the work itself), and follows
-what it prints: the dealt place in its own ordered list, and the
-„Directions" and „Drawing" of `docs/site/persuade.md` as SURFACE RULES, which bind every candidate
-and the page built from it. The deal brings no new palette, type or material, nor a control its
-visitors would have to learn.
+**Running it.** From `surfaces.<s>.root`, the lead runs `design-harness concept-seed --scope surface
+--mode persuade` (`experience` where the page is there for the work itself), and follows what it
+prints: the dealt place in its own ordered list. The deal brings no new palette, type or material,
+nor a control its visitors would have to learn.
 
 **Every candidate is viable and true before the deal.** A candidate that would show a figure the
 product does not store, a claim it cannot make or data the site lacks is replaced before the deal,
@@ -41,11 +39,11 @@ performance the project has.
 product on facts it names; taste is never grounds: `--from <the seed reference> --reroll <n>`, n
 counting up from 1. Every structure dealt earlier is out of the new hand.
 
-**What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never
-the key, with the outline; an outline without one was not dealt and is redone. Nothing takes the
-dealt structure's place, the run's own favourite included. On a site, two of the first three are
-arrangements its visitors know, one where `PRODUCT.md` → Positioning says `own`, the list saying what
-in this content each suits; the rest go further.
+**What comes back.** The lead returns the seed reference (`seed:` and 16 hex characters), never the
+key, with the outline; an outline without one was not dealt and is redone. Nothing
+takes the dealt structure's place, the run's own favourite included. On a site, two of the first
+three are arrangements its visitors know, one where `PRODUCT.md` → Positioning says `own`, the list
+saying what in this content each suits; the rest go further.
 
 ## The comp check
 
@@ -58,8 +56,7 @@ colours while redrawing the arrangement is a second direction.
 
 ## Drawing a direction
 
-A comp, made with `design-harness generate-image`, is drawn this way, with the „Drawing" rules of
-`docs/site/persuade.md`, which win where they differ. It is drawn at the judging viewport, with
+A comp, made with `design-harness generate-image`, is drawn this way: at the judging viewport, with
 real content, in the look it is for: a drawing adds no type voice, palette or motif its direction
 did not name.
 
