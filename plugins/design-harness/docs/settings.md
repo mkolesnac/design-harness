@@ -470,10 +470,10 @@ records".
   answers to one of them a bullet each. „A lens, not evidence": no page cites a card as
   evidence.
 - **Written by:** setup; the owner.
-- **Read by:** the directions agent of a new page (`docs/site/page.md` → 3: the cards of the
-  market the site is for) and the voice digest, for its segments. A `ui` surface's runs read
-  none of the audience records: their readers' paragraph is the instructions' or
-  `PRODUCT.md` → Users'.
+- **Read by:** the directions agent of a new page but the homepage (`docs/site/page.md` → 3: the
+  cards of the market the site is for) and the voice digest, for its segments. A `ui` surface's runs
+  read none of the audience records: their readers' paragraph is the instructions' or `PRODUCT.md` →
+  Users'.
 - **When absent:** a warning in `config show` on a `site` surface; a new page
   rests on „Users" in `PRODUCT.md`.
 
@@ -487,8 +487,8 @@ records".
   registry numbers.
 - **Written by:** `/design-harness:improve-site` where its note names exports of what
   customers said (`docs/site/voice.md`), and nothing else.
-- **Read by:** the directions agent of a new page, as committed in the run's own tree
-  (`docs/site/page.md` → 3).
+- **Read by:** the directions agent of a new page but the homepage, as committed in the run's own
+  tree (`docs/site/page.md` → 3).
 - **When absent, or older than `defaults.voice.maxAgeMonths`:** not checked by `config
   show` (it is optional). A new page rests on the product facts and the persona cards
   only, and the report says so.
@@ -621,8 +621,8 @@ the value it states replaces the default for the run (`docs/engine/steps.md` →
   `sells`, its `tone` (`quiet` or `bold`, how strong its colour is), its `reach` (`close` to what
   visitors know, or its `own`) and, where its capture needs it, the `css` that hides a dialog.
   `design-harness craft-bar list` prints them; a setup takes two that suit, where the owner names
-  none. They measure finish, and are no source of a style. The plugin ships notes on how far each
-  goes (`docs/site/readings.md` → „The craft bar's ambition"), and none of their pictures.
+  none. They measure how finished the pages after the homepage and an improved page are, and are no
+  source of a style. The plugin ships none of their pictures.
 - **`defaults.craftBar.maxAgeDays`** — `30`: a capture this old is taken again, a seller's homepage
   kept in the project too; **`defaults.craftBar.minCrops`** — `6`, and
   **`defaults.craftBar.minCropSites`** — `2`: the crops' floor, that many crops from at least that
@@ -831,7 +831,8 @@ list here and the plugin disagree.
 - **Kept, and used by no run of the plugin any more**, for a project that calls them, until a later
   major release: the command `blind-set`, the questions `rank`, `section-rank`, `likeness` and
   `headline` of `blind-read` with the paragraph `## headline` of `reader.md`, the parts `sections`,
-  `section-crops` and `page:<kind>` of `craft-bar`, and the gallery's `anchors/`.
+  `section-crops` and `page:<kind>` of `craft-bar`, its `ambition` with the notes it reads, and the
+  gallery's `anchors/`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent
   whole: `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`,
   `engine/directions`, `engine/fixes`, `engine/improve`, `engine/methods`,

@@ -2,7 +2,7 @@
 
 Read by a creation's `homepage` job (`docs/engine/create.md`), after `docs/engine/steps.md` and
 `docs/site/core.md`. It settles which pages the new site has and what each carries, before the
-homepage is thought of, says what the homepage's build makes of that structure, and gives the creation
+homepages are built, says what the homepage's build makes of that structure, and gives the creation
 the list of pages still to build. It joins the steps of those files under the same numbers.
 
 ## The structure pass — which pages the site has, and what each carries
@@ -28,8 +28,8 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
   where it compares what no single page can.
 - **What it asks of the site as a whole:** whether the pages split the product the way the visitor
   thinks of their own work or the way the app is built; whether pages that share one layout differ
-  in what they prove. **What the homepage shows is not settled here:** it comes from the page's own
-  idea (`docs/site/page.md` → 3). The structure says only which things have a page of their own.
+  in what they prove. **What the homepage shows is not settled here:** its three builders decide it
+  (`docs/site/look.md` → 3). The structure says only which things have a page of their own.
 - **It returns** two or three structures for the site, ranked by the outcome `PRODUCT.md` names.
   They differ in how many pages the product is split across, not in
   their labels alone. Each is a site map — the navigation's items, every other page with its path,
@@ -44,12 +44,12 @@ visitor used to its pages, so a wrong page set costs a later change, not a visit
 
 **Where it goes.** The structure is settled as soon as its agent has returned:
 
-- to the **directions agent**, which thinks of the homepage for the pages the site will have and
-  takes the header's items from the navigation (`docs/site/page.md` → 3);
-- to the **lines of the frame**: the first thing after the pick, the same agent writes the head and
-  the lead of every page but the homepage, as `docs/site/page.md` → 3 → „How a line is said" says.
-  They go to the homepage's builder, who makes those pages, and are read with the homepage's words
-  (`docs/site/page.md` → 6);
+- to the **product's description**, where the pages stand as the menu's items (`docs/site/look.md` →
+  3);
+- to the **lines of the frame**: the first thing after the pick, a fresh agent writes the head and
+  the lead of every page but the homepage from the product facts and the site map, as
+  `docs/site/page.md` → 3 → „How a line is said" says. They go to the homepage's builder, who makes
+  those pages, and are read with the homepage's words (`docs/site/page.md` → 6);
 - to the **build** (below).
 
 ## 5 — What the homepage's build makes of the structure

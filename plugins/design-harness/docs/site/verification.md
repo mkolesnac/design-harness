@@ -29,10 +29,11 @@ every visual change before landing"); a site run's step 6 does it with its reade
   stops short of the edge. Its captures at the widest of those viewports, and as wide in a window a
   third less tall, are looked at: the first screen is whole, what belongs together still reads as
   one, and the eye lands on one thing, the judging viewport's, no section with more to read, nothing
-  that looks zoomed in. A mark the look means, and the captures bear out, stands, save text that
-  grew and neither is the picture nor stands in one. Any other, sideways scroll, or a page that goes
-  another way than its look is a miss of the fix rounds where the build brought it
-  (`docs/engine/steps.md` → 6, item 4), mended by the look's own way; one there before is reported.
+  that looks zoomed in. A mark the look means, and the captures bear out, stands, save, on any page
+  but the homepage, text that grew and neither is the picture nor stands in one. Any other, sideways
+  scroll, or a page that goes another way than its look is a miss of the fix rounds where the build
+  brought it (`docs/engine/steps.md` → 6, item 4), mended by the look's own way; one there before is
+  reported.
 - **Lightness and colour vision:** the page's captures at the judging viewport seen through
   `design-harness vision <png>...` (in lightness alone, and as the two red–green deficiencies see
   them): what leads, the button and each state a piece shows (a selected tab, a status, a chart's
@@ -40,8 +41,7 @@ every visual change before landing"); a site run's step 6 does it with its reade
   „Sections and text"'s, held to its floor as on any build. One that only hue carries is fixed where
   the run itself drew the thing, and otherwise reported with the view that shows it
   (`docs/site/core.md` → 6, which runs this check in an improve run, and the next two on every page:
-  on a page made whole their misses are the fix round's, `docs/engine/create.md` → „No flaw is left
-  for the owner").
+  on a page made whole their misses are the fix round's, `docs/site/page.md` → 6).
 - **Strong colours:** text and a thin line on a strong colour (OKLCH chroma 0.10 or more) are
   never a second strong hue, whose edge flickers whatever the ratio, and two strong fields that
   meet side by side clear the ground floor against each other, so they differ in lightness and

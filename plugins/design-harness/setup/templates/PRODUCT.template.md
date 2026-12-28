@@ -25,7 +25,7 @@ It does not fix the site's pages either: which pages exist is today's site.
 
 ## What binds every design direction
 
-The one list every other record points to, copied whole into each direction's brief.
+The one list every other record points to.
 
 - **The audience truths** — „Users", below.
 - **The owner's standing rules** — {{standingRules}}
@@ -37,7 +37,7 @@ The one list every other record points to, copied whole into each direction's br
 - **The identity's fixed core** — `IDENTITY.md` → „Fixed and open"; nothing until the
   site's look is built.
 
-Else the look is a direction's to choose, as far and in the tone „Positioning", below, says.
+Else the look is open.
 
 ## Users
 

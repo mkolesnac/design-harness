@@ -176,16 +176,16 @@ every part below is skipped, and step 4 says so.
   its cut-out pictures, and step 4 names it.
 - **A site of the plugin's list that no longer serves** is replaced, where its bullet names that
   list: it cannot be captured either way, or it has plainly been made over into something poor
-  (stock pictures, half built, hard to use; no sale or season's dress). The agent takes the next that suits, as
-  `docs/site/setup.md` → S1 → topic 6 says, none the section names or named, puts its bullet in the
-  old one's place in `PRODUCT.md`, deletes the old site's folder in the snapshot, runs `snapshot`
-  again with the parts it was asked for, and `crops` too where the gallery's `references/` holds the
-  old site's, and captures what it lists. Twice at most for one place, which then stays empty, its
-  bullet taken out. Where the gallery's `references/` holds the old site's crops, they and their
-  lines in its `README.md` give way to the new site's, cut for it. Where the run has a worktree, it
-  commits those files alone. An ambition written before it stands. The report says in a line which
-  site went, why, and what took its place. A site the owner named is never replaced, nor one an
-  earlier setup searched for.
+  (stock pictures, half built, hard to use; no sale or season's dress). The agent takes the next
+  that suits, as `docs/site/setup.md` → S1 → topic 6 says, none the section names or named, puts its
+  bullet in the old one's place in `PRODUCT.md`, deletes the old site's folder in the snapshot, runs
+  `snapshot` again with the parts it was asked for, and `crops` too where the gallery's
+  `references/` holds the old site's, and captures what it lists. Twice at most for one place, which
+  then stays empty, its bullet taken out. Where the gallery's `references/` holds the old site's
+  crops, they and their lines in its `README.md` give way to the new site's, cut for it. Where the
+  run has a worktree, it commits those files alone. The report says in a line which site went, why,
+  and what took its place. A site the owner named is never replaced, nor one an earlier setup
+  searched for.
 - **Its product pictures and designed graphics** (`crops/<nn>.png`): every one the slices show,
   cropped whole with `design-harness crop`. A graphic its slice shows caught in motion (half
   drawn, partly lit, between two states) is also filmed: its selector, one that matches it
@@ -217,30 +217,18 @@ made of (`docs/site/page.md` → 3).
 **They are a floor, never an excuse.** A screen that looks unfinished, ready-made or dressed up as
 an object, or is hard to use, fails where a reader or a review finds it so, as that reading's own
 passage says and with its exceptions, though it holds beside every site of the craft bar; and no
-finding is answered by pointing at one. What a direction may take: `docs/site/look.md` → 3a → „The
-craft bar sets how much, never what". What any other page's builder takes from it:
-`docs/site/page.md` → 5.
+finding is answered by pointing at one. What any other page's builder than the homepage's takes from
+them: `docs/site/page.md` → 5.
 
 ## The craft bar's ambition
 
-For the homepage job alone, which renders directions: the directions agent opens no capture or crop
-of the craft bar's sites until the language is set, and learns from this file how far to go and
-nothing of what any site looks like. `design-harness craft-bar ambition
-<scratchpad>/craft-bar-ambition.md --surface <s>` writes it from notes on each site: topic by topic
-what the sites' heroes lead with, their colour, their grounds, their depth, their pictures and how
-those stand, what moves, and their type; then the sizes across the sites; last, the quietest site in
-amounts alone, the floor of a quiet direction and, where less is asked for, of every one
-(`docs/site/look.md` → 3a → „The craft bar sets how much, never what"). The directions agent reads
-all of it for how much the sites carry, never for what to take, and what moves on them for how well
-it moves, never for how much a direction must.
+Notes on how far each site of the craft bar goes, in amounts and never in what it looks like. No run
+reads them any more (`docs/settings.md` → „What a project may rely on"); `design-harness craft-bar
+ambition <file> --surface <s>` still puts them together for a project that calls it.
 
-**The notes on a site of the plugin's list ship with it**, so where every site is one the file is
-there at once and no direction waits for a capture. A site that is not has its notes written once
-per capture, for every run on this computer: the command writes nothing, names each such site and
-exits 3. Before anything else the capture agent then takes that site's `home`, `crops` with their
-filmstrips and `type`, writes `ambition.md` into its folder of the snapshot, runs `craft-bar save`,
-and the command again, which says what a file lacks. A site that cannot be captured is left out with
-`--without <site>`; with none left there is no ambition. The file:
+**The notes on a site of the plugin's list ship with it.** For another site the command writes
+nothing, names it and exits 3, until an `ambition.md` stands in its folder of the store; `--without
+<site>` leaves one out. The file:
 
 - **Its head**, between two lines of `---`, a line each: `taken:` the day; `colour:` how strong the
   site's colour is, 1 (next to none) to 10 (saturated fields nearly everywhere); `headline:`,
@@ -263,11 +251,10 @@ The captures are kept between runs, since the sites change far more slowly than 
 crops, tables and the notes on a site, and no run's reading of them.
 
 - **Start with** `design-harness craft-bar snapshot <scratchpad>/craft-bar --need <parts>`, the
-  parts this run reads: `home` on every run that reviews or draws a page; `crops` where it renders
-  directions, or where the gallery's `README.md` says the craft bar's pictures are not cut yet, or
-  where it builds a motion judged beside the craft bar's moving pieces (`docs/site/graphics.md` →
-  „How a motion is filmed"); `type` where an improve run renders first screens or builds, or where a
-  site's notes are to be written. That copies each site's capture under
+  parts this run reads: `home` on every run that reviews or draws a page; `crops` where the
+  gallery's `README.md` says the craft bar's pictures are not cut yet, or where it builds a motion
+  judged beside the craft bar's moving pieces (`docs/site/graphics.md` → „How a motion is filmed");
+  `type` where an improve run renders first screens or builds. That copies each site's capture under
   `defaults.craftBar.maxAgeDays` days old into a folder per site and prints what each still lacks,
   exiting 3 while anything is (a list to take, not a failure).
 - **Take only that,** into those folders as the section above says (`--dismiss-consent`, and any

@@ -89,6 +89,7 @@ export const SETS = {
       'docs/engine/create.md',
       'docs/engine/saved-run.md',
       'docs/engine/directions.md',
+      'agents/homepage-builder.md',
       'docs/site/structure.md',
       'docs/site/page.md',
       'docs/site/look.md',

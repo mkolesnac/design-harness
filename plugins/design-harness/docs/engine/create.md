@@ -239,34 +239,35 @@ says to publish first and what needs the owner.
 
 `create-site` alone: the `homepage` job, on the index page (`defaults.indexPage`). It settles the
 site's structure and takes it unasked (`docs/site/structure.md`), then asks **one question**, which
-of three homepages, each built whole in a look of its own, the site should have (`docs/site/look.md`
-→ „Where a site run stops"). It signs in to the app first, where setup's answer allows it. It
-moves the picked one in, checks and mends it once, builds every other page's frame, and writes the
-look into `IDENTITY.md`, which every page after it and every later run keeps.
+of three homepages, each designed freely from the same short request, the site should have
+(`docs/site/look.md` → „Where a site run stops"). It signs in to the app first, where setup's answer
+allows it. It moves the picked one in as it was picked, checks its words and mends what is broken,
+builds every other page's frame, and writes the look into `IDENTITY.md`, which every page after it
+and every later run keeps.
 
 Its section in the creation's `run.md`, saved as „5 — The homepage", holds what the job returned:
-the homepage the owner picked, its idea, its headline and its look, with their words; the structure
-taken; each choice taken on recommendation with its runner-up; what a visitor can use on the page;
-the preview link; each capability the owner left out and each visitor whose frustration they struck;
-what is to be published before the site goes live; the examples to replace; what only the owner can
-give; a craft-bar site replaced, with why and by which; the findings left open and the detector's
-lines; **„Turned down"**, one line for each thing a reader turned down on the page: what was shown,
-the reader's words, what took its place; and **the page queue**
-(`docs/site/structure.md` → „7 — The page queue"), each entry its page and its note.
+the homepage the owner picked, what it is about, its headline and its look, with their words; the
+structure taken; each choice taken on recommendation with its runner-up; what a visitor can use on
+the page; the preview link; each capability the owner left out and each visitor whose frustration
+they struck; what is to be published before the site goes live; the examples to replace; what only
+the owner can give; a craft-bar site replaced, with why and by which; the findings left open and the
+detector's lines; **„Turned down"**, one line for each thing a reader turned down on the page: what
+was shown, the reader's words, what took its place; and **the page queue** (`docs/site/structure.md`
+→ „7 — The page queue"), each entry its page and its note.
 
 ## 6 — Every other page
 
 One `page` job per entry of the queue, in its order, none asked anything. Each finds in the
-creation's `run.md` the entry's note, the homepage's idea and headline, and what the owner left out
-or struck at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`",
-holds what it built, what it chose at each choice with the runner-up, what a visitor can use on the
-page, what needs the owner, a craft-bar site replaced, the findings left open, the detector's lines
-and its own „Turned down", which every later page's job reads, and is saved by that name. One line
-tells the owner which page is done and which is next. A word of theirs about the pages to come
-changes the queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add
-one about security") is queued with their words as its note, its job also following
-`docs/site/improve.md` → „A page that does not exist yet" → „It needs something to say" and „It is
-joined to the site".
+creation's `run.md` the entry's note, what the homepage is about and its headline, and what the
+owner left out or struck at the homepage, which stays out of these pages too. Its section, „6 —
+Page: `<page>`", holds what it built, what it chose at each choice with the runner-up, what a
+visitor can use on the page, what needs the owner, a craft-bar site replaced, the findings left
+open, the detector's lines and its own „Turned down", which every later page's job reads, and is
+saved by that name. One line tells the owner which page is done and which is next. A word of theirs
+about the pages to come changes the queue: a page they drop („no pricing page yet") is left unbuilt,
+and one they add („add one about security") is queued with their words as its note, its job also
+following `docs/site/improve.md` → „A page that does not exist yet" → „It needs something to say"
+and „It is joined to the site".
 
 A page left unbuilt is run once more, at once, in a fresh job, what stopped the first written into
 its section before, save one the facts hold too little for. One unbuilt after that is named in the
@@ -333,12 +334,15 @@ says the work is done:
 
 ## No flaw is left for the owner
 
-For the `homepage` and `page` jobs of `create-site`, and for a page an improve run makes whole
-(`docs/site/improve.md` → „A page that does not exist yet"). The owner is to get a site that is
-beautiful, clear and working, and to correct nothing on it. So whatever a run's checks find wrong on
-a page it builds whole, or in what it changes on another page, is prevented, fixed or taken out
-before the site is shown, and never handed over. Where a passage of those runs has such a flaw go on
-marked, stand as picked, be asked or be reported, this section holds in its place.
+For the `page` jobs of `create-site`, and for a page an improve run makes whole
+(`docs/site/improve.md` → „A page that does not exist yet"). **Of the homepage it holds only 1 and
+„What the report carries"**: what may change on the page the owner picked is `docs/site/page.md` →
+6's to say, and a flaw left there after its one round is named in `run.md` alone. The owner is to
+get a site that is beautiful, clear and working, and to correct nothing on it. So whatever a run's
+checks find wrong on a page it builds whole, or in what it changes on another page, is prevented,
+fixed or taken out before the site is shown, and never handed over. Where a passage of those runs
+has such a flaw go on marked, stand as picked, be asked or be reported, this section holds in its
+place.
 
 **What a flaw is:** what a check finds wrong in what a visitor sees, reads or uses — a reader's
 failure, a floor or a target a tool marks missed, an acceptance criterion missed, a P0, P1 or P2
@@ -346,7 +350,7 @@ issue or a „recompose" or „rework" verdict of Assessment A, what it says mak
 finished than the craft bar's sites, a detector finding left unfixed, a slip of language, a link of
 the site's that leads nowhere. These are none:
 
-- a comparison with the picture a page started from, the scores;
+- the scores;
 - a finding on an item the procedure exempts, a false positive (`docs/engine/steps.md` → 3 →
   „Assessment B"), or what a tool says it could not judge;
 - words that are not the site's to change: a customer's, a wording the owner fixed or dictated, a
@@ -359,8 +363,8 @@ the site's that leads nowhere. These are none:
   site's page that refuses automatic visits.
 
 **1 — As the page is built.** Its builder tries, measures and finishes it before it hands it on
-(`docs/site/look.md` → 3 → „B. Three homepages, built"; `docs/site/page.md` → 5), so the round
-starts from a finished page.
+(`docs/site/look.md` → 5), so the round starts from a finished page. The homepage goes through the
+defect check there as it moves in.
 
 **2 — On the built page, one round.** Every flaw step 6 finds is a miss, whichever passage calls it
 reported only, and all are fixed together in one round. **Only the part that failed changes**: a
@@ -370,14 +374,14 @@ another, never the failed one adjusted; one that only lacks finish stays, and is
 no heading says gets a section of its own where the page's idea gives it a place, and is left out
 where it gives none. The run then opens each changed part (`docs/site/page.md` → 6); no reader and
 no review runs again. The measured checks that failed run again on the whole page. A fix that would
-change the ground, a picture or the staging of the page the owner picked is built like any other,
-neither drawn as variants nor asked. It keeps the look the owner picked — its palette, its type, its
-shape and depth, what it leads with. **A part changed under this section is judged from then on by
-what its fix was to do**, and no longer against its card's line: that it now differs from it is no
-miss. A P3 issue that is nothing else on the list above is no flaw and opens no round. One whose
-finding names its fix (a line that ends in a single word, a gap a few pixels off) is built with the
-page's misses in the round, where there is one and the fix changes nothing the owner picked; else,
-or where the fix breaks something and is undone, it is left, named only in `run.md`.
+change the ground, a picture or the staging of a page is built like any other, neither drawn as
+variants nor asked. It keeps the look the owner picked — its palette, its type, its shape and depth,
+what it leads with. **A part changed under this section is judged from then on by what its fix was
+to do**, and no longer against its card's line: that it now differs from it is no miss. A P3 issue
+that is nothing else on the list above is no flaw and opens no round. One whose finding names its
+fix (a line that ends in a single word, a gap a few pixels off) is built with the page's misses in
+the round, where there is one and the fix changes nothing the owner picked; else, or where the fix
+breaks something and is undone, it is left, named only in `run.md`.
 
 **3 — The whole page, gone through as a visitor.** Each page a run builds whole is also read whole.
 The capture agent runs `design-harness page-set --page <the page's full after capture at the judging
@@ -386,7 +390,7 @@ screens for two readers; the orchestrator runs them with `design-harness blind-r
 visit`. Each of these is a miss of the round:
 
 - **What the product does:** a reader cannot say what it does for them, or says something the
-  product facts do not hold. The hero's lead and picture change first, then its headline (below).
+  product facts do not hold. The hero's lead and picture change first, then its headline.
 - **A section** both call `lost` or `vague`, or both name under „Only looks": it gets another thing
   to show (`docs/site/graphics.md` → „What is real in it"), never more of an effect, and new words
   alone only where they hid what is seen or are what the section shows.
@@ -403,8 +407,8 @@ stands, and is reported; each part that has any other is built in its plain form
 it, and the measured check it failed is run, once more; what still has a flaw then is taken out,
 with no gap and no anchor or link left to it, its point left out with it, but for a section whose
 picture alone fails, which stands as words (one that simply shows goes). Where the flaw is what the
-product does or the next step, nothing is taken out: the hero's headline is written again (below),
-or the button is put right. The surface's checks are run a last time, and the shared link's picture
+product does or the next step, nothing is taken out: the hero's headline is written again, or the
+button is put right. The surface's checks are run a last time, and the shared link's picture
 (`docs/site/core.md` → 6 → „What stands for each page outside the site is checked") is taken after
 this.
 
@@ -435,11 +439,6 @@ The page's builder makes all of it, new pictures and lines too (`docs/site/page.
 A flaw of the page as a whole (its loading, its width on a large window, its description, a pattern
 repeated against its card) has no plain form: it is mended as its own check says, in the round and
 once more here, after the plain forms are built.
-
-**The hero's headline** on the homepage is the one the owner picked, so it is the last thing to
-change. Where the run, opening the changed hero, still cannot tell from it what the product does, or
-a check fails the headline itself, the next of the two runners-up on its card (`docs/site/look.md` → 3) that answers the check takes its place, and where neither does it is written again from the check's words.
-On another page the run chose the headline, and it changes like any other line.
 
 **What the report carries.** What was found and what became of it stay in the runs' records and in
 the creation's `run.md`. The owner's report names only what is listed here: no reader's words, no

@@ -54,8 +54,7 @@ sections:
 
 - **What this file binds, and what it never holds** — as above; which pages exist is today's site,
   not fixed here.
-- **What binds every design direction** — the one list every other record points to, copied whole
-  into each direction's brief. Its slots:
+- **What binds every design direction** — the one list every other record points to. Its slots:
   - the audience truths (Users, below);
   - the owner's standing rules — the few things the owner has fixed, each dated and in the owner's
     words (a logo, a theme, a wording that is never paraphrased);
@@ -66,7 +65,7 @@ sections:
     every brief, comp prompt and design review meets it;
   - the identity's fixed core (`IDENTITY.md` → „Fixed and open"), once a build has written it.
 
-  Else the look is a direction's to choose, as far and in the tone „Positioning" says.
+  Else the look is open.
 - **Users** — the visitor: who they are, what moves them and what does not, how they arrive
   (search terms, a sales call, a colleague's link) and what each arrival already knows, how they
   read (seconds before scrolling, before trusting), why they buy, why they say no, and **what they
