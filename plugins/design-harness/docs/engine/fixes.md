@@ -8,11 +8,11 @@ the fixes to follow for each change, always ending with `docs/engine/assessments
 is the method only. `PRODUCT.md`, the standing decisions it records, the spec's named
 deviations and the surface's procedure outrank every rule here they contradict.
 
-Each fix gives its method, then, where the kind of surface changes it, what it means **on
-app screens** (an app's working screens, where the user came to get a job done:
-`docs/ui/core.md` → „An app's screens") and **on marketing pages** (a site's pages, which
-persuade: `docs/site/persuade.md`). A README takes the app screens' line where a fix gives
-one. „Bolder" is the site's alone; step 3 never maps an app's or a README's finding to it.
+Each fix gives its method, then, where the kind of surface changes it, what it means **on app
+screens** (an app's working screens, where the user came to get a job done: `docs/ui/core.md` → „An
+app's screens") and **on marketing pages** (a site's pages, which persuade: `docs/site/page.md`). A
+README takes the app screens' line where a fix gives one. „Bolder" is the site's alone; step 3 never
+maps an app's or a README's finding to it.
 
 **The builder asks nothing.** The run's diagnosis found the problem and the spec names it,
 with the surface's purpose, its audience and what stays: the builder starts from there, and

@@ -6,14 +6,14 @@
  * The deal (`docs/engine/directions.md` → „The deal"): a die that decides which of the
  * agent's three best candidate structures for a site's page is built, so a site's pages
  * do not all get its favourite. It deals structures inside the site's look only:
- * `--scope direction` is refused. It prints a site's own principles (SURFACE
- * RULES) from `docs/site/persuade.md`, for either mode. The deal is
- * reproducible from its key (`--from`), and a seed reference (`seed:` and 16 hex)
- * stands for the key on the machine that dealt it, through its ledger
- * (`.design-harness/questions/seeds/` in the folder it runs in) and the machine's
- * salt (`~/.cache/design-harness/seed-salt`). A reference Impeccable or a plugin
- * before 5.0 made (kept under `.impeccable/`) is not read, and a key dealt before
- * one structure was dealt in place of three, passed with `--from`, deals another hand.
+ * `--scope direction` is refused. The mode is printed with the deal and changes nothing
+ * in it. The deal is reproducible from its key (`--from`), and a seed reference
+ * (`seed:` and 16 hex) stands for the key on the machine that dealt it, through its
+ * ledger (`.design-harness/questions/seeds/` in the folder it runs in) and the
+ * machine's salt (`~/.cache/design-harness/seed-salt`). A reference Impeccable or a
+ * plugin before 5.0 made (kept under `.impeccable/`) is not read, and a key dealt
+ * before one structure was dealt in place of three, passed with `--from`, deals another
+ * hand.
  * `--register safer|bolder` is accepted and does nothing: one structure is dealt, and
  * no round of it is steered.
  *
@@ -254,45 +254,12 @@ const DEALT = "DEALT: place @@LEAD@@ of your list\n  Order your own @@CANDIDATEC
 
 const AUTHORITY = "PRODUCT.md and DESIGN.md bind every candidate: the deal deals structures, never a new palette, type or material, nor a control its visitors would have to learn.\nA decision the owner or the brief pinned beats the deal, always.";
 
-const RULES_BLOCK = "SURFACE RULES (@@MODE@@, from @@PATH@@). They govern this surface's candidates and the page built from them.\nDIRECTIONS\n@@DIRECTIONS@@\nDRAWING\n@@DRAWING@@";
-const RULES_UNAVAILABLE = 'SURFACE RULES unavailable: read @@PATH@@ before writing candidates.';
-
 const RESTATED = 'DEALT (restated for a reader whose output came back cut): place @@LEAD@@ of your list; seed key @@KEY@@.';
 
 const SEED_REFERENCE = 'SEED REFERENCE: @@REFERENCE@@. Return it with the outline, never the key; on this machine --from accepts it in place of the key.\n';
 const SEED_REFERENCE_UNAVAILABLE = 'SEED REFERENCE: unavailable on this machine (no seed salt could be kept in ~/.cache/design-harness/ or .design-harness/questions/). Return `seed: none (unavailable)` with the outline, never the key.\n';
 
 const NO_PRODUCT = "NO_PRODUCT_MD: the deal needs the surface's PRODUCT.md, which grounds every candidate: run it from the surface's root (`surfaces.<s>.root`), where the surface's setup wrote PRODUCT.md.\n";
-
-/** The plugin doc that carries the rules of both modes. */
-export const RULES_FILE = 'docs/site/persuade.md';
-
-/** A level-2 section's body, verbatim and trimmed of blank lines at both ends; null when absent or empty. */
-export function extractSection(text, name) {
-  const lines = text.replace(/\r\n/g, '\n').split('\n');
-  const start = lines.findIndex((l) => l.trimEnd() === `## ${name}`);
-  if (start === -1) return null;
-  const body = [];
-  for (const l of lines.slice(start + 1)) {
-    if (l.startsWith('## ')) break;
-    body.push(l);
-  }
-  const first = body.findIndex((l) => l.trim() !== '');
-  if (first === -1) return null;
-  let last = body.length - 1;
-  while (body[last].trim() === '') last--;
-  return body.slice(first, last + 1).join('\n');
-}
-
-/** The SURFACE RULES block for a mode, read from the plugin's doc, or the one-line fallback. */
-export function rulesBlock(pluginRoot, mode) {
-  const path = join(pluginRoot, RULES_FILE);
-  const text = safeRead(path);
-  const directions = text === null ? null : extractSection(text, 'Directions');
-  const drawing = text === null ? null : extractSection(text, 'Drawing');
-  if (directions !== null && drawing !== null) return fill(RULES_BLOCK, { MODE: mode, PATH: path, DIRECTIONS: directions, DRAWING: drawing });
-  return fill(RULES_UNAVAILABLE, { PATH: path });
-}
 
 /** The die for a scope, salt and key: a number in [0, 1]. */
 export const unit = (scope, salt, key) => sha256(`${scope}:${salt}:${key}`).readUInt32BE(0) / 4294967295;
@@ -307,7 +274,7 @@ export function deal(key, reroll) {
 const jsNumber = (s) => Number(s);
 
 /** The deal's text, or { error }. */
-export function renderDeal(a, pluginRoot) {
+export function renderDeal(a) {
   if (a.scope === 'direction') return { error: "concept-seed: --scope direction is not dealt: the plugin deals structures inside the site's look only (docs/engine/directions.md)" };
   if (a.scope !== 'surface') return { error: 'concept-seed: --scope must be surface' };
   if (!(Number.isFinite(a.reroll) && Number.isInteger(a.reroll)) || a.reroll < 0) return { error: 'concept-seed: --reroll must be a non-negative integer' };
@@ -330,18 +297,12 @@ export function renderDeal(a, pluginRoot) {
     fill(HEADER, common),
     `${rerollBlock}${fill(DEALT, common)}`,
     AUTHORITY,
-    rulesBlock(pluginRoot, mode),
     fill(RESTATED, common),
   ].join('\n');
   return { reroll, mode, text: `${text}\n` };
 }
 
 // ─── the job ─────────────────────────────────────────────────────────────────
-
-/** The plugin root, whose docs carry the SURFACE RULES. */
-export function pluginRootFor(env) {
-  return env.DESIGN_HARNESS_PLUGIN_ROOT || join(dirname(new URL(import.meta.url).pathname), '..', '..');
-}
 
 /** Runs `concept-seed` with the arguments after the verb. `io` = { cwd, env, out, err }; returns the exit code. */
 export async function runConceptSeed(args, io) {
@@ -377,7 +338,6 @@ export async function runConceptSeed(args, io) {
       mode: opt(val('--mode')),
       candidateCount: num(val('--candidate-count')) ?? 7,
     },
-    pluginRootFor(env),
   );
   if (result.error) {
     io.err(`${result.error}\n`);

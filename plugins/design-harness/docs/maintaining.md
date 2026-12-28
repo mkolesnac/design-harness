@@ -527,10 +527,12 @@ those three guides were rewritten as the plugin's own text, `docs/engine/assessm
 and `docs/engine/refuse.md` (each names its source), and the copies removed. They are
 the plugin's to change like any other procedure text.
 
-**Impeccable's new-work, shape, visualize and the three mode guides are no longer
-vendored.** On 2026-12-18 the parts the runs read were rewritten as the plugin's own
-text, `docs/engine/directions.md`, `docs/site/persuade.md` and `docs/ui/core.md` → „An app's
-screens", the rest left out, and the copies removed. `directions.md` names its source.
+**Impeccable's new-work, shape, visualize and the three mode guides are no longer vendored.** On
+2026-12-18 the parts the runs read were rewritten as the plugin's own text,
+`docs/engine/directions.md`, a doc of a site page's principles and `docs/ui/core.md` → „An app's
+screens", the rest left out, and the copies removed. `directions.md` names its source. The
+principles went on 2026-12-28: a page's own rules (`docs/site/page.md`) cover what was needed of
+them.
 
 **Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On
 2026-12-18 the thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`,

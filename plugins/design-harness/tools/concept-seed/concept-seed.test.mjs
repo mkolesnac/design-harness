@@ -1,12 +1,9 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
-import { deal, extractSection, Ledger, reference, RULES_FILE, runConceptSeed, tag, unit } from './concept-seed.mjs';
-
-const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+import { deal, Ledger, reference, runConceptSeed, tag, unit } from './concept-seed.mjs';
 
 function proj() {
   const root = mkdtempSync(join(tmpdir(), 'seed-'));
@@ -18,7 +15,7 @@ function proj() {
 async function seed({ root, home }, args, env = {}) {
   let out = '';
   let err = '';
-  const code = await runConceptSeed(args, { cwd: root, env: { HOME: home, DESIGN_HARNESS_PLUGIN_ROOT: PLUGIN_ROOT, ...env }, out: (t) => (out += t), err: (t) => (err += t) });
+  const code = await runConceptSeed(args, { cwd: root, env: { HOME: home, ...env }, out: (t) => (out += t), err: (t) => (err += t) });
   return { code, out, err };
 }
 
@@ -32,17 +29,15 @@ describe('the die', () => {
 });
 
 describe('a deal', () => {
-  test('in each mode: the dealt place, the surface\'s own rules from the plugin\'s doc, the seed reference, and nothing of Impeccable\'s decision round', async () => {
+  test('in each mode: the dealt place, the seed reference, and nothing of Impeccable\'s decision round', async () => {
     for (const mode of ['persuade', 'experience']) {
       const r = await seed(proj(), ['--scope', 'surface', '--mode', mode, '--from', 'k1']);
       expect(r.code).toBe(0);
       expect(r.out).toMatch(new RegExp(`^DEAL \\(key: k1; mode: ${mode}; rerun with --scope surface --mode ${mode} --from k1 --candidate-count 7 to reproduce this deal\\)\\nDEALT: place ${deal('k1', 0)} of your list\\n`));
       expect(r.out).toContain('Order your own 7 candidate structures for this page by');
-      expect(r.out).toContain(`SURFACE RULES (${mode}, from ${join(PLUGIN_ROOT, RULES_FILE)}).`);
-      expect(r.out).toMatch(/\nDIRECTIONS\n[\s\S]+\nDRAWING\n/);
       expect(r.out).toContain(`DEALT (restated for a reader whose output came back cut): place ${deal('k1', 0)} of your list; seed key k1.`);
       expect(r.out).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\. Return it with the outline/);
-      expect(r.out).not.toMatch(/serve-question|buildPath|PRESENTATION|CHALLENGER|PICK|canon|mocks\/decision|sidecar|MODE RULES|COMPS/i);
+      expect(r.out).not.toMatch(/serve-question|buildPath|PRESENTATION|CHALLENGER|PICK|canon|mocks\/decision|sidecar|(MODE|SURFACE) RULES|COMPS/i);
     }
   });
 
@@ -134,19 +129,5 @@ describe('the seed ledger', () => {
     const r = await seed(p, ['--mode', 'persuade', '--from', 'k1']);
     expect(r.out).toContain('SEED REFERENCE: unavailable on this machine');
     expect(existsSync(join(p.root, '.design-harness/questions/seeds'))).toBe(true);
-  });
-});
-
-describe('the SURFACE RULES sections', () => {
-  test('are read verbatim from the plugin\'s principles docs, trimmed of blank lines', () => {
-    const text = '# O\n\nIntro.\n\n## Directions\n\n- Keep.\n\n  More.\n\n## Drawing\n- Show.\n### Sub\n\n';
-    expect(extractSection(text, 'Directions')).toBe('- Keep.\n\n  More.');
-    expect(extractSection(text, 'Drawing')).toBe('- Show.\n### Sub');
-    expect(extractSection(text.replace(/\n/g, '\r\n'), 'Drawing')).toBe('- Show.\n### Sub');
-    expect(extractSection('## Directions\n\n## Drawing\nx', 'Directions')).toBe(null);
-    const doc = readFileSync(join(PLUGIN_ROOT, RULES_FILE), 'utf8');
-    expect(extractSection(doc, 'Directions')).toBeTruthy();
-    expect(extractSection(doc, 'Drawing')).toBeTruthy();
-    expect(doc.match(/^## /gm)).toHaveLength(2);
   });
 });

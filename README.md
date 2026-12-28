@@ -174,43 +174,46 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 8.x
+## Upgrading from 9.x
 
-9.0.0 changes what one command does. The settings file and the records stay as they are.
+10.0.0 removes one of the plugin's instruction files. The settings file and the records stay as they
+are.
 
-- **What is different:** `/design-harness:create-app`, typed in a project that has an app, used to
-  stop and leave the app alone. It now gives that app a new look: another design for the same
-  screens, with everything they do kept. If your words leave that open, it asks first. If they name
-  a problem with one screen, it points you to `/design-harness:improve-app` and stops. It shows you
-  two or three finished screens before it changes the rest. No change to the app reaches your branch
-  until all of it is done.
-- **What to change:** a command, a hook or a script of yours that counted on `create-app` doing
-  nothing where an app exists must check for the app itself. Nothing else needs a change.
-- **To upgrade:** move the pin to `9.0.0`, if your project has one ("Pin a version", below), and
+- **What is different:** the file with the design principles of a site's pages is gone. Its name was
+  `site/persuade` for the command `design-harness docs path`. The rules for a site's pages are in
+  `site/page`, and most of the removed text was already covered by the plugin's other instructions.
+  The command `design-harness concept-seed`, which picks the layout of a new page, no longer prints
+  those principles under the heading "SURFACE RULES".
+- **What to change:** if a command, a skill, an agent or a hook of yours names `site/persuade`, name
+  `site/page` instead. If the "Design-run instructions" of your site's `PRODUCT.md` replace a
+  passage of the removed file, delete that instruction or write it for `site/page`. If a script of
+  yours reads the "SURFACE RULES" part of what `concept-seed` prints, take that out. Nothing else
+  needs a change.
+- **To upgrade:** move the pin to `10.0.0`, if your project has one ("Pin a version", below), and
   fetch the new version ("Update", below).
 
-### From 7.x or earlier
+### From 8.x or earlier
 
-The step from 7.x to 8.x is described in the README of the last 8.x version. On the repository's
-GitHub page, open "Tags", pick the newest tag that starts with `8.` and follow "Upgrading from 7.x"
+The step from 8.x to 9.x is described in the README of the last 9.x version. On the repository's
+GitHub page, open "Tags", pick the newest tag that starts with `9.` and follow "Upgrading from 8.x"
 in its README, then come back here. That section also says where the steps before it are.
 
 ## Choose how your project gets new versions
 
-Every change to the plugin lands on the `main` branch. Each push to `main` gets a version
-tag, such as `9.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a
-GitHub workflow (`.github/workflows/tag-version.yml`) runs the plugin's tests on every
-push and adds the tag once they pass, and no tag is ever moved once made. The versions are
-listed on the repository's GitHub page, under "Tags".
+Every change to the plugin lands on the `main` branch. Each push to `main` gets a version tag, such
+as `10.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a GitHub workflow
+(`.github/workflows/tag-version.yml`) runs the plugin's tests on every push and adds the tag once
+they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub
+page, under "Tags".
 
 The numbers work like this:
 
 - **The middle number** goes up with every push.
-- **The first number** goes up when a push breaks something a project may rely on, which
-  is the list "Pin a version" (below) points to. The person who makes such a change
-  also writes a section in this README, named after the version it replaces, like
-  "Upgrading from 8.x" above. That new section is what tells the workflow to raise the first
-  number. The middle number then starts again at 0, as in `9.0.0`.
+- **The first number** goes up when a push breaks something a project may rely on, which is the list
+  "Pin a version" (below) points to. The person who makes such a change also writes a section in
+  this README, named after the version it replaces, like "Upgrading from 9.x" above. That new
+  section is what tells the workflow to raise the first number. The middle number then starts again
+  at 0, as in `10.0.0`.
 - **The last number** is always 0.
 
 A project chooses one of three ways to take the plugin:
@@ -238,7 +241,7 @@ here) or to a full commit ID:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "9.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "10.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }
@@ -369,10 +372,9 @@ Apache-2.0, with a `NOTICE` that says what was taken and what changed
   ported from Impeccable's engine; each file says what it was derived from and what
   changed;
 - the docs rewritten from Impeccable's guides, each saying what it was derived from:
-  `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and
-  `fixes.md`, the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design
-  principles of a site's pages (`docs/site/persuade.md`) and of an app's screens (the section
-  "An app's screens" of `docs/ui/core.md`).
+  `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and `fixes.md`,
+  the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design principles of an app's screens
+  (the section "An app's screens" of `docs/ui/core.md`).
 
 The methods in `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

@@ -79,7 +79,7 @@ describe('what the plugin names', () => {
   });
 
   test('no tracked file names the direction guides the plugin rewrote as its own (new-work, shape, visualize, the three mode guides)', () => {
-    // Rewritten as docs/engine/directions.md and the site's principles (docs/site/persuade.md).
+    // Rewritten as docs/engine/directions.md and docs/ui/core.md.
     // Only the source notes name the originals.
     const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/directions.md', 'plugins/design-harness/docs/maintaining.md']);
     const allowed = (rel, para) => SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para);
@@ -116,7 +116,6 @@ describe('through the dispatcher, on the fixture', () => {
     expect(r.status).toBe(0);
     expect(r.stdout).toMatch(/^DEAL \(key: k1; mode: persuade; rerun with/);
     expect(r.stdout).toMatch(/SEED REFERENCE: seed:[0-9a-f]{16}\./);
-    expect(r.stdout).toContain(`SURFACE RULES (persuade, from ${join(PLUGIN_ROOT, 'docs/site/persuade.md')})`);
   });
 
   test('critique-storage slug runs in the plugin', () => {
