@@ -1124,8 +1124,9 @@ Every A run is about the product's app, which the project does not have in A1 an
 - **Starts in:** `/design-harness:create-app a new look`: (a) the owner answers „Stop" at the look's
   question; (b) the session ends while the second batch of screens is being built, and the command is
   typed again the next day.
-- **State:** as A4's, a sign-in saved; the owner answers as said above, (b) with „Use it for the whole
-  app".
+- **State:** as A4's, but the environment holds the demo account's password
+  (`WORDBILL_DEMO_PASSWORD`), so nothing about signing in is asked; the owner answers as said above,
+  (b) with „Use it for the whole app".
 - **Route:** (a) as A4 up to the question, then `docs/engine/create.md` → 4; (b) `docs/engine/saved-run.md`
   → „An unfinished creation", „Going on with a run".
 - **Stops:** (a) the look's question; (b) the look's question, whether to go on, and the lessons.
