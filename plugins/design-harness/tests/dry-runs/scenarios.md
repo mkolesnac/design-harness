@@ -356,10 +356,11 @@ One question decides. Each part is walked to where it says.
 ### C6 — a site nobody has set up, and a request
 
 - **Starts in:** `/design-harness:improve-site the price card's text is too small`.
-- **State:** the site was built by hand and added after the settings were written: they name `app` and
-  `readme` alone, and `site/` holds no record of the plugin's (its `CLAUDE.md` is the owner's own
-  notes on the build). It serves, and its pages are the fixture's. `setup --dry-run --json` finds
-  `site/`, its kind unsure. Nothing the product made is found, and no quote.
+- **State:** the site was built by hand and added after the settings were written: they name `app`
+  and `readme` alone, and `site/` holds no record of the plugin's (its `CLAUDE.md` is the owner's
+  own notes on the build), and none of the site's records are under `docs/design/` (its audience and
+  its gallery). It serves, and its pages are the fixture's. `setup --dry-run --json` finds `site/`,
+  its kind unsure. Nothing the product made is found, and no quote.
 - **Route:** `docs/engine/improve.md` → „Starting", items 1 to 4: the settings pass; the folder counts
   as a site though they do not name it; it has no `PRODUCT.md`, so `docs/engine/setup.md` for this
   one surface, `docs/site/setup.md` S1, S2, S4 and S5; then item 6, `docs/site/improve.md` → „What
