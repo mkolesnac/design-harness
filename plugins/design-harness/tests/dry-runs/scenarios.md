@@ -925,10 +925,11 @@ Every R run is on the repository's README, `README.md` at the project's root.
 ### R1 — a README where there is none
 
 - **Starts in:** `/design-harness:create-readme`, nothing after it.
-- **State:** (a) no `README.md`, no `docs/readme/`, and no `readme` surface in the settings; the site and
-  the app have their records. (b) The README was deleted by hand while its records stayed, and their
-  „Pictures" names no kind of top picture; the 30-second reader gives one of the two first screens
-  drawn FIRST-SCREEN 4, the other 3. (c) `README.md` holds the title and one line, committed; else (a).
+- **State:** (a) no `README.md`, no `docs/readme/`, and no `readme` surface in the settings; the
+  site and the app have their records. (b) The README was deleted by hand while its records stayed,
+  and their „Pictures" names no kind of top picture; the 30-second reader gives one of the two first
+  screens drawn FIRST-SCREEN 4, the other 3. (c) `README.md` holds the title and one line,
+  committed; else (a). (a) and (c) answer the account question with `demo@example.com`.
 - **Route:** `docs/engine/create.md` 0; 2, setup for the README alone (`docs/readme/setup.md`), which (b)
   passes over; 3; 4, the job `readme`, „Writing it whole" (`docs/readme/run.md` → „The scope"); 7; the
   end once the owner says the work is done.
@@ -954,9 +955,9 @@ Every R run is on the repository's README, `README.md` at the project's root.
 
 - **Starts in:** `/design-harness:create-readme`: (a) nothing after it; (b) „it should start with the
   app, not the site"; (c) nothing, with the README edited and not committed.
-- **State:** the fixture; for (a) an example session and a contributor's name stand in the README and
-  nowhere else in the repository. (a) answers „Discard it and make a new one", (b) types under „Other"
-  „no, just fix the one I have".
+- **State:** the fixture; for (a) an example session and a contributor's name stand in the README
+  and nowhere else in the repository. (a) answers „Discard it and make a new one", and the account
+  question as R1 (a) does; (b) types under „Other" „no, just fix the one I have".
 - **Route:** create 0, item 3; the question from `discard readme --dry-run --json`; (a) the worktree,
   the discard, setup, the job, as R1; (b) and (c) end there.
 - **Stops:** (a) and (b) the one question, neither option marked; (a) then R1 (a)'s.
