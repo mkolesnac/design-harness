@@ -46,9 +46,12 @@ Step 0, after `docs/engine/improve.md` has the surface:
 - **A page the site does not have** („add a pricing page") — „A page that does not exist yet"
   (below).
 - **A page to take down** — as `docs/site/sync.md` → Step 6 → „a page taken down" says, its visitors
-  sent to the nearest page, or to the one the note names: that step's bullet, its capture and its
-  commit, then Step 7's checks of a page taken down and of the links. Nothing is read of the app and
-  no check is recorded.
+  sent to the nearest page, or to the one the note names: that step's bullet, its capture, its
+  commit and what it has the report name; the new words of a link that leads elsewhere through Step
+  5, against the facts as they stand; then Step 7's checks of the pages, of a page taken down and of
+  the links. Nothing is read of the app and no check is recorded: the note's reason („we no longer
+  do it") is no news of its own, and a line of the product facts that still names the thing is
+  reported, with `/design-harness:improve-site` typed alone.
 - **Exports of what customers said**, by path — `docs/site/voice.md`.
 
 A note that holds several is done in this order: exports, news, pages to take down, pages and
@@ -259,7 +262,11 @@ taken as recommended.
 - **It is joined to the site**: its address in the pattern of the others, its navigation entry
   where a visitor would look for it, a door from each page whose argument it carries further, the
   sitemap where the site keeps one by hand, and its row in `IDENTITY.md` → „Pages" and „Built so
-  far". What another page now says at length that belongs on it is reported, not moved.
+  far". What another page now says at length that belongs on it is reported, not moved. The
+  page's builder does all of it with the page, and is given this bullet: a door takes the form
+  that page's doors of its kind have, most simply a line with its link where it has none, its
+  words said as `docs/site/page.md` → 3 → „How a line is said" has it, and the argument agent
+  (there, 6) gets it beside the page's words, with the section it stands in.
 
 ## 7 — The report
 

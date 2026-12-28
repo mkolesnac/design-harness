@@ -18,12 +18,16 @@ those files under the same numbers.
   asking"). Picking one as it stands ends this stop, and its look is the site's from then on.
 
   Under „Other" the owner combines two, names what to change, or turns all three down. A page picked
-  with a change, or two combined, is changed by its builder, in the page itself, and shown again
-  with the question, at a quieter and a richer step where their words are about strength („too
-  much", „more life"); what they correct or strike goes as `docs/site/page.md` → 3 → „What the
-  owner's words change" says. All three turned down bring a new round of three, their reason in the
-  brief. The stop is asked at most three times in all: a third „Other" answer is built as the owner
-  words it and taken, and nothing further is asked about it.
+  with a change is changed by its builder, in the page itself; two combined, in the page whose idea,
+  else whose text, is kept, by its builder, who gets the other's card and the path of its page.
+  Where their words are about strength („too much", „more life"), the page is made at two steps: the
+  quieter in the page itself, the richer a page of its own at `/<name>-richer`, with folders and a
+  card of that name. The question is then asked again on a new sheet, its options the changed page,
+  or its two steps, first, the one nearest the owner's words marked, then the others of its round as
+  they stand; what they correct or strike goes as `docs/site/page.md` → 3 → „What the owner's words
+  change" says. All three turned down bring a new round of three, their reason in the brief. The
+  stop is asked at most three times in all: a third „Other" answer is built as the owner words it,
+  at one step, and taken, and nothing further is asked about it.
 
 ## 3 — Diagnose
 
@@ -140,9 +144,10 @@ those files under the same numbers.
     links the sheet and each page at its address on the site's server, with what to try there in a
     line: the owner chooses by the pages, and the sheet is for finding them again. The one marked
     recommended is the run's own read of the one that would make this product's visitors want it most.
-  - **What the pick hands on:** the picked homepage as a committed page of the site's own code, whole,
-    with its final text and its pictures; its card, `look-<name>.md`; and the names of the other two,
-    whose pages and folders leave the site with the first commit after the pick.
+  - **What the pick hands on:** the picked homepage as a committed page of the site's own code,
+    whole, with its final text and its pictures; its card, `look-<name>.md`; and the names of
+    every other page built for the question, which the first commit after the pick takes out
+    (`docs/site/page.md` → 5).
   - **Without the picture maker** (`docs/site/graphics.md` → „Without image generation") all three
     start straight in code, and the message says so.
   - **The defect check**, of each homepage before the owner sees it: the slips that sink a direction

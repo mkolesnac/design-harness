@@ -257,22 +257,24 @@ the reader's words, what took its place; and **the page queue**
 ## 6 — Every other page
 
 One `page` job per entry of the queue, in its order, none asked anything. Each finds in the
-creation's `run.md` the entry's note, the homepage's idea and headline, and what the owner left out or struck
-at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`", holds what it
-built, what it chose at each choice with the runner-up, what a visitor can use on the page, what
-needs the owner, a craft-bar site replaced, the findings left open, the detector's lines and its own
-„Turned down", which every later page's job reads, and is saved by that name. One line tells the
-owner which page is done and which is next. A word of theirs about the pages to come changes the
-queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add one about
-security") is queued with their words as its note, its job also doing what `docs/site/improve.md` →
-„A page that does not exist yet" says joins it to the site.
+creation's `run.md` the entry's note, the homepage's idea and headline, and what the owner left out
+or struck at the homepage, which stays out of these pages too. Its section, „6 — Page: `<page>`",
+holds what it built, what it chose at each choice with the runner-up, what a visitor can use on the
+page, what needs the owner, a craft-bar site replaced, the findings left open, the detector's lines
+and its own „Turned down", which every later page's job reads, and is saved by that name. One line
+tells the owner which page is done and which is next. A word of theirs about the pages to come
+changes the queue: a page they drop („no pricing page yet") is left unbuilt, and one they add („add
+one about security") is queued with their words as its note, its job also following
+`docs/site/improve.md` → „A page that does not exist yet" → „It needs something to say" and „It is
+joined to the site".
 
 A page left unbuilt is run once more, at once, in a fresh job, what stopped the first written into
-its section before. One unbuilt after that is named in the report with the reason, and the next page
-goes on. After the last page one implementer removes each page of the structure that was left unbuilt or
-dropped (the homepage's build gave it a head and a lead: its file, and its row in `IDENTITY.md` →
-„Pages") with every link to it, and each redirect in a hosting file that stayed that starts at a new
-page's address or leads to a page that is gone, commits, and the creation saves „6 — Unbuilt pages".
+its section before, save one the facts hold too little for. One unbuilt after that is named in the
+report with the reason, and the next page goes on. After the last page one implementer removes each
+page of the structure that was left unbuilt or dropped (its file, and its row in `IDENTITY.md` →
+„Pages") with every link to it, and each redirect in a hosting file that stayed that starts at a
+new page's address or leads to a page that is gone, commits, and the creation saves „6 — Unbuilt
+pages".
 
 ## 7 — Report
 

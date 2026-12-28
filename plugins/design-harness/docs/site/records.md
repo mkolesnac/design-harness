@@ -316,9 +316,8 @@ the rule is rewritten from it. Every site's `DESIGN.md` records these, whatever 
   edges, which a ground, a picture or a row may run past; a part the look sets otherwise is named.
   What a wider window does to them, and up to which width, is the look's (`docs/site/look.md` → 3a →
   „its composition and spacing"). A page that grows does so past the judging width: its space and
-  pictures (a capture within its band) with the window, by its height too; its running text and
-  buttons, `clamp()`ed in `rem`, to about 1.3 times their size. One that spreads keeps its inset,
-  its running text a measure.
+  pictures (a capture within its band) with the window, by its height too; its letters keep their
+  size, as the look says there. One that spreads keeps its inset, its running text a measure.
 - **Outer gaps larger than inner ones.** The gap between two blocks is clearly larger than any gap
   inside one, so the sections can be counted on the thumbnail.
 - **Reduced motion.** Under the reduced-motion preference every duration and delay is zeroed, so

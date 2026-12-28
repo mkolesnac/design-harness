@@ -28,8 +28,10 @@ site's `CLAUDE.md` is passed over. `docs/site/facts.md` is read before Step 1.
 
 ## Step 0 — Is there anything to do, and where
 
-First the first two checks of `docs/engine/steps.md` → 1 (what is not committed, among them). Then
-run `design-harness sync-check --surface <s> --json` and read the site's row. Its `branch` is the
+First, in the tree the session sits in, `docs/engine/steps.md` → 1 → „What the run works on must
+be committed"; and a worktree an earlier design-harness command of this session entered is left
+(there, „Isolation"). None is entered yet: „Enter a worktree" (below) says when. Then run
+`design-harness sync-check --surface <s> --json` and read the site's row. Its `branch` is the
 project's default branch, by the remote's copy (`origin/…`) where the clone's own is only behind
 it, and `commit` that branch's commit: **what is on it is what the site is held to**, released yet
 or not. Its `from` is what the pages on that branch were last checked against, and where Step 1
@@ -256,8 +258,9 @@ path"), with these agents in place of its own:
   heading its three candidates, on every other line one, the language's examples filled first where
   it has none (there, „A language without examples");
 - **the facts check**: one fresh agent reads each new line against its note and the new facts, the
-  product's „never does" included, and the lines left standing round a cut for a reference to what
-  went („both", „the third step", „as above");
+  product's „never does" included, told which claims Step 3 left unclear, which a line that
+  carried them keeps and which are no mark, and the lines left standing round a cut for a
+  reference to what went („both", „the third step", „as above");
 - one fix round for every mark, then the evaluator once on the new lines (`docs/site/copy.md` → „The
   copy evaluator"), after which the facts check reads the lines either changed once more; a line
   still untrue is left out, and the old line goes all the same where it was untrue.
@@ -291,7 +294,12 @@ paragraph after it, that folder, the site's „Design-run instructions" and the 
   the sections about nothing but it taken out with their links, the site's other links to it led
   to the page the redirect names, and the page gone from `IDENTITY.md` → „Pages" and „Built so
   far" (a row it shares with other pages stays, for them). On a page Step 2 never rewords, only
-  the link changes;
+  the link changes. The header and the footer stay alike on every page. A link in a page's content
+  that would then lead to the page it stands on, or where one beside it leads already, goes, what
+  is left arranged as the site has it for that many, or leads to the part of that page that now
+  tells what it promised. Only where it was the one way on from there does it take the next step
+  of `PRODUCT.md` → Users' outcome that the site has an address for, else the human path of „Trust
+  is content" where there is one, its words written at Step 5. The report names each;
 - **a quote taken down**: it goes from its one writer and from `PRODUCT.md`'s lines that list it
   (`surfaces.<s>.records.product`: its „Trust is content" slot, and „Evidence on Hand" where it
   lists it), so that no later run puts it back as proof the page omits; a slot it was the only
@@ -326,9 +334,9 @@ a change made untrue is named in the report.
 - **A page taken down** answers with its redirect.
 - **The links**: `design-harness link-check` over every page, as `docs/site/core.md` → 6 → „The
   site's every link is followed" runs it. A link inside the site that the catch-up broke is a
-  miss: it is led to where the thing now is (a page taken down: the page its redirect names), or
-  taken out where the thing went. On a page Step 2 never rewords, its words stay. Any other broken
-  link is named in the report with the pages that hold it.
+  miss: it is led to where the thing now is (a page taken down: as Step 6 says), or taken out
+  where the thing went. On a page Step 2 never rewords, its words stay. Any other broken link is
+  named in the report with the pages that hold it.
 - **A shared link's picture**: once the fixes are over, the picture of each page whose tags name
   `share/<stem>.jpg` and whose first screen the catch-up changed is taken again and committed, as
   `docs/site/core.md` → 6 → „What stands for each page outside the site is checked" takes it.

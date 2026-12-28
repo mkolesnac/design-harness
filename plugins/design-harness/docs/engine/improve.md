@@ -36,7 +36,7 @@ says so.
    note asks, or ends: a new look, a new message or a redesign of the whole site or README →
    `/design-harness:create-site` or `/design-harness:create-readme` makes a new one in place of this
    one; a new look for the app → `/design-harness:create-app` gives it one and keeps its screens;
-   something of another surface → that surface's command.
+   something of another surface → that surface's command, with the owner's words for it.
 5. **The note** is read by the procedure of the kind: `docs/site/improve.md` → „What the owner
    typed", `docs/ui/run.md` → „The scope", `docs/readme/run.md` → „The scope". Typed alone, the
    command works on the whole: a site is brought back in step with the product and then reviewed,

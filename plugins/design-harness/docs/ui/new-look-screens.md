@@ -14,7 +14,8 @@ commit the main tree sits on is brought in (`git merge --no-edit <that commit>`)
 job makes: nothing goes to the owner's branch. Where both changed a file, one implementer keeps what
 the owner's change does and this look's appearance; where the two cannot be joined, the merge is
 given up (`git merge --abort`), and the report says that the branch will conflict and on which
-files. A screen that came with it joins the stock, and is built then where the groups are done.
+files. A screen that came with it joins the stock and the states file, by the inventory and capture
+agents, and is built then where the groups are done, with no picture from before.
 
 ## 5 — Build
 
