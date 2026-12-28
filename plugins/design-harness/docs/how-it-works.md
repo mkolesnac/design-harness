@@ -741,10 +741,10 @@ Before a site's page is handed over, Claude also checks:
   is wrong.
 - **Wide windows and contrast**, and, in an improve run, how the page looks to colour-blind eyes.
   Each look says what the page does in a wide window: it can stay in the middle, spread to its edges
-  or give its pictures more room. Its letters stay the same size. The page is looked at up to the
-  full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there. Text, links and
-  buttons that stand on a picture or a film are checked in windows of several sizes, because the
-  picture shifts behind them.
+  or give its pictures more room. Its letters usually stay the same size. The page is looked at up
+  to the full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there. Text,
+  links and buttons that stand on a picture or a film are checked in windows of several sizes,
+  because the picture shifts behind them.
 - **How the page looks elsewhere**: its description in a search result, its tab icon and the
   picture of a shared link. A page made from nothing gets all three, the picture only where your
   site says what its public address is.
