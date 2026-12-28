@@ -8,12 +8,10 @@ argument-hint: "[note…]"
 
 Make the project's marketing site from nothing: new texts, a new look, new pages. Where there is one
 already, ask whether to discard it or to stop. It asks only what nobody but the owner can answer or
-choose, saves its progress, so typing it again goes on where it stopped, and builds on one branch,
-merged into the owner's when it reports.
+choose, and saves its progress, so typing it again goes on where it stopped.
 
 **The session this command is typed in does it itself**, with a few agents beside it, and reads one
-doc: **`docs/site/create.md`** (`design-harness docs path site/create` prints its path), whole. It
-reads no other but the part of one that a line there names.
+doc: **`docs/site/create.md`** (`design-harness docs path site/create` prints its path), whole.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…`, `skills/…` and `setup/…` path in this file and in the docs
@@ -29,6 +27,5 @@ it, which pages the site is to have, what it is to look like.
 
 At the few questions at its start, at the choice of three homepages, and, where the owner chose to
 sign in to their app themselves, at that. It ends with its work committed on its worktree's branch
-and merged into the owner's, the report saying so (or why not, naming the branch) beside the preview
-link. The owner can use the site from then on; each page's small faults are mended meanwhile and
-merged by themselves.
+and merged into the owner's. The owner can use the site from then on, while each page's small faults
+are mended.

@@ -14,14 +14,16 @@ Answered in `<folder>/product-read.md`, a few lines each:
 
 - **What makes someone want it?** The one thing its buyers have to see, feel or understand first.
 - **What is there to show?** What its customers have in the end, what changes in their day, the
-  place and the people, how it works, what it makes or holds: for each, what a stranger would see at
-  a glance. Screens that are mostly text can be drawn as what they tell, a state, an amount or a
-  difference, with hardly a word. What is shown comes from the product or its customers' life, and
-  is not a thing that stands for it. Where the product makes things for others, the subject is what
-  it does for any of them: one of them shown large, or the same one all the way down, easily turns
-  the page into that other's site. Something abstract may give a page its mood, with nothing in it
-  to be worked out. Where nothing shows a point well, words carry it, and type, colour or movement
-  the look.
+  place and the people, how it works where `product.md` tells it, what it makes or holds: for each,
+  what a stranger would see at a glance. Screens that are mostly text can be drawn as what they
+  tell, a state, an amount or a difference, with hardly a word. What is shown comes from the product
+  or its customers' life, and is not a thing that stands for it. Where nobody gave a real example of
+  what is shown, one is made up and labelled on the page as one, finished and believable, unless
+  `product.md` rules it out. Where the product makes things for others, the subject is what it does
+  for any of them: one of them shown large, or the same one all the way down, easily turns the page
+  into that other's site. Something abstract may give a page its mood, with nothing in it to be
+  worked out. Where nothing shows a point well, words carry it, and type, colour or movement the
+  look.
 - **How do these people choose?** By what they see, by trying it, by a number, by trusting who is
   behind it. What wins them, and what puts them off, in a look as well?
 
@@ -31,8 +33,12 @@ Answered in `<folder>/product-read.md`, a few lines each:
 what the owner fixed:
 
 - **The page as a whole.** What the visitor goes through from top to bottom, what holds it together,
-  and what in the product asks for it. The points in `product.md` are what the page must be true to,
-  not its plan: one picture may carry three of them, and another may need only a line near the end.
+  and what in the product asks for it. It opens with what makes someone want the product, and comes
+  back to that from other sides on the way down. What `product.md` tells of how the product goes
+  about it and of what keeps its user safe takes one part together at most, unless people want or
+  choose it for that, or see what they want at every step. The points in `product.md` are what the
+  page must be true to, not its plan: one picture may carry three of them, and another may need only
+  a line near the end.
 - **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
   are like. It is current, as on the best-made sites of today, and how far it goes from what
   companies like this one usually do follows from how its buyers choose. A line says what a visitor

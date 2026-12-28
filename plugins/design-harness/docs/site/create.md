@@ -1,10 +1,9 @@
 # Making a new site
 
-Read by the session `/design-harness:create-site` is typed in, which does all of this itself: it
-asks, describes the product, starts the builders, checks once and merges. No other session or agent
-conducts it. Another doc is read only where a line here names it, and only the part it names. Its
-6 and 7 are read by an improve run too, for a page the owner asks it to add
-(`docs/site/improve.md` → „A page that does not exist yet").
+Read by the session `/design-harness:create-site` is typed in, which does all of this itself. Another
+doc is read only where a line here names it, and only the part it names. Its 6 and 7 are read by an
+improve run too, for a page the owner asks it to add (`docs/site/improve.md` → „A page that does not
+exist yet").
 
 **How a page looks is decided for this product, never by a fixed choice of layout, colours or
 pictures.** A homepage is built from the facts, one short request and a direction drawn up for this
@@ -12,11 +11,10 @@ product; every other page from the facts, the request and the homepage. Nothing 
 below: what a page gets wrong is mended on it.
 
 `<work>` is the run's folder, which `design-harness run start` prints; `<site>` the site's folder;
-`<url>` its dev server, `<s>` its name in the settings. Every tool is called as `design-harness
-<tool>`. Agents work in the background and side by side, and the notice that one is done wakes the
-session: no timed wake-up is set. A step is written up in `<work>/run.md`, under its heading here,
-then saved with `design-harness run save --step "<that heading>"`, so that a later session can go on
-from there.
+`<url>` its dev server, `<s>` its name in the settings. Agents work in the background and side by
+side, and the notice that one is done wakes the session: no timed wake-up is set. A step is written
+up in `<work>/run.md`, under its heading here, then saved with `design-harness run save --step
+"<that heading>"`, so that a later session can go on from there.
 
 ## 0 — The start
 
@@ -40,7 +38,7 @@ from there.
    scratchpad> --words-file <the owner's words, in a file>`. `run.md` opens with `## The request`,
    the owner's words verbatim. One line tells the owner what comes: a few questions now, three
    homepages to choose from about twenty-five minutes later, the whole site within an hour or two,
-   as rough lengths and no promise; and what the command's `awake:` line says, in plain words.
+   as rough lengths and no promise; and what the command's `awake:` line says.
 
 Words that ask for something else as well (a README, a change to the app) get one line with the
 command for it.
@@ -105,10 +103,14 @@ paragraph on it, escaped for markup. Then `npm --prefix <site> install --no-audi
 tailwindcss @tailwindcss/vite`, and its server in the background on a free port (`npm --prefix
 <site> run dev -- --port <port>`, the Bash `timeout` `7200000`). The starter is committed.
 
-**The product, described**, in `<work>/product.md`: about 150 plain words, as a customer would tell a
-friend. What they get, and who it is for; the price; how to start, and what they need for it; what it
-does not do; where help is. Nothing on how the product works inside, which reason is the strongest,
-what a page is to show or how it is to look. Every line is true as its source says it. Under it, a
+**The product, described**, in `<work>/product.md`: about 150 plain words, as a customer who has it
+would tell a friend. What they now have, or can do, that they could not before, all of it, and who
+it is for; the price; how to start, in the exact words where something is typed, and what it needs;
+what it does not do; where help is. Not how that comes about, unless people want or choose it for
+that: what the product does on the way, or what its user is asked, picks or approves; what another
+page needs of it waits for `pages.md`. Nor does it name its sources, the strongest reason, or what a
+page or a picture is to show or look like. Every line is true. **It is read again before it is
+used:** what else tells of the way there goes, a clause in a sentence on the result too. Under it, a
 line each, only what exists:
 
 - **the site's other pages**, each with its address and what it is for. The owner's list, where they
@@ -297,8 +299,8 @@ report is sent, in plain words, holding only what applies, in this order:
 - the examples to replace with real ones, by what they show and where;
 - what only the owner can give: a fact, proof or a picture nobody else has;
 - after a discard, the pages that went, the legal ones by name, and the command that brings them back;
-- „Merged `<branch>` into `<the owner's branch>`", or why not, and that every page is now gone over
-  once more for small faults, as that doc words it.
+- „Merged `<branch>` into `<the owner's branch>`", or why not, naming the branch, and that every
+  page is now gone over once more for small faults, as that doc words it.
 
 No list of what was checked, found or mended is in it: a flaw that was left stands in `run.md`.
 
