@@ -235,11 +235,11 @@ each change, by the README's builder:
 | **A feature that is gone** | Its sentence, item or table row out. A section about nothing else goes, with its line in a table of contents and the links to it. |
 | **A feature that works differently** | The smallest true sentence in place of the old one. |
 | **A new feature, command or option** a list lacks | One item, in the list's own form, where „What may be claimed" allows it; otherwise the report. |
-| **A passage the reader stumbles on**, a `doc-rules` finding | The words mended (`docs/engine/fixes.md` → „Clarify"), or what nobody needs taken out (→ „Distill"). |
+| **A passage the reader stumbles on**, a `doc-rules` finding on the text | The words mended (`docs/engine/fixes.md` → „Clarify"), or what nobody needs taken out (→ „Distill"). |
 | **A first screen that fails to say** what, who, why or how to start | The missing answer written in, and what the reader does not need first moved below it. |
 | **Something a reader needs and the README lacks** | A section of its own, where the reader needs it. |
 | **A section in the wrong place, said twice, or that most readers skip** | Moved, merged, folded, or moved whole to a file the README links to (an existing one, or a new one). The sections around it keep their order. |
-| **A picture that shows what is no longer true, or does not read** | Corrected in its source, and its files made again (5 → „The pictures"); a Mermaid block in the README's text. One with no source in the pictures' folder is drawn again in its own kind; a screenshot is taken again where 5 → „A screenshot of the app" allows. |
+| **A picture that shows what is no longer true, or does not read** | Corrected in its source, and its files made again (5 → „The pictures"); a Mermaid block in the README's text, a `doc-rules` finding on it too. One drawn picture takes the block's place only where no correction makes it read at the column's width and on a phone, or where Assessment A found that a drawn one would read better. One with no source in the pictures' folder is drawn again in its own kind; a screenshot is taken again where 5 → „A screenshot of the app" allows. |
 | **A picture the README needs and lacks** (one „Pictures" names, a passage that reads better as one) | Made, in one version: the top picture in the first kind „Pictures" names, else a title picture. |
 
 **The top picture**, writing it whole. Where „Pictures" names its kind, that kind is made.
@@ -292,7 +292,8 @@ the first screen verbatim), each picture to be made with its kind and, where it 
 line step 4 printed, the fixes `docs/engine/fixes.md` → „Clarify" and „Distill", and, last,
 `docs/engine/assessments.md` → „Polish". Its acceptance criteria include at least: the first
 screen answers what, who, why and how to start; every fact holds; `doc-rules` reports
-nothing; and each picture reads in both modes at the column's width.
+nothing but what „The checks" (below) leaves; and each picture reads in both modes at the
+column's width.
 
 **The README's builder** — the engine's implementer, one agent, with the engine's prompt save
 what this replaces: it reads the spec, `PRODUCT.md` and `DESIGN.md`, writes the README in
@@ -314,11 +315,12 @@ of „Verify and finish" those two viewports, the modes and the diff. Then:
   script), and no Mermaid block where a picture is made in its place.
 - **The pictures** are the next agent's (below); the builder leaves a marker line
   `<!-- picture: <name> -->` where each stands, and the pictures agent replaces it.
-- **The checks**: `surfaces.<s>.checks` is empty on a README; in its place
-  `design-harness doc-rules <the README> --language <surfaces.<s>.language>` runs once
-  the README is whole, by the pictures agent after the last picture is in, or by the builder
-  where the spec names no picture; every finding is fixed, the text's among them. The report
-  gives its result where the engine's gives the checks'.
+- **The checks**: `surfaces.<s>.checks` is empty on a README; in its place `design-harness
+  doc-rules <the README> --language <surfaces.<s>.language>` runs once the README is whole,
+  by the pictures agent after the last picture is in, or by the builder where the spec names
+  no picture; every finding is fixed, the text's among them, save one outside what a note or
+  news has the run build (`docs/readme/run.md` → „The scope"), left open. The report gives
+  its result where the engine's gives the checks'.
 
 **The pictures.** One agent, after the builder, makes every picture the spec names, each
 into the pictures' folder, and replaces each marker line with the `<picture>` the tool
@@ -407,15 +409,16 @@ The engine's step 6, with these:
    beside after, in each mode at the judging viewport (`design-harness option-sheet`). A
    README written whole has no before: its sheets are its first screen in each mode.
 2. **Assessment A**, as the engine says and as step 3 prompts it (on a README written whole,
-   for the first time); **`doc-rules` again** (it must report nothing) and one fresh agent,
-   given the README as it now is, the lines that changed, each that rests on the owner's word
-   marked so, and the repository, which names every other changed line the code contradicts,
-   every command or path in one that is not there, and every line left standing that a cut
-   made wrong („both packages", „the third step", „as above"); and **the 30-second reader
-   again**, a fresh reading of the after captures, copied under a neutral name of their own.
-   FIRST-SCREEN below 4, or FIRST-STEP no, is a miss of the build, its delta the reader's
-   words; a reading lower than the before on either line is a miss however the rest reads. A
-   run held to a note counts as a miss only what it was to change, and a reading that fell.
+   for the first time); **`doc-rules` again** (it must report nothing but what 5 → „The
+   checks" leaves) and one fresh agent, given the README as it now is, the lines that
+   changed, each that rests on the owner's word marked so, and the repository, which names
+   every other changed line the code contradicts, every command or path in one that is not
+   there, and every line left standing that a cut made wrong („both packages", „the third
+   step", „as above"); and **the 30-second reader again**, a fresh reading of the after
+   captures, copied under a neutral name of their own. FIRST-SCREEN below 4, or FIRST-STEP
+   no, is a miss of the build, its delta the reader's words; a reading lower than the before
+   on either line is a miss however the rest reads. A run held to a note counts as a miss
+   only what it was to change, and a reading that fell.
 3. **Each picture** is looked at in both modes on the after captures; one that does not
    read in a mode is a miss, fixed by its source, its files made again together. A
    moving picture stands there as the still its `<picture>` gives, whole, since
@@ -438,8 +441,8 @@ The engine's report, with these:
   as GitHub will show it", and below it the two sheets (light and dark) of the first screen;
 - **what to publish before the README is pushed**, where it states something the published
   version lacks (2b → „The facts check"), right under the first link and its sheets;
-- **beside the score before → after**, the 30-second reader's two lines and the `doc-rules`
-  findings before → after (none after);
+- **beside the score before → after**, the 30-second reader's two lines and the `doc-rules` findings
+  before → after (none after but those left open);
 - **what was corrected**, each with the old words, the new ones and what the code says; what
   was taken out or added; where nothing was, one line that says the README holds;
 - **the pictures made**, each with its source, its files and what it shows, and a

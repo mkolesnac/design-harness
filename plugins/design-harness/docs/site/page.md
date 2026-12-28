@@ -160,10 +160,10 @@ CALLER:` part, in the improve run's report.
     few words, never the mechanism.
   - **A section may simply show**, where the thing shown is itself the proof: its heading then only
     names what is seen, or it has none, and no sentence need follow.
-- **Each page is read once and mended once**, as it stands built (6). The two homepages not picked
-  never are.
-- **What the owner's words change.** A page the owner changes, or two they combine, is changed by its
-  builder in the lines and parts their words reach. A line the owner dictates is used as given, its marks only
+- **Each page is read once and mended once**, as it stands built (6). A homepage not picked never
+  is.
+- **What the owner's words change.** A page the owner changes, or two they combine, changes only in
+  the lines and parts their words reach. A line the owner dictates is used as given, its marks only
   reported. A capability or a guess they strike goes with every line that rests on it.
 - **Any other page has one outline, dealt.** A page's outline is a line for each part, saying what
   the part is for and how what is in it stands. For its page the directions agent writes five to
@@ -244,7 +244,8 @@ builder does this, resumed (a fresh implementer with the card, where it cannot b
 completion notification reports over ~250k `subagent_tokens`, who is the page's builder from then
 on):
 
-1. **The first commit:** the two other pages go, with their folders. The picked one takes the index
+1. **The first commit:** every other homepage built for the question goes, with its folders: the
+   others of its round, a round turned down, a step not picked. The picked one takes the index
    page's place, the starter page going, and its components, styles and pictures the places and
    names `docs/site/records.md` → „The code's rules" gives them, so that `<name>` stands in no
    address, folder or class.
@@ -277,8 +278,9 @@ this:
   code's rules" gives them, none named after its idea.
 - It writes what stands beside the page (`docs/site/core.md` → 5) and the page's records, and
   commits the build.
-- A shared file is changed only where the page brings a class or a token another page will use. A
-  change to the frame is built on every page.
+- A shared file is changed only for a class or a token another page will use, or to join the page to
+  the site (`docs/site/improve.md` → „It is joined to the site"). A change to the frame is built on
+  every page.
 - It is given its direction; the product facts, `PRODUCT.md` and the persona cards; the navigation's
   items; the owner's words about the page, and what they left out or struck; „3 — Diagnose" and „5 —
   Build" of this file; `docs/site/persuade.md` → „Directions", „Drawing", which bind the outline;

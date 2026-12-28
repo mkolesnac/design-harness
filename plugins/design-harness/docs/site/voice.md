@@ -15,7 +15,7 @@ older than `defaults.voice.maxAgeMonths` months, by the export day in its stamp:
 on the product facts alone.
 
 It works in a worktree of the run's own (`docs/engine/steps.md` → 1 → „Isolation"), edits only the
-digest, and commits it alone, so that whatever else the note asks reads it; it is merged as any
+digest, and commits it alone, so that a new page the note asks for reads it; it is merged as any
 run's work is (there, 7 → „The merge"). The settings are read with `design-harness config show
 --surface <s>`, from the project root.
 
@@ -52,8 +52,10 @@ Where a digest already exists and its stamp holds the mapping it was counted wit
 starts from it wherever its fields are still in the export, and every difference (a field gone or
 added, a reason grouped otherwise, a kind of row now left out) is printed beside it, since a share
 that moves because the mapping did is not the audience changing. Print the mapping, then confirm
-it with one `AskUserQuestion` („Count with this mapping" first, corrections under „Other") —
-counts made on a wrong mapping are wrong however carefully they were counted.
+it with one `AskUserQuestion`: „Is this how your export should be read? To correct a line, type it
+under Other.", the mapping in short in its text; „Count with this mapping (Recommended)", then
+„Don't count this export", which writes nothing and goes on with the rest of the note — counts
+made on a wrong mapping are wrong however carefully they were counted.
 
 ## Step 3 — The digest
 

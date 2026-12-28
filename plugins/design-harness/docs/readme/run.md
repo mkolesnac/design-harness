@@ -30,10 +30,11 @@ surface's root, `surfaces.<s>.root`, as GitHub shows it on the repository's page
   statement checked, the README judged whole.
 - **Improving it, with a note** („it's a wall of text", „add a picture of the app"): every
   statement is still checked and what is untrue corrected; beyond that the run builds only
-  what the note asks, and any other finding goes to the report. News of the product („the
-  export is gone") is a fact to check first, on the owner's word: the run corrects what it
-  and the check make untrue, and takes no captures before, no assessment, no reader and no
-  score.
+  what the note asks, and any other finding is reported open, with the note that has it
+  done (`/design-harness:improve-readme <the finding in a few plain words>`). News of the
+  product („the export is gone") is a fact to check first, on the owner's word: the run
+  corrects what it and the check make untrue, reports any other finding open, and takes no
+  captures before, no assessment, no reader and no score.
 
 ## Step 0 — the surface's records
 

@@ -17,8 +17,8 @@ drafted or written absent, and the setup's report shows it, where a word of thei
 line. The call is one `AskUserQuestion`, after a short printed line saying what it is for, with
 those of these questions that apply:
 
-1. **The source** (topic 1), where neither a brief, the repository nor the existing site describes
-   the product (what it is and who it is for).
+1. **The source** (topic 1), where neither a brief, the repository nor the existing site says what
+   the product is (who it is for is then read or inferred: topic 1).
 2. **Quotes** (topic 7): whether the people quoted agreed, where quotes were found.
 3. **What the site may show** (topic 8), where something was found.
 4. **The app's pictures** (topic 8), in a creation, where the project's app has a sign-in.

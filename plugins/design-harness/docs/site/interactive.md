@@ -110,11 +110,11 @@ form that hides the shape is wrong, however tidy it is.
 
 The last row is the plain form, a mistake for material of another shape. Before it decides, the
 maker sketches it and **three other forms of different kinds** at real size with the real material,
-one of them on no row of the table, drops any of the three that would suit another product as well,
-and keeps the one that makes the buyer grasp its sentence with the words covered. It then reads the
-craft bar's slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A
-mark in a field is one server, one file, one order, drawn as such, never a dot nobody can name. The
-drawing may be handsome: depth, an angle, fine lines, light on the one thing in use.
+one of them on no row of the table, and keeps the one that makes the buyer grasp its sentence with
+the words covered, save those that are themselves the material. It then reads the craft bar's
+slices for how well-made sites draw such a thing: line, size, dimness, label, spacing. A mark in a
+field is one server, one file, one order, drawn as such, never a dot nobody can name. The drawing
+may be handsome: depth, an angle, fine lines, light on the one thing in use.
 
 ### 3. The place
 

@@ -971,9 +971,10 @@ Every R run is on the repository's README, `README.md` at the project's root.
 - **Starts in:** `/design-harness:improve-readme`: (a) nothing after it; (b) „the trial needs an
   invitation now".
 - **State:** both packages now need Node 26; the app needs `WORDBILL_API_URL`, which a new
-  `app/.env.example` names; the e-mails moved to `app/src/mail/`; the app gained a reminder to agencies
-  that have not paid. The 30-second reader answers FIRST-SCREEN 1, FIRST-STEP no. `doc-rules` finds the
-  chart too wide. A finds the table of contents before anything a newcomer needs.
+  `app/.env.example` names; the e-mails moved to `app/src/mail/`; the app gained a reminder to
+  agencies that have not paid. The 30-second reader answers FIRST-SCREEN 1, FIRST-STEP no.
+  `doc-rules` finds the chart too wide, and A finds it a default chart that a drawn picture would
+  read better than. A finds the table of contents before anything a newcomer needs.
 - **Route:** `docs/readme/run.md` → „Improving it"; `docs/engine/steps.md` 0 to 7 as
   `docs/readme/core.md` adds to them.
 - **Stops:** none.

@@ -71,18 +71,16 @@ exists; and, once the copy path is done, each changed line with its runners-up a
 still on it.
 
 **Its check of the writer's page.** Resumed with the page, it reads each line three ways: its
-literal English back-translation beside its section's note (a line that claims what the note
-does not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and the
-product facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` →
-„Trust is content" (a line not quite true gets a smaller claim named, and the sentence is not
-bent to fit the fact). On a page the run builds whole there are no notes: it is given the page's
-words with what is seen in each section, `PRODUCT.md` and the product facts, and marks a line, or a
-thing shown, only where an ordinary customer would feel misled by it, naming another true claim as
-strong, never a condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but
-awkward line is what the evaluator is there to catch. After the fix round it checks only the lines
-that round changed, against the product facts and the trust slots alone, a pain or a result read as
-just said — save a line written from a note it changed (below, „The copy reader"), which it reads
-three ways again.
+literal English back-translation beside its section's note (a line that claims what the note does
+not, or leaves the note's claim out), the substance test (`PRODUCT.md` → Voice), and the product
+facts — with, for a line stating proof the company holds, its slot of `PRODUCT.md` → „Trust is
+content" (a line not quite true gets a smaller claim named, and the sentence is not bent to fit the
+fact). On a page the run builds whole there are no notes: it is given the page's words with what is
+seen in each section, `PRODUCT.md` and the product facts, and marks a line, or a thing shown, only
+where an ordinary customer would feel misled by it, naming another true claim as strong, never a
+condition to add (`docs/site/page.md` → 3 → „True, and not hedged"). A precise but awkward line is
+what the evaluator is there to catch. After the fix round it checks only the lines that round
+changed, against the product facts and the trust slots alone, a pain or a result read as just said.
 
 ## A language without examples
 
