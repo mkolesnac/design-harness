@@ -31,6 +31,8 @@
  *              it through every width in the range and prints the widths where
  *              it scrolls sideways, merged into ranges, with the widest element.
  *              `--sweep-reload` loads the page afresh at every width instead.
+ *              Several pages are swept side by side, at most four at once; with
+ *              a saved sign-in, one after another.
  *   --census   at each viewport, every distinct value the page's visible
  *              elements use, each with how often and one element that uses it:
  *              its font sizes (with weight, face and line height), its faces
@@ -79,8 +81,8 @@
  * page lands on the sign-in page (the state expired), it stops with exit 3
  * naming `design-harness login <surface>`. `--signed-out` loads none. Each page is scrolled through and back
  * before it is measured, so anything that plays on entry has played (a sweep
- * skips that). Runs in its OWN named playwright-cli session (--session) and
- * closes only that one; the run-code file goes to the OS temp folder.
+ * skips that). Runs in its OWN named playwright-cli session (--session; pages
+ * swept side by side in NAME-1, NAME-2 …) and closes only its own; the run-code file goes to the OS temp folder.
  *
  * Exit codes: 0 measured · 1 bad arguments or an invalid settings file ·
  * 2 the browser or a page failed (the output is printed) · 3 the surface needs
@@ -99,10 +101,41 @@ import { checkSignedIn, loadSignIn, savedSignIn, takeSignedOutOption, wrapForSig
 import { defaultViewports, resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { joinInjectedCss } from '../mock-shots/mockShotsLib.mjs';
 import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
-import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, parseArgs, parseRunResult, parseTokens } from './measureLib.mjs';
+import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, joinResults, mapLimited, parseArgs, parseRunResult, parseTokens, splitRuns, SWEEP_SESSIONS } from './measureLib.mjs';
 
 const USAGE =
   'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
+
+/** One run in a session of its own, closed when it ends: `{ results, failed }`, a failure's output printed. */
+async function measureRun(opts, { css, hideCss, signIn }) {
+  try {
+    const opened = await pw(opts.session, ['open', 'about:blank']);
+    if (opened.status !== 0) {
+      console.error(opened.stdout, opened.stderr);
+      throw new Error('playwright-cli open failed');
+    }
+    await loadSignIn(pw, opts.session, signIn);
+    const codeFile = join(mkdtempSync(join(tmpdir(), 'measure-')), 'run.js');
+    const targets = opts.pages.map((p) => `${opts.base}${p}`);
+    writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ ...opts, css, hideCss }), targets));
+    let run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
+    // A page that navigates while it is measured (a dev server reloading it
+    // after its first load) destroys the evaluation; the page is measured once more.
+    if (isNavigationRace(run.stdout)) run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
+    checkSignedIn(signIn, run.stdout);
+    const results = parseRunResult(run.stdout);
+    const failed = run.status !== 0 || /### Error/.test(run.stdout || '') || !results;
+    if (failed) console.error(run.stdout, run.stderr);
+    return { results, failed };
+  } catch (err) {
+    // A missing or expired sign-in is the caller's to fix: it ends the call with its own message.
+    if (err instanceof HarnessError) throw err;
+    console.error(`measure: ${err.message}`);
+    return { results: null, failed: true };
+  } finally {
+    await pw(opts.session, ['close']);
+  }
+}
 
 async function main() {
   const argv = process.argv.slice(2);
@@ -154,25 +187,9 @@ async function main() {
     // localhost, not 127.0.0.1: a mock's fonts come from the site's dev server,
     // which may refuse a cross-site request (mock-shots addresses its server the same way).
     if (server) opts.base = `http://localhost:${await listen(server, 0)}`;
-    const opened = await pw(opts.session, ['open', 'about:blank']);
-    if (opened.status !== 0) {
-      console.error(opened.stdout, opened.stderr);
-      throw new Error('playwright-cli open failed');
-    }
-    await loadSignIn(pw, opts.session, signIn);
-    const codeFile = join(mkdtempSync(join(tmpdir(), 'measure-')), 'run.js');
-    const targets = opts.pages.map((p) => `${opts.base}${p}`);
-    writeFileSync(codeFile, wrapForSignIn(signIn, buildRunCode({ ...opts, css, hideCss }), targets));
-    let run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
-    // A page that navigates while it is measured (a dev server reloading it
-    // after its first load) destroys the evaluation; the page is measured once more.
-    if (isNavigationRace(run.stdout)) run = await pw(opts.session, ['run-code', `--filename=${codeFile}`]);
-    checkSignedIn(signIn, run.stdout);
-    results = parseRunResult(run.stdout);
-    if (run.status !== 0 || /### Error/.test(run.stdout || '') || !results) {
-      console.error(run.stdout, run.stderr);
-      failed = true;
-    }
+    const runs = await mapLimited(splitRuns(opts, { signedIn: Boolean(signIn) }), SWEEP_SESSIONS, (part) => measureRun(part, { css, hideCss, signIn }));
+    results = joinResults(runs.map((r) => r.results), opts);
+    failed = runs.some((r) => r.failed);
   } catch (err) {
     // A missing or expired sign-in is the caller's to fix: it ends the run with its own message.
     if (err instanceof HarnessError) throw err;
@@ -180,7 +197,6 @@ async function main() {
     failed = true;
   } finally {
     signIn?.cleanup();
-    await pw(opts.session, ['close']);
     if (server) server.close();
   }
 
