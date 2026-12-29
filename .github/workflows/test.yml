@@ -32,8 +32,5 @@ jobs:
           cache: npm
           cache-dependency-path: plugins/design-harness/package-lock.json
 
-      - name: Install ffmpeg
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-
       - run: npm ci
       - run: npm test

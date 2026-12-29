@@ -4,7 +4,7 @@
 // What counts and why: lib/hooks/allowPlaywrightLib.mjs. It never denies: a command it does not
 // approve gets no decision (exit 0, no output) and the normal permission flow runs.
 //
-// A no-op in a cloud session and in a project without design-harness.json (lib/hooks/gate.mjs).
+// A no-op in a cloud session, and without design-harness.json or a saved run (lib/hooks/gate.mjs).
 
 import { readFileSync } from 'node:fs';
 

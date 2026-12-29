@@ -1,12 +1,10 @@
 # The methods the assessments use
 
-Four methods the design judgement takes beyond the assessments
-(`docs/engine/assessments.md`): the state
-catalogue, the cognitive walkthrough, a task across surfaces, and the way around. Each is
-read by the section the step that uses it names (`docs/engine/steps.md`, `docs/site/`,
-`docs/ui/`), and only there, together with the three rules below, which hold for every
-section: whoever is handed a section is handed them with it. Nothing here is a step of
-its own.
+Four methods the design judgement takes beyond the assessments (`docs/engine/assessments.md`): the
+state catalogue, the cognitive walkthrough, a task across surfaces, and the way around. Each is
+read by the section the step that uses it names (`docs/engine/steps.md`, `docs/ui/`), and only
+there, together with the three rules below, which hold for every section: whoever is handed a
+section is handed them with it. Nothing here is a step of its own.
 
 - **What a method finds goes into the return the passage that hands it asks for**:
   Assessment A's as a finding in its return like any other; the state catalogue's as states the orchestrator writes onto the capture list

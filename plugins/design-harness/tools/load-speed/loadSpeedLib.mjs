@@ -20,7 +20,7 @@ export const DEFAULT_RUNS = 3;
 /** The files printed per page, the heaviest first. */
 export const HEAVIEST = 5;
 
-const USAGE_HINT = 'design-harness load-speed --pages /,/pricing/ [--surface NAME] [--dir <built folder>] [--runs 3] [--out FILE.json]';
+const USAGE_HINT = 'design-harness load-speed --pages /,/pricing/ [--surface NAME | --site FOLDER] [--dir <built folder>] [--runs 3] [--out FILE.json]';
 const RESULT_START = '@@LOAD@@';
 const RESULT_END = '@@END@@';
 

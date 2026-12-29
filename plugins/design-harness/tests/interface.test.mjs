@@ -15,9 +15,8 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 
 import { BUILTINS } from '../lib/cli.mjs';
-import { DEFAULTS, SETTINGS_VERSION } from '../lib/defaults.mjs';
+import { DEFAULTS, SETTINGS_VERSION, SITE_MARK } from '../lib/defaults.mjs';
 import { listDocs } from '../lib/docs.mjs';
-import { productName } from '../lib/records.mjs';
 import { TOOLS } from '../lib/tools.mjs';
 import { PLUGIN_ROOT } from './helpers.mjs';
 
@@ -52,11 +51,7 @@ const sorted = (xs) => [...new Set(xs)].sort();
  * them: a heading renamed here breaks every project whose records were written before.
  */
 const RECORD_TEMPLATE_HEADINGS = {
-  'PRODUCT.template.md': ['Platform', 'Stack', 'What this file binds, and what it never holds', 'What binds every design direction', 'Users', 'Product Purpose', 'Positioning', 'Operating Context', 'Capabilities and Constraints', 'Brand Commitments', 'Perception checks', 'Trust is content', 'Voice', 'Pictures — what a picture may show and claim', 'Evidence on Hand', 'Product Principles', 'Accessibility & Inclusion', 'The craft bar', 'Design-run instructions'],
   'ui-PRODUCT.template.md': ['Users', 'Product Purpose', 'Operating Context', 'Usage figures', 'Brand Commitments', 'Perception checks', 'Product Principles', 'What binds every design direction', 'The craft bar', 'Design-run instructions', '2 — Capture'],
-  'IDENTITY.template.md': ['Pages', 'Fixed and open', 'Built so far'],
-  'product-facts.template.md': ['In one paragraph', 'Plans and price', 'What it does', 'What the product never does — so no page says it does', 'What the visitor has today, and what they believe', 'The benefits', 'Ranking', 'Checkable numbers', 'Open — needs the owner'],
-  'reader.template.md': ['headline', 'piece', 'section', 'understand'],
   'readme-PRODUCT.template.md': ['Who reads the README', 'What they must be able to do after reading', 'What the project is, in one sentence', 'What may be claimed', 'Voice', 'Pictures', 'Design-run instructions'],
 };
 
@@ -83,7 +78,7 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test("gives each skill's arguments as its argument-hint", () => {
     const pairs = [...bullets['The skills'].matchAll(/`\/design-harness:([a-z-]+)` `([^`\n]+)`/g)];
-    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-app', 'create-readme', 'create-site', 'improve-app', 'improve-readme', 'improve-site', 'lessons']);
+    expect(pairs.map((m) => m[1]).sort()).toEqual(['create-app', 'create-readme', 'create-site', 'improve-app', 'improve-readme', 'lessons']);
     for (const [, skill, args] of pairs) {
       const hint = /^argument-hint: "(.*)"$/m.exec(read(`skills/${skill}/SKILL.md`))?.[1];
       expect(args, skill).toBe(hint);
@@ -129,36 +124,24 @@ describe('docs/settings.md → „What a project may rely on"', () => {
 
   test('every other name the plugin reads in a record is still read, and the fixture writes it', () => {
     const records = bullets['The records'];
-    const product = read('tests/fixtures/profile/site/PRODUCT.md');
+    const product = read('tests/fixtures/profile/app/PRODUCT.md');
     for (const heading of ['The craft bar', 'Design-run instructions']) {
       expect(quoted(records)).toContain(heading);
       expect(product).toMatch(new RegExp(`^## ${heading}$`, 'm'));
     }
-    // The „Pages" table of IDENTITY.md: the page, its path, what it argues.
-    const pagesRow = '| Page | Path | What it argues |';
-    expect(records).toContain(`\`${pagesRow}\``);
-    for (const identity of ['setup/templates/IDENTITY.template.md', 'tests/fixtures/profile/site/IDENTITY.md']) expect(read(identity).split('\n'), identity).toContain(pagesRow);
     expect(records).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('<!-- impeccable:product-schema 1 -->');
     expect(product).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('`**A second area: <name>**`');
     expect(read('docs/ui/second-area.md')).toContain('„A second area:"');
-    expect(records).toContain('`defaults.facts.stampPattern`');
-    expect(DEFAULTS.facts.stampPattern).toBeTruthy();
-    expect(quoted(records)).toContain('Stage');
-    expect(read('setup/templates/product-facts.template.md')).toContain('{{stageLine}}');
-    expect(quoted(records)).toContain('Read from');
-    expect(read('setup/templates/product-facts.template.md')).toContain('{{sourceLine}}');
-    expect(records).toContain('`# What <product> does …`');
-    expect(read('setup/templates/product-facts.template.md')).toMatch(/^# What \{\{productName\}\} does /);
-    expect(productName(read('tests/fixtures/profile/docs/product-facts.md'))).toBe('Wordbill');
-    expect(records).toContain('`Market:`');
-    expect(read('tests/fixtures/profile/docs/design/audience/personas.md')).toMatch(/^Market: /m);
     for (const template of ['everyday.template.md', 'readme-everyday.template.md']) {
       const everyday = read(`setup/templates/${template}`);
       expect(everyday, template).toContain('<!-- design-harness:everyday begin ');
       expect(everyday, template).toContain('<!-- design-harness:everyday end ');
     }
+    // A website's folder: setup leaves it out by the line the starter's CLAUDE.md opens with.
+    expect(bullets["A website's folder"]).toContain(`\`${SITE_MARK}\``);
+    expect(read('setup/scaffold/CLAUDE.md').startsWith(`${SITE_MARK}\n`)).toBe(true);
     // A README's records: setup finds them by „Who reads the README", and the fixture's are written as the template writes them.
     expect(quoted(records)).toContain(DEFAULTS.readme.readerSection);
     expect(templateHeadings(read('tests/fixtures/profile/docs/readme/PRODUCT.md'))).toEqual(RECORD_TEMPLATE_HEADINGS['readme-PRODUCT.template.md']);

@@ -15,41 +15,35 @@ export const SETTINGS_VERSION = 2;
  * whether it is a file or a folder, and how `config show` treats its absence:
  * `error` (the run cannot judge without it), `warn` (a fallback applies, named in
  * docs/settings.md), `none` (absent is normal until a run fills it). `kinds` limits
- * a record to surfaces of those kinds, `warnKinds` its warning to some of them.
- * `group` names the folder override that
- * moves a group of records together (`recordPaths.audience`).
+ * a record to surfaces of those kinds.
  */
 export const RECORDS = {
   product: { path: 'PRODUCT.md', want: 'file', absent: 'error' },
   design: { path: 'DESIGN.md', want: 'file', absent: 'warn' },
-  identity: { path: 'IDENTITY.md', want: 'file', absent: 'warn', kinds: ['site'] },
-  facts: { path: 'product-facts.md', want: 'file', absent: 'warn', kinds: ['site', 'ui'], warnKinds: ['site'] },
-  personas: { path: 'audience/personas.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
-  voice: { path: 'audience/voice.md', want: 'file', absent: 'none', group: 'audience', kinds: ['site', 'ui'] },
-  reader: { path: 'audience/reader.md', want: 'file', absent: 'warn', group: 'audience', kinds: ['site'] },
-  calibration: { path: 'calibration', want: 'dir', absent: 'warn', kinds: ['site', 'ui'] },
-  copyExamples: { path: 'copy-examples', want: 'dir', absent: 'none', kinds: ['site', 'ui'] },
-  imageStyles: { path: 'image-styles', want: 'dir', absent: 'none', kinds: ['site', 'ui'] },
-};
-
-/** Folder overrides: a `recordPaths` key that moves several records at once. */
-export const RECORD_GROUPS = {
-  audience: { folder: 'audience', records: ['personas', 'voice', 'reader'] },
+  calibration: { path: 'calibration', want: 'dir', absent: 'warn', kinds: ['ui'] },
+  copyExamples: { path: 'copy-examples', want: 'dir', absent: 'none', kinds: ['ui'] },
 };
 
 /** Every key `recordPaths` takes. */
-export const RECORD_PATH_KEYS = [...Object.keys(RECORDS), ...Object.keys(RECORD_GROUPS)];
+export const RECORD_PATH_KEYS = Object.keys(RECORDS);
 
-/** The kinds of surface: a marketing site, any other web surface, a repository's README. */
-export const KINDS = ['site', 'ui', 'readme'];
+/**
+ * The kinds of surface: a product's app, or another web surface people use; a repository's
+ * README. A marketing website is none: each one is whole in its own folder (docs/settings.md →
+ * „Websites").
+ */
+export const KINDS = ['ui', 'readme'];
 
 /** The command that works on a surface of each kind, and sets one up that has no records yet. */
-export const IMPROVE_COMMANDS = { site: '/design-harness:improve-site', ui: '/design-harness:improve-app', readme: '/design-harness:improve-readme' };
+export const IMPROVE_COMMANDS = { ui: '/design-harness:improve-app', readme: '/design-harness:improve-readme' };
+
+/** The line in the `CLAUDE.md` of a website `/design-harness:create-site` made, by which `setup` tells it. */
+export const SITE_MARK = '<!-- design-harness:site -->';
 
 export const DEFAULTS = {
   /** A surface's URL when the settings file gives none; {port} is the run's free port. */
   url: 'http://localhost:{port}',
-  /** The viewports, by kind of surface. `judging` is one of `default`. */
+  /** The viewports, by kind of surface, and a website's (`--site`). `judging` is one of `default`. */
   viewports: {
     site: { default: ['1366x768', '390x844'], judging: '1366x768', wide: ['1920x1080', '3840x2160'], owner: [] },
     ui: { default: ['1440x900', '390x844'], judging: '1440x900', wide: [], owner: [] },
@@ -59,59 +53,13 @@ export const DEFAULTS = {
   canvasHex: '#ffffff',
   /** The DESIGN.md frontmatter colour tokens read as the canvas, first found wins. */
   canvasTokens: ['canvas', 'background', 'surface', 'paper', 'ground'],
-  /** The homepage's page name, and the capture sample of a review of the whole site. */
-  indexPage: 'index',
-  samplePages: ['index'],
-  facts: {
-    /** The product facts' stamp line; named groups `date` and, where a commit is named, `sha`. */
-    stampPattern: 'Verified (?:against the code|by the owner): (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
-    /** The line a catch-up writes for its site: what the site's pages were last checked against. */
-    sitePattern: 'Site (?<site>\\S+) checked against these facts: (?<date>\\d{4}-\\d{2}-\\d{2})(?:, at commit (?<sha>[0-9a-f]+))?',
-    /** The section of the facts the product's one paragraph is read from. */
-    paragraphSection: '## In one paragraph',
-    /** Where there is no `ui` surface to compare the stamp's commit with, a stamp this old is reported. */
-    maxAgeDays: 60,
-  },
-  voice: { maxAgeMonths: 2 },
   calibration: {
-    verdictFolders: ['approved', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like', 'anchors'],
-  },
-  craftBar: {
-    /** The heading PRODUCT.md lists the craft bar under (matched by its start). */
-    section: 'The craft bar',
-    maxAgeDays: 30,
-    minCrops: 6,
-    minCropSites: 2,
-    /**
-     * The reference sites a new site's craft bar is taken from (`design-harness craft-bar
-     * list`): each looked at whole, tried as a visitor and approved by the plugin's owner.
-     * They measure finish and are never a style to copy. `tone` is how strong the colour is
-     * (`quiet`, `bold`), `reach` how far the look goes (`close` to what visitors know from
-     * other sites, or its `own`); `css` hides a dialog that offers no refusal.
-     * What it takes to change the list: `docs/maintaining.md` → „The list of reference sites".
-     */
-    collection: [
-      { site: 'linear.app', sells: 'planning software', tone: 'quiet', reach: 'close' },
-      { site: 'granola.ai', sells: 'a meeting notes app', tone: 'quiet', reach: 'close' },
-      { site: 'withpanacea.com', sells: 'help with medical approvals', tone: 'quiet', reach: 'close' },
-      { site: 'eightsend.com', sells: 'marketing software', tone: 'quiet', reach: 'close' },
-      { site: 'oxide.computer', sells: 'servers with cloud software', tone: 'quiet', reach: 'own' },
-      { site: 'daylightcomputer.com', sells: 'a paper-like tablet', tone: 'quiet', reach: 'own' },
-      { site: 'stripe.com', sells: 'payments software', tone: 'bold', reach: 'close' },
-      { site: 'clay.com', sells: 'sales software', tone: 'bold', reach: 'own', css: '#transcend-consent-manager{display:none!important}' },
-      { site: 'play.date', sells: 'a handheld game console', tone: 'bold', reach: 'own' },
-      { site: 'graza.co', sells: 'olive oil', tone: 'bold', reach: 'own' },
-    ],
+    verdictFolders: ['approved', 'references', 'too-quiet', 'too-loud', 'too-analogue', 'wireframe-like'],
   },
   copy: {
     model: 'claude-opus-5-5',
     maxRequests: 150,
-    readerSection: '## Users',
-    voiceSection: '### Voice',
   },
-  images: { clipCap: 2 },
-  /** A video section's files (`design-harness footage`): each of a cut's WebM and MP4, in kilobytes. */
-  video: { wideKB: 3000, tallKB: 1500 },
   /** PRODUCT.md's section of project-specific rules every run of the surface follows. */
   instructionsSection: 'Design-run instructions',
   readme: {

@@ -16,11 +16,12 @@ in `docs/components.md`.
   reminder flow) is not in this repository: its text is kept in the mail provider's
   dashboard.
 
-<!-- design-harness:everyday begin app: written by design-harness (text bcc8b21f), which rewrites what lies between these two lines -->
+<!-- design-harness:everyday begin app: written by design-harness (text 7a8410e8), which rewrites what lies between these two lines -->
 ## Design work on `app/` outside a design run
 
-`app/` is the design-harness surface `app`, a product UI. Its records say how
-it must look and read: `app/DESIGN.md`, the look as built, and `app/PRODUCT.md`:
+`app/` is the design-harness surface `app`, a product UI. A folder in it whose
+`CLAUDE.md` opens with `<!-- design-harness:site -->` is a website and no part of it: only that file
+holds there. The surface's records say how it must look and read: `app/DESIGN.md`, the look as built, and `app/PRODUCT.md`:
 who uses it, „What binds every design direction" and „Design-run
 instructions". Paths here are relative to the project root. A design run
 (`/design-harness:improve-app`) follows its own procedure and passes over this section, and so does

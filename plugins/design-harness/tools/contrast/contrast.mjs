@@ -16,9 +16,7 @@
  * the ratio —; `running text ✗` where the ground is loud (OKLCH chroma 0.13 or
  * more at lightness 0.40 or more: a headline, a label or a button may sit on
  * it, running text may not, whatever the ratio), and each colour's chroma. Two strong fields that meet are
- * judged by the `ground` mark, which keeps them apart in lightness. A colour
- * read off a screenshot is `lightest-pixel`'s job; this one takes the
- * palette's values.
+ * judged by the `ground` mark, which keeps them apart in lightness. It takes the palette's values.
  *
  * Exit codes: 0 printed · 1 bad arguments. The pure half is `contrastLib.mjs`,
  * tested by `contrast.test.mjs`.

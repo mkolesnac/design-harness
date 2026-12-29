@@ -1,10 +1,7 @@
 # Building a homepage from its direction
 
 Read by the builder of a new site's homepage (`docs/site/create.md` → 4): „The page" before it
-designs, and of the rest only what its direction asks for. The rest says in short, for a builder who
-is given nothing else, what `docs/site/graphics.md` → „Graphics built in the page, and their motion"
-and `docs/site/interactive.md` → „4. How it behaves" hold an improve run to; a change to the one is
-made in the other.
+designs, and of the rest only what its direction asks for.
 
 ## The page
 

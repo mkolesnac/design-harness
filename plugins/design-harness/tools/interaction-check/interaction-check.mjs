@@ -8,7 +8,7 @@
  * Usage:
  *   design-harness interaction-check --url http://localhost:4321/ --section "#pick" \
  *     --frame "#pick .piece" --states <states.json> --out <scratch>/pick \
- *     [--pause "#pick .pause"] [--moves] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+ *     [--pause "#pick .pause"] [--moves] [--surface NAME | --site FOLDER] [--viewport 1366x768] [--phone 390x844] [--session NAME]
  *
  * The states file is a JSON array, each state one thing the visitor does, after the one
  * before it:
@@ -30,7 +30,7 @@
  * with `prefers-reduced-motion: reduce`, pictured at rest twice 2.5 s apart, as the mouse is;
  * and the section with no script.
  *
- * An element may play by itself (`docs/site/interactive.md` → „How it behaves"): two
+ * An element may play by itself: two
  * pictures at rest, 2.5 s apart, differ. Then a step of its loop must move, not switch: the
  * longest CSS or Web Animations motion in its frame during one step, its delay included, is
  * timed, and under 250 ms it misses (`calm · its loop's step`); with none seen, a note. Then it must stop while it is used and hold what
@@ -62,7 +62,7 @@
  * as a `look`, to be watched again and kept with a reason, and is no miss.
  *
  * `--moves` is for a piece whose use moves the piece itself: a row of things dragged along, a
- * viewer turned (`docs/site/graphics.md` → „Motion of any other kind"). A frame as wide as the
+ * viewer turned. A frame as wide as the
  * window, the share of the window a use changes and the lightness it shifts are then not said;
  * everything else is judged as above.
  *
@@ -90,7 +90,7 @@ import { parseViewport } from '../mock-shots/mockShotsLib.mjs';
 import { buildRunCode, compare, comparisons, DEFAULT_JUDGING, DEFAULT_PHONE, judge, parseArgs, validateStates } from './interactionCheckLib.mjs';
 
 const USAGE = `usage: design-harness interaction-check --url URL --section CSS --frame CSS --states FILE --out DIR
-         [--pause CSS] [--moves] [--surface NAME] [--viewport 1366x768] [--phone 390x844] [--session NAME]
+         [--pause CSS] [--moves] [--surface NAME | --site FOLDER] [--viewport 1366x768] [--phone 390x844] [--session NAME]
 states file: [{ "label", hover | click | drag: CSS, "by"? [x, y] (drag), "at"? [0-1, 0-1], "wait"? ms,
                 "keyboard": { "tabTo": CSS, "press"? [keys] } | "why none is needed" }]`;
 

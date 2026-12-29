@@ -7,7 +7,7 @@
  * Usage:
  *   design-harness mock-shots <dir> --pages d1.html,d2.html \
  *        [--viewports 1366x768,390x844] [--out <dir>/shots] [--session NAME] [--port 0] \
- *        [--compare sheet:d1@1366-first,d2@1366-first,/abs/current-1366-first.png] [--surface NAME] [--signed-out]
+ *        [--compare sheet:d1@1366-first,d2@1366-first,/abs/current-1366-first.png] [--surface NAME | --site FOLDER] [--signed-out]
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --viewports 1366x768,1920x1080,390x844 --slices
  *   design-harness mock-shots <dir> --base http://localhost:4321 \
@@ -16,7 +16,7 @@
  *        --pages / --css ".hero h1{visibility:hidden!important}"
  *   design-harness mock-shots <dir> --base https://example.com --pages / --slices --dismiss-consent --signed-out
  *
- * Defaults from the settings (`--surface`, else the first `site` surface): the
+ * Defaults from the settings (`--surface`, or `--site` for a website; else the settings file's first surface): the
  * viewports are `surfaces.<s>.viewports.default`, and the dev chrome hidden on
  * every page is the CSS of the `surfaces.<s>.framework` preset. Outside a
  * project: 1366x768,390x844 and nothing hidden. With --base and a `ui` surface,
@@ -65,7 +65,7 @@
  *      with --sweep beside --element (and no --frames) also each match as the
  *      pointer crosses it at half its height, <out>/<page>-<width>-el01-left.png,
  *      -centre.png, -right.png, each after the piece has settled 1.5 s: what a picture drawn with depth does under a
- *      visitor's hand (`docs/site/pictures.md` → „Depth pictures"); with
+ *      visitor's hand; with
  *      --scroll-frames N beside --element (and no --frames or --sweep) a
  *      filmstrip of each match as the page scrolls past it: the page is walked
  *      down in 20 px steps, then the window is captured at N scroll positions
@@ -85,8 +85,7 @@
  *      processor, as a cloud container's does, whose frame times judge the machine),
  *      and the scroll position of each frame: what a part the
  *      scroll drives does, for a session that cannot scroll (a hero that opens into
- *      the next section, a seam between two sections: `docs/site/graphics.md` →
- *      „Graphics built in the page, and their motion"); --reduced-motion
+ *      the next section, a seam between two sections); --reduced-motion
  *      without --frames opens every page as a visitor who asks for reduced
  *      motion sees it, for all its captures, and says nothing of what moved
  *      beside --scroll-frames' own line (a full-page capture of a page that holds a part while it scrolls); with
@@ -100,7 +99,7 @@
  *      its dimmed backdrop; one that comes up only during the scroll-through is
  *      hidden. Each page and width where it pressed or hid one is printed to
  *      stderr as `consent dialog on <url> at <width>: pressed "<label>", hid N
- *      elements`. For another site's pages (a craft-bar capture), never for the
+ *      elements`. For another site's pages, never for the
  *      project's own: its dialog is part of what a run judges;
  *   4. with --compare NAME:…, writes <dir>/_compare-NAME.html — a 3-column grid of
  *      the named images (a path, or `page@WIDTH-first|full` for a capture of this
@@ -142,7 +141,7 @@ import {
   resolveCompareImages,
 } from './mockShotsLib.mjs';
 
-const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] | --sweep | --scroll-frames N] [--reduced-motion] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME] [--signed-out]`;
+const USAGE = `usage: design-harness mock-shots <dir> --pages a.html,b.html [--base http://host:port] [--slices] [--element [NAME=]SELECTOR]… [--element-wait MS] [--keep-fixed] [--frames N [--frame-interval MS] | --sweep | --scroll-frames N] [--reduced-motion] [--css RULES]… [--css-file PATH]… [--dismiss-consent] [--viewports 1366x768,390x844] [--out DIR] [--session NAME] [--port N] [--compare NAME:img,img,…] [--surface NAME | --site FOLDER] [--signed-out]`;
 
 /** Rewrites an image path so the static server can serve it: absolute → /abs/…, relative → as is. */
 function sheetSrc(path) {

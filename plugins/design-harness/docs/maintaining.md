@@ -2,14 +2,13 @@
 
 ## Changing the procedure
 
-The procedure is the skills a run starts in (`skills/improve-site/`, `improve-app/`,
-`improve-readme/`, `create-site/`, `create-app/`, `create-readme/`, `lessons/`), the engine's docs
-(`docs/engine/*.md`: `improve.md` and `create.md` for the two kinds of command, `steps.md` for the
-steps both take), the site's (`docs/site/*.md`), the app's (`docs/ui/*.md`), the README's
-(`docs/readme/*.md`), the setup (`docs/engine/setup.md`, with `docs/site/setup.md`,
-`docs/ui/setup.md` and `docs/readme/setup.md`) and what it writes (`setup/templates/`,
-`setup/scaffold/`); a consuming project adds its records (`PRODUCT.md` with its „Design-run
-instructions", `IDENTITY.md`, `DESIGN.md` and the rest of the layout, `docs/settings.md` → „The
+The procedure is the skills a run starts in (`skills/improve-app/`, `improve-readme/`,
+`create-site/`, `create-app/`, `create-readme/`, `lessons/`), the engine's docs (`docs/engine/*.md`:
+`improve.md` and `create.md` for the two kinds of command, `steps.md` for the steps both take), the
+site's (`docs/site/*.md`), the app's (`docs/ui/*.md`), the README's (`docs/readme/*.md`), the setup
+(`docs/engine/setup.md`, with `docs/ui/setup.md` and `docs/readme/setup.md`) and what it writes
+(`setup/templates/`, `setup/scaffold/`); a consuming project adds its records (`PRODUCT.md` with its
+„Design-run instructions", `DESIGN.md` and the rest of the layout, `docs/settings.md` → „The
 records"), and `design-harness setup` writes its settings file. Text of this kind swings between two
 corners: rules written against a dull set of directions produce a loud one, and rules written
 against a loud set produce a dull one. So:
@@ -18,13 +17,13 @@ against a loud set produce a dull one. So:
   rule.** A sheet the owner rejects and supplies or names goes into that project's calibration
   gallery (the record `calibration`, `surfaces.<s>.records.calibration`), under the verdict folder
   that names the reaction (too quiet, too loud, too analogue, wireframe-like …), with the owner's
-  words in the gallery's `README.md`. A standing
-  rule is written only when the owner asks for one in so many words — or answers „Write it" to one
-  `/design-harness:lessons` proposes (`docs/engine/steps.md` → 8) —, and then into that project's
-  records — its `PRODUCT.md`, in the owner's words and credited, or its „Design-run instructions"
-  under the step it binds — never into the plugin. The plugin changes for a gap in the method that
-  holds for any product's site (the rule „No project content in the plugin" of the repository's
-  `CLAUDE.md`), never for one owner's taste.
+  words in the gallery's `README.md`. A standing rule is written only when the owner asks for one in
+  so many words — or answers „Write it" to one `/design-harness:lessons` proposes
+  (`docs/engine/steps.md` → 8) —, and then into that project's records — its `PRODUCT.md`, in the
+  owner's words and credited, or its „Design-run instructions" under the step it binds — never into
+  the plugin. A website keeps no records: what its owner says of it is mended on it. The plugin
+  changes for a gap in the method that holds for any product's site (the rule „No project content in
+  the plugin" of the repository's `CLAUDE.md`), never for one owner's taste.
 - **What the owner says about a design is sorted before any of it becomes text.** This is the
   plugin's own owner, while the plugin is being changed; a project's owner's reaction to a run goes
   where the bullet above says. It is about the idea (what the page should do for its visitor), about
@@ -68,20 +67,17 @@ against a loud set produce a dull one. So:
   First the idea is taken from the example, as the bullets above say: what it does for its visitor,
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
-  whatever the age of a passage (for a new site, `docs/site/describe.md`,
-  `docs/site/homepages.md`, `docs/site/homepage-build.md`, the two requests in
-  `docs/site/create.md` and its check; for one that is improved, `docs/site/core.md` with the docs it names, the readers'
-  questions, `docs/engine/refuse.md` and the build of that form, to the records the next
-  page starts from), with these questions:
+  whatever the age of a passage (for a website, `docs/site/describe.md`, `docs/site/homepages.md`,
+  `docs/site/homepage-build.md`, the two requests in `docs/site/create.md` and its check), with
+  these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
   - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
     parts together, or does it stand there as a plain still?
-  - **Judged fairly?** Would a reader's question, a floor, a check or a „Refuse" entry turn it down
-    for its kind, not for how it was made? A rule that does so only when read to the letter counts
-    too.
+  - **Judged fairly?** Would a floor, a check or a „Refuse" entry turn it down for its kind, not for
+    how it was made? A rule that does so only when read to the letter counts too.
   - **Built whole?** Can it be made with the tools, the budgets and the build rules there are, alone
     and joined to the other forms?
-  - **Kept open?** Does what the first page records leave it open to the next pages?
+  - **Kept open?** Does what the first page settles leave it open to the next pages?
   - **Left free?** Does any passage tie it to a kind of product, or make it the usual choice?
 
   The owner is told in plain words where the idea would be lost and by which rule, which of those
@@ -89,18 +85,8 @@ against a loud set produce a dull one. So:
   hand. Reading shows what stands in its way, never that a run would choose it: the answer says so.
   Either is answered before anything is changed. What is then agreed rewrites the passages that lose
   the idea; one more name on a list of forms mends none of them.
-- **The list of reference sites** (`defaults.craftBar.collection`) changes only on the owner's word:
-  each site is looked at whole in a browser, used as a visitor would at both widths (what is sold is
-  clear in seconds, the text reads, the page scrolls as others do, the menu and the button work),
-  captured with the plugin's own command, and shown to them with what makes it excellent and what is
-  weak in it. The list stays varied in what it sells and in how it looks, at least three of each
-  tone and of each reach. Of each it keeps the address and the notes on how far the site goes
-  (`tools/craft-bar/notes/<site>.md`, in the form `docs/site/readings.md` → „The craft bar's
-  ambition" gives, written from its slices at 1366×768 and its measured type, and written again when
-  the site is made over), never another company's pictures.
-- **What a change is checked by follows from what it does.** Every change passes the tests, a
-  change to the procedure the rules check (1 below), and a design rule the test above. Beyond
-  that:
+- **What a change is checked by follows from what it does.** Every change passes the tests, a change
+  to the procedure the rules check (1 below), and a design rule the test above. Beyond that:
   - **Something new to design**, or a new way to design something: a showcase (the next bullet),
     unless the owner has already judged the change in a comparison they asked for.
   - **Anything else** (speed, cost, a trim, wording, the order of the steps, a check or a reader, a
@@ -159,44 +145,31 @@ against a loud set produce a dull one. So:
   that project (`--project`), used as committed, and that owner judges it. A change of the
   plugin's own, made because of what a run wrote or drew for one real project, may be
   compared the same way.
-  - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent
-    <intent>` makes the trial's folder under the scratch folder,
+  - **The arms.** `node tests/trial.mjs prepare --kind <kind> --base <commit> --intent <intent>`
+    makes the trial's folder under the scratch folder,
     `~/.cache/design-harness/scratch/trial-<kind>-<YYYY-MM-DD-hh-mm-ss, UTC>/` (`--out` names
-    another, never in or beside the repository: `CLAUDE.md` → „Rules"), and copies the
-    plugin twice, as the base has it (`HEAD` for a
-    change not yet committed, the commit it left `main` at for a branch's) and as the working tree has it at that moment,
-    unstaged edits included, and makes the samples of each arm, the base and the change: two
-    of each, or one for `look`, the costliest, whose one sample already shows each arm's
-    text on three directions (`--samples`
-    sets another number). An
-    edit made after that reaches no sample: the trial is prepared again, in a new folder.
-    Copies and samples have numbers for names, and no history beside them: the name of a
-    worktree or a folder can tell a sample the rule under trial. Each sample is a scratch
-    git repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own `bin/design-harness setup`, with the web and the app surface
-    served by its arm's `static-server` over `tests/fixtures/site/`, for `look` with no
-    look built yet (an empty `IDENTITY.md`, no `DESIGN.md`), and the product facts' stamp at the scratch commit. Both arms' projects hold
-    the same `PRODUCT.md`, so a change to the Voice rules reaches no sample by itself:
-    before any sample runs, the rules in „Voice" of each sample's `PRODUCT.md`
-    (`site/PRODUCT.md` in the fixture) are written as its own arm's
-    `setup/templates/PRODUCT.template.md` states them, the project's own words there kept, and
-    committed in the scratch project. A sample takes the craft bar's captures from the computer's
-    one store (`docs/site/readings.md` → „The craft-bar store") and spends its time on the stage.
-  - **The intent** is stated before anything runs. A change meant to improve the output
-    (`improves`) passes only when the owner picks its arm and calls it good enough to use
-    as it is: the better of two bad arms has not solved the problem the change was for. A
-    change that closes a gap and must do no harm (`no-harm`) passes unless the owner picks
-    the base, and where the better arm was called only less bad the verdict says so. Both
-    arms bad fails either.
+    another, never in or beside the repository: `CLAUDE.md` → „Rules"), and copies the plugin twice,
+    as the base has it (`HEAD` for a change not yet committed, the commit it left `main` at for a
+    branch's) and as the working tree has it at that moment, unstaged edits included, and makes the
+    samples of each arm, the base and the change: two of each, or one for `look`, the costliest,
+    whose one sample already shows each arm's text on three directions (`--samples` sets another
+    number). An edit made after that reaches no sample: the trial is prepared again, in a new
+    folder. Copies and samples have numbers for names, and no history beside them: the name of a
+    worktree or a folder can tell a sample the rule under trial. Each sample is a scratch git
+    repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own
+    `bin/design-harness setup`, with the app served by its arm's `static-server` over
+    `tests/fixtures/site/`, and for `look` without its website.
+  - **The intent** is stated before anything runs. A change meant to improve the output (`improves`)
+    passes only when the owner picks its arm and calls it good enough to use as it is: the better of
+    two bad arms has not solved the problem the change was for. A change that closes a gap and must
+    do no harm (`no-harm`) passes unless the owner picks the base, and where the better arm was
+    called only less bad the verdict says so. Both arms bad fails either.
   - **One input.** What the stage takes from the stages before it is written once into the trial's
-    `input/input.md` and handed whole to every sample, the files it names (captures, a mock, a
-    snapshot of a reference site) put beside it in `input/`, which is where a sample may read, and
-    what the kind's entry leaves to this trial (the sections to build) said
-    in it too: for a new homepage, the product's description; what the `page` entry has the input
-    name; a picture's brief; for `interactive`, the homepage, drawn once
-    by a fresh agent as the base's text has it and saved with `page-mock`, with the
-    argument it makes and where the product's material may be; for
-    `sections`, the homepage's captures, taken once and named by their paths; for `readme`, the README's new
-    outline and its first screen's words as step 4 would print them.
+    `input/input.md` and handed whole to every sample, the files it names (captures, a built page)
+    put beside it in `input/`, which is where a sample may read, and what the kind's entry leaves to
+    this trial (the sections to build) said in it too: for a new homepage, the product's
+    description; what the `page` entry has the input name; for `readme`, the README's new outline
+    and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
     sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
     30 to 90 minutes, about 30% went into the first drawing, 30% into redraws and 3% into
@@ -222,24 +195,22 @@ against a loud set produce a dull one. So:
     owner has judged: `run` prints how each one ended, its minutes and its cost. Run again, it
     starts only those that did not finish, each in a fresh session and a cleared folder, what the
     first left kept under `failed/`; one that fails twice ends the trial, and the owner is told why.
-  - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/`
-    folders under the labels X and Y in a random order and keeps the key in a file. Texts
-    it also sets side by side on one page, `blind/compare.html`, which is what the owner is
-    shown. A piece that moves (a motion built in the page, a clip, a video section's loop),
-    in any kind, is judged playing, never from pictures of its frames: the sample puts it in
-    its `sheet/` as a live page: the page its kind's entry names, where it names one, else a
-    folder holding the `index.html` that plays it and every file that page loads, in its place in the entry's order (`tests/trialLib.mjs` →
-    `samplePrompt`). Where any sheet holds a live page, an `interactive` page included,
-    `compare.html` shows each sheet's entries one at a time, pages live and pictures as
-    pictures, with a button for each version, sample, entry and width, the folder `blind/`
-    served with `design-harness static-server`. In a cloud session, where neither a path nor a
-    served address reaches the owner, the page is published as a private page and the sheets are attached to the
-    message that asks (`.claude/commands/trial.md`, item 4). The owner sees
-    both and answers two questions: which is better („X is better", „Y is better", „No
-    difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less
-    bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick
-    <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
-    prints the key, the verdict and the line the commit message carries.
+  - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/` folders under
+    the labels X and Y in a random order and keeps the key in a file. A piece that moves (a motion
+    built in the page, a clip, a video section's loop), in any kind, is judged playing, never from
+    pictures of its frames: the sample puts it in its `sheet/` as a live page: the page its kind's
+    entry names, where it names one, else a folder holding the `index.html` that plays it and every
+    file that page loads, in its place in the entry's order (`tests/trialLib.mjs` → `samplePrompt`).
+    Where any sheet holds a live page, `blind/compare.html` shows each sheet's entries one at a
+    time, pages live and pictures as pictures, with a button for each version, sample, entry and
+    width, the folder `blind/` served with `design-harness static-server`. In a cloud session, where
+    neither a path nor a served address reaches the owner, the page is published as a private page
+    and the sheets are attached to the message that asks (`.claude/commands/trial.md`, item 4). The
+    owner sees both and answers two questions: which is better („X is better", „Y is better", „No
+    difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less bad",
+    an answer used only where they picked a side. `trial.mjs reveal <folder> --pick <X|Y> --bar
+    <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then prints the key, the
+    verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change to the product's description (`docs/site/describe.md`), to how the three
       homepages are planned and drawn (`docs/site/homepages.md`), to the request they are built
@@ -255,27 +226,6 @@ against a loud set produce a dull one. So:
       input, on which that step alone runs. Its `sheet/` holds the page as it then stands, live.
       `run`'s minutes per sample are part of the result, and the owner hears them only once they
       have judged.
-    - `picture`, a change to what a picture drawn alone must be or keep: one picture of the
-      homepage, redrawn from its brief (`docs/site/graphics.md`).
-    - `interactive`, a change to what makes a page get an interactive element, or to how it
-      is found, made or checked (`docs/site/interactive.md`, `design-harness
-      interaction-check`): that step alone, on the input's screens, from the still to the
-      orchestrator's look. Its `sheet/` holds one file, `page.html`, the whole page with its
-      styles, scripts and pictures inside it, its live page where the element moves too: the element in its section, every other as the
-      input has it, and the input's page unchanged where there is none or the arm's text has no
-      such step. Its `notes.md`, beside `sheet/`, holds the material listed, the form and why,
-      and what the check printed. The owner uses the pages live, and the question names the
-      section that differs and says it may answer the pointer or a press and may play by itself:
-      one changed section in a long page is passed over otherwise. It is tried on a product with
-      something to show, the fixture or another whose facts are written for it, since the right
-      answer elsewhere is none. It needs no image key. Each sample returns, beside „done", the
-      heading of the section it changed or that it changed none, and nothing else of what it
-      made: the session gives the owner the headings without saying whose they are.
-    - `sections`, a change to the section reader (`docs/site/readings.md` → „Every
-      section is read blind, whole") or to Assessment A's section or header verdicts:
-      every sample reads the input's captures, and its `sheet/` holds one text file, its
-      verdicts per section and the header's. The owner judges blind which arm's verdicts
-      are right.
     - `readme`, a change to what a README run draws: the two first screens of a README written whole
       and how the one taken is chosen (`docs/readme/core.md` → 3 → „The top picture"), or what its
       pictures must be or keep (→ 5 → „The pictures"; `design-harness readme-pictures`): the
@@ -378,13 +328,13 @@ against a loud set produce a dull one. So:
   node tests/dry-runs/ledger.mjs usage [--since <date>]   # the walks' cost, per set and per day
   ```
 
-  A set's stamp is taken from `status` when its walker starts and given to `pass` when it
-  reports every run passing; `pass` refuses a stamp the set's reading has moved from
-  since, and the set is walked again. One judgement stays the walker's caller's: sets 2–6
-  consult `docs/settings.md` without reading it whole, so a week whose changes alter what a setting, a
-  record's absence or a default means also walks those of them whose runs have it so
-  (each run's state says which), though `status` does not name them until those runs have
-  passed with the passages they cite.
+  A set's stamp is taken from `status` when its walker starts and given to `pass` when it reports
+  every run passing; `pass` refuses a stamp the set's reading has moved from since, and the set is
+  walked again. One judgement stays the walker's caller's: sets 2, 5 and 6 consult
+  `docs/settings.md` without reading it whole, so a week whose changes alter what a setting, a
+  record's absence or a default means also walks those of them whose runs have it so (each run's
+  state says which), though `status` does not name them until those runs have passed with the
+  passages they cite.
 
   **Which runs of a set walk is computed too, once the set has passed with its passages.** A walker
   lists below its report the passages each run rests on, in the block marked `cited` that its brief
@@ -401,21 +351,21 @@ against a loud set produce a dull one. So:
   nothing: what it contradicts is item 1's agent's to find, when the change is committed. A set the
   ledger holds without passages walks whole, as every set did before, until a pass records them.
 
-  **What the walks cost is logged, walk by walk.** Every walker's report, a failing one
-  and a resumed one's included, is logged by `walked` with what the `Agent` tool reported
-  with it: its tokens, its tool calls and its time, beside the runs it walked and the size
-  of the set's reading and its stamp. Each walk is a file of its own under
-  `tests/dry-runs/walks/`, committed with `passed.json` by the week's walk, so two walks
-  never touch the same file. No set reads the folder: a walk's file walks
-  nothing. `usage` sums the files per set and per day. The sets were renumbered
-  on 2026-12-23, so a set's figures are read with `--since 2026-12-24`. A change meant to make the walks cheaper (a set's reading cut, runs moved between
-  sets, finer passages) is judged by these figures, before and after, not by estimate.
+  **What the walks cost is logged, walk by walk.** Every walker's report, a failing one and a
+  resumed one's included, is logged by `walked` with what the `Agent` tool reported with it: its
+  tokens, its tool calls and its time, beside the runs it walked and the size of the set's reading
+  and its stamp. Each walk is a file of its own under `tests/dry-runs/walks/`, committed with
+  `passed.json` by the week's walk, so two walks never touch the same file. No set reads the folder:
+  a walk's file walks nothing. `usage` sums the files per set and per day. The sets were renumbered
+  on 2026-12-23, so a set's figures are read with `--since 2026-12-24`; sets 3 and 4 were a
+  command's that is gone since 2026-12-29. A change meant to make the walks cheaper (a set's reading
+  cut, runs moved between sets, finer passages) is judged by these figures, before and after, not by
+  estimate.
 
-  A consuming project that changes, outside a run, what its records tell a run
-  (`IDENTITY.md` → „Fixed and open", its „Design-run instructions") walks the sets of its
-  surfaces' kinds (1–4 for a `site` surface, 5 for a `ui` surface, 6 for a `readme` surface) against its own settings and
-  records: the walker is given the project root in place of the fixture's, and reads
-  each scenario's pages and screens as that project's of the same kind.
+  A consuming project that changes, outside a run, what its records tell a run (its „Design-run
+  instructions") walks the sets of its surfaces' kinds (5 for a `ui` surface, 6 for a `readme`
+  surface) against its own settings and records: the walker is given the project root in place of
+  the fixture's, and reads each scenario's pages and screens as that project's of the same kind.
 - **Parallel sessions.** Every change reaches `main` through a pull request on GitHub,
   from a cloud session or a maintainer's own clone alike, and nobody pushes `main`: the
   sessions of one machine and the sessions of another meet only there. Sessions that
@@ -517,20 +467,20 @@ and `docs/engine/refuse.md` (each names its source), and the copies removed. The
 the plugin's to change like any other procedure text.
 
 **Impeccable's new-work, shape, visualize and the three mode guides are no longer vendored.** On
-2026-12-18 the parts the runs read were rewritten as the plugin's own text,
-`docs/engine/directions.md`, a doc of a site page's principles and `docs/ui/core.md` → „An app's
-screens", the rest left out, and the copies removed. `directions.md` names its source. The
-principles went on 2026-12-28, and so did the deal of a page's outline (`concept-seed`): a new page
-is designed from a short request (`docs/site/create.md`), a homepage also from a direction drawn up
-for its product (`docs/site/homepages.md`).
+2026-12-18 the parts the runs read were rewritten as the plugin's own text, a doc of how directions
+are drawn, one of a site page's principles and `docs/ui/core.md` → „An app's screens", the rest left
+out, and the copies removed. The principles went on 2026-12-28, and so did the deal of a page's
+outline (`concept-seed`); the directions on 2026-12-29. A new page is designed from a short request
+(`docs/site/create.md`), a homepage also from a direction drawn up for its product
+(`docs/site/homepages.md`).
 
-**Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On
-2026-12-18 the thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`,
-`distill`, `quieter`, `bolder`, `colorize`, `adapt`, `harden`, `onboard`, `animate`,
-`delight`, `optimize`) were rewritten as the plugin's own text, `docs/engine/fixes.md`, a
-section each, and `document.md` as `docs/engine/setup.md` → „`DESIGN.md`"; their questions,
-diagnosis passes, native and live-mode parts left out, and the copies removed. Both name
-their source.
+**Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On 2026-12-18 the
+thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`, `distill`, `quieter`,
+`bolder`, `colorize`, `adapt`, `harden`, `onboard`, `animate`, `delight`, `optimize`) were rewritten
+as the plugin's own text, `docs/engine/fixes.md`, a section each (`bolder`'s went with the runs that
+improved a website), and `document.md` as `docs/engine/setup.md` → „`DESIGN.md`"; their questions,
+diagnosis passes, native and live-mode parts left out, and the copies removed. Both name their
+source.
 
 ### Updating the detector
 

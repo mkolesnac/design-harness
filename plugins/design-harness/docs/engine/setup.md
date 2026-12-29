@@ -1,10 +1,9 @@
 # Setup — a surface made ready for its first run
 
-Read by `/design-harness:improve-site`, `/design-harness:improve-app` and
-`/design-harness:improve-readme` where the surface the command is about is not set up yet, and by
-a creation's `setup` job (`docs/engine/create.md` → „The jobs"), from here to its end. The owner
-never starts a setup by itself: they ask for what they want, and the command that needs records
-writes them first, then does what they asked.
+Read by `/design-harness:improve-app` and `/design-harness:improve-readme` where the surface the
+command is about is not set up yet, and by a creation's `setup` job (`docs/engine/create.md` → „The
+jobs"), from here to its end. The owner never starts a setup by itself: they ask for what they want,
+and the command that needs records writes them first, then does what they asked.
 
 It asks as few questions as possible: everything the machine, the repository and the code can
 answer is answered by them, the owner is asked only what nobody else knows, all at once, and what
@@ -14,11 +13,10 @@ one to know, marked as drafted or picked, and nothing else: **a question it aske
 answered becomes an `Open — needs the owner: <what>` line, never an invented answer.** It never
 rewrites a record that exists.
 
-**Where things are.** The templates are `setup/templates/` and the starter site
-`setup/scaffold/`, both under the plugin root (the last line of `design-harness help`);
-`docs/settings.md` says what each record and setting holds. Every tool is called as
-`design-harness <tool>`, with `--surface <s>` where it takes one, once the settings name the
-surface.
+**Where things are.** The templates are `setup/templates/`, under the plugin root (the last line of
+`design-harness help`); `docs/settings.md` says what each record and setting holds. Every tool is
+called as `design-harness <tool>`, with `--surface <s>` where it takes one, once the settings name
+the surface.
 
 ## What a setup covers
 
@@ -27,9 +25,12 @@ surface.
   cut short, the command is typed again and the setup starts over, with the records it had written
   kept and the missing ones written.
 - **A creation's**: the README alone (`/design-harness:create-readme`), or the new app or the app
-  that gets a new look alone (`/design-harness:create-app`). A new site's records are written by an
-  agent of its own creation, which follows the parts of this doc its prompt names
-  (`docs/site/create.md` → 3).
+  that gets a new look alone (`/design-harness:create-app`).
+
+A marketing website is never set up: each is whole in its own folder, and no setting or record tells
+of it (`docs/settings.md` → „Websites"). **The project's website**, where a setup reads one, is the
+only one the repository holds, or of several the one the owner's words or the hosting settings name;
+else none is read.
 
 A setup works in the tree the session sits in, a creation's worktree included, and enters none.
 
@@ -48,35 +49,26 @@ interview topic by topic, the records file by file where they are several („4 
 Run `design-harness doctor`, and fix what can be fixed without the owner:
 
 - the `playwright-cli skill` line degraded: run `playwright-cli install --skills --global`;
-- `sharp` or `@resvg/resvg-js` missing: run `npm ci` in the plugin root, as the line says;
-- `ffmpeg` degraded: install it with the machine's package manager where one is on PATH
-  (`brew install ffmpeg`), else leave it for the report.
+- `sharp` or `@resvg/resvg-js` missing: run `npm ci` in the plugin root, as the line says. Then run
+  `design-harness doctor` once more. What is still `missing` — Node older than 24, `git`,
+  `playwright-cli`, the `claude` CLI signed out (`claude auth login` is the owner's) — stops the
+  setup and the command that started it: print those lines, each with what the owner does, and write
+  nothing. Keep every `degraded` line for the report, with what the line says a run loses — the
+  `settings` line aside, which steps 3 and 5 check. `doctor` also makes the image key's file, empty,
+  where there is none.
 
-Then run `design-harness doctor` once more. What is still `missing` — Node older than 24,
-`git`, `playwright-cli`, the `claude` CLI signed out (`claude auth login` is the owner's) —
-stops the setup and the command that started it: print those lines, each with what the owner
-does, and write nothing. Keep every `degraded` line for the report, with what the line says a run
-loses — the `settings` line aside, which steps 3 and 5 check. `doctor` also makes the image keys'
-file, empty, where there is none.
+## Step 2 — The image key
 
-## Step 2 — The image keys
-
-A new app's setup passes over this step, since its job draws every picture in code. Else asked once
-in a project, at its first setup: where a surface of the settings has its records already (save an
-app whose „Design-run instructions" say that it runs on sample records), pass over this step, the
-report alone naming each key not set. Otherwise read the `OPENAI_API_KEY` and `FAL_KEY` lines of
-step 1's last `doctor` (`docs/settings.md` → „The image keys"). Both `ok`: nothing is asked. Else
-one `AskUserQuestion` question, „Image generation needs keys of your own. Paste them into `<the key
-file>`, then answer." — its description names the file's path, each key that is not set with what it
-unlocks and where it is made (`OPENAI_API_KEY`: draft pictures of a page and generated pictures,
-platform.openai.com → API keys; `FAL_KEY`: paintings, photographs, picture styles and short clips,
-fal.ai → dashboard → keys), and what runs do without it (they draw those pictures in code). Options:
-„I've pasted them (Recommended)", then „Go on without them for now".
+An app's setup passes over this step, since its runs draw every picture in code. Else read the
+`OPENAI_API_KEY` line of step 1's last `doctor` (`docs/settings.md` → „The image key"). `ok`: nothing
+is asked. Else one `AskUserQuestion` question, „Generating pictures needs an OpenAI key of your own.
+Paste it into `<the key file>`, then answer." — its description names the file's path, where a key is
+made (platform.openai.com → API keys), and what is done without one (every picture is drawn in code).
+Options: „I've pasted it (Recommended)", then „Go on without it for now".
 
 - **Never read the key file**, print it, or ask for a key's value. Whether a key is set is
-  `doctor`'s to say: after „I've pasted them", run `design-harness doctor` again and
-  report each key's line. A key still not set is said once, with the file's path, and the
-  setup goes on.
+  `doctor`'s to say: after „I've pasted it", run `design-harness doctor` again. A key still not set
+  is said once, with the file's path, and the setup goes on.
 - **A key the owner pastes into the conversation** anyway is appended to the file as a
   `NAME=value` line with a shell append (`>>`), the file never opened or printed — the
   empty `NAME=` line above it holds no value and is passed over —, never echoed back,
@@ -101,22 +93,14 @@ project needs one (`git init` and a first commit are the owner's).
   settings: `design-harness setup --yes --surface readme` where the settings name other surfaces,
   which keeps them as they are, else `design-harness setup --yes` (nothing is unsure), with a
   `--drop <s>` for each folder the owner left out.
-- **A new site** is written to the settings once its records and its starter are in place: setup
-  reads its folder from its `package.json`, its records folder from its `PRODUCT.md`, its kind
-  from its `IDENTITY.md` and its language from its pages. Then `docs/settings.md` → „Writing the
-  settings", with `--surface <the folder's name>` where the settings name other surfaces, its
-  language set to the interview's with `--set` where the detection differs.
 - **A new app** is written to them once its records are in place, never before (`docs/ui/setup.md` →
   „A new app", item 5).
 
-**Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's
-records folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`"
-lists — are kept as they are and named under `FOR THE CALLER:`; setup records the path of one
-outside the layout. Only a missing record is written, and only the „May be shown" line is added to
-product facts already there (`docs/site/setup.md` → „S2 — The records"). A surface's
-`<root>/CLAUDE.md`, kept so, takes the everyday section (below) and, for a new site, what
-`docs/site/setup.md` → „S4 — The site's own files, once the settings name it", item 2, writes, added
-after what it holds; nothing else of it changes.
+**Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's records
+folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`" lists —
+are kept as they are and named under `FOR THE CALLER:`; setup records the path of one outside the
+layout. Only a missing record is written. A surface's `<root>/CLAUDE.md`, kept so, takes the
+everyday section (below); nothing else of it changes.
 
 ## Step 4 — The records
 
@@ -124,7 +108,6 @@ Each surface the setup covers, by its kind, where it has no `PRODUCT.md`, or one
 yet (a setup cut short wrote it: a `{{…}}` left in a file is then filled); several
 one at a time:
 
-- **a marketing site** (kind `site`): `docs/site/setup.md`, S1 to S5 in order;
 - **a product UI** (kind `ui`): `docs/ui/setup.md`, U1 to U3, a new app's as its „A new app" says,
   its settings (step 3) written after its records;
 - **a README** (kind `readme`, or one the settings do not name): `docs/readme/setup.md`, R1 to
@@ -144,32 +127,19 @@ Nothing is asked for it.
    project root, from `config show --surface <s>`:
    - `{{surface}}` — `<s>`; `{{where}}` — `` `<root>/` ``, or „this repository" where
      `<root>` is the project root; `{{whereStart}}` — the same, „This repository" so;
-   - `{{kindNoun}}` — „a marketing site" (kind `site`) or „a product UI" (kind `ui`);
-     `{{unit}}` — „page" or „screen"; `{{improve}}` — „improve-site" or „improve-app";
    - `{{design}}` and `{{product}}` — `surfaces.<s>.records.design` and
-     `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is
-     absent, „ (once written: once the new site or app stands, it is written from it; until then, the look
-     the code has)", else nothing;
+     `surfaces.<s>.records.product`; `{{designAbsent}}` — where the design record is absent, „ (once
+     written: once the new app stands, it is written from it; until then, the look the code has)",
+     else nothing;
    - **the token source** — the file that defines the surface's tokens: an app's from the notes of
-     `docs/ui/setup.md` → U1, a site's the stylesheet its mechanics name as the token layer (a new
-     site's `<folder>/src/styles/global.css`), a new app's its starter's global stylesheet, where its
-     build keeps the tokens; for a surface that had its records, read as that step
-     reads it, from its `CLAUDE.md` and „Design-run instructions", else the code. Found:
-     `{{tokens}}` „a token of `` `<the file>` ``" and `{{tokenFile}}` „`` `<the file>` ``"; none:
-     `{{tokens}}` „a value the code already defines as a token" and `{{tokenFile}}` „the file that
-     defines the code's tokens";
-   - `{{classRule}}` — on a `site` surface whose stylesheet has a role index, „; a new class
-     goes on its role's line in the role index at the head of the stylesheet's component layer"; on
-     a `site` surface without one, and on a `ui` surface, nothing;
-   - `{{check}}` — on a `ui` surface, a line break and then the text of
-     `setup/templates/everyday-ui-check.template.md` without its last line break, filled as this
-     item says: how a session looks at what it built before it says it is done; on a `site` surface,
-     nothing. Its `{{viewports}}` are `defaults.viewports.ui.default`, a judging or a phone viewport
+     `docs/ui/setup.md` → U1, a new app's its starter's global stylesheet, where its build keeps the
+     tokens; for a surface that had its records, read as that step reads it, from its `CLAUDE.md`
+     and „Design-run instructions", else the code. Found: `{{tokens}}` „a token
+     of `` `<the file>` ``" and `{{tokenFile}}` „`` `<the file>` ``"; none: `{{tokens}}` „a value the code already
+     defines as a token" and `{{tokenFile}}` „the file that defines the code's tokens";
+   - `{{viewports}}` — `defaults.viewports.ui.default`, a judging or a phone viewport
      that `PRODUCT.md` → „Design-run instructions" names standing in place of the default's, written
-     „1440 × 900 and 390 × 844".
-   - `{{lane}}` — the text of `setup/templates/everyday-site-lane.template.md` on a `site`
-     surface, of `setup/templates/everyday-ui-lane.template.md` on a `ui` surface, without its
-     last line break;
+     „1440 × 900 and 390 × 844";
    - `{{stamp}}`, in the first line — `surfaces.<s>.everydayStamp`, which says the text of which
      version this is: by it `config show` finds a section an older plugin wrote.
 
@@ -192,8 +162,7 @@ Nothing is asked for it.
    - **a file with one of the two lines only** — it is left as it is, and the report
      names it under „What only the owner can give" with the line that is missing.
 
-   Two surfaces with one root each take their own section in the same file, the site's
-   first and the README's last.
+   Two surfaces with one root each take their own section in the same file, the README's last.
 
 **A section kept up to date after that.** `design-harness config show` warns of a surface whose
 section is missing, or is the text of another version of the plugin. A run that builds writes the
@@ -203,13 +172,12 @@ the section would point at records that are not there.
 
 ## `DESIGN.md`
 
-The format of a site's and an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as built,
-and how it is written from the code: by the setup of an app or a site that is built, once a new
-site's pages stand, by a creation's `app` and `screens` jobs, and by a build that changes the look
-(`docs/engine/steps.md` → 5 → „Named deviations"). A README's is its template's. It follows the
-DESIGN.md format (github.com/google-labs-code/design.md): YAML frontmatter holding the tokens, then
-the body. **The frontmatter is normative; the body says where and why each token is used.** What a
-site's records besides: `docs/site/records.md` → „`DESIGN.md`".
+The format of an app's `DESIGN.md` (`surfaces.<s>.records.design`), the look as built, and how it is
+written from the code: by the setup of an app that is built, by a creation's `app` and `screens`
+jobs, and by a build that changes the look (`docs/engine/steps.md` → 5 → „Named deviations"). A
+README's is its template's. It follows the DESIGN.md format (github.com/google-labs-code/design.md):
+YAML frontmatter holding the tokens, then the body. **The frontmatter is normative; the body says
+where and why each token is used.**
 
 **The frontmatter** holds only tokens the code defines and reuses, a one-off left out:
 `name` and `description` (one line), then `colors`, `typography`, `rounded`, `spacing` and
@@ -260,10 +228,9 @@ under these exact headings, each left out where the surface has nothing to say:
 - **Named rules** (`**The <name> Rule.** …`, one to three a section where they help) and **Do's and
   Don'ts** say how today's look does a thing, from what the built system does consistently or a
   standing decision the owner made in their own words; never a reaction of the owner's in one run,
-  and never a limit drawn from one screen (`docs/engine/steps.md` → 5), nor, on a site, a form ruled
-  out because no page has used it („nothing moves by itself", „sections meet at straight edges").
-  Each Do or Don't opens with „Do" or „Don't", with an exact value only where one is established; a
-  one-sentence test beats a paragraph of principle.
+  and never a limit drawn from one screen (`docs/engine/steps.md` → 5). Each Do or Don't opens with
+  „Do" or „Don't", with an exact value only where one is established; a one-sentence test beats a
+  paragraph of principle.
 
 **Style.** Descriptive before technical, the exact value in parentheses („gently rounded
 corners (8px)"); where and why before what; hard words only for real invariants. It names
@@ -290,19 +257,16 @@ seed mode, its sidecar file, its live panel and its reading of the live site. A 
 
 ## Step 5 — Check, report and commit
 
-Where the craft bar's agent is still running (`docs/site/setup.md` → S5), wait for it and
-finish S5.
-
-Then add to the root `.gitignore` (create it where there is none) each of `.design-harness/` (the
-tools' state), `.playwright-cli/` (its page snapshots and logs) and `.claude/worktrees/` (the runs'
+Add to the root `.gitignore` (create it where there is none) each of `.design-harness/` (the tools'
+state), `.playwright-cli/` (its page snapshots and logs) and `.claude/worktrees/` (the runs'
 worktrees) it does not name yet: `config show` has git ignore them in this clone only, the
 `.gitignore` does so for every clone. Setup removes no line of it.
 
 Then run `design-harness config show` from the project root. An error is fixed — a missing record
-written, a value or path setup recorded that is gone corrected by writing the settings
-again, never by editing the file — and the check run again until it passes; its warnings about
-the surfaces this setup covers (no `DESIGN.md` yet on a new site, empty gallery folders) are
-expected and printed as they stand.
+written, a value or path setup recorded that is gone corrected by writing the settings again, never
+by editing the file — and the check run again until it passes; its warnings about the surfaces this
+setup covers (no `DESIGN.md` yet on a new app, an empty gallery) are expected and printed as they
+stand.
 
 **Commit what the setup wrote**, unasked: a design run's worktree starts from a commit. One
 commit, `design-harness: set up <the surfaces' names>`, on the branch the session sits on, of the
@@ -317,32 +281,25 @@ what they said. Nothing is pushed.
 Then the report, short enough to read in a minute, its lines numbered on through it so that the
 owner corrects one by its number in their next message, and in this order:
 
-- **What Claude understood:** for a site, the found list (`docs/site/setup.md` → S1), its craft-bar
-  line giving each site as a link; then one sentence saying that what bothers the visitors today,
-  why they say no and the benefits are Claude's guesses at what sells, and in which two files they
-  stand, linked. For a product UI, who uses it and what it is for; for a README, its first reader,
-  what they must be able to do and the look of its pictures; and, for either, what else its records
-  took from the code. For a `DESIGN.md` written from the code, its agent's assumptions, in as few
-  lines.
+- **What Claude understood:** for a product UI, who uses it and what it is for; for a README, its
+  first reader, what they must be able to do and the look of its pictures; and, for either, what
+  else its records took from the code. For a `DESIGN.md` written from the code, its agent's
+  assumptions, in as few lines.
 - **What only the owner can give**, where there is any: every Open line; of the machine, what is
-  still `degraded` and an image key not set, each with what a run loses, and for a README where
-  `doctor`'s `gh` line is degraded, that README runs need the GitHub CLI signed in (`gh auth
-  login`); a file left out of the commit.
+  still `degraded` and the image key where it is not set, each with what a run loses, and for a
+  README where `doctor`'s `gh` line is degraded, that README runs need the GitHub CLI signed in (`gh
+  auth login`); a file left out of the commit.
 - **One line** naming the surfaces set up, the folder their records are in and the commit; a check
-  that did not pass or a craft-bar site replaced is named with it.
+  that did not pass is named with it.
 
-The files written, those kept, `config show`'s expected warnings and the crops' count go under `FOR
-THE CALLER:`, or, with no caller, unsaid.
+The files written, those kept, and `config show`'s expected warnings go under `FOR THE CALLER:`, or,
+with no caller, unsaid.
 
 Then a creation's setup closes its record (`design-harness run finish`), and one line says what
 goes on now: the owner's request, in their words, or the creation. **The command goes on at
 once**, asking nothing between, save where the note asked for the setup alone: there the run ends.
 
-**A correction the owner sends afterwards** to any line is written as their own words, unmarked, as
-`docs/site/setup.md` → S1 → „A correction" says for a site (sites the owner names,
-`(picked by the owner, <today>)`; crops in `references/` of a site no longer listed go, with their
-lines in the gallery's `README.md`, which holds S5's „None: …" line where no site is listed any
-more; outside a creation, S5's agent files the new sites' crops) and committed in a commit of its
-own, `design-harness: correct <the records' names>`: on the branch of the run that goes on, in its
-worktree, so the rest of the run reads the corrected record; else on the branch the setup committed
-to.
+**A correction the owner sends afterwards** to any line is written as their own words, unmarked, and
+committed in a commit of its own, `design-harness: correct <the records' names>`: on the branch of
+the run that goes on, in its worktree, so the rest of the run reads the corrected record; else on
+the branch the setup committed to.

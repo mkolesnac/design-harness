@@ -328,7 +328,6 @@ function namedReading() {
   const add = (sets, list) => sets.forEach((s) => (named[s] = [...(named[s] ?? []), ...list]));
   for (const row of section.matchAll(/^\| \*\*(\d) — .*$/gm)) add([row[1]], paths(row[0].split('|').slice(3).join('|')));
   add(Object.keys(named), paths(block('**The common reading**')));
-  add(['2', '3', '4'], paths(block('**The site reading**')));
   return named;
 }
 

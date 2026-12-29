@@ -461,9 +461,8 @@ overlay and tab the screen can open, and the siblings.
   decorates is left out.
 - **A picture.** Where `PRODUCT.md`'s pictures' rules or „Design-run instructions" give the
   screen a picture (a completion, an introduction, an empty state) and it lacks one, the
-  build puts in an approved picture of the nearest style in the image styles
-  (`surfaces.<s>.records.imageStyles`); where the styles hold none that fits, the place is
-  named in the report.
+  build puts in one the project has already that fits; where it has none, the place is named
+  in the report.
 
 ## 4 — Print the recommendation
 
@@ -472,17 +471,14 @@ overlay and tab the screen can open, and the siblings.
   question listing its new lines beside the words they replace. A line it flags is reworded
   once, then printed with the reason it stands. Then:
   - **each new or changed sentence** — a lead, an empty state, a message — goes through
-    `design-harness evaluate-copy --surface <s>`, which judges it by `PRODUCT.md` → Users
-    and Voice; where the surface's `PRODUCT.md` has no Voice section, it is judged as
-    interface text: `--context "<the screen, and who reads it>" --rules-file <the file
-    „Design-run instructions" name for writing in the interface, else
-    surfaces.<s>.records.product>` with `--rules-section` where they name a section, and
-    the print says so in one line;
+    `design-harness evaluate-copy --surface <s> --context "<the screen, and who reads it>"
+    --rules-file <the file „Design-run instructions" name for writing in the interface, else
+    surfaces.<s>.records.product>`, with `--rules-section` where they name a section;
   - **each new or changed label** — a button, a field's label, a column heading, a tab, a
     menu entry, a status tag, a screen's title — is read with its screen, never as a
     sentence (alone, a label reads to the evaluator as a sentence missing its verb):
     `design-harness evaluate-copy --surface <s> --labels` with that same `--context`,
-    `--rules-file` and `--rules-section`, whatever the surface's Voice, one section of the
+    `--rules-file` and `--rules-section`, one section of the
     copy file per screen (an in-scope overlay is a screen of its own), its new or changed
     labels as lines and the screen's other labels as `~` lines, taken from Assessment A's
     lists, which the reader sees and does not judge.
@@ -511,19 +507,13 @@ overlay and tab the screen can open, and the siblings.
   above do; an account's text is the account's, and the run's answer
   to thin content is a proposal for the source surface — what it asks, what it fills in
   from data already given — named in the report (7).
-- **A line that states a fact of the product's domain** — why a step exists, what it
-  changes, how often it comes round — is never written from memory: a background
-  agent reads the source „Design-run instructions" name for that area of the product (a
-  domain guide, a reference file), else the product facts
-  (`surfaces.<s>.records.facts`), and returns the fact with the passage it rests on.
-  Where that source is the product facts, `design-harness sync-check --surface <the
-  project's site>` (the site's name, never this surface's) says whether they are behind;
-  anything but `in-step` and `facts` goes to the report with what it printed
-  (`docs/engine/steps.md` → 7). The run starts no refresh of the facts. The line says only
-  that, in the user's everyday words, with the source's own framing of whether it is
-  required or recommended, and a citation only where the surface's rules ask for one on
-  screen. A fact the source does not hold stays out of the line and goes to the report as a
-  question.
+- **A line that states a fact of the product's domain** — why a step exists, what it changes, how
+  often it comes round — is never written from memory: a background agent reads the source
+  „Design-run instructions" name for that area of the product (a domain guide, a reference file),
+  else the product's own docs, and returns the fact with the passage it rests on. The line says only
+  that, in the user's everyday words, with the source's own framing of whether it is required or
+  recommended, and a citation only where the surface's rules ask for one on screen. A fact the
+  source does not hold stays out of the line and goes to the report as a question.
 - **A surface-wide change found on a screen run** — a token, a rule every screen
   follows — is printed as a proposal for a whole-surface run, never built in a screen run.
 - **Pictures stay still** unless `PRODUCT.md` lets the surface's pictures move.

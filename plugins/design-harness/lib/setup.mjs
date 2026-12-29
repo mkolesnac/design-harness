@@ -7,9 +7,10 @@
  * Detects every surface of the project at the working directory and, per surface,
  * its kind, root, records folder, recordPaths, start command, URL, language, checks
  * and sign-in page, with where each value came from and which values the detection
- * could not settle (`unsure`: the kind of a surface with no records, a language
- * nothing states, a product UI's sign-in page no route names, a start command a
- * package with no dev script lacks). A records folder whose PRODUCT.md has „Who reads
+ * could not settle (`unsure`: whether a folder with no records, or with a website's, is an
+ * app at all, a language nothing states, a product UI's sign-in page no route names, a start
+ * command a package with no dev script lacks). A marketing website is no surface: the folder of
+ * one `/design-harness:create-site` made, or an earlier version set up, is left out and named. A records folder whose PRODUCT.md has „Who reads
  * the README" is the README's surface (kind `readme`), rooted at the folder of the
  * README file. With --yes it writes the file (version 2) and
  * prints it, and has git ignore the folders runs write into a tree (.design-harness/,
@@ -26,10 +27,10 @@
  *   --surface <name>   detect that surface only; the current file's other surfaces
  *                      are kept as they are
  *   --json             print the detection as JSON instead of text
- *   --set s.key=value  correct one value before asking (repeatable): `web.kind=ui`,
- *                      `web.language=cs`, `web.checks=["npm test"]`, `web.signIn=null`,
- *                      `web.recordPaths.facts=docs/product-facts.md`
- *   --drop <surface>   leave a detected surface out (repeatable)
+ *   --set s.key=value  correct one value before asking (repeatable): `app.language=cs`,
+ *                      `app.checks=["npm test"]`, `app.signIn=null`,
+ *                      `app.recordPaths.copyExamples=docs/copy-examples`
+ *   --drop <surface>   leave a detected surface out, a website say (repeatable)
  *
  * A version-1 file (the hand-written profile of design-harness 1.x) is replaced; it
  * is kept as <main tree>/.design-harness/design-harness.v1.json, and what of it the
@@ -43,8 +44,8 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statS
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
 import { BUILT_PAGES } from './builtSite.mjs';
-import { checkSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings, versionProblem } from './config.mjs';
-import { DEFAULTS, frameworkOf, RECORD_GROUPS, RECORD_PATH_KEYS, RECORDS, SETTINGS_VERSION } from './defaults.mjs';
+import { checkSettings, currentSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings, versionProblem } from './config.mjs';
+import { DEFAULTS, frameworkOf, KINDS, RECORD_PATH_KEYS, RECORDS, SETTINGS_VERSION, SITE_MARK } from './defaults.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
 import { projectContext } from './projectRoot.mjs';
 
@@ -123,17 +124,18 @@ export function scanProject(projectRoot) {
   return { packages, recordDirs };
 }
 
-/** The kind a surface's records describe, with the reason. */
-export function detectKind(recordsAbs) {
-  if (recordsAbs && isFile(join(recordsAbs, 'IDENTITY.md'))) return { value: 'site', from: 'IDENTITY.md in the records folder: a marketing site' };
-  const product = recordsAbs ? readText(join(recordsAbs, 'PRODUCT.md')) : null;
-  if (product) {
-    const visitor = /\bvisitors?\b/i.test(product);
-    const path = product.match(/\b(free trial|trial|sign[- ]?up|book a demo|demo|purchase|buy|pricing|conversion|convert)\b/i);
-    if (visitor && path) return { value: 'site', from: `PRODUCT.md names a visitor and a conversion path („${path[1]}"): a marketing site` };
-    return { value: 'ui', from: 'no IDENTITY.md, and PRODUCT.md names no visitor with a conversion path' };
-  }
-  return { value: 'ui', from: 'no IDENTITY.md and no PRODUCT.md' };
+/**
+ * Whether a folder is a marketing website's, by what this plugin wrote there: the line
+ * `/design-harness:create-site` leaves in its `CLAUDE.md`, or the `IDENTITY.md` an earlier
+ * version's setup did.
+ */
+export function isWebsite(rootAbs, recordsAbs = rootAbs) {
+  return (readText(join(rootAbs, 'CLAUDE.md')) ?? '').trimStart().startsWith(SITE_MARK) || isFile(join(recordsAbs ?? rootAbs, 'IDENTITY.md'));
+}
+
+/** Whether records read as a marketing website's: a PRODUCT.md that names a visitor and a conversion path. */
+export function readsAsWebsite(product) {
+  return /\bvisitors?\b/i.test(product ?? '') && /\b(free trial|trial|sign[- ]?up|book a demo|demo|purchase|buy|pricing|conversion|convert)\b/i.test(product ?? '');
 }
 
 /**
@@ -325,57 +327,31 @@ export function legacyRecordPaths(v1) {
   const put = (name, value) => {
     if (typeof value === 'string' && value) out[name] = value.replace(/^\.\//, '').replace(/\/+$/, '');
   };
-  put('facts', v1.product?.factsFile);
-  put('personas', v1.audience?.personasFile);
-  put('voice', v1.audience?.voiceFile);
-  put('reader', v1.audience?.readerFile);
   put('calibration', v1.calibration?.dir);
   put('copyExamples', v1.copy?.examplesDir);
-  put('imageStyles', v1.images?.stylesDir);
   return out;
 }
 
 /** Where 1.0.0's site-init put the records it wrote outside a surface's folder. */
 export const ONE_ZERO_PLACES = {
-  facts: ['docs/product-facts.md'],
-  audience: ['docs/design/audience'],
-  calibration: ['docs/design/site-calibration', 'docs/design/calibration'],
+  calibration: ['docs/design/calibration'],
   copyExamples: ['docs/design/copy-examples'],
-  imageStyles: ['docs/design/image-styles'],
 };
 
 /**
  * The recordPaths of a surface: for each record not in the layout under its
  * records folder, the place it is found instead — the previous file's record keys
- * first, then where 1.0.0 put it. Three audience records in one folder under their
- * layout names become one `audience` entry.
+ * first, then where 1.0.0 put it.
  */
 export function detectRecordPaths(projectRoot, recordsRel, candidates = {}, candidatesFrom = 'the current file', kind = null) {
   const recordsAbs = resolve(projectRoot, recordsRel);
   const out = {};
   const from = {};
-  // A record limited to other kinds is never looked for (a README has no facts or gallery).
-  const forKind = (name) => !kind || !RECORDS[name].kinds || RECORDS[name].kinds.includes(kind);
   const exists = (rel, want) => (want === 'dir' ? isDir(resolve(projectRoot, rel)) : isFile(resolve(projectRoot, rel)));
-  const inLayout = (name) => (RECORDS[name].want === 'dir' ? isDir : isFile)(join(recordsAbs, RECORDS[name].path));
-
-  // The audience folder: when none of its records is in the layout, and they are found together elsewhere.
-  const group = RECORD_GROUPS.audience;
-  if (group.records.some(forKind) && !group.records.some(inLayout)) {
-    const folders = [];
-    for (const name of group.records) if (candidates[name]) folders.push(dirname(candidates[name]));
-    const sameNames = group.records.every((n) => !candidates[n] || basename(candidates[n]) === basename(RECORDS[n].path));
-    const fromKeys = folders.length && folders.every((f) => f === folders[0]) && sameNames ? folders[0] : null;
-    const folder = [fromKeys, ...ONE_ZERO_PLACES.audience].find((f) => f && isDir(resolve(projectRoot, f)) && group.records.some((n) => isFile(join(resolve(projectRoot, f), basename(RECORDS[n].path)))));
-    if (folder && relPath(projectRoot, resolve(projectRoot, folder)) !== relPath(projectRoot, join(recordsAbs, group.folder))) {
-      out.audience = folder;
-      from.audience = folder === fromKeys ? candidatesFrom : 'where 1.0.0 put it';
-    }
-  }
   for (const [name, rec] of Object.entries(RECORDS)) {
-    if (!forKind(name)) continue;
-    if (rec.group && out[rec.group]) continue;
-    if (inLayout(name)) continue;
+    // A record limited to other kinds is never looked for (a README has no gallery).
+    if (kind && rec.kinds && !rec.kinds.includes(kind)) continue;
+    if ((rec.want === 'dir' ? isDir : isFile)(join(recordsAbs, rec.path))) continue;
     const options = [candidates[name], ...(ONE_ZERO_PLACES[name] ?? [])].filter(Boolean);
     const hit = options.find((rel) => exists(rel, rec.want));
     if (hit && resolve(projectRoot, hit) !== join(recordsAbs, rec.path)) {
@@ -391,16 +367,16 @@ export function notCarriedOver(v1, { surfaceRecords = {} } = {}) {
   if (!v1 || typeof v1 !== 'object') return [];
   const lines = [];
   const productOf = (name) => `${surfaceRecords[name] ?? '<records>'}/PRODUCT.md`;
-  const first = Object.keys(v1.surfaces ?? {})[0];
+  const first = Object.keys(surfaceRecords)[0];
   const sites = v1.craftBar?.sites;
   if (Array.isArray(sites) && sites.length) {
     lines.push(`craftBar.sites (${sites.join(', ')}) → ${productOf(first)} → „The craft bar", one URL per bullet, with the owner's reason where they gave one`);
   }
-  if (typeof v1.product?.oneParagraph === 'string') {
-    lines.push('product.oneParagraph → the product facts → „In one paragraph" (where it differs), and product.name → the facts\' title „# What <name> does"');
-  }
   for (const [name, s] of Object.entries(v1.surfaces ?? {})) {
-    if (s?.records?.siteRules) lines.push(`surfaces.${name}.records.siteRules (${s.records.siteRules}) → ${productOf(name)} → „Design-run instructions", one heading per step`);
+    if (s?.kind === 'marketing-site') {
+      lines.push(`surfaces.${name} (${s.root}) → dropped: a website has no settings (docs/settings.md → „Websites")`);
+      continue;
+    }
     if (s?.walks) lines.push(`surfaces.${name}.walks (${s.walks}) → dropped: the plugin's own walker finds the forms and flows`);
     if (s?.login) lines.push(`surfaces.${name}.login (${s.login}) → dropped: \`design-harness login ${name}\` signs in once and keeps the browser state`);
     if (Array.isArray(s?.viewports?.owner) && s.viewports.owner.length) lines.push(`surfaces.${name}.viewports.owner (${s.viewports.owner.join(', ')}) → dropped: the plugin's viewports are defaults`);
@@ -417,22 +393,21 @@ export function notCarriedOver(v1, { surfaceRecords = {} } = {}) {
   for (const [mode, m] of Object.entries(v1.copy?.modes ?? {})) {
     if (mode !== 'site' && m) lines.push(`copy.modes.${mode} → dropped: \`design-harness evaluate-copy\` takes --context, --rules-file and --rules-section`);
   }
-  if (v1.product?.facts?.countsCommand) lines.push('product.facts.countsCommand → dropped: no run starts a project command');
   return lines;
 }
 
-function surfaceName(rootRel, kind, taken, previousByRoot) {
+function surfaceName(rootRel, taken, previousByRoot) {
   const prev = previousByRoot[rootRel];
   let name = prev && !taken.has(prev) ? prev : null;
   if (!name) {
-    const base = rootRel === '.' ? (kind === 'site' ? 'web' : 'app') : basename(rootRel);
+    const base = rootRel === '.' ? 'app' : basename(rootRel);
     name =
       base
         .toLowerCase()
         .normalize('NFKD')
         .replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9-]+/g, '-')
-        .replace(/^[^a-z]+|-+$/g, '') || (kind === 'site' ? 'web' : 'app');
+        .replace(/^[^a-z]+|-+$/g, '') || 'app';
   }
   let unique = name;
   for (let i = 2; taken.has(unique); i++) unique = `${name}-${i}`;
@@ -444,12 +419,15 @@ const normRoot = (r) => (typeof r === 'string' ? r.replace(/^\.\//, '').replace(
 
 /**
  * Detects the project's surfaces. `previous` is the current settings file's
- * content (any version) or null. Returns { surfaces: [{ name, settings, from }] }
- * where `from` says, per key, where the value came from.
+ * content (any version) or null. Returns { surfaces: [{ name, settings, from, unsure }], websites }
+ * where `from` says, per key, where the value came from; and `websites`, the folders left
+ * out as marketing websites'.
  */
-export async function detectSurfaces(projectRoot, { previous = null, pluginRoot = PLUGIN_ROOT } = {}) {
+export async function detectSurfaces(projectRoot, { previous: written = null, pluginRoot = PLUGIN_ROOT } = {}) {
   const presets = await Promise.all(presetNames('languages', pluginRoot).map((n) => loadPreset('languages', n, pluginRoot)));
-  const isV2 = previous && versionProblem(previous) === null;
+  const isV2 = written && versionProblem(written) === null;
+  const current = isV2 ? currentSettings(written) : { settings: written, websites: [] };
+  const previous = current.settings;
   const v1 = previous && !isV2 ? previous : null;
   const scanned = scanProject(projectRoot);
   const { packages } = scanned;
@@ -491,6 +469,11 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     }
   }
 
+  // The folders an earlier settings file named as a website's, and those that say so themselves.
+  const named = new Set([...current.websites.map((w) => normRoot(w.root)), ...Object.values(v1?.surfaces ?? {}).filter((s) => s?.kind === 'marketing-site').map((s) => normRoot(s.root))]);
+  const websites = roots.filter((r) => named.has(r) || isWebsite(resolve(projectRoot, r), resolve(projectRoot, records[r] ?? r)));
+  roots = roots.filter((r) => !websites.includes(r));
+
   const previousByRoot = {};
   // A README shares its root with the project's other surfaces: it is named by its records (detectReadme).
   for (const [n, s] of Object.entries(previous?.surfaces ?? {})) if (s && s.kind !== 'readme' && normRoot(s.root)) previousByRoot[normRoot(s.root)] = n;
@@ -503,11 +486,11 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     const pkgEntry = packages.find((p) => p.dir === root);
     const pkg = pkgEntry?.pkg ?? readJson(join(rootAbs, 'package.json'));
     const from = {};
-    const kind = detectKind(records[root] ? recordsAbs : null);
-    from.kind = kind.from;
+    const likeWebsite = readsAsWebsite(records[root] ? readText(join(recordsAbs, 'PRODUCT.md')) : null);
+    from.kind = likeWebsite ? 'PRODUCT.md names a visitor and a conversion path, as a marketing website does' : records[root] ? 'records of its own' : 'no records';
     from.root = pkgEntry ? `package.json with ${pkgEntry.framework.name}` : 'a records folder with no web framework';
     from.records = records[root]
-      ? ['PRODUCT.md', 'DESIGN.md', 'IDENTITY.md'].filter((f) => isFile(join(recordsAbs, f))).join(', ') + ` in ${recordsRel === '.' ? 'the project root' : `${recordsRel}/`}`
+      ? ['PRODUCT.md', 'DESIGN.md'].filter((f) => isFile(join(recordsAbs, f))).join(', ') + ` in ${recordsRel === '.' ? 'the project root' : `${recordsRel}/`}`
       : 'no PRODUCT.md or DESIGN.md found: the layout starts at the root';
     const manager = packageManager(projectRoot, rootAbs);
     const scripts = pkg?.scripts ?? {};
@@ -522,12 +505,9 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
       language.from = 'the version-1 file’s language';
     }
     from.language = language.from;
-    let signIn = { value: null, from: 'a marketing site signs no one in' };
-    if (kind.value === 'ui') {
-      const preset = presets.find((p) => p.code === language.value);
-      const words = (preset ? [preset] : presets).flatMap((p) => p.signInWords ?? []);
-      signIn = detectSignIn(projectRoot, rootAbs, surfaceLayout(projectRoot, rootAbs).pagesDir, words);
-    }
+    const preset = presets.find((p) => p.code === language.value);
+    const words = (preset ? [preset] : presets).flatMap((p) => p.signInWords ?? []);
+    const signIn = detectSignIn(projectRoot, rootAbs, surfaceLayout(projectRoot, rootAbs).pagesDir, words);
     from.signIn = signIn.from;
     const v1Surface = v1 ? Object.values(v1.surfaces ?? {}).find((s) => normRoot(s?.root) === root) : null;
     const urlCommand = v1Surface?.devServer?.urlCommand ?? null;
@@ -539,7 +519,7 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
           .join('; ')
       : 'every record in the layout (or not written yet)';
     const settings = {
-      kind: kind.value,
+      kind: 'ui',
       root,
       records: recordsRel,
       recordPaths: paths.value,
@@ -553,11 +533,11 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     // What the detection could not settle, for the skill to read or ask (docs/settings.md →
     // „Writing the settings"): everything else is written without a question.
     let unsure = [];
-    if (!records[root]) unsure.push('kind');
+    if (!records[root] || likeWebsite) unsure.push('kind');
     if (!language.value) unsure.push('language');
-    if (kind.value === 'ui' && !signIn.value) unsure.push('signIn');
+    if (!signIn.value) unsure.push('signIn');
     if (!start && pkg) unsure.push('start');
-    const name = surfaceName(root, kind.value, taken, previousByRoot);
+    const name = surfaceName(root, taken, previousByRoot);
     if (isV2 && previous.surfaces[name] && previous.surfaces[name].kind !== 'readme' && normRoot(previous.surfaces[name].root) === root) {
       // A value the current file holds was the owner's to correct, and stands.
       const prev = previous.surfaces[name];
@@ -567,11 +547,11 @@ export async function detectSurfaces(projectRoot, { previous = null, pluginRoot 
     out.push({ name, settings, from, unsure });
   }
   for (const recordsRel of readmeDirs) out.push(detectReadme(projectRoot, recordsRel, { previous: isV2 ? previous : null, presets, taken }));
-  // The current file's order first, then sites, other web surfaces and READMEs, then by folder.
+  // The current file's order first, then web surfaces and READMEs, then by folder.
   const order = Object.keys(previous?.surfaces ?? {});
-  const rank = (x) => (order.includes(x.name) ? order.indexOf(x.name) : order.length + ['site', 'ui', 'readme'].indexOf(x.settings.kind));
+  const rank = (x) => (order.includes(x.name) ? order.indexOf(x.name) : order.length + KINDS.indexOf(x.settings.kind));
   out.sort((a, b) => rank(a) - rank(b) || a.settings.root.localeCompare(b.settings.root));
-  return { surfaces: out };
+  return { surfaces: out, websites };
 }
 
 /**
@@ -790,11 +770,11 @@ export async function runSetup(args, io) {
   }
   if (!found.length && !opts.surface) {
     throw new HarnessError(
-      `no surface found in ${ctx.projectRoot}: no package.json with a web framework (${['astro', 'next', 'nuxt', '@sveltejs/kit', '@remix-run/*', 'vite'].join(', ')}) and no folder holding PRODUCT.md or DESIGN.md`,
+      `no surface found in ${ctx.projectRoot}${detection.websites.length ? `, only a website, which needs no settings (${detection.websites.join(', ')})` : ''}: no ${detection.websites.length ? 'other ' : ''}package.json with a web framework (${['astro', 'next', 'nuxt', '@sveltejs/kit', '@remix-run/*', 'vite'].join(', ')}) and no folder holding PRODUCT.md or DESIGN.md`,
     );
   }
 
-  const keptOthers = previousState === 'v2' && opts.surface !== undefined ? Object.fromEntries(Object.entries(previous.surfaces).filter(([n]) => n !== opts.surface)) : {};
+  const keptOthers = previousState === 'v2' && opts.surface !== undefined ? Object.fromEntries(Object.entries(currentSettings(previous).settings.surfaces).filter(([n]) => n !== opts.surface)) : {};
   const v1 = previousState === 'v1' ? previous : null;
   const notCarried = notCarriedOver(v1, { surfaceRecords: Object.fromEntries(found.map((s) => [s.name, s.settings.records])) });
 
@@ -804,6 +784,7 @@ export async function runSetup(args, io) {
     if (previousState === 'v1') io.out(`The settings file ${ctx.settingsPath} is version 1 (design-harness 1.x): it is replaced.`);
     else if (previousState === 'v2') io.out(`The settings file ${ctx.settingsPath} exists: what of it still holds is kept, the rest detected again.`);
     else if (previousState === 'unreadable') io.out(`The settings file ${ctx.settingsPath} is not valid JSON: it is replaced.`);
+    if (detection.websites.length) io.out(`Left out, a website, which needs no settings: ${detection.websites.join(', ')}`);
     io.out('');
   }
 
@@ -845,6 +826,7 @@ export async function runSetup(args, io) {
           settingsPath: ctx.settingsPath,
           previous: previousState,
           surfaces: Object.fromEntries(found.map((s) => [s.name, { settings: s.settings, from: s.from, unsure: s.unsure, problems: s.problems ?? [] }])),
+          websites: detection.websites,
           notCarriedOver: notCarried,
           written: !opts.dryRun,
           excluded,

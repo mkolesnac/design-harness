@@ -1,18 +1,17 @@
 # The fixes
 
-How a builder makes each kind of local fix: the words, the layout, the type, what goes,
-a quieter or a bolder part, colour, other sizes and inputs, resilience, first use, motion,
-delight and speed. Step 3 maps each finding to the fix that builds it, and the spec names
-the fixes to follow for each change, always ending with `docs/engine/assessments.md` →
-„Polish" (`docs/engine/steps.md` → 3 → „Decide what the change needs", and 5). This doc
-is the method only. `PRODUCT.md`, the standing decisions it records, the spec's named
-deviations and the surface's procedure outrank every rule here they contradict.
+How a builder makes each kind of local fix: the words, the layout, the type, what goes, a quieter
+part, colour, other sizes and inputs, resilience, first use, motion, delight and speed. Step 3
+maps each finding to the fix that builds it, and the spec names the fixes to follow for each
+change, always ending with `docs/engine/assessments.md` → „Polish" (`docs/engine/steps.md` → 3 →
+„Decide what the change needs", and 5). This doc is the method only. `PRODUCT.md`, the standing
+decisions it records, the spec's named deviations and the surface's procedure outrank every rule
+here they contradict.
 
 Each fix gives its method, then, where the kind of surface changes it, what it means **on app
-screens** (an app's working screens, where the user came to get a job done: `docs/ui/core.md` → „An
-app's screens") and **on marketing pages** (a site's pages, which persuade: `docs/site/page.md`). A
-README takes the app screens' line where a fix gives one. „Bolder" is the site's alone; step 3 never
-maps an app's or a README's finding to it.
+screens** (an app's working screens, where the user came to get a job done: `docs/ui/core.md` →
+„An app's screens") and **on marketing pages** (a public page the app serves to win people over:
+there, too). A README takes the app screens' line where a fix gives one.
 
 **The builder asks nothing.** The run's diagnosis found the problem and the spec names it,
 with the surface's purpose, its audience and what stays: the builder starts from there, and
@@ -29,14 +28,14 @@ network state (offline, slow) is read from the code, never reached by cutting or
 the network, and is named untested (`docs/engine/assessments.md` → „The craft floor").
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its playbooks
-`clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`, `bolder.md`, `colorize.md`,
-`adapt.md`, `harden.md`, `onboard.md`, `animate.md`, `delight.md` and `optimize.md`, rewritten as
-the plugin's own text, one section each under the same name. Left out: their questions to the user,
-their own diagnosis passes and detector runs (the run's step 3 diagnosed, and the builder runs the
-detector once over the pages the build changed where its procedure has it run, the last one alone
-where builders follow each other: step 5), native platforms, live mode, the hand-over to a polish
-command, and tutorial code a builder already knows. A project's „Design-run instructions" that cite
-one of those files mean the section here of the same name.
+`clarify.md`, `layout.md`, `typeset.md`, `distill.md`, `quieter.md`, `colorize.md`, `adapt.md`,
+`harden.md`, `onboard.md`, `animate.md`, `delight.md` and `optimize.md`, rewritten as the plugin's
+own text, one section each under the same name. Left out: `bolder.md`, their questions to the
+user, their own diagnosis passes and detector runs (the run's step 3 diagnosed, and the builder
+runs the detector once over the pages the build changed where its procedure has it run, the last
+one alone where builders follow each other: step 5), native platforms, live mode, the hand-over to
+a polish command, and tutorial code a builder already knows. A project's „Design-run instructions"
+that cite one of those files mean the section here of the same name.
 
 ## Clarify
 
@@ -242,32 +241,6 @@ not eliminated, and the page keeps its point of view.
 **Check:** the task is as easy as before; it still has character; long reading is easier;
 the point of view survived the cuts.
 
-## Bolder
-
-**Marketing pages only.** Raises one named part of a page to the conviction the rest of the
-page already has, without rebuilding anything else. The reflex answer, more effects, is the
-opposite of bold.
-
-- **The scope is the named part.** Its neighbours, the page's idea and the system stay as
-  they are.
-- **Why it reads flat:** usually it opts out of moves its neighbours already make (the
-  display type at full strength, the devices that carry meaning, the signature motif, the
-  density and pace). Bring it up to that level in the system's own vocabulary: the same
-  brand, more sure of itself.
-- **Commit, then quiet:** one decisive move made completely, and everything around it
-  quieted so it reads; if everything got louder, the section got flatter. It reads as a peak
-  in the scroll, a change of density or pace.
-- **Content stays true:** its claims are kept unless the spec replaces them; evidence it
-  needs and the product lacks is left out and listed.
-- **The skeleton test:** with the words stripped out, the structure alone still says what
-  the section is and why it matters; one that works only once the words return is bold in
-  its text size, not its design. A place for a picture names its job, its anchor and its
-  evidence, not a decorative photo, and is filled with what the subject really has.
-
-**Check:** everything outside the named part is unchanged; nothing new in colour, face or
-system was added unasked; whatever drives an action still works the same; the section is
-unmistakably the same brand.
-
 ## Colorize
 
 Colour as hierarchy, meaning and atmosphere, within the brand and semantic conventions the
@@ -471,22 +444,18 @@ surface has earned. Motion that only decorates is left out.
   overlay or view change, 500–800ms only for an authored focal entrance. Exits faster than
   entrances; a natural deceleration such as `cubic-bezier(0.16, 1, 0.3, 1)`, never bounce or
   elastic by reflex. Long feedback reads as lag.
-- **Build:** CSS transitions and keyframes for state and bounded sequences; the Web
-  Animations API (or the project's motion library where it runs on CSS or the Web Animations
-  API) for interruption and sequencing; view transitions where continuity is the point;
-  scroll-driven motion only where the scroll relationship means something, with a fallback (on a
-  site, made as `docs/site/graphics.md` → „Graphics built in the page, and their motion" says of
-  its form), the page always scrolling at the visitor's own pace, never taken over by a script or a
-  smooth-scrolling package; no new dependency for what the stack can do. Content is visible in its
-  default state, so a failed script hides nothing; layout properties are not animated casually
-  (transforms instead); expensive effects bounded to small regions (on a site, a form that a card
-  names may span the window where it stays smooth when filmed: `docs/site/graphics.md` → „Graphics
-  built in the page, and their motion"); `will-change` only during a known animation; measured, not
-  assumed fast.
-- **Control:** autoplay and sound follow the user's settings; a loop that is not essential
-  stops when it is off screen or hidden. **Under reduced motion nothing animates:** every
-  motion shows its end state at once, the state it tells still shown
-  (`docs/engine/steps.md` → 4, „Motion built in code").
+- **Build:** CSS transitions and keyframes for state and bounded sequences; the Web Animations API
+  (or the project's motion library where it runs on CSS or the Web Animations API) for
+  interruption and sequencing; view transitions where continuity is the point; scroll-driven
+  motion only where the scroll relationship means something, with a fallback, the page always
+  scrolling at the visitor's own pace, never taken over by a script or a smooth-scrolling package;
+  no new dependency for what the stack can do. Content is visible in its default state, so a
+  failed script hides nothing; layout properties are not animated casually (transforms instead);
+  expensive effects bounded to small regions; `will-change` only during a known animation;
+  measured, not assumed fast.
+- **Control:** autoplay and sound follow the user's settings; a loop that is not essential stops
+  when it is off screen or hidden. **Under reduced motion nothing animates:** every motion shows
+  its end state at once, the state it tells still shown (`docs/engine/steps.md` → 4 → „Motion").
 
 **On app screens:** motion only explains a change of state, gives feedback and keeps
 continuity; routine transitions are fast, and nobody waits through a page-load sequence.
@@ -538,13 +507,11 @@ wear on repeat; muted, keyboard, screen-reader, touch and translated paths work.
 Speed as a feature: the real bottleneck of this surface is found, fixed and measured. What is
 not slow is not optimised.
 
-- **Measured, not assumed**, as a phone on a slow connection sees it, never a fast desktop:
-  the largest contentful paint (under 2.5s), the cumulative layout shift (under 0.1) and
-  what is downloaded are measured only on a site's built pages, by `design-harness
-  load-speed` where the procedure runs it (`docs/site/core.md`); everywhere else, and for
-  the interaction to next paint (under 200ms) and the frame rate (16ms a frame), the
-  bottleneck is read from the code and named unmeasured, never measured by a script of
-  the builder's own.
+- **Measured, not assumed**, as a phone on a slow connection sees it, never a fast desktop: the
+  largest contentful paint (under 2.5s), the cumulative layout shift (under 0.1), what is
+  downloaded, the interaction to next paint (under 200ms) and the frame rate (16ms a frame). The
+  bottleneck is read from the code and named unmeasured, never measured by a script of the
+  builder's own.
 - **Loading:** images in modern formats, sized to their display, compressed (80–85%
   quality), lazy below the fold and never above it, with dimensions or an `aspect-ratio`
   set; scripts split by route and component, unused code and dependencies removed, heavy
@@ -559,9 +526,8 @@ not slow is not optimised.
   virtual scrolling for very long lists; re-renders reduced and expensive values memoised
   where the framework calls for it.
 - **Motion:** CSS animation where it can, transforms and opacity first, blur, filters and shadows
-  bounded to small areas (on a site, as „Animate" says); `requestAnimationFrame` for script
-  animation; scroll handlers throttled, or an IntersectionObserver; no long script while something
-  animates.
+  bounded to small areas; `requestAnimationFrame` for script animation; scroll handlers throttled,
+  or an IntersectionObserver; no long script while something animates.
 - **Network:** fewer requests (sprites, small critical assets inlined, unused third-party
   scripts removed); paginated APIs that send only what is needed; compression and caching;
   lighter loading on a slow connection where the product adapts to it.

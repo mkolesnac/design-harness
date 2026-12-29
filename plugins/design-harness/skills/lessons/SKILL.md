@@ -64,24 +64,22 @@ session is in one:
 2. **`docs/engine/steps.md` → 8** — „How the learnings are asked" and „Where each learning goes" — before
    Step 2.
 3. **`docs/settings.md` → „The records"**, for the record each destination names.
-4. **On a marketing site**, `docs/site/core.md` → 5 → „The owner's reactions", the passage step 8
-   hands the site's reactions to.
 
 ## Step 1 — Walk the session
 
 From the session's first message to this one, in order:
 
-- **Every design run of the session** — an improve run, or a creation with its jobs: its surface and
-  scope, its branch, and everything the owner said or chose in it — the notes, with how the run read
-  each; each pick and each rejection at a stop (a homepage, an app's new look), with any words
-  typed under „Other"; every finding the owner rejected or corrected; every correction to the build;
-  and the answers to the learnings step 8 proposed in it.
-- **Every change the owner asked for after a run** — or in a session with no run — on a
-  surface's files or records: a file under `surfaces.<s>.root`, or a record of the
-  surface (`surfaces.<s>.records.*`); a `readme` surface's are its README and its
-  records alone. Each with the owner's words and the files it
-  changed. A change outside every surface's root and records is no design lesson and is
-  not listed.
+- **Every design run of the session** — an improve run, or a creation with its jobs, but no new
+  website: its surface and scope, its branch, and everything the owner said or chose in it — the
+  notes, with how the run read each; each pick and each rejection at a stop (an app's new look),
+  with any words typed under „Other"; every finding the owner rejected or corrected; every
+  correction to the build; and the answers to the learnings step 8 proposed in it.
+- **Every change the owner asked for after a run** — or in a session with no run — on a surface's
+  files or records: a file under `surfaces.<s>.root`, or a record of the surface
+  (`surfaces.<s>.records.*`); a `readme` surface's are its README and its records alone. Each with
+  the owner's words and the files it changed. A change outside every surface's root and records is
+  no design lesson and is not listed, nor is one in a website's folder (`docs/settings.md` →
+  „Websites"), whatever root that lies under.
 - **Every earlier `/design-harness:lessons` of the session** — started by a run's
   step 8 or by the owner — with each lesson it listed and its answer.
 
@@ -128,14 +126,12 @@ Then each candidate has one standing:
 
 - **proposed** — its destination a record, the records not holding it yet;
 - **held** — named with where, and not proposed (step 8);
-- **named only** — a destination of step 8 that writes no record (its last two items,
-  and its passage on a procedure that files the owner's reactions at steps of its own, but for
-  what that passage hands to this skill, which is proposed; and a reaction on a surface that
-  keeps no gallery, a README), with that passage; and a choice that fits no item of step 8's
-  routing (a recommended option taken at a stop whose options are
-  not pictures or compositions, such as a blocked finding's narrower fix where the rule it
-  kept is no record's — a ruling in a comment), with that reason. A direction or a picture
-  picked is a reaction (step 8's first item) whether or not it was the recommended option;
+- **named only** — a destination of step 8 that writes no record (its last two items; and a reaction
+  on a surface that keeps no gallery, a README), with that passage; and a choice that fits no item
+  of step 8's routing (a recommended option taken at a stop whose options are not pictures or
+  compositions, such as a blocked finding's narrower fix where the rule it kept is no record's — a
+  ruling in a comment), with that reason. A direction or a picture picked is a reaction (step 8's
+  first item) whether or not it was the recommended option;
 - **not filable** — a reaction to a picture that no longer exists. A reaction is filed
   as pictures only where the picture it was about is still at hand: a capture in the
   run's scratch folder, a screenshot this session took of it before the change, where its file

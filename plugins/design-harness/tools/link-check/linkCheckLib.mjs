@@ -6,7 +6,7 @@
 import { decodeEntities } from '../page-text/pageTextLib.mjs';
 
 export const DEFAULT_MAX = 500;
-const USAGE_HINT = 'design-harness link-check [--base <url>] [--surface NAME] [--start /,/new/] [--external [--own-host <domain>|none]] [--max 500] [--out FILE.json]';
+const USAGE_HINT = 'design-harness link-check [--base <url>] [--surface NAME | --site FOLDER] [--start /,/new/] [--external [--own-host <domain>|none]] [--max 500] [--out FILE.json]';
 
 /** argv → `{ base, start, external, ownHost, max, out }`, or `{ error }`. */
 export function parseArgs(argv) {

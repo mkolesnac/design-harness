@@ -9,11 +9,26 @@
  * `contrast.test.mjs`.
  *
  * It exists because design runs kept writing the same luminance function in
- * several agents to check a palette's pairs; the formula itself lives in
- * `lightestPixelLib.mjs`.
+ * several agents to check a palette's pairs.
  */
-import { contrast, hexLuminance } from '../lightest-pixel/lightestPixelLib.mjs';
 import { oklch } from '../vision/visionLib.mjs';
+
+const lin = (v) => {
+  const c = v / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+
+/** WCAG 2.x relative luminance of an sRGB colour, channels 0–255. */
+export const luminance = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+
+/** Luminance of `#rrggbb`. */
+export function hexLuminance(hex) {
+  const c = hex.replace('#', '');
+  return luminance(parseInt(c.slice(0, 2), 16), parseInt(c.slice(2, 4), 16), parseInt(c.slice(4, 6), 16));
+}
+
+/** WCAG contrast ratio of two luminances (≥ 1). */
+export const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 
 export const FLOORS = [
   { name: 'text', ratio: 4.5 },
@@ -63,8 +78,7 @@ export const STRONG_CHROMA = 0.1;
  * that glows (a vivid blue, an orange, a lime at full strength), not a deep dark
  * of a hue nor a pale or muted tint. Running text — more than two lines: a
  * lead, a list, a card's body — never sits on a loud ground, whatever its
- * ratio (`docs/site/look.md` → „Loud colour never tires the eye");
- * `glare` measures how much of a screen is loud.
+ * ratio.
  */
 export const LOUD_CHROMA = 0.13;
 export const LOUD_LIGHTNESS = 0.4;

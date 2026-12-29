@@ -28,23 +28,23 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads
   lib/sheets.mjs                    which sheets a session made for the owner, and which it showed (`show`, `require-sheet-link`)
   lib/frameworks/<name>.mjs         framework presets (dev-toolbar CSS, dev-only strips, island tag)
-  lib/languages/<code>.mjs          language presets (diacritics, non-breaking-space rules, glyph subset, the walker's words)
+  lib/languages/<code>.mjs          language presets (non-breaking-space rules, the words setup and the walker look for)
   schema/design-harness.schema.json the settings file's schema (version 2)
   tools/<tool>/                     one folder per tool: the CLI, its pure Lib half, its test (login, site-walks …)
   tools/questions/                  blind-reader question bodies (persona-free)
   tools/context/ … tools/generate-image/   context, critique-storage, generate-image: ported from Impeccable's engine 0.1.18 (each header says what changed); lib/target/ the project resolution they share
   tools/detect-overlay/detect.js    Impeccable's in-page detector, carried unchanged (docs/maintaining.md → „Impeccable's detector")
   hooks/                            the hooks that guard Claude's own tool use
-  skills/improve-site/, improve-app/, improve-readme/   what a project has, made better in the look it has: one skill per kind of surface
+  skills/improve-app/, improve-readme/   what a project has, made better in the look it has: one skill per kind of surface
   skills/lessons/                   files a session's design lessons by step 8's routing
-  skills/create-site/, create-app/, create-readme/   make a new site, a new app's look and main screens, a new README, in one go, always from nothing: a site or README that exists is discarded first or left, an app is given a new look, what it does kept (docs/engine/create.md; a site: docs/site/create.md alone)
-  setup/templates/, setup/scaffold/ what a setup writes: the records' templates, the starter site
+  skills/create-site/, create-app/, create-readme/   make a new site, a new app's look and main screens, a new README, in one go, always from nothing: a site in a folder of its own beside any there is, a README that exists discarded first or left, an app given a new look, what it does kept (docs/engine/create.md; a site: docs/site/create.md alone)
+  setup/templates/, setup/scaffold/ the records' templates, which a setup fills; the starter of a new site, with the CLAUDE.md its folder keeps
   agents/                           the dry-run walker; the builder of a new site's pages
   docs/engine/conduct.md, deputy.md   the session a command other than create-site is typed in, which conducts; the background agent that does each job, its deputy
   docs/engine/create.md, improve.md   how an app's or a README's creation goes, job by job (a site's: docs/site/create.md); how an improve run starts and what it may ask
-  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; directions.md, how a comp is drawn; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
-  docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{site,ui,readme}/setup.md
-  docs/site/                        the marketing-site procedure: create.md, a new site, whole, read by the session itself, describe.md, how its product is described, homepages.md and homepage-build.md, how its three homepages are planned and what their builders read, and last-pass.md, its small faults mended once it can be used; core.md, what every improve run takes; improve.md and sync.md, a site made better and brought back in step; look.md and page.md, what a page holds to; the rest, each one agent's own rules (copy, graphics, readings, pictures …)
+  docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
+  docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{ui,readme}/setup.md
+  docs/site/                        a new marketing site: create.md, all of it, read by the session itself; describe.md, how its product is described; app-pictures.md, how its app is photographed; homepages.md and homepage-build.md, how its three homepages are planned and what their builders read; last-pass.md, its small faults mended once it can be used. A finished site has no command: it is changed in plain words, from the CLAUDE.md in its folder
   docs/ui/                          the product-UI procedure; create.md, a new app's screens and look; new-look.md and new-look-screens.md, an app that exists in a new look
   docs/readme/                      the README procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
@@ -57,7 +57,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tests/placeholders.test.mjs       every placeholder in a doc that GitHub would read as an HTML tag (`<date>`, `<s>`) stands in code marks
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/trial.mjs                   the blind comparison the owner asks for with `/trial`: a change to what a run draws, run against its base on the same input (trialLib.mjs, its test)
-  tests/fixtures/profile/           the fixture project: a version-2 settings file and its two surfaces' records
+  tests/fixtures/profile/           the fixture project: a version-2 settings file, the records of its app and its README, and a website create-site made
   tests/fixtures/site/              the fixture's served pages
 ```
 
@@ -114,11 +114,10 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 - **A record or a default** is added in `lib/defaults.mjs` and named in
   `docs/settings.md` („The records", „The plugin's defaults"; `lib/settingsDoc.test.mjs`
   fails otherwise); a record also takes its `recordPaths` key in the schema
-  (`tests/config.test.mjs`) and is given in the fixture. The fixture's `PRODUCT.md`
-  files keep „The craft bar" and „Design-run instructions" (`tests/config.test.mjs`).
+  (`tests/config.test.mjs`) and is given in the fixture. The fixture app's `PRODUCT.md`
+  keeps „The craft bar" and „Design-run instructions" (`tests/config.test.mjs`).
 - **Project state** a tool writes goes under `<main tree>/.design-harness/` (from
-  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, the captures
-  of the craft bar's sites in one store for every project, `~/.cache/design-harness/craft-bar/`, a
+  `lib/projectRoot.mjs`), user state under `~/.cache/design-harness/<project-slug>/`, a
   session's record of the sheets it made and showed the owner under
   `~/.cache/design-harness/sessions/<session id>/` (`lib/sheets.mjs`). One tool keeps its
   state where it runs: `critique-storage`, under the `.design-harness/` of the project root it resolves
@@ -146,8 +145,8 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   auto mode refuses a later one that names the folder the session was in. A call that needs
   another folder goes in a message of its own, or uses absolute paths.
 - **Dependencies** stay `sharp` and `@resvg/resvg-js` (plus `vitest` for tests). No
-  dependency may need an install script: a plugin install runs none. `ffmpeg` and
-  `playwright-cli` come from `PATH`; `design-harness doctor` checks them.
+  dependency may need an install script: a plugin install runs none.
+  `playwright-cli` comes from `PATH`; `design-harness doctor` checks it.
 
 ## Writing docs for people
 

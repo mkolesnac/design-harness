@@ -23,9 +23,8 @@ are taken holds at 5 and 6.
 
 ## 3 — The plan
 
-The planner gets `PRODUCT.md`, the product facts where the project has them, the owner's words, and
-the code that says what the product keeps (a schema, an API, a data model), and writes
-`<scratchpad>/app-plan.md`:
+The planner gets `PRODUCT.md`, the owner's words, and the code that says what the product keeps (a
+schema, an API, a data model), and writes `<scratchpad>/app-plan.md`:
 
 - **What the user works with:** the few kinds of record, each with its real fields and the states it
   goes through, named as the user names them. Where the code has them, they are the code's.
@@ -56,10 +55,11 @@ before the look is begun, sends back once what breaks it, and mends itself what 
 
 ## 3 — The look
 
-The look agent gets the plan, `PRODUCT.md`, the owner's words on the look, `docs/engine/refuse.md`,
-`docs/ui/core.md` → „An app's screens", and, where the project has a marketing site with a look
-built, that site's `DESIGN.md`: the app shares its colours and its faces, calmer. What the brief
-says must hold for every look, holds.
+The look agent gets the plan, `PRODUCT.md`, whose „The craft bar" names the apps the owner
+measures this one by, if any, the owner's words on the look, `docs/engine/refuse.md`,
+`docs/ui/core.md` → „An app's screens", and, where the project has a website (`docs/engine/setup.md`
+→ „What a setup covers"), its stylesheet: the app shares its colours and its faces, calmer. What the
+brief says must hold for every look, holds.
 
 It writes three looks in a paragraph each, as different as the product allows, then takes one: the
 one that suits the product and the people who use it all day, and that would fit another product

@@ -37,13 +37,13 @@ describe('what the plugin names', () => {
   });
 
   test("PRODUCT.md's marker is the plugin's: Impeccable's older one is named only as what an earlier setup wrote", () => {
-    // A template or the fixture writing the old marker would hand it to new projects; the two
-    // record docs name it beside the new one, so a run reading an older file takes it the same.
+    // A template or the fixture writing the old marker would hand it to new projects; the
+    // settings doc names it beside the new one, so a run reading an older file takes it the same.
     const old = /impeccable:product-schema/;
     const allowed = (rel, para) =>
       rel.endsWith('.test.mjs') ||
       /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel) ||
-      (['plugins/design-harness/docs/settings.md', 'plugins/design-harness/docs/site/records.md'].includes(rel) &&
+      (rel === 'plugins/design-harness/docs/settings.md' &&
         para.replace(/\s+/g, ' ').includes('<!-- design-harness:product-schema 1 -->') &&
         /earlier\s+version/.test(para));
     expect(namingGone(old, allowed)).toEqual([]);
@@ -79,10 +79,8 @@ describe('what the plugin names', () => {
   });
 
   test('no tracked file names the direction guides the plugin rewrote as its own (new-work, shape, visualize, the three mode guides)', () => {
-    // Rewritten as docs/engine/directions.md and docs/ui/core.md.
-    // Only the source notes name the originals.
-    const SOURCE_NOTE = new Set(['plugins/design-harness/docs/engine/directions.md', 'plugins/design-harness/docs/maintaining.md']);
-    const allowed = (rel, para) => SOURCE_NOTE.has(rel) && /github\.com\/pbakaus\/impeccable|no longer vendored/.test(para);
+    // Rewritten as docs/ui/core.md; what became the site's directions is gone.
+    const allowed = (rel, para) => rel === 'plugins/design-harness/docs/maintaining.md' && /no longer vendored/.test(para);
     expect(namingGone(/\b(new-work|shape|visualize|mode-operate|mode-persuade|mode-read)\.md\b/, allowed)).toEqual([]);
   });
 
@@ -99,8 +97,8 @@ describe('what the plugin names', () => {
 describe('through the dispatcher, on the fixture', () => {
   const env = { ...process.env, OPENAI_API_KEY: '' };
 
-  test('context, from the fixture site, prints its records and names the plugin\'s commands', () => {
-    const r = spawnSync(process.execPath, [BIN, 'context', '--target', 'src'], { cwd: join(PLUGIN_ROOT, 'tests/fixtures/profile/site'), env, encoding: 'utf8' });
+  test('context, from the fixture app, prints its records and names the plugin\'s commands', () => {
+    const r = spawnSync(process.execPath, [BIN, 'context', '--target', 'src'], { cwd: join(PLUGIN_ROOT, 'tests/fixtures/profile/app'), env, encoding: 'utf8' });
     expect(r.status).toBe(0);
     expect(r.stdout.startsWith('# PRODUCT.md\n\n')).toBe(true);
     expect(r.stdout).toContain('# DESIGN.md');

@@ -2,14 +2,13 @@
 
 How the small faults of a new page are mended, once it stands checked and can be used: one look at
 the whole page and one round of fixes. Read by the session that makes a new site, before it reports
-(`docs/site/create.md` → 8), and by an improve run that made a page (`docs/site/improve.md` → „A page
-that does not exist yet").
+(`docs/site/create.md` → 8).
 The agent that makes the pass reads „One look, one round of fixes" alone.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): its checks on a
 finished page, chosen and rewritten as the plugin's own text.
 
-## In a creation, after the report
+## After the report
 
 The owner has the whole site, merged, and uses it while this goes on. Nothing is asked.
 
@@ -20,15 +19,14 @@ The owner has the whole site, merged, and uses it while this goes on. Nothing is
    which keeps the computer awake until the next step is saved.
 2. **One agent per page built**, all started in one message, once `design-harness page-text` has
    printed every page's words into a folder. Each gets the section below, its page's address on the
-   running server, the page's files, and `IDENTITY.md` for the look. It changes only files no other
+   running server, the page's files, and the site's `CLAUDE.md`. It changes only files no other
    page uses. The homepage's agent alone changes what pages share (the header, the footer, the
-   stylesheet, a shared component), with the line `DESIGN.md` has of a value it changes; the others
-   name a fault they find there. None commits.
+   stylesheet, a shared component); the others name a fault they find there. None commits.
 3. **Once all are back**, the faults named in shared parts go to the homepage's agent, resumed once,
    which looks at every page its fixes reach.
 4. **One check:** the words printed again are the same, no page scrolls sideways (`design-harness
-   measure --surface <s> --base <the server's address> --pages <every page> --overflow --sweep
-   320-1920:8`), and the surface's checks pass. Where one fails, the files that made it fail go back
+   measure --site <site> --base <the server's address> --pages <every page> --overflow --sweep
+   320-1920:8`), and the site's build passes. Where one fails, the files that made it fail go back
    to how they were reported. Nothing is mended a second time.
 5. **Committed in one commit, and merged** (`design-harness run merge`). Where the
    owner changed a file meanwhile and the merge stops at it, theirs stands: the pass's changes to
@@ -40,12 +38,6 @@ The owner has the whole site, merged, and uses it while this goes on. Nothing is
 **What the owner writes meanwhile** is taken up once the pass is merged and made on top of it, so
 their word is the last one. A word that stops the work is followed as `docs/site/create.md` → „The
 end" says, save that the pass's uncommitted edits are undone.
-
-## In an improve run that made a page
-
-The page's builder, resumed, makes the pass on that page once, after its one round of repairs,
-before the run reports; then the surface's checks run again and the pass is committed. A fault in a
-part other pages share is named in the report, not mended.
 
 ## One look, one round of fixes
 
@@ -76,6 +68,6 @@ below would call it one: whatever a visitor would take as intended.
   keyboard focus; nothing that runs over its edge or into its neighbour so that either is harder to
   read or use.
 
-Work in one go, at the judging viewport, the first of the wide ones and the phone's: look at every
-window, write down the faults a visitor would notice, fix them together, then look once more at what
-you changed and mend only what your own fixes broke or missed. A part that is right is left alone.
+Work in one go, at 1366 × 768, 1920 × 1080 and 390 × 844: look at every window, write down the
+faults a visitor would notice, fix them together, then look once more at what you changed and mend
+only what your own fixes broke or missed. A part that is right is left alone.

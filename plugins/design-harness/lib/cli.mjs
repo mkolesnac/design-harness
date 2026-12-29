@@ -31,7 +31,7 @@ import { IMPROVE_COMMANDS } from './defaults.mjs';
 import { docPath, docReads } from './docs.mjs';
 import { formatDoctor, runDoctor } from './doctor.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
-import { ensureKeysFile, keysFile, withKeys } from './keys.mjs';
+import { ensureKeysFile, KEYS, keysFile, withKeys } from './keys.mjs';
 import { projectContext, projectRoot } from './projectRoot.mjs';
 import { excludeRunFolders, runSetup } from './setup.mjs';
 import { TOOLS } from './tools.mjs';
@@ -47,8 +47,8 @@ export function usage(pluginRoot, tools = TOOLS) {
     '                       detect the surfaces (--dry-run), or write design-harness.json (--yes) (setup --help)',
     '  config show [--surface <name>] [--json] [--port <n>|auto] [--wait <seconds>]',
     '                       check the settings and every record they point to, then print them resolved',
-    '  docs path <name>     the absolute path of a plugin doc (engine/steps, site/core, …)',
-    '  docs reads <name>…   the Read calls that load those docs whole, to make in one message (skills/improve-site names a skill)',
+    '  docs path <name>     the absolute path of a plugin doc (engine/steps, ui/core, …)',
+    '  docs reads <name>…   the Read calls that load those docs whole, to make in one message (skills/improve-app names a skill)',
     '  doctor               check the prerequisites and say what is degraded without each',
     '  help                 this text',
     '',
@@ -170,20 +170,9 @@ export async function checkBeforeShow({ cwd, pluginRoot, surface }) {
   return surface === undefined ? all : all.filter((w) => w.startsWith(`surfaces.${surface}.`) || w.startsWith(`surfaces.${surface}:`));
 }
 
-/**
- * Whether each image key is set (never its value): the environment the dispatcher
- * filled from the key file, and fal's own key file for FAL_KEY.
- */
-export function imageKeys(env, exists = existsSync, read = (p) => readFileSync(p, 'utf8')) {
-  const set = (name) => (env[name] || '').trim() !== '';
-  const falFile = join(env.HOME || homedir(), '.config', 'fal', 'key');
-  let falFromFile = false;
-  try {
-    falFromFile = exists(falFile) && read(falFile).trim() !== '';
-  } catch {
-    // an unreadable key file holds no key
-  }
-  return { OPENAI_API_KEY: set('OPENAI_API_KEY'), FAL_KEY: set('FAL_KEY') || falFromFile };
+/** Whether each image key is set (never its value), in the environment the dispatcher filled from the key file. */
+export function imageKeys(env) {
+  return Object.fromEntries(Object.keys(KEYS).map((name) => [name, (env[name] || '').trim() !== '']));
 }
 
 async function configCommand(args, io) {
@@ -240,7 +229,7 @@ async function doctorCommand(args, io) {
   const made = ensureKeysFile(io.env);
   const keysPath = keysFile(io.env);
   const checks = await runDoctor({ pluginRoot: io.pluginRoot, env: io.env, settings, projectRoot: root, keysFrom: io.keysFrom ?? {}, keysPath });
-  if (made) io.out(`made the key file ${keysPath} (empty, readable by its owner alone): the image keys go there`);
+  if (made) io.out(`made the key file ${keysPath} (empty, readable by its owner alone): the image key goes there`);
   const { lines, exitCode } = formatDoctor(checks);
   io.out(lines.join('\n'));
   return exitCode;

@@ -24,23 +24,22 @@ const size = (names) => names.reduce((sum, name) => sum + doc(name).length, 0);
 const DEPUTY = 'engine/deputy';
 
 /** A creation's jobs, the docs each loads read from `docs/engine/create.md` → „The jobs". */
-const JOBS = { setup: 140_000, app: 155_000, 'new-look': 165_000, screens: 155_000, readme: 180_000 };
+const JOBS = { setup: 64_000, app: 134_000, 'new-look': 147_000, screens: 135_000, readme: 157_000 };
 
-/** The improve runs on one page, one area or the README; each doc is one its skill or its `run` doc lists. */
+/** The improve runs on one screen, one area or the README; each doc is one its skill or its `run` doc lists. */
 const IMPROVE = {
-  'improve-site': { limit: 175_000, docs: ['engine/improve', 'site/improve', 'engine/steps', 'site/core'] },
-  'improve-app': { limit: 165_000, docs: ['engine/improve', 'ui/run', 'engine/steps', 'ui/core'] },
-  'improve-readme': { limit: 140_000, docs: ['engine/improve', 'readme/run', 'engine/steps', 'readme/core'] },
+  'improve-app': { limit: 155_000, docs: ['engine/improve', 'ui/run', 'engine/steps', 'ui/core'] },
+  'improve-readme': { limit: 132_000, docs: ['engine/improve', 'readme/run', 'engine/steps', 'readme/core'] },
 };
 
 /**
  * A site's creation: the session it is typed in does it all, so its skill and its one doc are read
  * at every turn of the run. They stay short by replacing text, never by growing.
  */
-const CREATE_SITE = 24_000;
+const CREATE_SITE = 23_000;
 
 /** Every doc of the procedure and every skill, together. */
-const WHOLE = 970_000;
+const WHOLE = 540_000;
 
 /** The docs for people and for maintainers, which no run reads. */
 const NOT_PROCEDURE = ['how-it-works', 'maintaining'];

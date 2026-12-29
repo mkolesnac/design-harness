@@ -3,8 +3,7 @@
  * `AskUserQuestion` call brought, and the run's folder. Which answers are withheld:
  * `tools/run/runLib.mjs` → `answersOf`.
  *
- * Unlike the other hooks it does not wait for design-harness.json: a setup
- * runs before the file is written. Its gate is the saved run itself: a session that
+ * Its gate is the saved run itself, whatever design-harness.json says: a session that
  * started or resumed none has nothing to save.
  */
 import { answersOf } from '../../tools/run/runLib.mjs';

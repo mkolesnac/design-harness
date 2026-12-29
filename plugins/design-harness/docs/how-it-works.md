@@ -9,24 +9,23 @@ way a careful design studio would:
 - your **app**: the screens your users work in;
 - your **README**: the page GitHub shows on your repository.
 
-It can **make** a site, an app's screens or a README from nothing. And it can **improve** a site,
-an app or a README you already have. You say in your own words what you want, for example "the
-invoice list is heavy" or "the pricing page doesn't convince". Claude photographs the page, has
-it reviewed, makes the change on a separate branch of your repository (a branch is git's word for
-a copy of the project that can change without touching yours), checks the result against the
-photographs from before, brings it into the branch you work on, and gives you a link to try it.
-If you don't like the result, you ask for a change or take it back.
+It can **make** a site, an app's screens or a README from nothing. And it can **improve** an app or
+a README you already have. You say in your own words what you want, for example "the invoice list is
+heavy" or "the README is a wall of text". Claude photographs what there is, has it reviewed, makes
+the change on a separate branch of your repository (a branch is git's word for a copy of the project
+that can change without touching yours), checks the result against the photographs from before,
+brings it into the branch you work on, and gives you a link to try it. If you don't like the result,
+you ask for a change or take it back.
 
-## The seven commands
+## The six commands
 
 You type them in Claude Code, in your project. There are no others.
 
 | Command | What it does |
 |---|---|
-| `/design-harness:create-site` | Makes a new site, all its pages, from nothing |
+| `/design-harness:create-site` | Makes a new site, all its pages, in a folder of its own. Typed again, it makes another one |
 | `/design-harness:create-app` | Makes the main screens of a new app, from nothing. Gives an app you have a new look |
 | `/design-harness:create-readme` | Writes a new README, from nothing |
-| `/design-harness:improve-site` | Makes the site you have better, and brings it up to date with your product |
 | `/design-harness:improve-app` | Makes the screens of your app better |
 | `/design-harness:improve-readme` | Makes the README you have better, and corrects what is no longer true |
 | `/design-harness:lessons` | Keeps what your corrections taught Claude, for the next time |
@@ -38,79 +37,44 @@ nothing. There are no options to learn.
 
 ```mermaid
 flowchart LR
-  q{"Do you have one<br>already?"}
-  q -- "no" --> c(["Type create-site,<br>create-app or<br>create-readme"])
-  q -- "yes, and I want<br>to keep it" --> i(["Type improve-site,<br>improve-app or<br>improve-readme"])
-  q -- "yes, but I want<br>to start over, or<br>a new look" --> d(["Type create-site,<br>create-app or<br>create-readme: you decide<br>before anything<br>is replaced"])
+  q{"What is<br>it about?"}
+  q -- "a site" --> s(["Type create-site:<br>each time, a new one<br>in its own folder"])
+  q -- "an app or a README<br>I want to keep" --> i(["Type improve-app or<br>improve-readme"])
+  q -- "an app or a README<br>I don't have, or<br>want made new" --> d(["Type create-app or<br>create-readme: you decide<br>before anything<br>is replaced"])
   classDef you fill:#f48fb1,stroke:#ad1457,stroke-width:2px,color:#111
-  class c,i,d you
+  class s,i,d you
 ```
 
-- **Improve keeps what you chose.** The look of your site, what each page argues and the order
-  of its sections all stay. It fixes what is wrong, fills in what is missing and takes out what
-  is no longer true. It makes one version of each change and never asks you to pick between
-  designs.
-- **Create starts from nothing**, except for an app you already have (below). It writes new text and
-  draws a new look. For a site you pick from three homepages, each in its own look; for an app
-  Claude picks the look. It takes nothing over from an older site or README.
+- **Improve keeps what you chose.** The look of your app and the order of your README stay. It fixes
+  what is wrong, fills in what is missing and takes out what is no longer true. It makes one version
+  of each change and never asks you to pick between designs.
+- **Create starts from nothing**, with new text and a new look. Only an app you have keeps its
+  screens and gets the look alone. For a site you pick from three homepages, each in its own look;
+  for an app Claude picks the look.
 
-**An app you already have is the exception.** It is never discarded, because its screens hold work
-that Claude could not make again. If you type `/design-harness:create-app` in a project with an app,
-Claude gives that app a new look and keeps its screens and everything they do (see "A new look for an
-app you have").
+**A site is only ever made.** Every time you type `/design-harness:create-site`, you get a whole new
+site in a folder of its own, and the sites you have stay as they are. To change a finished site, ask
+Claude in plain words, without a command (see "Changing a site you have").
 
-You choose from three homepages only when you make a new site. If you have a site and want a
-different look, `/design-harness:create-site` makes a new site in place of the old one, and the
-old one is discarded with all its text. There is no command that keeps a site's text and
-changes only its look. If you ask `/design-harness:improve-site` for a new look, it says so in
-one line and changes nothing.
-
-If you ask `/design-harness:improve-app` for a new look, it names `/design-harness:create-app` and
+**An app you already have is never discarded**, because its screens hold work that Claude could not
+make again. If you type `/design-harness:create-app` in a project with an app, Claude gives that app
+a new look and keeps its screens and everything they do (see "A new look for an app you have"). If
+you ask `/design-harness:improve-app` for a new look, it names `/design-harness:create-app` and
 keeps the look you have.
 
 ### Before you type a command
 
-- **Nothing needs setting up first.** The first time a command is about your site, your app or
-  your README, Claude sets that one up before it starts (see "The first time: setup").
+- **Nothing needs setting up first.** The first time a command is about your app or your README,
+  Claude sets that one up before it starts (see "The first time: setup").
 - **Commit your own changes.** (A commit is git's word for a saved step in your project's history.)
-  An improve run works on a copy of your project made from your last commit. If the page you ask
-  about, or a file it uses, has changes you have not committed to git, Claude names the files and
-  stops, so you can commit them and type the command again. A new look for an app does the same with
-  any file of the app. Uncommitted changes elsewhere don't stop it, but it doesn't see them.
+  An improve run works on a copy of your project made from your last commit. If the screen or README
+  you ask about, or a file it uses, has changes you have not committed to git, Claude names the
+  files and stops, so you can commit them and type the command again. A new look for an app does the
+  same with any file of the app. Uncommitted changes elsewhere don't stop it, but it doesn't see
+  them.
 - **You don't have to sit through it.** A question waits until you answer it.
 
 ## Improving what you have
-
-### Your site
-
-Typed alone, `/design-harness:improve-site` does two things in one go. First it brings the site
-back in step with your product, which this guide calls the **catch-up** (see "The catch-up",
-below). Then it reviews the whole site and fixes what it finds.
-
-With words after it, it does only what the words ask:
-
-| You type after `/design-harness:improve-site` | What happens |
-|---|---|
-| nothing | The catch-up, then a review of the whole site |
-| `review the whole site` | The review, without the catch-up |
-| `the yearly price is now $130` | The catch-up alone: your news is put right everywhere, together with anything else that changed in your app's code. No review |
-| `pricing`, or `the pricing page doesn't convince` | That page is reviewed, and every problem found on it is fixed |
-| `the price card's text is too small` | Only that is changed. Claude finds the page and says which one it chose. Anything else it notices goes into the report |
-| `let people try the two prices` | Claude makes something on the page that visitors can click and try |
-| `add a pricing page` | The page is designed and built the way a new site's pages are, to match your homepage, and linked from the menu, without a question. If there is too little to say on it, such as a price list with no price, it is not built, and the report says what it needs from you |
-| `take down the old beta page` | The page goes, and its visitors are sent to the nearest page |
-| the path of a file with what customers said | The customers' words are counted and summarised (see "Give it your customers' words") |
-
-You can put several of these in one request. A review of the whole site looks at one page of
-each kind, such as the homepage, the price page and one article. A fix to something all pages
-share reaches every page. The report names the pages that were not looked at one by one.
-
-**What improve-site leaves alone.** It never changes what a page argues, its sections as a whole
-or the look. If it finds a problem there, or thinks two pages should become one, it tells you in
-the report and changes nothing. It redraws at most three weak sections in one run, besides those
-you name, and the report names any others with the words to type for each. Where a redrawn
-section or picture still fails its checks after one more try, today's stays, and the report
-shows the one that failed.
 
 ### Your app
 
@@ -126,8 +90,8 @@ that is fixed. If you name a screen alone or judge it as a whole ("heavy", "conf
 problem found on it is fixed.
 
 The app keeps its look. A screen your app doesn't have is not made here: ask Claude for it as
-ordinary work, then improve it. For an app with no screens at all, see "Making a new app". For an app
-whose look you want to replace, see "A new look for an app you have".
+ordinary work, then improve it. For an app with no screens at all, see "Making a new app". For an
+app whose look you want to replace, see "A new look for an app you have".
 
 **An app with a second area.** Some apps give one kind of user a menu of their own, such as a
 team owner or an administrator. If yours does, setup notes it, and the review of the whole app
@@ -150,16 +114,13 @@ and still corrects what is untrue. A README in a subfolder is not its business.
 An improve run asks you only the questions below, and only when it lacks the answer. Often it
 asks nothing until the end.
 
-- **Which one**, if you have several sites or several apps and your words don't say, or which
-  area of an app with a second one.
+- **Which one**, if you have several apps and your words don't say, or which area of an app with a
+  second one.
 - **Setup's questions**, the first time only.
 - **Your sign-in**, when it must photograph your app: a test account's email and password, or
   "I'll sign in myself" in a browser window it opens. A password is never written down.
 - **A fix that a rule of yours forbids.** You choose a smaller fix, allow it this once, or leave
   the problem. There are at most three such questions.
-- **In a catch-up**, whether to take down a page whose subject is gone, or a customer's quote
-  that is no longer true.
-- **Whether it reads your file right**, if you gave it a file of what customers said.
 - **Which lessons to keep**, once you say the work is done.
 
 Everything else Claude decides, tells you, and carries on. If you disagree, say so in the chat.
@@ -173,7 +134,7 @@ pink, rounded boxes are where you come in.
 ```mermaid
 flowchart TD
   you1(["You say what you want"]) --> s1
-  s1["1 · Understand<br>reads your request and your product's notes"] --> s2["2 · Look<br>photographs every state of the page"]
+  s1["1 · Understand<br>reads your request and your product's notes"] --> s2["2 · Look<br>photographs every state of the screen"]
   s2 --> s3["3 · Diagnose<br>separate reviewers find the problems"]
   s3 --> s4["4 · Propose<br>tells you what it will change"]
   s4 --> s5["5 · Build<br>makes the change on its own branch"]
@@ -187,18 +148,16 @@ flowchart TD
 
 | Stage | What Claude does | What you see |
 |---|---|---|
-| **1 · Understand** | Reads your request and your product's notes, makes a separate copy of the project on a new branch, and starts your site or app there | How it reads each point of your request. If it read you wrong, say so |
-| **2 · Look** | Photographs the page in every state (full, empty, with an error, with a menu open) at laptop and phone size, in a browser of its own | The sign-in question, if one is needed |
-| **3 · Diagnose** | One reviewer judges the design and gives it a score out of 40. A second check looks for common faults. Neither has read your request, so they judge the page fresh | A question, only if a fix would break a rule of yours |
+| **1 · Understand** | Reads your request and your product's notes, makes a separate copy of the project on a new branch, and starts your app there | How it reads each point of your request. If it read you wrong, say so |
+| **2 · Look** | Photographs the screen in every state (full, empty, with an error, with a menu open) at laptop and phone size, in a browser of its own | The sign-in question, if one is needed |
+| **3 · Diagnose** | One reviewer judges the design and gives it a score out of 40. A second check looks for common faults. Neither has read your request, so they judge it fresh | A question, only if a fix would break a rule of yours |
 | **4 · Propose** | Combines the findings with your request | The score, what will change and why, and every new heading and label word for word. It doesn't wait for an answer |
 | **5 · Build** | Makes the change and runs your project's own tests | Nothing |
 | **6 · Check** | Takes the same photographs again. Fresh reviewers compare before and after. What was missed goes back to the builder, at most twice | Nothing |
 | **7 · Hand over** | Brings the finished branch into yours | The report and the preview link |
 | **Learn** | Lists what you corrected, and where it would write each point | One question: which to keep |
 
-News of your product, such as a new price, skips the review and the score. The lines it changes are
-corrected and checked, and you get the report. When a page is good as it is, Claude says so and
-changes nothing.
+When a screen is good as it is, Claude says so and changes nothing.
 
 ### An example: "the invoice list is heavy"
 
@@ -222,15 +181,14 @@ What a run on an app screen might look like (an illustration, not a transcript):
 **The report** starts with one link, the preview. It says what changed, the score before and
 after, what was found and left open, what only you can decide, and that the work was merged.
 
-**Merged** means that the change is already in the branch you work on. The run did that when it
-was finished and checked, just before it reported, so you run no git commands. The merge is only
-on your computer. Claude never pushes, so nothing reaches GitHub or your live site until you
-push it yourself. If the merge can't be made, for example because you changed the same file
-meanwhile, nothing of yours is touched. The report says why, and the work stays on the run's
-branch.
+**Merged** means that the change is already in the branch you work on. The run did that when it was
+finished and checked, just before it reported, so you run no git commands. The merge is only on your
+computer. Claude never pushes, so nothing reaches GitHub or your live app until you push it
+yourself. If the merge can't be made, for example because you changed the same file meanwhile,
+nothing of yours is touched. The report says why, and the work stays on the run's branch.
 
-**The preview** is your site, app or README running on your computer. It stops by itself after
-about two hours, and the report says how to start it again.
+**The preview** is your app, README or site running on your computer. It stops by itself after about
+two hours, and the report says how to start it again.
 
 **If something isn't right**, say so in the same chat. A precise wish ("make the button green")
 is built as you say it. A judgement without a fix ("it feels cold") gets one changed version,
@@ -251,48 +209,22 @@ reaches your branch, because the merge comes last. If setup had already written 
 are kept. A create command is different: that work is saved (see "Making a new
 site").
 
-There is no fixed length for an improve run. One line of text is quick, and a review of a whole
-site or app takes far longer, because a page of each kind is photographed and reviewed, and what
-is fixed is photographed again.
-
-## The catch-up: your site in step with your product
-
-Your product goes on changing after the site is written. A feature is added, works differently
-or goes, and the site still describes the old one. The catch-up finds what changed in your app's
-code since the last time and corrects the site. You don't need to remember what changed. It
-starts whenever you type `/design-harness:improve-site` with nothing after it, or with a piece
-of news.
-
-| What changed in your product | What happens on the site |
-|---|---|
-| A feature is gone | What the site says about it is corrected or taken out |
-| A feature works differently, or has a new name or price | The text that describes it is rewritten |
-| A new feature makes a promise of the page more believable | It gets one line there, where the page has room |
-| A new feature is a strong reason to want the product | It gets a section of its own, at most two in one catch-up |
-| Any other new feature | It is written into the product facts only (the file that says what your product does; see "What it keeps in your project") |
-| A picture shows the app as it was | It is corrected or redrawn |
-| A page is about nothing but a feature that is gone | You are asked whether to take the page down |
-| A customer's quote is no longer true | You are asked whether to take it off the page. It is never reworded |
-
-It leaves your text alone when it isn't sure. Before it calls anything gone or new, a second,
-separate Claude checks the code without being told what is suspected. What stays unclear goes
-into the report. Articles, legal pages and other dated texts are never rewritten: the report
-names what a change made untrue there. A feature that is in your code and not released yet is
-written like any other, and the report tells you to publish it before the site.
-
-If your app's code is in another repository, Claude can't see its changes. Then tell it the news
-in words. A price you set at your payment provider is news of that kind too.
-
-Run it after a release that matters. Nothing starts it for you. It covers the site alone: for
-the README, type `/design-harness:improve-readme` as well, with the same news after it if you
-had any.
+There is no fixed length for an improve run. One line of text is quick, and a review of a whole app
+takes far longer, because a screen of each kind is photographed and reviewed, and what is fixed is
+photographed again.
 
 ## Making a new site
 
 `/design-harness:create-site` makes a whole site in one go: it decides which pages the site has,
 writes them, designs them and builds them, all on one branch. You can add words that describe
-your product, which saves you some questions. If you have a site already, it first asks whether
-to discard it (see "Starting over").
+your product, which saves you some questions.
+
+**Every site is one of its own.** Claude puts it in a new folder, named `site`, or `site-2` if that
+name is taken, unless your words say otherwise. When that site is finished and you type the command
+again, you get another whole site in a folder beside it, and you answer its questions again. The
+sites know nothing of each other: no text, picture, look or answer is taken from one to the next. A
+site you already have is neither changed nor deleted, whoever made it. Delete the folder of one you
+don't want.
 
 ```mermaid
 flowchart TD
@@ -312,7 +244,8 @@ read about your product, what a visitor can do today, whether quotes and example
 shown, and whether it may photograph your app. If your app has a sign-in, you can name a demo
 account, sign in yourself in a window it opens, or have Claude make example pictures. Then Claude
 tells you in about five lines what it understood, which pages the site will have and what it
-guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work goes on.
+guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work goes
+on.
 
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
 one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
@@ -355,9 +288,9 @@ design of any page, so if a page looks weaker to you than the homepage, say so.
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
 quote is made up, and nobody is said to be a customer who isn't. The site doesn't say that they are
 made up. Claude tells you about them when you choose the homepage, and the report lists them, so you
-can replace them with real ones.
-Without an image key (your own key to a paid picture service, see "The first time: setup"), the pages
-come without generated pictures, and the homepages are planned without a drawing.
+can replace them with real ones. Generated pictures need an image key, your own key to a paid
+picture service. If you have none, Claude tells you at the start which file to paste it into (see
+"The first time: setup"). Without it, the pages come without generated pictures.
 
 **How long it takes.** These are rough lengths, not promises:
 
@@ -369,13 +302,14 @@ come without generated pictures, and the homepages are planned without a drawing
 | The other pages are built, checked and mended | about another hour, sometimes longer | no |
 | Small faults are mended on every page, once you have the site | about ten minutes | no |
 
-You can do other things meanwhile, but leave Claude Code open. On a Mac, Claude keeps the computer from going to sleep by itself until all of this is done. Keep
-the lid open, since closing it still puts the computer to sleep, and the work stands still
-meanwhile.
+You can do other things meanwhile, but leave Claude Code open. On a Mac, Claude keeps the computer
+from going to sleep by itself until all of this is done. Keep the lid open, since closing it still
+puts the computer to sleep, and the work stands still meanwhile.
 
-**At the end** you get one preview link to the whole site. The report says what to publish
-before the site goes live, and lists what only you can give, such as a real customer's quote.
-The whole site is merged into your branch when the report comes, and you can use it from then on.
+**At the end** you get one preview link to the whole site. The report says which folder the site is
+in and how to put it online, which Claude never does itself. It lists what only you can give, such
+as a real customer's quote. The whole site is merged into your branch when the report comes, and you
+can use it from then on.
 
 **One last look follows, without you.** Once you have the site, Claude goes over every page at the
 same time and mends small faults: a gap that is too wide, an edge that is slightly off, a label that
@@ -389,8 +323,23 @@ Claude saves each step and your answers as it goes. Type the same command again,
 
 - **Continue** goes on from the last finished step, with what you picked.
 - **Start fresh** throws away the unfinished work and its branch, and begins again.
-- **Something else** keeps the unfinished work for later and starts a new site beside it. The next time
-  you type the command, it offers the unfinished one again.
+- **Make another site** keeps the unfinished one for later and starts a new site beside it. The next
+  time you type the command, it offers the unfinished one again.
+
+If the unfinished site is still being worked on in another window, you are asked nothing: the new
+site starts beside it.
+
+### Changing a site you have
+
+Ask Claude in plain words, in any Claude Code session: "the yearly price is now $130", "add a page
+about security", "the price card's text is too small". There is no command for it. Each site's
+folder holds a short notes file, `CLAUDE.md`, which Claude reads by itself before it changes
+anything there. It says how to run the site, what each page is for, what is true of the product,
+which examples are made up, and to keep the look the site has. Add your own rules to it if you like.
+
+Nothing keeps a site in step with your product by itself. When a price or a feature changes, tell
+Claude which site to correct: it changes the pages and the notes together. If you want a different
+design altogether, type `/design-harness:create-site` again and compare the two.
 
 ## Making a new app
 
@@ -426,10 +375,10 @@ Where it helps, one thing in the app is made from what your product works with. 
 translators could show a row of short strokes, one for every hundred words counted. If you have a
 site made with this plugin, the app shares its colours and typefaces.
 
-**You are asked almost nothing.** The one question is what the app is for, and only if neither
-your words nor your project say it. When you say the work is done, Claude also asks which lessons
-to keep. Correct anything afterwards in the same chat. If you don't like the look, say what
-bothers you, and Claude gives the same screens another one.
+**You are asked almost nothing.** At the start there is at most one question, what the app is for,
+and only if neither your words nor your project say it. At the end, when you say the work is done,
+Claude asks which lessons to keep. Correct anything afterwards in the same chat. If you don't like
+the look, say what bothers you, and Claude gives the same screens another one.
 
 The app is built with the framework your project uses. (A framework is the set of ready-made
 parts an app is programmed with.) If your project has none, it is built with React and Vite, a
@@ -442,8 +391,8 @@ a site's.
 If you don't like how your whole app looks, `/design-harness:create-app` gives it another design.
 You can say what you want, such as `/design-harness:create-app a calmer, more modern look`. If you
 type nothing, or your words leave it open, Claude asks whether to give your app a new look or to
-stop. If they name a problem with one screen, it points you to `/design-harness:improve-app` and
-stops. The first time, it also asks setup's questions, and it asks for a sign-in if your app has
+stop. If your words name a problem with one screen, it points you to `/design-harness:improve-app`
+and stops. The first time, it also asks setup's questions, and it asks for a sign-in if your app has
 one.
 
 ```mermaid
@@ -499,159 +448,113 @@ with several projects, that is the README of the whole repository.
 
 It first sets the README up. It works out from your code who opens it first and what they must be
 able to do after reading it, and tells you, so you can correct it. Then it writes the README and
-draws its pictures on a branch, checks them, merges the branch into yours and reports. The preview link shows the README as
-GitHub will show it. If it draws two opening pictures, it takes the one a test reader understood
-better, and names the other in the report.
+draws its pictures on a branch, checks them, merges the branch into yours and reports. The preview
+link shows the README as GitHub will show it. If it draws two opening pictures, it takes the one a
+test reader understood better, and names the other in the report.
 
-It asks you something only if the README needs a picture of your app: which account's screens it may
-show, and to sign in. A README is usually public, so that is your call.
+For a new README it asks you something only if it needs a picture of your app: which account's
+screens it may show, and to sign in. A README is usually public, so that is your call.
 
 A README that holds only a title and a line or two, like the one GitHub adds to a new
 repository, counts as none. It is replaced without a question, once it is committed to git. The
 work is saved as it goes, like a site's.
 
-## Starting over: what happens to the old one
+## Starting over with a README
 
-When you type `/design-harness:create-site` and have a site, or `/design-harness:create-readme`
-and have a README, you are asked one question, whatever words you typed. It has two answers:
+When you type `/design-harness:create-readme` and have a README, you are asked one question,
+whatever words you typed. It has two answers:
 
-- **Stop.** Nothing is changed. Claude gives you the improve command that works on what you
-  have.
-- **Discard it and make a new one.** The old one is deleted, and the new one is made as if there
+- **Stop.** Nothing is changed. Claude gives you the improve command that works on what you have.
+- **Discard it and write a new one.** The old one is deleted, and the new one is made as if there
   had never been another.
 
-The question lists exactly what would go and what would stay, before you answer:
+The question lists exactly what would go and what would stay, before you answer. The README goes,
+with the pictures only it shows and the notes Claude keeps about it. Pictures and notes that
+something else uses stay.
 
-| | A site | A README |
-|---|---|---|
-| **Goes** | Every page, **your legal pages (terms, privacy) included**, with all texts and pictures, and the notes Claude keeps about the site: its look, its visitors, its customers' words and the pictures of earlier versions | The README, the pictures only it shows, and its notes |
-| **Stays** | The files that say how the site is published and on which address, and notes that describe your app or that it uses too, such as the list of product facts | Pictures and notes something else uses |
+**When it happens.** The old README stays in your branch, untouched, until the new one is finished
+and merged. If you stop halfway, you still have the old one.
 
-The new site uses nothing of the old one. No text, price, picture or layout is carried over.
-Setup asks about your product again. The old addresses stop working, unless a new page has the
-same address. If you sell something, you need your terms and privacy pages again: ask Claude to
-bring those two back from the old site, or write new ones, before you publish.
+**How to get it back.** Git keeps everything that was deleted. Ask Claude to undo the merge that
+brought the new one.
 
-**When it happens.** The old one stays in your branch, untouched, until the new one is finished
-and merged. Your live site changes only when you publish. If you stop halfway, you still have
-the old one.
+**When it is refused.** If something that would be deleted is not committed to git, git could not
+bring it back. Claude says so in one line and changes nothing: commit it and type the command again.
 
-**How to get it back.** Git keeps everything that was deleted.
-
-- To have the whole old site or README back, ask Claude to undo the merge that brought the new
-  one.
-- To have one page back, such as your terms, ask Claude to fetch it from the commit before the
-  discard. The report names that commit, in the command that brings the old one back.
-
-**When it is refused.** Claude says so in one line and changes nothing in two cases. The first
-is when something that would be deleted is not committed to git, because git could not bring it
-back: commit it and type the command again. The second is when the site shares its folder with
-your app or another package: Claude can't tell safely what belongs to the site, so you take the
-old one out yourself.
-
-A site that is only the placeholder page setup made counts as none, and so does a README of a
-title and a line or two. Neither is asked about.
+A README of a title and a line or two counts as none, and is not asked about.
 
 ## The first time: setup
 
-Setup is no command of its own. It runs by itself the first time you ask for something on your
-site, your app or your README, and only for that one. Setup writes a few text files that
-describe your product, commits them to the branch you are on (or, when an old site or README is
-discarded, to the new one's branch) and goes on with your request. It asks only what your
-project can't tell it.
+Setup is no command of its own. It runs by itself the first time you ask for something on your app
+or your README, and only for that one. Setup writes a few text files that describe your product,
+commits them to the branch you are on (or, when an old README is discarded, to the new one's branch)
+and goes on with your request. It asks only what your project can't tell it.
 
 1. **Your computer.** Setup checks it, installs what it can and says exactly what is left for you,
    which is mostly signing in. You need Node 24 or later, git, `playwright-cli` (the browser Claude
    takes photographs with) and the `claude` command-line tool, signed in. README runs also need
    GitHub's tool, `gh`, signed in.
-2. **Image keys**, asked for once in a project. A key lets Claude use a paid picture service on your
-   account. With an OpenAI key Claude draws pictures for the pages, and with a fal.ai key it makes
-   paintings, photographs and short clips. You paste them into one file on your computer,
+2. **The image key**, if it is about your README. A key lets Claude use a paid picture service on
+   your account: with an OpenAI key it draws pictures. You paste it into one file on your computer,
    `~/.config/design-harness/keys.env`. Claude never reads that file and never asks for a key in the
-   chat. Without keys, pictures are drawn in code.
-3. **Your product.** You are asked what only you can know, all at once. A second question comes only
-   if the site can't be written without it. The rest Claude finds in your files or drafts.
+   chat. Without a key, pictures are drawn in code, as an app's always are.
+3. **Your product.** You are asked what only you can know, all at once. The rest Claude finds in
+   your files or drafts.
 4. **The files are written and committed**, and Claude shows you one numbered list of what it
    understood, with what it guessed and what only you can give. If a line is wrong, type its number
-   and the right answer. Claude goes on meanwhile and works your answer in. You confirm nothing. For
-   a new site the files are written while its pages are built, and you get about five lines in place of
-   the list.
+   and the right answer. Claude goes on meanwhile and works your answer in. You confirm nothing.
+
+A new site has no setup of this kind. Claude checks your computer and the image key, asks its few
+questions, and writes what a later session must know into the site's own folder (see "Making a new
+site").
 
 What you are asked depends on what is set up:
 
-- **A site that exists** is read first: its language, product, price and contact details.
-  You are asked only whether the people quoted on it agreed to that, if it quotes any.
-- **A new site**: where Claude can read about your product (a folder, a file or a link), if your
-  project doesn't say. If your app has a sign-in, you are also asked whether its screens may be
-  photographed. You are asked what a visitor can do today (start using it, ask for early access, join
-  a waitlist or book a demo) and for the product's name only if nothing you gave says it.
-- **Customers' quotes**: Claude doesn't ask for any. If it finds none, the site is built without
-  them and the list says so. Send some whenever you like, from people who agreed to be on the site.
-- **What the site may show**: if Claude finds real things your product made, such as a
-  finished document, it asks whether the site's pictures may show them. You never have to provide any. Where there are
-  none, or too few, the pages may show invented examples in their place, such as an image of a
-  finished screen. The report lists each example, and whether you put real ones in is your decision.
-- **An app**: who uses it and what it is for are read from the code. You are asked which
-  account Claude may sign in with, if it has a sign-in.
-- **A new app**: what it is for and who uses it, only if nothing says so. The image keys are not
-  asked for, since its pictures are drawn in code.
+- **An app**: who uses it and what it is for are read from the code. You are asked which account
+  Claude may sign in with, if it has a sign-in.
+- **A new app**: what it is for and who uses it, only if nothing says so.
 - **A README**: nothing, in most projects. Who opens it first and what they must be able to do
   afterwards are read from your files, and you are asked only where there is nothing to read. Its
   pictures borrow your site's colour, else your logo's, else GitHub's blue.
 
-You can leave any question open. **Claude never makes up a fact**, such as a price, a customer
-or a guarantee: it writes that there is none yet. It does draft judgements, such as who your
-visitors are, what bothers them today and what your product gives them, and marks each "drafted
-by Claude". Correct these as soon as you can, in your next message, since the pages are built on
-them.
-
-For a site, Claude also judges how unusual a section that an improve run draws may be, from what
-your visitors need to see to trust you. Most software gets sections they find familiar. A product that
-sells design, for example, may get more unusual ones. Claude judges in the same way how much film,
-movement, strong colour and other rich design your visitors would welcome, and what would put them
-off. The list you are shown says what it decided, and why, so you can change it.
-
-Claude then takes two well-made sites that suit your product from a fixed list the plugin carries.
-The same list names them, and you can name others instead. They set how finished what an improve
-run draws must be. They are never copied. A new site is made without either of the two.
+You can leave any question open. **Claude never makes up a fact**, such as a price, a customer or a
+guarantee: it writes that there is none yet. It does draft judgements, such as who your users are
+and what bothers them today, and marks each "drafted by Claude". Correct these as soon as you can,
+since later work is built on them.
 
 ## What it keeps in your project
 
-What Claude knows about your product lives in plain text files in your repository. You can read
-and edit all of them, but for the two marked as the plugin's own.
+What Claude knows about your app and your README lives in a few files in your repository, nearly all
+plain text. You can read and edit them, but for the two marked as the plugin's own.
 
 | File | What it holds | Who changes it |
 |---|---|---|
-| `PRODUCT.md` | Who the product is for, what may be claimed, the tone of voice, the well-made sites or apps to match, and your own rules | You, and Learn on your yes. A catch-up takes out a quote you said to remove, and corrects what a visitor can do today when that has changed. A run replaces a well-made site it chose itself, if that site is gone or no longer well made |
+| `PRODUCT.md` | Who the app or the README is for, what may be claimed, the tone of voice, and your own rules | You, and Learn on your yes |
 | `DESIGN.md` | The look as built: colours, type, parts | Runs that change what it describes |
-| `IDENTITY.md` | For a site: its pages, and what every page keeps | The build of a new site, and runs that add or remove a page |
-| `product-facts.md` | For a site: what the product does, costs and never does, and what your visitors have today. It is called the **product facts** in this guide | Setup, and the catch-up |
-| `audience/` | For a site: short portraits of typical visitors, and the summary of what customers said, if you gave any | Setup, and a run you give a file to |
-| `calibration/` | Pictures from the well-made sites yours is measured against, and of what you turned down | The first improve run, and Learn |
-| `copy-examples/` | Real headings and labels written in your language by others, so new text doesn't sound translated | The first run that needs them |
-| `image-styles/` | A saved style for each kind of generated picture | Runs that make pictures |
-| `design-harness.json` | Where your site and app are and how to start them. **The plugin's own:** if something is wrong in it, tell Claude | The plugin |
+| `calibration/` | Pictures of what you turned down in your app | Runs, after your corrections, and Learn |
+| `copy-examples/` | Real labels written in your language by others, so new text doesn't sound translated | The first run that needs them |
+| `design-harness.json` | Where your app and your README are and how to start the app. **The plugin's own:** if something is wrong in it, tell Claude | The plugin |
 | A section in `CLAUDE.md` | What an everyday Claude session must know about your design. **The plugin's own**, between two marker lines. The rest of that file is yours | The plugin |
 
-The files sit in the folder of your site or app. The README's own `PRODUCT.md`, `DESIGN.md` and
-pictures sit in `docs/readme/`, and `design-harness.json` at your repository's root.
+The files sit in the folder of your app. The README's own `PRODUCT.md`, `DESIGN.md` and pictures sit
+in `docs/readme/`, and `design-harness.json` at your repository's root. A site has none of these.
+Everything about it is in its own folder, and its one notes file is the `CLAUDE.md` there.
 
-Two parts of `PRODUCT.md` are worth your time. **"The craft bar"** is the list of well-made
-sites yours is measured against. **"Design-run instructions"** are your own rules for
+One part of `PRODUCT.md` is worth your time: **"Design-run instructions"** are your own rules for
 every run, such as which test account to use. A rule can be for the whole run or for one step of
 it.
 
-**Everyday work.** Most work on your site or app needs none of the seven commands. You ask Claude
-as usual for a feature, a fix or a component. The section in `CLAUDE.md` tells Claude to read
-your notes first and to keep to the look. It also tells Claude which requests belong to an
-improve command: how something should look, read or work, and on a site any new page or new text
-you have not dictated word for word.
+**Everyday work.** Most work on your app needs none of the six commands. You ask Claude as usual for
+a feature, a fix or a component. The section in `CLAUDE.md` tells Claude to read your notes first
+and to keep to the look. It also tells Claude which requests belong to an improve command: how
+something should look, read or work.
 
 ## How it learns
 
-When you say the work of an improve run, a new app or a new README is done, Claude lists what you corrected or turned down in the session,
-each with the place where it would write it. You answer once: write them all, leave them all, or
-the numbers of those to leave. Only what you approve is written, in your words.
+When you say the work of an improve run, a new app or a new README is done, Claude lists what you
+corrected or turned down in the session, each with the place where it would write it. You answer
+once: write them all, leave them all, or the numbers of those to leave. Only what you approve is
+written, in your words.
 
 | What you said | Where it goes |
 |---|---|
@@ -659,80 +562,27 @@ the numbers of those to leave. Only what you approve is written, in your words.
 | A colour, a size: "the background is pure white" | `DESIGN.md` |
 | A rule for how runs go: "sign in as the demo account" | `PRODUCT.md`, "Design-run instructions" |
 | A reaction to a picture or a screen of your app: "too loud" | `calibration/`, as the picture itself |
-| A section or picture of your site you called cheap or unfinished | `calibration/wireframe-like/`, as the picture itself. Later runs use it as an example of what is not good enough |
 
-After a new site nothing is asked about lessons: type `/design-harness:lessons` if you want some kept.
-Picking one of the homepages never becomes a rule about design in general. If you go on changing the
-design after the report and end the session without saying that the work is done, type
-`/design-harness:lessons` first. It does the same for the whole session.
+A site has no lessons: what you correct is changed on that site alone, and the next site you make
+starts afresh. If you go on changing the design after the report and end the session without saying
+that the work is done, type `/design-harness:lessons` first. It does the same for the whole session.
 
 ## How it works underneath
 
 ### Who does the work
 
-In every command but `/design-harness:create-site`, the chat you type in does none of the work itself. It hands each job to a **helper**, another
-Claude in the background, and only passes on its questions, pictures and report. The helper in
-turn starts reviewers, writers and builders of its own. Each of them sees only what it is given,
-which keeps the reviewers honest.
+In every command but `/design-harness:create-site`, the chat you type in does none of the work
+itself. It hands each job to a **helper**, another Claude in the background, and only passes on its
+questions, pictures and report. The helper in turn starts reviewers, writers and builders of its
+own. Each of them sees only what it is given, which keeps the reviewers honest.
 
 You notice this only in that your answers are quick and cheap, because the long instructions are
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-A new site is simpler. The chat leads the work itself. It starts one helper that plans the homepages,
-one for each page (three for the homepages you pick from), one that writes the notes about your
-product, one reader at the end, and a fresh one for each page that needs mending.
-
-### Give it your customers' words
-
-Export your calls, demos, interviews or support messages as a CSV file or text, without names and
-phone numbers. Then type `/design-harness:improve-site` and the path of the file. Claude shows you
-how it reads the file, and after your yes counts what bothers people, why they said no and what made
-them buy. The summary holds no names. Claude commits it and brings it into your branch, like any
-other change. Each new file replaces the summary, so export the whole period each time. After two
-months a report tells you it is too old.
-
-### What an improve run can add to a page
-
-An improve run adds one of the things below only where it draws a section or you ask for it, and only
-where it makes the page clearer or more appealing. It first thinks of several unusual forms beside
-the plain one, takes whichever suits your product, and writes down why. The pages of a new site may
-hold such things too: there each page's helper decides freely.
-
-| Element | What it is |
-|---|---|
-| Something to use | A section visitors can try, made from what your product does or makes, such as a report they can look through |
-| A video section | A silent loop behind or beside the words. Your own footage comes first, then a stock clip or a generated one. For software it can be a short film of your real app at work. A drawing or a piece of your product can move over the film |
-| A picture you are drawn into | The first screen's photograph or painting and its words made into one scene. Its near parts may move more than the far ones as the mouse moves, or the words may stand behind something in it |
-| Something to pull or scroll through | Things in a row that visitors drag along, or a picture that changes as they scroll. Claude can also invent a form of its own |
-| Sections that flow into each other | One section giving way to the next without a hard edge, in a form that suits your product: a soft change of light, a pattern running on, an edge that answers the scroll. |
-| A drawn pattern | A slow pattern behind the first screen |
-| A first screen that opens up | As you scroll, something in it grows until you stand in the next section |
-
-Everything that plays by itself can be paused. Visitors who asked their computer for less motion
-see a still. A generated film never claims to show your place or your customers.
-
-### The last checks on a page
-
-Before a page of your site is handed over by an improve run, Claude also checks:
-
-- **Spelling**, in every word on the page. Your customers' words, and words you dictated, are
-  reported and never changed.
-- **Links**, on every page of the site. It mends what the run broke and lists the others.
-- **Speed**, as a phone on a slow connection loads the page. This needs a `build` script in your
-  project. Without one the report says that speed wasn't measured, which doesn't mean anything
-  is wrong.
-- **Wide windows and contrast**, and how the page looks to colour-blind eyes.
-  Each look says what the page does in a wide window: it can stay in the middle, spread to its edges
-  or give its pictures more room. Its letters usually stay the same size. The page is looked at up
-  to the full width of a 4K monitor, so that nothing drifts apart or looks zoomed in there. Text,
-  links and buttons that stand on a picture or a film are checked in windows of several sizes,
-  because the picture shifts behind them.
-- **How the page looks elsewhere**: its description in a search result, its tab icon and the
-  picture of a shared link.
-
-The run fixes what it caused and spelling mistakes, and reports the rest. A new site is checked as
-"Making a new site" says.
+A new site is simpler. The chat leads the work itself. It starts one helper that plans the
+homepages, one for each page (three for the homepages you pick from), one reader at the end, and a
+fresh one for each page that needs mending.
 
 ### What an app run looks at beyond pictures
 
@@ -759,19 +609,18 @@ it attaches the picture to its message instead.
 
 | When | What you are asked | Which commands |
 |---|---|---|
-| At the start | Which site, app or area, if your words don't say | `create-site`, `create-app`, `improve-site`, `improve-app` |
-| At the start | Stop, or discard the one you have | `create-site`, `create-readme` |
+| At the start | Which app or area, if your words don't say | `create-app`, `improve-app` |
+| At the start | Stop, or discard the one you have | `create-readme` |
 | At the start | A new look for the app you have, or stop, if your words don't say | `create-app` |
 | At the start | Continue unfinished work, start fresh, or something else | the create commands |
-| At the start | Setup's questions, the first time | all, except `lessons` and a new app's `create-app` |
+| At the start | A few questions about your product, whatever other sites there are | `create-site` |
+| At the start | Setup's questions, the first time | all, except `create-site`, `lessons` and a new app's `create-app` |
 | At the start | What the app is for, if nothing says so | `create-app`, for a new app |
-| Before building | Which of three homepages | `create-site` |
+| When the three homepages are built | Which one your site gets | `create-site` |
 | Before building | Which account's screens may be shown, if it needs a picture of your app | `create-readme` |
 | On the first screens | Whether the whole app gets the new look | `create-app`, for an app you have |
 | When your app is photographed | The sign-in | all, except `lessons` and a new app's `create-app`. `create-site` asks at the start |
 | After the diagnosis | A fix that a rule of yours forbids | the improve commands |
-| In a catch-up | Whether to take down a page or a quote | `improve-site` |
-| Before counting | Whether a file of customers' words is read right | `improve-site` |
 | When you say you are done | Which lessons to keep | all but `create-site` |
 
 ### Safety
@@ -786,12 +635,9 @@ it attaches the picture to its message instead.
   only on a throwaway test account you name.
 - **Your README's text is sent to GitHub's own drawing service**, to see it as GitHub shows it.
   Nothing is added to your repository there.
-- **Paid pictures are limited.** Each generated picture is logged. A short clip costs one to two
-  dollars. One is made without your word only for a video section or a first-screen picture whose
-  near parts move, at most two tries for each.
-- **Working files stay on your computer**, in a `.design-harness/` folder that git ignores. Pictures
-  of the well-made sites are kept once for all your projects, in a cache folder of your user
-  account.
+- **Paid pictures are limited.** Each generated picture is logged, and a new site has a limit: for
+  each of the three homepages one drawing and ten pictures, and four pictures for every other page.
+- **Working files stay on your computer**, in a `.design-harness/` folder that git ignores.
 
 ### For those who work on the plugin
 

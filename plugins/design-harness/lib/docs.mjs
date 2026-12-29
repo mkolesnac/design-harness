@@ -32,7 +32,7 @@ export function listDocs(pluginRoot) {
 export function docPath(pluginRoot, name) {
   const clean = name.replace(/\.md$/, '').replace(/^\/+/, '').replace(/^docs\//, '');
   if (!clean || clean.split('/').some((part) => part === '..' || part === '.' || part === '')) {
-    throw new HarnessError(`not a doc name: "${name}" (names look like engine/steps or site/core)`, { exitCode: 2 });
+    throw new HarnessError(`not a doc name: "${name}" (names look like engine/steps or ui/core)`, { exitCode: 2 });
   }
   const path = join(docsDir(pluginRoot), `${clean}.md`);
   if (!existsSync(path)) {
@@ -47,7 +47,7 @@ export function docPath(pluginRoot, name) {
 /** The most characters one Read call takes of a doc: the tool refuses a range over 25,000 tokens, and the docs run at about 2.8 characters a token, line numbers included. */
 export const READ_CHARS = 55_000;
 
-/** The absolute path of a doc or a skill: `engine/steps`, or `skills/improve-site` for `skills/improve-site/SKILL.md`. */
+/** The absolute path of a doc or a skill: `engine/steps`, or `skills/improve-app` for `skills/improve-app/SKILL.md`. */
 function readPath(pluginRoot, name) {
   const skill = /^\/?skills\/([a-z][a-z0-9-]*)(?:\/SKILL(?:\.md)?)?$/.exec(name);
   if (!skill) return docPath(pluginRoot, name);

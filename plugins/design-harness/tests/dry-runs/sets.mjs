@@ -28,52 +28,21 @@ const COMMON = [
   ...fixture('design-harness.json'),
 ];
 
-/** What a run on the fixture's site follows whatever it does there (sets 2, 3 and 4). */
-const SITE = [
-  'docs/site/core.md',
-  'docs/site/copy.md',
-  'docs/site/records.md',
-  'docs/site/facts.md',
-  ...fixture('site/', 'docs/product-facts.md', 'docs/support-replies.md', 'docs/design/'),
-  // The two screens of the app the site's instructions name.
-  ...fixture('app/src/routes/invoices.html', 'app/src/routes/login.html'),
-  'tests/fixtures/site/styles.css',
-  'tests/fixtures/site/index.html',
-  'tests/fixtures/site/pricing/index.html',
-  'tests/fixtures/site/estimate/',
-];
-
-/** How a section or a picture is drawn, read by blind readers and checked (set 3). */
-const DRAWING = [
-  'docs/engine/assessments.md',
-  'docs/engine/refuse.md',
-  'docs/site/graphics.md',
-  'docs/site/readings.md',
-  'docs/site/pictures.md',
-  'docs/site/interactive.md',
-  'docs/site/app-pictures.md',
-  'docs/site/verification.md',
-  // What a site run reads of the app where it captures it for a picture's brief.
-  ...fixture('app/PRODUCT.md'),
-];
-
+/** The numbers 3 and 4 were the runs of a command that is gone; a number is not given again. */
 export const SETS = {
   1: {
-    name: 'A creation begins, stops and ends; a site set up',
+    name: 'A creation begins, stops and ends',
     reads: [
       ...COMMON,
       'skills/create-site/SKILL.md',
       'skills/create-readme/SKILL.md',
-      'skills/improve-site/SKILL.md',
       'docs/site/create.md',
       'docs/site/describe.md',
       'docs/engine/create.md',
       'docs/engine/saved-run.md',
       'docs/engine/setup.md',
-      'docs/site/setup.md',
       'docs/readme/setup.md',
       'docs/site/app-pictures.md',
-      'docs/site/improve.md',
       'docs/site/last-pass.md',
       'docs/settings.md',
       'setup/templates/',
@@ -87,9 +56,7 @@ export const SETS = {
     name: 'The homepage and the pages',
     reads: [
       ...COMMON,
-      ...SITE,
       'skills/create-site/SKILL.md',
-      'skills/improve-site/SKILL.md',
       'docs/site/create.md',
       'docs/site/describe.md',
       'docs/site/homepages.md',
@@ -97,33 +64,8 @@ export const SETS = {
       'agents/page-builder.md',
       'docs/engine/saved-run.md',
       'docs/site/last-pass.md',
-      'docs/site/improve.md',
-    ],
-  },
-  3: {
-    name: 'A site improved',
-    reads: [
-      ...COMMON,
-      ...SITE,
-      ...DRAWING,
-      'skills/improve-site/SKILL.md',
-      'docs/engine/fixes.md',
-      'docs/engine/methods.md',
-      'docs/site/improve.md',
-    ],
-  },
-  4: {
-    name: 'A site in step with the product',
-    reads: [
-      ...COMMON,
-      ...SITE,
-      'skills/improve-site/SKILL.md',
-      'docs/site/improve.md',
-      'docs/site/sync.md',
-      'docs/site/voice.md',
-      'docs/site/interactive.md',
-      'tools/sync-check/syncCheckLib.mjs',
-      ...fixture('app/PRODUCT.md'),
+      'setup/scaffold/',
+      ...fixture('docs/product-facts.md'),
     ],
   },
   5: {
@@ -140,9 +82,7 @@ export const SETS = {
       'docs/engine/methods.md',
       'setup/templates/ui-PRODUCT.template.md',
       'setup/templates/everyday.template.md',
-      'setup/templates/everyday-ui-lane.template.md',
-      'setup/templates/everyday-ui-check.template.md',
-      ...fixture('app/', 'docs/product-facts.md', 'docs/support-replies.md', 'docs/design/copy-examples/interface/'),
+      ...fixture('app/', 'docs/product-facts.md', 'docs/design/copy-examples/interface/'),
     ],
   },
   6: {
@@ -181,9 +121,7 @@ export const SETS = {
       'docs/settings.md',
       'setup/templates/ui-PRODUCT.template.md',
       'setup/templates/everyday.template.md',
-      'setup/templates/everyday-ui-lane.template.md',
-      'setup/templates/everyday-ui-check.template.md',
-      ...fixture('docs/product-facts.md', 'app/PRODUCT.md', 'site/DESIGN.md'),
+      ...fixture('docs/product-facts.md', 'app/PRODUCT.md', 'site/src/styles/global.css'),
     ],
   },
 };

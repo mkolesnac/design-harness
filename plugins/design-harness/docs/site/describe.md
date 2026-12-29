@@ -1,9 +1,8 @@
 # The product, described
 
-Read by whoever writes `product.md`: the session that makes a new site (`docs/site/create.md` → 3),
-or a run that adds a page (`docs/site/improve.md` → „A page that does not exist yet"). The three
-homepages are thought up from this one text, and they show what it tells: a step it mentions becomes
-what a page is about.
+Read by the session that makes a new site, when it writes `product.md` (`docs/site/create.md` → 3).
+The three homepages are thought up from this one text, and they show what it tells: a step it
+mentions becomes what a page is about.
 
 ## What people have by it
 
@@ -40,7 +39,7 @@ picture is to show or look like.
 ## Under it, a line each, only what exists
 
 - **the site's other pages**, each with its address and, in a few words, what it is for. The owner's
-  list, where they gave one; the pages a site has already, where one is only added. Else those a
+  list, where they gave one, else those a
   visitor would look for by themselves or that carry what no other page does: most sites need two to
   five beside the homepage. No page is made for proof nobody has, or only to list other pages,
   unless visitors arrive at such a list or compare by it;
@@ -52,7 +51,7 @@ picture is to show or look like.
 
 ## Before it is used
 
-For a new site, one fresh `general-purpose` agent goes through the text above the list; the list
+One fresh `general-purpose` agent goes through the text above the list; the list
 stays as it is. Its prompt: the file, this doc, no other file and no skill, and that it mends the
 file. It has read none of the sources, so it takes the text as a buyer would. Sentence by sentence,
 and clause by clause, it asks whether that is something „What people have by it" wants told. What is

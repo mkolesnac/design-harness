@@ -77,12 +77,6 @@ export const TOOLS = [
     summary: 'capture routes state by state at the surface\'s judging viewport, the dev chrome hidden',
   },
   {
-    name: 'app-reel',
-    run: 'node',
-    path: 'tools/app-reel/app-reel.mjs',
-    summary: "a hero video from the app itself: a scripted task recorded frame by frame in the real product, then set in a styled window, zoomed and cross-faded into a wide and a tall MP4 (needs ffmpeg)",
-  },
-  {
     name: 'interaction-check',
     run: 'node',
     path: 'tools/interaction-check/interaction-check.mjs',
@@ -105,12 +99,6 @@ export const TOOLS = [
     run: 'node',
     path: 'tools/crop/crop.mjs',
     summary: 'cut a region out of a picture (CSS px with --scale), or flatten a transparent one on a colour',
-  },
-  {
-    name: 'page-mock',
-    run: 'node',
-    path: 'tools/page-mock/page-mock.mjs',
-    summary: 'a static copy of a served page with elements swapped for candidate fragments',
   },
   {
     name: 'page-text',
@@ -137,28 +125,10 @@ export const TOOLS = [
     summary: "open a sheet or a picture on the owner's screen, and print its link line to paste before the question",
   },
   {
-    name: 'lightest-pixel',
-    run: 'node',
-    path: 'tools/lightest-pixel/lightest-pixel.mjs',
-    summary: "the lightest pixel of a region and its contrast against the surface's canvas colour (--stats, --grid)",
-  },
-  {
     name: 'contrast',
     run: 'node',
     path: 'tools/contrast/contrast.mjs',
     summary: 'WCAG contrast of hex colour pairs against the text, large/UI and ground floors, whether two strong hues clash, and whether the ground is too loud for running text',
-  },
-  {
-    name: 'glare',
-    run: 'node',
-    path: 'tools/glare/glare.mjs',
-    summary: 'how much of a screen is in loud colour, and its loud hues (--screen: a full-page capture, screen by screen)',
-  },
-  {
-    name: 'depth',
-    run: 'node',
-    path: 'tools/depth/depth.mjs',
-    summary: "a map of what is near and what is far in a picture (fal.ai's Depth Anything v2, billed to the user's key), for a picture drawn with depth",
   },
   {
     name: 'vision',
@@ -182,7 +152,7 @@ export const TOOLS = [
     name: 'blind-read',
     run: 'node',
     path: 'tools/blind-read/blind-read.mjs',
-    summary: 'blind readings of pictures by `claude -p` readers that see only the question (shipped or your own) and the pictures',
+    summary: "blind readings of pictures by `claude -p` readers that see only the question (your own, or the README's) and the pictures",
   },
   {
     name: 'find-path',
@@ -191,22 +161,10 @@ export const TOOLS = [
     summary: 'whether someone who has never seen the app finds where a thing is done: a blind reader names each press from a picture, and no press saves',
   },
   {
-    name: 'blind-set',
-    run: 'node',
-    path: 'tools/blind-set/blind-set.mjs',
-    summary: "sets of pictures to rank blind: ours, the craft bar's crops and drawn anchors, shuffled under neutral names, keyed outside (no design run uses it any more)",
-  },
-  {
     name: 'evaluate-copy',
     run: 'node',
     path: 'tools/evaluate-copy/evaluate-copy.mjs',
-    summary: 'a blind native reading of copy, sentence by sentence or a screen\'s labels as a set (carried over from another language? written by a language model? how would a native write it?)',
-  },
-  {
-    name: 'craft-bar',
-    run: 'node',
-    path: 'tools/craft-bar/craft-bar.mjs',
-    summary: "the plugin's list of reference sites (list), how far a surface's reference sites go (ambition), and the computer's store of their captures: snapshot what is fresh, save what a run took, status",
+    summary: 'a blind native reading of a text, sentence by sentence or a screen\'s labels as a set (carried over from another language? written by a language model? how would a native write it?)',
   },
   {
     name: 'openai-usage',
@@ -215,40 +173,16 @@ export const TOOLS = [
     summary: "what the project's OpenAI calls spent, from the ledger: Impeccable's generated images by day (and evaluator runs an older ledger holds)",
   },
   {
-    name: 'image',
-    run: 'node',
-    path: 'tools/image/image.mjs',
-    summary: "generate pictures through fal.ai in a style of the surface's image-styles record: styles, generate, adopt, train, animate, finish",
-  },
-  {
     name: 'prepare-web',
     run: 'node',
     path: 'tools/prepare-web/prepare-web.mjs',
     summary: "an approved picture as the WebP a page serves, its paper stretched to white for mix-blend-mode: multiply",
   },
   {
-    name: 'footage',
-    run: 'node',
-    path: 'tools/footage/footage.mjs',
-    summary: "a video section's loop from footage: one stretch closed with no jump, a wide and a tall cut under their budgets, posters and frames (needs ffmpeg)",
-  },
-  {
-    name: 'composite-masked',
-    run: 'node',
-    path: 'tools/composite-masked/composite-masked.mjs',
-    summary: 'put clips back into their still, let through only where the animated thing moves (needs ffmpeg)',
-  },
-  {
-    name: 'nbsp-diff',
-    run: 'node',
-    path: 'tools/nbsp-diff/nbsp-diff.mjs',
-    summary: "which changed files of the surface's source (srcGlob) lost non-breaking spaces against a git ref",
-  },
-  {
     name: 'sync-check',
     run: 'node',
     path: 'tools/sync-check/sync-check.mjs',
-    summary: 'whether the app changed since each marketing site was last checked against it, and the repository since its README was; and the record a catch-up leaves',
+    summary: 'whether the repository changed since its README was last checked against it, and the record a catch-up leaves',
   },
   {
     name: 'run',
@@ -260,7 +194,7 @@ export const TOOLS = [
     name: 'discard',
     run: 'node',
     path: 'tools/discard/discard.mjs',
-    summary: "take a site or a README away for a new one in its place: its tracked files, its own records and its settings entry deleted in one commit, the files that publish it kept (--dry-run lists what goes)",
+    summary: "take the README away for a new one in its place: the file, the pictures only it shows, its records and its settings entry deleted in one commit (--dry-run lists what goes)",
   },
   {
     name: 'wait-files',

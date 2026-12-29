@@ -11,7 +11,7 @@
 # reads. generate-image keeps no record of its own, so this is the only one.
 #
 # A no-op in a cloud session (CLAUDE_CODE_REMOTE=true); the worker also does nothing in a
-# project without design-harness.json at its root. Always exits 0.
+# project without design-harness.json at its root, unless the session is on a saved run. Always exits 0.
 if [ "${CLAUDE_CODE_REMOTE:-}" = "true" ]; then exit 0; fi
 
 set -uo pipefail

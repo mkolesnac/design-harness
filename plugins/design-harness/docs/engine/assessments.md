@@ -117,10 +117,8 @@ never /40 over a partial set. A 4 means genuinely excellent; most real interface
 
 ### What may be n/a
 
-On a `site` surface heuristics 7 (flexibility and efficiency) and 10 (help and
-documentation) may be n/a. On any surface, a README's included, a heuristic that
-genuinely cannot apply to it may be n/a. Nothing else is: on a `ui` surface the ten are
-scored, save that clause. An n/a carries a one-line reason in its score cell.
+A heuristic that genuinely cannot apply to the surface, a README's above all, may be n/a. Nothing
+else is. An n/a carries a one-line reason in its score cell.
 
 ### The bands
 
@@ -361,7 +359,7 @@ reported specifically, never as general concerns.
 
 | The surface | Personas | Why |
 |---|---|---|
-| Landing page, marketing | Jordan, Riley, Casey | first impressions, trust, mobile |
+| Landing page | Jordan, Riley, Casey | first impressions, trust, mobile |
 | Dashboard, admin | Alex, Sam | power users, accessibility |
 | E-commerce, checkout | Casey, Riley, Jordan | mobile, edge cases, clarity |
 | Onboarding flow | Jordan, Casey | confusion, interruption |
@@ -423,22 +421,19 @@ interrupted, perhaps on a slow connection. Uses the thumb only and prefers actio
 bottom of the screen, leaves mid-flow and returns later, switches apps often, has little
 attention and patience, types as little as possible and prefers taps and selections.
 
-- Asks: are primary actions in the thumb zone (the lower half)? Is state kept when the
-  user leaves and returns? Does it work on a slow connection? Do forms use autocomplete
-  and smart defaults? Are touch targets at least 44 × 44 points, or
-  the floor the surface's procedure sets for a part of its own (`docs/site/interactive.md` →
-  „The maker" → „4. How it behaves")?
+- Asks: are primary actions in the thumb zone (the lower half)? Is state kept when the user leaves
+  and returns? Does it work on a slow connection? Do forms use autocomplete and smart defaults?
+  Are touch targets at least 44 × 44 points?
 - Red flags: important actions at the top of the screen; progress lost on a tab switch
   or an interruption; typing where a selection would do; heavy assets loaded on every
   page; tiny or crowded touch targets.
 
 ## The craft floor
 
-The checks the builder of a `site` or `ui` surface runs on what it built (`docs/engine/steps.md` →
-5), beside `docs/engine/refuse.md` and its „Craft habits"; a
-README's builder runs neither. All are checked together on the result in each look at a render,
-never one trip each. The spec's direction and its named deviations outrank a check; the builder's
-own habit does not.
+The checks the builder of a `ui` surface runs on what it built (`docs/engine/steps.md` → 5),
+beside `docs/engine/refuse.md` and its „Craft habits"; a README's builder runs neither. All are
+checked together on the result in each look at a render, never one trip each. The spec's direction
+and its named deviations outrank a check; the builder's own habit does not.
 
 - **Contrast** — body and placeholder text at least 4.5:1, large text 3:1.
 - **Spacing** — tight within a group, generous between groups, more space above a
@@ -456,16 +451,12 @@ own habit does not.
 ## Polish
 
 The spec's last reference (`docs/engine/steps.md` → 5): the builder's closing pass over what it
-built. Where a procedure narrows it (a
-piece alone, a README), the procedure's words hold; on a piece alone (`docs/site/graphics.md` → „A
-picture redrawn in an improve run") its brief, with the readers' words on that piece, stands for the
-spec wherever this section names the spec.
+built. Where a procedure narrows it (a README), the procedure's words hold.
 
-- **Refinement, never a hidden redesign.** It keeps the incumbent look, content,
-  behaviour and everything outside the spec's scope. The incumbent is the surface's
-  `DESIGN.md`, or the design record the procedure names in its place
-  (`docs/site/core.md` → 5 → „The implementer"). Where the concept itself is wrong, the
-  builder names it in its return as an open finding and changes nothing else for it.
+- **Refinement, never a hidden redesign.** It keeps the incumbent look, content, behaviour and
+  everything outside the spec's scope. The incumbent is the surface's `DESIGN.md`. Where the
+  concept itself is wrong, the builder names it in its return as an open finding and changes
+  nothing else for it.
 - **Its backlog is the spec**, the findings as step 4 left them.
   It makes no `critique-storage` call and reads no stored record, which still holds what
   the owner declined or the run narrowed.
@@ -489,17 +480,15 @@ coherent conventions. Each drift is classed before it is fixed:
   from comparable areas of the product;
 - **a local defect** — simply incomplete or inconsistent.
 
-The cause is fixed at the narrowest correct level the spec's scope reaches. Where the
-spec's scope does not reach what every screen or page shares (the token source, a rule
-every screen follows, the stylesheet's base rules), or the procedure keeps it out of the
-run (a product UI's screen run, `docs/ui/core.md` → 4 → „A surface-wide
-change found on a screen run"), a fix that would change it is built neither there nor
-locally: the builder names it in its return as a proposal, which the orchestrator reports
-as that passage says, or, where the procedure names none, among the findings left open in
-the report (`docs/engine/steps.md` → 7), with the command of the run that would build it.
-A shared value the spec itself changes on its token (a site page's, `docs/site/core.md` → 3
-→ „The identity's open layer") is the spec's and is built; a drift polish finds in one is
-not.
+The cause is fixed at the narrowest correct level the spec's scope reaches. Where the spec's scope
+does not reach what every screen or page shares (the token source, a rule every screen follows,
+the stylesheet's base rules), or the procedure keeps it out of the run (a product UI's screen run,
+`docs/ui/core.md` → 4 → „A surface-wide change found on a screen run"), a fix that would change it
+is built neither there nor locally: the builder names it in its return as a proposal, which the
+orchestrator reports as that passage says, or, where the procedure names none, among the findings
+left open in the report (`docs/engine/steps.md` → 7), with the command of the run that would build
+it. A shared value the spec itself changes on its token is the spec's and is built; a drift polish
+finds in one is not.
 
 ### Gather the evidence
 

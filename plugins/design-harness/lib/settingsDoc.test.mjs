@@ -2,7 +2,7 @@
  * docs/settings.md documents every key of the settings file's schema, every record of
  * the layout and every plugin default (CLAUDE.md → „A profile key is added in three
  * places"). A key is a heading in backticks, with `<s>` for a surface's name; a record
- * is a heading that names it in backticks, `(`facts`)`; a default is named in
+ * is a heading that names it in backticks, `(`calibration`)`; a default is named in
  * backticks as `defaults.<path>`.
  */
 import { readFileSync } from 'node:fs';
@@ -42,13 +42,13 @@ describe('docs/settings.md', () => {
     expect(paths.filter((p) => !headingKeys.includes(p))).toEqual([]);
   });
 
-  test('every record of the layout, and the audience folder, has a heading naming it', () => {
+  test('every record of the layout has a heading naming it', () => {
     expect(RECORD_PATH_KEYS.filter((r) => !headings.some((h) => h.includes(`(\`${r}\`)`)))).toEqual([]);
   });
 
   test('every plugin default is named', () => {
     const all = defaultPaths();
-    expect(all).toEqual(expect.arrayContaining(['defaults.url', 'defaults.viewports.site', 'defaults.craftBar.minCrops', 'defaults.copy.model']));
+    expect(all).toEqual(expect.arrayContaining(['defaults.url', 'defaults.viewports.site', 'defaults.copy.model']));
     expect(all.filter((p) => !backticked.has(p))).toEqual([]);
   });
 

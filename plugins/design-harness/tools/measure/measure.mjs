@@ -12,7 +12,7 @@
  *        [--select ".nav__link" --select "text=Sign in"] [--props font-size,gap,padding-left] [--lines] \
  *        [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] \
  *        [--limit 20] [--out FILE.json] \
- *        [--session NAME] [--wait 300] [--surface NAME] [--signed-out]
+ *        [--session NAME] [--wait 300] [--surface NAME | --site FOLDER] [--signed-out]
  *   design-harness measure <mock folder> --pages a-plan/index.html --select "figure.picture"
  *
  *   <folder>   in place of --base: serves that folder of local pages (a design
@@ -73,7 +73,7 @@
  *              measured (repeatable; `--css-file PATH` for a stylesheet).
  *   --help     print the usage line and exit.
  *
- * Defaults from the settings (`--surface`, else the first `site` surface): the
+ * Defaults from the settings (`--surface`, or `--site` for a website; else the settings file's first surface): the
  * viewports are `surfaces.<s>.viewports.default`; the dev chrome of the
  * surface's framework preset is hidden. With --base, a `ui` surface's pages are
  * measured with its saved sign-in for this tree (`design-harness login
@@ -104,7 +104,7 @@ import { listen, serveFolder } from '../static-server/staticServerLib.mjs';
 import { buildRunCode, DEFAULT_VIEWPORTS, formatResults, isNavigationRace, joinResults, mapLimited, parseArgs, parseRunResult, parseTokens, splitRuns, SWEEP_SESSIONS } from './measureLib.mjs';
 
 const USAGE =
-  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME] [--signed-out] [--help]';
+  'usage: design-harness measure (<dir> | --base http://host:port) --pages /,/a/ [--viewports 1366x768,390x844] [--select CSS|text=…]… [--props a,b] [--lines] [--overflow] [--sweep 320-1920:8 [--sweep-reload]] [--census [--tokens FILE.json]] [--hold] [--css RULES]… [--css-file PATH]… [--limit N] [--out FILE.json] [--session NAME] [--wait MS] [--surface NAME | --site FOLDER] [--signed-out] [--help]';
 
 /** One run in a session of its own, closed when it ends: `{ results, failed }`, a failure's output printed. */
 async function measureRun(opts, { css, hideCss, signIn }) {

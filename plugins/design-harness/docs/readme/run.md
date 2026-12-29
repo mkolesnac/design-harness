@@ -81,5 +81,5 @@ makes a picture makes it.
 **Read in one message.** `design-harness docs reads engine/steps readme/core` prints the
 `Read` calls that load items 1 and 2 whole, all made in one message.
 
-A README run reads no file of `docs/site/` or `docs/ui/`, save what `docs/engine/setup.md` →
-„The everyday section" names where it writes another surface's section.
+A README run reads no file of `docs/ui/`, save what `docs/engine/setup.md` → „The everyday
+section" names where it writes another surface's section.

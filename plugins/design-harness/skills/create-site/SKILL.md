@@ -1,22 +1,22 @@
 ---
 name: create-site
-description: "Makes a new marketing website for your product, in one go, on a branch merged into yours when it reports (design-harness). Use when the owner of a project wants a website made, created, built or started over from nothing: it sets the project up where it is not, builds three homepages, the owner picks one, and every other page is built in that look at the same time. Where a site exists, it asks whether to discard it or stop. Not for changing a site that stays (/design-harness:improve-site), a README (/design-harness:create-readme) or a product's app (/design-harness:create-app)."
+description: "Makes a new marketing website for your product, in one go, on a branch merged into yours when it reports (design-harness). Use when the owner of a project wants a website made, created, built or started over from nothing, or another one beside those there are: it builds three homepages, the owner picks one, and every other page is built in that look at the same time. Every run makes a separate site in a folder of its own and leaves the others alone. Not for changing a website that exists, which is asked for in plain words, a README (/design-harness:create-readme) or a product's app (/design-harness:create-app)."
 argument-hint: "[note…]"
 ---
 
 # /design-harness:create-site
 
-Make the project's marketing site from nothing: new texts, a new look, new pages. Where there is one
-already, ask whether to discard it or to stop. It asks only what nobody but the owner can answer or
-choose, and saves its progress, so typing it again goes on where it stopped.
+Make a marketing site for the project from nothing: new texts, a new look, new pages, in a folder of
+its own. Typed again, it makes another beside it, and nothing passes from one to the other. It asks
+only what nobody but the owner can answer or choose, and saves its progress, so a run that was cut
+short can be gone on with.
 
 **The session this command is typed in does it itself**, with a few agents beside it, and reads one
 doc: **`docs/site/create.md`** (`design-harness docs path site/create` prints its path), whole.
 
 **Where things are.** This skill belongs to the `design-harness` plugin, whose root is
 `${CLAUDE_PLUGIN_ROOT}`; every `docs/…`, `skills/…` and `setup/…` path in this file and in the docs
-it names is under that root. Settings and records are named by their path in the output of
-`design-harness config show`. Every tool is called as `design-harness <tool>`.
+it names is under that root. Every tool is called as `design-harness <tool>`.
 
 ## Arguments
 

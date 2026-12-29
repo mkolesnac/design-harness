@@ -1,0 +1,14 @@
+/* The website's colours, type and shared styles. A stub: the fixture site's pages
+   (tests/fixtures/site/) show what it renders. */
+:root {
+  --canvas: #fbfaf7;
+  --ink: #1d2a24;
+  --muted: #5d6b64;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --ground: #e3efe8;
+  --line: #d9ded9;
+  font: 17px/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}

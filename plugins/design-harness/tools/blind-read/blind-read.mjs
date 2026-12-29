@@ -3,39 +3,25 @@
  * blind-read — blind readings of pictures: each labelled group of pictures goes to its
  * own `claude -p` call whose whole system prompt is the reader's question, with the Read
  * tool alone — no CLAUDE.md, no settings, no memory, no MCP server, no other file — so a
- * reader has seen nothing of the brief, the spec or the run. This is how a design run reads a picture of
- * the app or a section alone, and places a page or a
- * section against the calibration gallery (the gallery's pictures in place and a folder named candidates as
- * one label, `--out-dir` in the scratchpad). The questions rank, section-rank (a set made by
- * `blind-set`), likeness (folders named candidates and references) and headline are used by no
- * design run any more, and kept until a later major release. The reader is given each picture's full
- * path, so the caller keeps folder and file names neutral — no site, no side, no verdict
- * in them, but for the gallery's own folders, whose names are the verdicts a gallery
- * reading places against — at a fraction of a subagent's cost: a subagent carries the
- * session's whole fixed context to look at one picture.
+ * reader has seen nothing of the brief, the spec or the run. This is how a design run reads a
+ * picture of the app or of a README alone. The reader is given each picture's full path, so the
+ * caller keeps folder and file names neutral — no surface, no side, no verdict in them — at a
+ * fraction of a subagent's cost: a subagent carries the session's whole fixed context to look at
+ * one picture.
  *
  * Usage:
- *   design-harness blind-read --question section [--model claude-opus-5-5] \
- *     [--effort high] [--concurrency 6] [--out-dir dir] [--surface NAME] \
- *     "hero=hero-1366.png" "pair=pair-left.png,pair-right.png"
- *   design-harness blind-read --question my-question.md [--reader piece] …
- *   design-harness blind-read --question understand --print-question
+ *   design-harness blind-read --question my-question.md [--model claude-opus-5-5] \
+ *     [--effort high] [--concurrency 6] [--out-dir dir] \
+ *     "list=list-1366.png" "pair=pair-left.png,pair-right.png"
+ *   design-harness blind-read --question readme --surface readme "readme=…"
+ *   design-harness blind-read --question readme --surface readme --print-question
  *
- * `--question` names a shipped question (rank, section-rank, gallery, likeness, transcribe,
- * headline, piece, section, understand, readme — the files in `tools/questions/`) or a question file of the
- * caller's. headline, piece, section and understand are written persona-free: the reader
- * paragraph for that kind — the `## <kind>` section of the surface's `audience/reader.md`
- * (`surfaces.<s>.records.reader`; `--surface`, else the first `site` surface) — goes in
- * front of the body, then a line naming the site's language (the surface's language
- * preset). readme, the README's 30-second test (the first screen, then the whole
- * README), is read on a `readme` surface (`--surface <s>`) by the reader its
- * `PRODUCT.md` → „Who reads the README" names. `gallery` lists the verdict folders the surface's calibration gallery holds
- * (`surfaces.<s>.records.calibration`'s subfolders; `defaults.calibration.verdictFolders`
- * where it holds none, and outside a project); `transcribe` names the language preset's
- * diacritics.
- * A file of the caller's is the reader's whole brief as written; `--reader <kind>` puts
- * that kind's reader paragraph and language line in front of it. `--print-question`
- * prints the assembled question and sends nothing.
+ * `--question` names a question file of the caller's, the reader's whole brief as written, or
+ * `readme` (`tools/questions/readme.md`): the README's 30-second test (the first screen, then the
+ * whole README), read on a `readme` surface (`--surface <s>`) by the reader its `PRODUCT.md` →
+ * „Who reads the README" names, whose paragraph goes in front of the body, with a line naming the
+ * README's language (the surface's language preset). `--print-question` prints the question as
+ * the reader gets it and sends nothing.
  *
  * Each `<label>=<picture>[,<picture>…]` is one reading, its pictures seen together by one
  * reader; separate readers never see each other's pictures or answers. The answer is
@@ -52,26 +38,22 @@
  * The pure half is `blindReadLib.mjs`, tested by `blind-read.test.mjs`.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { resolveSurface, runMain, takeSurfaceOption } from '../../lib/browser/surface.mjs';
 import { cliReplyText, mapLimit, tokensOf } from '../../lib/claudeCli.mjs';
-import { loadPreset, PLUGIN_ROOT } from '../../lib/config.mjs';
+import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
-import { markdownSection } from '../../lib/markdown.mjs';
 import {
   assembleQuestion,
   buildReadCall,
-  needsPersona,
   parseBlindReadArgs,
   readmeReader,
-  questionValues,
   readingFile,
   readingPath,
   resolveQuestion,
-  verdictFoldersOf,
 } from './blindReadLib.mjs';
 
 const QUESTIONS_DIR = join(PLUGIN_ROOT, 'tools', 'questions');
@@ -79,20 +61,9 @@ const CALL_TIMEOUT_MS = 300_000;
 let costUsd = 0;
 const tokens = { input: 0, output: 0 };
 
-/** The subfolders of a gallery folder, or null when there is no such folder. */
-function subfolders(dir) {
-  try {
-    return readdirSync(dir, { withFileTypes: true })
-      .filter((e) => e.isDirectory())
-      .map((e) => e.name);
-  } catch {
-    return null;
-  }
-}
-
-/** The question as the reader gets it, from the shipped body or the caller's file and the surface's records. */
+/** The question as the reader gets it: the caller's file as written, or the shipped one with its reader. */
 async function readerQuestion(parsed, surface) {
-  const { path, kind } = resolveQuestion(parsed.question, { questionsDir: QUESTIONS_DIR, reader: parsed.reader });
+  const { path, shipped } = resolveQuestion(parsed.question, { questionsDir: QUESTIONS_DIR });
   let body;
   try {
     body = readFileSync(path, 'utf8');
@@ -100,50 +71,19 @@ async function readerQuestion(parsed, surface) {
     throw new HarnessError(`cannot read the question ${path} (${err.message})`);
   }
   if (!body.trim()) throw new HarnessError(`the question file ${path} is empty`);
+  if (!shipped) return body.trim();
 
   const found = await resolveSurface({ surface });
-  const preset = found ? found.surface.languagePreset : await loadPreset('languages', 'en');
-  const verdictFolders = verdictFoldersOf(found ? subfolders(found.surface.records.calibration) : null);
-
-  let readerText = null;
-  if (kind === 'readme') {
-    // A README's reader is its PRODUCT.md's „Who reads the README", on a readme surface.
-    if (!found || found.surface.kind !== 'readme') {
-      throw new HarnessError(
-        `the readme question is read by the reader a README is written for, from its PRODUCT.md → „Who reads the README": run it with --surface <s>, a readme surface${found ? ` (${found.name} is a ${found.surface.kind} surface)` : ', inside a project with a design-harness.json'}`,
-      );
-    }
-    const file = found.surface.records.product;
-    try {
-      readerText = readmeReader(readFileSync(file, 'utf8'));
-    } catch (err) {
-      throw new HarnessError(`surfaces.${found.name}.records.product (${file}): ${err.message}: the reader the readme question is read by`);
-    }
-  } else if (needsPersona(kind)) {
-    if (!found) {
-      throw new HarnessError(
-        `the ${kind} question is read by someone the site is for, and their paragraph comes from the surface's audience/reader.md (surfaces.<s>.records.reader) — run it inside a project with a design-harness.json`,
-      );
-    }
-    const file = found.surface.records.reader;
-    const key = `surfaces.${found.name}.records.reader`;
-    let reader;
-    try {
-      reader = readFileSync(file, 'utf8');
-    } catch (err) {
-      throw new HarnessError(`${key}: cannot read ${file} (${err.message})`);
-    }
-    try {
-      readerText = markdownSection(reader, `## ${kind}`);
-    } catch {
-      throw new HarnessError(`${key} (${file}) has no "## ${kind}" section: the reader paragraph the ${kind} question is read by`);
-    }
-    if (!readerText) throw new HarnessError(`${key} (${file}): the "## ${kind}" section is empty`);
+  if (!found || found.surface.kind !== 'readme') {
+    throw new HarnessError(
+      `the readme question is read by the reader a README is written for, from its PRODUCT.md → „Who reads the README": run it with --surface <s>, a readme surface${found ? ` (${found.name} is a ${found.surface.kind} surface)` : ', inside a project with a design-harness.json'}`,
+    );
   }
+  const file = found.surface.records.product;
   try {
-    return assembleQuestion({ body, kind, readerText, preset, values: questionValues({ preset, verdictFolders }) });
+    return assembleQuestion({ body, readerText: readmeReader(readFileSync(file, 'utf8')), preset: found.surface.languagePreset });
   } catch (err) {
-    throw new HarnessError(`${path}: ${err.message}`);
+    throw new HarnessError(`surfaces.${found.name}.records.product (${file}): ${err.message}: the reader the readme question is read by`);
   }
 }
 

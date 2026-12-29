@@ -5,10 +5,9 @@
 // source (`<root>/src/**` of a surface of the settings file), compare its non-breaking spaces with the
 // committed copy and print one line when there are fewer. Warn only — a deliberate removal is
 // fine; the line tells the session how to write one that survives, where the language keeps one
-// (the surface language's preset, its nbspRules) and which tool checks every changed file
-// (`design-harness nbsp-diff`). Scoping and the line: lib/hooks/nbspScope.mjs.
+// (the surface language's preset, its nbspRules). Scoping and the line: lib/hooks/nbspScope.mjs.
 //
-// A no-op in a cloud session and in a project without design-harness.json (lib/hooks/gate.mjs).
+// A no-op in a cloud session, and without design-harness.json or a saved run (lib/hooks/gate.mjs).
 // Always exits 0.
 
 import { execFileSync } from 'node:child_process';
@@ -17,8 +16,7 @@ import { dirname, join } from 'node:path';
 
 import { loadPreset } from '../lib/config.mjs';
 import { SETTINGS_FILE, activeRoot, gitToplevel, isCloudSession, parsePayload } from '../lib/hooks/gate.mjs';
-import { nbspWarning, relativeTo, surfaceForFile } from '../lib/hooks/nbspScope.mjs';
-import { countNbsp } from '../tools/nbsp-diff/nbspDiffLib.mjs';
+import { countNbsp, nbspWarning, relativeTo, surfaceForFile } from '../lib/hooks/nbspScope.mjs';
 
 async function main() {
   if (isCloudSession()) return;
@@ -62,7 +60,7 @@ async function main() {
       // an unknown language: the line goes without its rules
     }
   }
-  console.log(nbspWarning({ rel, now, was, surface: surface.name, preset }));
+  console.log(nbspWarning({ rel, now, was, preset }));
 }
 
 // Never a non-zero exit, and no process.exit: on macOS a pipe write is asynchronous.
