@@ -22,9 +22,20 @@ describe('parsePageTextArgs', () => {
   });
 });
 
+describe('a tag whose attribute holds angle brackets', () => {
+  test('is read to its real end, and its label keeps them', () => {
+    const html = '<body><button data-copy=\'{"ref": "<tag>"}\' aria-label="Copy <tag>">Copy</button><nav aria-label="a > b">x</nav></body>';
+    const { text } = htmlToOutline(html);
+    expect(text).toMatch(/^Copy$/m);
+    expect(text).not.toContain('">');
+    expect(text).toContain('a > b');
+  });
+});
+
 describe('decodeEntities', () => {
   test('decodes named and numeric entities and leaves unknown ones', () => {
     expect(decodeEntities('a&nbsp;b &amp; &#39;c&#x27; &#233;&foo;')).toBe("a b & 'c' é&foo;");
+    expect(decodeEntities('&copy; 2026 &middot; Read on &rarr;')).toBe('© 2026 · Read on →');
   });
 });
 

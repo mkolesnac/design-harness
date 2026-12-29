@@ -51,7 +51,11 @@ export function parsePageTextArgs(argv) {
   return { base, pages, out };
 }
 
-const ENTITIES = { nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', hellip: '…' };
+const ENTITIES = {
+  nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', ndash: '–', mdash: '—', hellip: '…',
+  copy: '©', reg: '®', trade: '™', larr: '←', uarr: '↑', rarr: '→', darr: '↓', middot: '·', bull: '•',
+  lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', times: '×', minus: '−', deg: '°', euro: '€', pound: '£',
+};
 
 /** Decode the named entities a page carries and every numeric one. */
 export function decodeEntities(s) {
@@ -121,6 +125,9 @@ export function htmlToOutline(html, { islandTag = null } = {}) {
   const title = decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) ?? [])[1]?.trim() ?? '');
   let body = (html.match(/<body[\s\S]*<\/body>/i) ?? [html])[0];
   body = body.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|svg|noscript|template)\b[\s\S]*?<\/\1>/gi, '');
+  // A `>` inside a quoted attribute value does not end its tag: it is escaped before the tags are read.
+  body = body.replace(/<[a-z](?:"[^"]*"|'[^']*'|[^>"'])*>/gi, (tag) =>
+    tag.replace(/"[^"]*"|'[^']*'/g, (value) => value.replace(/</g, '&lt;').replace(/>/g, '&gt;')));
   if (islandTag) {
     const tag = islandTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     body = body
