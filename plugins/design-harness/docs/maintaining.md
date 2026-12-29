@@ -68,9 +68,9 @@ against a loud set produce a dull one. So:
   First the idea is taken from the example, as the bullets above say: what it does for its visitor,
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
-  whatever the age of a passage (for a new site, `docs/site/homepages.md`,
-  `docs/site/homepage-build.md`, the two requests in `docs/site/create.md` and its check; for one
-  that is improved, `docs/site/core.md` with the docs it names, the readers'
+  whatever the age of a passage (for a new site, `docs/site/describe.md`,
+  `docs/site/homepages.md`, `docs/site/homepage-build.md`, the two requests in
+  `docs/site/create.md` and its check; for one that is improved, `docs/site/core.md` with the docs it names, the readers'
   questions, `docs/engine/refuse.md` and the build of that form, to the records the next
   page starts from), with these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
@@ -241,10 +241,10 @@ against a loud set produce a dull one. So:
     <X|Y> --bar <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then
     prints the key, the verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change to the product's description, to how the three homepages are planned and
-      drawn (`docs/site/homepages.md`), to the request they are built from, or to what is done to
-      one before the owner sees it: `docs/site/create.md` → „4 — Three homepages"
-      alone, from the description to the three pages the owner would pick from,
+    - `look`, a change to the product's description (`docs/site/describe.md`), to how the three
+      homepages are planned and drawn (`docs/site/homepages.md`), to the request they are built
+      from, or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three
+      homepages" alone, from the description to the three pages the owner would pick from,
       and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the
       recommended one first: the page as it stands built, live. The
       question tells the owner which entries move.

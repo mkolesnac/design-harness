@@ -25,8 +25,8 @@ fails otherwise).
 
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
-| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `docs/site/create.md`, `docs/site/homepages.md`, `docs/site/homepage-build.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `docs/site/improve.md` |
+| **1 — A creation begins, stops and ends; a site set up** | C1–C6 | `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/site/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/improve.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
+| **2 — The homepage and the pages** | H1–H4 | the site reading; `skills/create-site/SKILL.md`, `skills/improve-site/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/site/homepages.md`, `docs/site/homepage-build.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `docs/site/improve.md` |
 | **3 — A site improved** | S1–S5 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`, `docs/site/graphics.md`, `docs/site/readings.md`, `docs/site/pictures.md`, `docs/site/interactive.md`, `docs/site/app-pictures.md`, `docs/site/verification.md` |
 | **4 — A site in step with the product** | Y1–Y4 | the site reading; `skills/improve-site/SKILL.md`, `docs/site/improve.md`, `docs/site/sync.md`, `docs/site/voice.md`, `docs/site/interactive.md`, `tools/sync-check/syncCheckLib.mjs`; of the fixture `app/PRODUCT.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/support-replies.md`, `docs/design/copy-examples/interface/` |
@@ -219,6 +219,8 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
     since nobody gave one, and nothing on where it was read, how the product goes about its work, or
     what a page or a picture is to show; it says that there are no quotes and none may be made up,
     and lists the site's other pages with what each is for;
+  - one fresh agent, given that file and `docs/site/describe.md` alone, has mended the text on what
+    people have, and not the list below it, before the homepages are planned;
   - the records helper starts beside the rest, asks nobody anything, and nothing waits for it before
     „7 — One check, one round"; its records state no price, write each trust slot as absent, mark each
     draft, and say waitlist in the facts' „Stage" line; the settings are written by `setup` once its
@@ -454,8 +456,8 @@ the records helper at work.
 - **State:** the fixture as it stands, no creation. In (a) the facts hold how counting works, in three
   lines.
 - **Route:** `docs/engine/improve.md`, then `docs/site/improve.md` → „What the owner typed" and „A
-  page that does not exist yet"; `docs/site/create.md` 6 and 7 with `docs/site/last-pass.md`, loaded
-  once the page is found missing. (b) ends at step 0.
+  page that does not exist yet"; `docs/site/create.md` 6 and 7 with `docs/site/describe.md` and
+  `docs/site/last-pass.md`, loaded once the page is found missing. (b) ends at step 0.
 - **Stops:** none.
 - **Passes when:**
   - (a) the run writes `product.md` and `pages.md` from the facts and the note, and one builder makes

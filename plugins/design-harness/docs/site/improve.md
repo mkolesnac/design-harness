@@ -254,9 +254,9 @@ taken as recommended.
 - **It is made as a new site's pages are**, from a short request and nothing more:
   `docs/site/create.md` → „6 — The other pages", read once step 0 finds the page missing, for this
   one page beside the homepage as it is. First the run writes the two files the request names:
-  `<scratchpad>/product.md`, from the product facts, as that doc's „The product, described" has it,
-  and `<scratchpad>/pages.md`, what this page is for, the owner's words, and the facts it needs
-  beyond that. None of steps 2 to 6 is taken for it.
+  `<scratchpad>/product.md`, from the product facts, by `docs/site/describe.md`, and
+  `<scratchpad>/pages.md`, what this page is for, the owner's words, and the facts it needs beyond
+  that. None of steps 2 to 6 is taken for it.
 - **It needs something to say.** Where the product facts and the trust slots hold too little for
   it (a price list with no price, customers' stories with no customer), it is not built, and the
   report names what the owner has to give for it. A page whose only content would be proof the

@@ -10,20 +10,21 @@ a good idea may serve two of them.
 
 ## First, the product
 
-Answered in `<folder>/product-read.md`, a few lines each:
+Answered in `<folder>/product-read.md`, a few lines each. All that is known of the product is what
+`product.md` and the files it names tell: how it must surely work, or what is known of products like
+it, is on no page as a fact.
 
 - **What makes someone want it?** The one thing its buyers have to see, feel or understand first.
-- **What is there to show?** What its customers have in the end, what changes in their day, the
-  place and the people, how it works where `product.md` tells it, what it makes or holds: for each,
-  what a stranger would see at a glance. Screens that are mostly text can be drawn as what they
-  tell, a state, an amount or a difference, with hardly a word. What is shown comes from the product
-  or its customers' life, and is not a thing that stands for it. Where nobody gave a real example of
-  what is shown, one is made up and labelled on the page as one, finished and believable, unless
-  `product.md` rules it out. Where the product makes things for others, the subject is what it does
-  for any of them: one of them shown large, or the same one all the way down, easily turns the page
-  into that other's site. Something abstract may give a page its mood, with nothing in it to be
-  worked out. Where nothing shows a point well, words carry it, and type, colour or movement the
-  look.
+- **What is there to show?** What its customers have, or can do, in the end, what changes in their
+  day, the place and the people, what it makes or holds: for each, what a stranger would see at a
+  glance. Screens that are mostly text can be drawn as what they tell, a state, an amount or a
+  difference, with hardly a word. What is shown comes from the product or its customers' life, and
+  is not a thing that stands for it. Where nobody gave a real example of what is shown, one is made
+  up and labelled on the page as one, finished and believable, unless `product.md` rules it out.
+  Where the product makes things for others, the subject is what it does for any of them: one of
+  them shown large, or the same one all the way down, easily turns the page into that other's site.
+  Something abstract may give a page its mood, with nothing in it to be worked out. Where nothing
+  shows a point well, words carry it, and type, colour or movement the look.
 - **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
   it; what their work or day is, how much they know of the technique behind such a product, and
   which words, signs and pictures they read there without a thought, and which the least expert of
@@ -43,11 +44,10 @@ has:
 
 - **The page as a whole.** What the visitor goes through from top to bottom, what holds it together,
   and what in the product asks for it. It opens with what makes someone want the product, and comes
-  back to that from other sides on the way down. What `product.md` tells of how the product goes
-  about it and of what keeps its user safe takes one part together at most, unless people want or
-  choose it for that, or see what they want at every step. The points in `product.md` are what the
-  page must be true to, not its plan: one picture may carry three of them, and another may need only
-  a line near the end.
+  back to that from other sides on the way down. How it is used, step by step, and what keeps its
+  user safe take one part together at most, but for the one of them the first answer is about. The
+  points in `product.md` are what the page must be true to, not its plan: one picture may carry
+  three of them, and another may need only a line near the end.
 - **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
   are like. It is current, as on the best-made sites of today, and how far it goes from what
   companies like this one usually do follows from how its buyers choose. A line says what a visitor

@@ -103,25 +103,8 @@ paragraph on it, escaped for markup. Then `npm --prefix <site> install --no-audi
 tailwindcss @tailwindcss/vite`, and its server in the background on a free port (`npm --prefix
 <site> run dev -- --port <port>`, the Bash `timeout` `7200000`). The starter is committed.
 
-**The product, described**, in `<work>/product.md`: about 150 plain words, as a customer who has it
-would tell a friend. What they now have, or can do, that they could not before, all of it, and who
-it is for; the price; how to start, in the exact words where something is typed, and what it needs;
-what it does not do; where help is. Not how that comes about, unless people want or choose it for
-that: what the product does on the way, or what its user is asked, picks or approves; what another
-page needs of it waits for `pages.md`. Nor does it name its sources, the strongest reason, or what a
-page or a picture is to show or look like. Every line is true. **It is read again before it is
-used:** what else tells of the way there goes, a clause in a sentence on the result too. Under it, a
-line each, only what exists:
-
-- **the site's other pages**, each with its address and what it is for. The owner's list, where they
-  gave one. Else those a visitor would look for by themselves or that carry what no other page does:
-  most sites need two to five beside the homepage. No page is made for proof nobody has, or only to
-  list other pages, unless visitors arrive at such a list or compare by it;
-- the customers' quotes, word for word with who said them, or that there are none and none may be
-  made up;
-- the logo's file, and what the owner fixed or asked for, in their words;
-- the captures of the app and the real things that may be shown, by path, or that nothing made up may
-  be shown where the owner said so.
+**The product, described**, in `<work>/product.md`, written and mended by `docs/site/describe.md`:
+opened now, when the file is written, not before.
 
 **The app's captures** are taken first, unless the owner chose example pictures. An app the settings
 do not name yet is written to them (`docs/settings.md` → „Writing the settings"). The owner signs in
@@ -147,7 +130,7 @@ while they work, with each agent that designs.
 
 ## 4 — Three homepages
 
-**One `general-purpose` agent plans them**, once `product.md` stands. Its prompt: read
+**One `general-purpose` agent plans them**, once `product.md` is mended. Its prompt: read
 `<work>/product.md`, follow `docs/site/homepages.md` (its path given whole), read no other file but
 those the first names, use no skills; the folder `<work>`, the names `home-1`, `home-2`, `home-3`,
 `<language>`, and, without an image key, that no picture can be made. Saved as „4 — Three
