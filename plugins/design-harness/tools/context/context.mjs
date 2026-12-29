@@ -93,7 +93,7 @@ function appendImageGen(parts, env) {
 /** The image converters on PATH, in the engine's order. */
 export function probeImageTools(env) {
   const dirs = (env.PATH ?? '').split(delimiter).filter(Boolean);
-  return ['cwebp', 'sips', 'magick', 'ffmpeg'].filter((tool) =>
+  return ['cwebp', 'sips', 'magick'].filter((tool) =>
     dirs.some((d) => {
       const p = join(d, tool);
       try {
@@ -110,7 +110,7 @@ export function probeImageTools(env) {
 function appendImageTools(parts, env, probe) {
   const found = probe(env);
   parts.push(found.length === 0
-    ? 'IMAGE_TOOLS: no image converter found (cwebp, sips, magick, ffmpeg). Ship PNG output unconverted rather than probing per image.'
+    ? 'IMAGE_TOOLS: no image converter found (cwebp, sips, magick). Ship PNG output unconverted rather than probing per image.'
     : `IMAGE_TOOLS: available image converters on this machine: ${found.join(', ')}. Use the first suitable one; never probe again this session.`);
 }
 

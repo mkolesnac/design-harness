@@ -113,13 +113,13 @@ allows, each with the file and line it rests on and the mark „What is not publ
   to already covers.
 - **The facts check**, below.
 
-**The facts check.** Every statement of the README is held to the repository at the commit
-the run's worktree started from, with the project's product facts beside it where it has
-them. The agent is given that commit, the owner's news where the note tells any, and
-`design-harness sync-check --surface <s> --json`'s row for the README: its `last.sha` is the
-commit the last check was made at. It returns one row for each statement that does not hold:
-the statement verbatim with its line; what is true now, with the file and line it rests on;
-and **untrue**, **missing** or **unchecked** (what it would take to know):
+**The facts check.** Every statement of the README is held to the repository at the commit the
+run's worktree started from, with the file `PRODUCT.md` → „What may be claimed" names beside it,
+where it names one. The agent is given that commit, the owner's news where the note tells any, and
+`design-harness sync-check --surface <s> --json`'s row for the README: its `last.sha` is the commit
+the last check was made at. It returns one row for each statement that does not hold: the statement
+verbatim with its line; what is true now, with the file and line it rests on; and **untrue**,
+**missing** or **unchecked** (what it would take to know):
 
 - **commands, paths, file names, scripts, flags, versions, ports, URLs and links** — a
   script against the package's `scripts`, a path against the tree, a flag against the code
@@ -142,31 +142,31 @@ What the owner's news makes untrue rests on their word. **Never reworded**: a cu
 contributor's words, a licence, a changelog or another dated text. What a change makes untrue
 there goes to the report.
 
-**What is not published yet holds:** a command or a feature the code has, or „What may be
-claimed" names, is stated like the rest where the published version is behind the code, and is
-never left out, or kept small, for that or for another doubt of the run's own. One nobody
-could reach once it is published (a switch that is off by default, a placeholder in its place)
-is not stated, unless „What may be claimed" names it, and step 4 says which. The check marks
-each one that the repository's own words (a changelog's unreleased part among them, read for
-this alone) say is not released; the orchestrator adds each one that the owner's words or what
-the run or its creation has already found say so of. Nothing else is looked up for this. Where
-the project's product facts say early access or a waitlist in their „Stage" line, there is no
-published version to lack one, and none is marked. Step 4 names each one marked, with what to
-publish before the README is pushed, and the report repeats it (7).
+**What is not published yet holds:** a command or a feature the code has, or „What may be claimed"
+names, is stated like the rest where the published version is behind the code, and is never left
+out, or kept small, for that or for another doubt of the run's own. One nobody could reach once it
+is published (a switch that is off by default, a placeholder in its place) is not stated, unless
+„What may be claimed" names it, and step 4 says which. The check marks each one that the
+repository's own words (a changelog's unreleased part among them, read for this alone) say is not
+released; the orchestrator adds each one that the owner's words or what the run or its creation has
+already found say so of. Nothing else is looked up for this. Where the repository's own words say
+early access or a waitlist, there is no published version to lack one, and none is marked. Step 4
+names each one marked, with what to publish before the README is pushed, and the report repeats it
+(7).
 
-**A second reader, before anything is called gone.** A feature that moved, was renamed or is
-built another way looks like one that was removed. So before a row that calls a feature gone,
-changed or new changes the README, a fresh background agent, which has not seen the rows, is
-given the project root and plain questions in no order: „Can someone who uses this project
-`<do this>` today?", or, for a changed one, „`<How does this work>` today?", naming neither the
-old way nor the new, with two features no row touches among them, whose answer is known to be yes
-(„today" is the code in this tree, released or not). It searches the repository but for the README,
-the sites' pages, the product facts, the records and the git history, and answers each from the
-code: **yes** (or how it works), with where; **no**, with what it searched for; or **unclear**, with
-why. Gone stands only on a no, new only on a yes, changed only where the answer describes what the
-row says; unclear, or an answer that differs from the row, changes nothing and goes to the report.
-Where either known answer comes back wrong, another fresh agent reads once more; wrong again, every
-gone row is unclear. A row that rests on the owner's word is not asked about.
+**A second reader, before anything is called gone.** A feature that moved, was renamed or is built
+another way looks like one that was removed. So before a row that calls a feature gone, changed or
+new changes the README, a fresh background agent, which has not seen the rows, is given the project
+root and plain questions in no order: „Can someone who uses this project `<do this>` today?", or,
+for a changed one, „`<How does this work>` today?", naming neither the old way nor the new, with
+two features no row touches among them, whose answer is known to be yes („today" is the code in
+this tree, released or not). It searches the repository but for the README, a website's pages, the
+records and the git history, and answers each from the code: **yes** (or how it works), with where;
+**no**, with what it searched for; or **unclear**, with why. Gone stands only on a no, new only on
+a yes, changed only where the answer describes what the row says; unclear, or an answer that
+differs from the row, changes nothing and goes to the report. Where either known answer comes back
+wrong, another fresh agent reads once more; wrong again, every gone row is unclear. A row that
+rests on the owner's word is not asked about.
 
 ## 3 — Diagnose
 

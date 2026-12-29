@@ -2,8 +2,8 @@
  * The settings loader: reads <project root>/design-harness.json (version 2, written
  * by `design-harness setup`), validates it against schema/design-harness.schema.json
  * and the checks the schema cannot express (the language preset exists, signIn is
- * a `ui` surface's), resolves each surface's records through the records layout and
- * `recordPaths`, merges the plugin defaults (lib/defaults.mjs) and the language and
+ * a `ui` surface's), passes over what an earlier version wrote for marketing websites
+ * (`currentSettings`), resolves each surface's records through the records layout and `recordPaths`, merges the plugin defaults (lib/defaults.mjs) and the language and
  * framework presets, makes every path absolute and fills the {port} and {tree}
  * placeholders of `start`, `url`, `urlCommand` and `checks`. `urlCommand`, when
  * set, is run in place of `url` — save one that needs `{port}` when no port was
@@ -25,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DEFAULTS, frameworkOf, IMPROVE_COMMANDS, RECORDS, ROUTE_FOLDERS, SETTINGS_VERSION } from './defaults.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
 import { projectContext } from './projectRoot.mjs';
-import { recordFiles, recordValues } from './records.mjs';
+import { recordFiles, recordsCanvas } from './records.mjs';
 import { applyDefaults, validate } from './schemaCheck.mjs';
 
 /** The plugin root, from this file's own location (symlinks followed). */
@@ -68,6 +68,37 @@ export function readSettings(settingsPath, projectRoot = dirname(settingsPath)) 
   }
 }
 
+/** What was kept until 12.0.0 for a marketing website and is no record any more. */
+const RETIRED_RECORDS = ['identity', 'facts', 'audience', 'personas', 'voice', 'reader', 'imageStyles'];
+
+/**
+ * A version-2 file's content without what 12.0.0 did away with: its surfaces of kind `site`
+ * (a website is whole in its own folder and has no settings), and the paths of the records
+ * only they had. Returns `{ settings, websites }`, `websites` the names and folders of the
+ * surfaces passed over; anything else than a version-2 file is returned as it is.
+ */
+export function currentSettings(raw) {
+  if (versionProblem(raw) || !raw.surfaces || typeof raw.surfaces !== 'object') return { settings: raw, websites: [] };
+  const websites = [];
+  const surfaces = {};
+  for (const [name, s] of Object.entries(raw.surfaces)) {
+    if (s?.kind === 'site') websites.push({ name, root: s.root });
+    else if (s?.recordPaths && typeof s.recordPaths === 'object') surfaces[name] = { ...s, recordPaths: Object.fromEntries(Object.entries(s.recordPaths).filter(([k]) => !RETIRED_RECORDS.includes(k))) };
+    else surfaces[name] = s;
+  }
+  return { settings: { ...raw, surfaces }, websites };
+}
+
+/** Whether the settings file names nothing but the websites of an earlier version: there is then no surface to run for. */
+export function namesOnlyWebsites(settingsPath) {
+  const { settings, websites } = currentSettings(readSettings(settingsPath));
+  return websites.length > 0 && Object.keys(settings.surfaces).length === 0;
+}
+
+/** The error of a settings file that names nothing but websites. */
+const onlyWebsites = (settingsPath, websites) =>
+  new HarnessError(`${settingsPath} names no app and no README, only ${websites.map((w) => w.name).join(', ')}: a website needs no settings; ${SETUP}`);
+
 /** Null when `raw` is a version-2 file; otherwise the reason it is not one. */
 export function versionProblem(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return `is not a settings object; ${SETUP}`;
@@ -86,7 +117,7 @@ export function semanticErrors(settings, { languages }) {
       errors.push({ path: `surfaces.${name}.language`, message: `no language preset "${s.language}" (known: ${languages.join(', ')})` });
     }
     if (s.kind !== 'ui' && s.signIn !== null && s.signIn !== undefined) {
-      errors.push({ path: `surfaces.${name}.signIn`, message: 'is for ui surfaces only (a marketing site signs no one in)' });
+      errors.push({ path: `surfaces.${name}.signIn`, message: 'is for ui surfaces only (a README signs no one in)' });
     }
   }
   return errors;
@@ -182,11 +213,10 @@ export function surfaceLayout(projectRoot, rootAbs) {
   };
 }
 
-/** The surface a tool takes when none is named: the named one, else the first `site` surface, else the first. */
+/** The surface a tool takes when none is named: the named one, else the first. */
 export function primarySurface(settings, surface) {
   if (surface !== undefined) return surface;
-  const entries = Object.entries(settings.surfaces);
-  return (entries.find(([, s]) => s.kind === 'site') ?? entries[0])[0];
+  return Object.keys(settings.surfaces)[0];
 }
 
 /**
@@ -210,7 +240,6 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
     const rootAbs = resolve(root, raw.root);
     const layout = surfaceLayout(root, rootAbs);
     const records = recordFiles(root, raw.records, raw.recordPaths);
-    const values = recordValues(records);
     const s = {
       kind: raw.kind,
       root: rootAbs,
@@ -230,8 +259,7 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
       srcGlob: layout.srcGlob,
       everydayStamp: everydayStamp(raw.kind, pluginRoot),
       viewports: structuredClone(DEFAULTS.viewports[raw.kind]),
-      canvasHex: values.canvasHex ?? DEFAULTS.canvasHex,
-      craftBar: values.craftBar,
+      canvasHex: recordsCanvas(records) ?? DEFAULTS.canvasHex,
     };
     if (s.urlCommand && runUrl && s.urlCommand.includes('{port}')) {
       // No port was given, and the command needs one: it is not run, and the URL is
@@ -274,7 +302,8 @@ export async function resolveSettings(settings, ctx, { surface, port, runUrl = t
  */
 export async function loadConfig({ cwd = process.cwd(), surface, port, runUrl = true, pluginRoot = PLUGIN_ROOT } = {}) {
   const ctx = projectContext(cwd);
-  const raw = readSettings(ctx.settingsPath, ctx.projectRoot);
+  const { settings: raw, websites } = currentSettings(readSettings(ctx.settingsPath, ctx.projectRoot));
+  if (websites.length && !Object.keys(raw.surfaces).length) throw onlyWebsites(ctx.settingsPath, websites);
   const schema = loadSchema(pluginRoot);
   const errors = validateSettings(raw, { schema, pluginRoot });
   if (errors.length) throw invalid(ctx.settingsPath, errors);
@@ -314,7 +343,6 @@ export function referencedFiles(config) {
     for (const [rec, def] of Object.entries(RECORDS)) {
       if (rec in s.recordPaths || def.absent === 'none') continue;
       if (def.kinds && !def.kinds.includes(s.kind)) continue;
-      if (def.warnKinds && !def.warnKinds.includes(s.kind)) continue;
       refs.push({ key: `${at}.records → ${rec}`, path: s.records[rec], want: def.want, absent: def.absent });
     }
   }
@@ -337,18 +365,12 @@ export function everydaySection(text, surface, stamp) {
   return stamp === undefined || lines[begin].includes(`(text ${stamp})`) ? 'ok' : 'old';
 }
 
-/** The templates a kind of surface's everyday section is filled from (docs/engine/setup.md). */
-const EVERYDAY_TEMPLATES = {
-  site: ['everyday.template.md', 'everyday-site-lane.template.md'],
-  ui: ['everyday.template.md', 'everyday-ui-lane.template.md', 'everyday-ui-check.template.md'],
-  readme: ['readme-everyday.template.md'],
-};
+/** The template a kind of surface's everyday section is filled from (docs/engine/setup.md). */
+const EVERYDAY_TEMPLATES = { ui: 'everyday.template.md', readme: 'readme-everyday.template.md' };
 
-/** Which text a section filled today holds: eight hex digits of its templates' hash. */
+/** Which text a section filled today holds: eight hex digits of its template's hash. */
 export function everydayStamp(kind, pluginRoot = PLUGIN_ROOT) {
-  const hash = createHash('sha256');
-  for (const name of EVERYDAY_TEMPLATES[kind]) hash.update(readFileSync(join(pluginRoot, 'setup', 'templates', name)));
-  return hash.digest('hex').slice(0, 8);
+  return createHash('sha256').update(readFileSync(join(pluginRoot, 'setup', 'templates', EVERYDAY_TEMPLATES[kind]))).digest('hex').slice(0, 8);
 }
 
 /**
@@ -376,13 +398,15 @@ function everydayWarning(name, root, stamp) {
 }
 
 /**
- * `config show`'s check: the file against the schema, then every referenced path.
+ * `config show`'s check: the file against the schema, then every referenced path. A website an
+ * earlier version named is a warning.
  * Returns { settingsPath, errors: [string], warnings: [string], checked: n, kinds: { surface: kind } }.
  * Throws only when there is no file to check (or it is not JSON).
  */
 export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_ROOT } = {}) {
   const ctx = projectContext(cwd);
-  const raw = readSettings(ctx.settingsPath, ctx.projectRoot);
+  const { settings: raw, websites } = currentSettings(readSettings(ctx.settingsPath, ctx.projectRoot));
+  if (websites.length && !Object.keys(raw.surfaces).length) throw onlyWebsites(ctx.settingsPath, websites);
   const schema = loadSchema(pluginRoot);
   const invalidKeys = validateSettings(raw, { schema, pluginRoot });
   if (invalidKeys.length) {
@@ -390,7 +414,7 @@ export async function checkSettings({ cwd = process.cwd(), pluginRoot = PLUGIN_R
   }
   const { config } = await resolveSettings(applyDefaults(raw, schema), ctx, { runUrl: false, pluginRoot });
   const errors = [];
-  const warnings = [];
+  const warnings = websites.map((w) => `surfaces.${w.name}: a website has no settings any more (docs/settings.md → „Websites"): passed over, and gone once setup writes the file again`);
   const refs = referencedFiles(config);
   for (const ref of refs) {
     const kind = kindOf(ref.path);
@@ -432,6 +456,8 @@ export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_
   }
   const old = versionProblem(raw);
   if (old) return { state: 'old', path, detail: `${path} ${old.split(':')[0]}` };
+  const current = currentSettings(raw);
+  if (current.websites.length && !Object.keys(current.settings.surfaces).length) return { state: 'none', path, detail: `${path} names only a website, which needs no settings` };
   const r = await checkSettings({ cwd, pluginRoot });
   if (r.checked === 0 && r.errors.length) return { state: 'invalid', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
   const noRecords = r.errors.filter((e) => /^surfaces\.[^.]+\.records → product: /.test(e));
@@ -441,7 +467,7 @@ export async function settingsStatus({ cwd = process.cwd(), pluginRoot = PLUGIN_
     return { state: 'records', path, detail: `${path}: no records for ${names.join(', ')} (no PRODUCT.md)`, commands };
   }
   if (r.errors.length) return { state: 'stale', path, detail: `${path}: ${r.errors[0]}${r.errors.length > 1 ? ` (and ${r.errors.length - 1} more)` : ''}` };
-  const list = Object.entries(raw.surfaces)
+  const list = Object.entries(current.settings.surfaces)
     .map(([n, s]) => `${n} (${s.kind})`)
     .join(', ');
   return { state: 'ok', path, detail: `${path}: version 2, ${list}${r.warnings.length ? `; ${r.warnings.length} warning(s) in \`design-harness config show\`` : ''}` };

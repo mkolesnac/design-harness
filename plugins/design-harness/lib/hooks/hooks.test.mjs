@@ -1,8 +1,7 @@
 /**
  * The hooks' settings gate and the nbsp scoping: the pure halves, then each hook
  * script run as Claude Code runs it (a JSON payload on stdin) in a throwaway git
- * repository with and without design-harness.json — `require-sheet-link` aside,
- * which acts without it on the session's record of sheets (`gate.mjs`).
+ * repository with and without design-harness.json (`gate.mjs`).
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -12,10 +11,10 @@ import { afterAll, describe, expect, test } from 'vitest';
 
 import { PLUGIN_ROOT, cleanup, git, makeRepo, tempDir } from '../../tests/helpers.mjs';
 import en from '../languages/en.mjs';
-import { activeRoot, isCloudSession, parsePayload, sessionRoot } from './gate.mjs';
+import { activeRoot, isCloudSession, onSavedRun, parsePayload, sessionRoot } from './gate.mjs';
 import { approves } from './allowPlaywrightLib.mjs';
 import { markShown, noteSheet } from '../sheets.mjs';
-import { nbspWarning, relativeTo, surfaceForFile } from './nbspScope.mjs';
+import { countNbsp, nbspWarning, relativeTo, surfaceForFile } from './nbspScope.mjs';
 
 afterAll(cleanup);
 
@@ -54,6 +53,20 @@ describe('the settings gate', () => {
   test("on only where the session's project root holds design-harness.json", () => {
     expect(activeRoot({ cwd: '/p/src' }, { env: {}, toplevel: () => '/p', exists })).toBe('/p');
     expect(activeRoot({ cwd: '/q' }, { env: {}, toplevel: () => '/q', exists })).toBeNull();
+  });
+
+  test('on without the file while the session is on a saved run: a new website has no settings', () => {
+    const repo = makeRepo();
+    const payload = { cwd: repo, session_id: 's-1' };
+    expect(onSavedRun(payload, repo)).toBe(false);
+    const r = spawnSync(process.execPath, [join(PLUGIN_ROOT, 'bin/design-harness'), 'run', 'start', '--command', 'create-site', '--scratch', tempDir()], {
+      cwd: repo,
+      encoding: 'utf8',
+      env: { ...process.env, CLAUDE_CODE_SESSION_ID: 's-1' },
+    });
+    expect(r.status, r.stderr).toBe(0);
+    expect(activeRoot(payload, { env: {} })).toBe(sessionRoot(payload, { env: {} }));
+    expect(activeRoot({ cwd: repo, session_id: 's-2' }, { env: {} })).toBeNull();
   });
 
   test("the payload's cwd first, the hook's own cwd next, CLAUDE_PROJECT_DIR outside a repository", () => {
@@ -162,6 +175,17 @@ describe('refuse-chrome', () => {
   });
 });
 
+describe('countNbsp', () => {
+  test('counts the character, the JS escape and the HTML entity', () => {
+    expect(countNbsp(`10${NBSP}GB`)).toBe(1);
+    expect(countNbsp("{'10\\u00a0GB'} and {'5\\u00A0min'}")).toBe(2);
+    expect(countNbsp('per&nbsp;word and per&NBSP;page')).toBe(2);
+    expect(countNbsp('10 GB')).toBe(0);
+    expect(countNbsp('')).toBe(0);
+    expect(countNbsp(undefined)).toBe(0);
+  });
+});
+
 describe('nbsp scoping', () => {
   const settings2 = { version: 2, surfaces: { web: { root: 'site' }, app: { root: './app' }, odd: {} } };
 
@@ -188,18 +212,17 @@ describe('nbsp scoping', () => {
     expect(relativeTo('/p', '/p')).toBeNull();
   });
 
-  test("the line names nbsp-diff and the language preset's non-breaking-space rules", () => {
-    const line = nbspWarning({ rel: 'site/src/pages/index.astro', now: 1, was: 3, surface: 'web', preset: en });
+  test("the line names the counts and the language preset's non-breaking-space rules", () => {
+    const line = nbspWarning({ rel: 'site/src/pages/index.astro', now: 1, was: 3, preset: en });
     expect(line).toContain('site/src/pages/index.astro now has 1 non-breaking spaces; the committed copy has 3.');
     expect(line).toContain('English keeps one between a number and its unit');
-    expect(line).toContain('`design-harness nbsp-diff --surface web`');
-    expect(nbspWarning({ rel: 'a', now: 0, was: 1, surface: null, preset: null })).not.toContain('keeps one');
+    expect(nbspWarning({ rel: 'a', now: 0, was: 1, preset: null })).not.toContain('keeps one');
   });
 
   test('warns when an edit inside srcGlob lost a non-breaking space, stays silent outside it and when none was lost', () => {
     const repo = makeRepo({ fixture: true });
-    const inside = join(repo, 'site', 'src', 'pages', 'speed.astro');
-    const outside = join(repo, 'site', 'notes.md');
+    const inside = join(repo, 'app', 'src', 'routes', 'speed.html');
+    const outside = join(repo, 'app', 'notes.md');
     const text = `<p>Bills in 2${NBSP}min, 40${NBSP}kB.</p>\n`;
     writeFileSync(inside, text);
     writeFileSync(outside, text);
@@ -212,9 +235,8 @@ describe('nbsp scoping', () => {
     writeFileSync(outside, text.replaceAll(NBSP, ' '));
     const warned = runHook('warn-lost-nbsp.mjs', edit(inside));
     expect(warned.code).toBe(0);
-    expect(warned.stdout).toContain('site/src/pages/speed.astro now has 0 non-breaking spaces; the committed copy has 2.');
-    expect(warned.stdout).toContain('design-harness nbsp-diff --surface web');
-    // the surface's language (surfaces.web.language, en) names where it keeps one
+    expect(warned.stdout).toContain('app/src/routes/speed.html now has 0 non-breaking spaces; the committed copy has 2.');
+    // the surface's language (surfaces.app.language, en) names where it keeps one
     expect(warned.stdout).toContain('English keeps one between a number and its unit');
     expect(runHook('warn-lost-nbsp.mjs', edit(outside))).toEqual({ code: 0, stdout: '', stderr: '' });
 

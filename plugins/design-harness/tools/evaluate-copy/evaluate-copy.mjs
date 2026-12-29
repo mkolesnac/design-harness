@@ -1,32 +1,25 @@
 #!/usr/bin/env node
 /**
- * evaluate-copy — an independent reading of a page's words, sentence by sentence, by a
+ * evaluate-copy — an independent reading of a text's words, sentence by sentence, by a
  * blind Claude reader: each sentence goes to its own `claude -p` call that sees only the
  * brief, the rest of its section as context and the sentence — no tools, no settings, no
  * CLAUDE.md, no memory of the run or of the writer — never beside alternative wordings,
  * so it is never a pick of the best of a set.
  *
- * What it judges by is read from the surface's records at run time (`--surface`, else the
- * first `site` surface):
- *   - the site's copy (the default) — judged as a native copywriter would: the reader is
- *     the `defaults.copy.readerSection` section (`## Users`) of the surface's `PRODUCT.md`,
- *     the voice its `defaults.copy.voiceSection` section (`### Voice`), and what the
- *     product is the product facts → „In one paragraph" (`surfaces.<s>.records.facts`), or
- *     `--context` in its place;
- *   - any other kind of text (`--rules-file <path>`, with `--context <what the text is>`)
- *     — judged as a native writer of it would, by the rules the file holds (its
- *     `--rules-section <heading>`, else the whole file): a construction carried over from
- *     English — and in a language other than the product's, from the product's language
- *     too — failing, and the product's quoted on-screen labels and its name (the product
- *     facts' title) left unjudged;
- *   - a screen's labels (`--labels`, with `--rules-file` and `--context` as for another
- *     kind of text) — buttons, field labels, column headings, tabs, menu entries, status
- *     tags, a screen's title — read as a set: each section of the copy file is one screen,
- *     each line one label, never cut into sentences, and all of a screen's labels go to
- *     one call, judged as a native interface writer would. A label read alone reads as a
- *     sentence missing its verb; read with its screen it is judged as a label, and a clash
- *     with another label of the screen (one thing named two ways, two forms of address)
- *     comes back as an `edit` naming it, never a FAIL.
+ * A text is judged as a native writer of it would (`--context <what the text is>`), by the
+ * rules a file holds (`--rules-file <path>`, its `--rules-section <heading>`, else the whole
+ * file): a construction carried over from English — and in a language other than the
+ * product's, from the product's language too — failing, and the product's quoted on-screen
+ * labels and its name left unjudged.
+ *
+ * With `--labels` it reads a screen's labels — buttons, field labels, column headings, tabs,
+ * menu entries, status tags, a screen's title — as a set: each section of the copy file is one
+ * screen, each line one label, never cut into sentences, and all of a screen's labels go to
+ * one call, judged as a native interface writer would. A label read alone reads as a
+ * sentence missing its verb; read with its screen it is judged as a label, and a clash
+ * with another label of the screen (one thing named two ways, two forms of address)
+ * comes back as an `edit` naming it, never a FAIL.
+ *
  * The language is the surface's (`surfaces.<s>.language`) unless `--lang` names another;
  * the model is `defaults.copy.model` and the request cap `defaults.copy.maxRequests`.
  *
@@ -38,15 +31,14 @@
  * without the file it is calibrated by says so.
  *
  * Usage:
- *   design-harness evaluate-copy [--lang en] [--context "<text>"] [--model <id>] [--runs 3] \
- *     [--effort high] [--max-requests 150] [--out result.json] [--concurrency 24] \
- *     [--surface NAME] copy.txt                                # or - to read stdin
- *   design-harness evaluate-copy … --out a.json --out b.json a.txt b.txt   # several files, judged together
  *   design-harness evaluate-copy --context "<what the text is>" --rules-file <path> \
- *     [--rules-section "<heading>"] [--lang …] … copy.txt      # another kind of text
+ *     [--rules-section "<heading>"] [--lang en] [--model <id>] [--runs 3] [--effort high] \
+ *     [--max-requests 150] [--out result.json] [--concurrency 24] [--surface NAME] \
+ *     copy.txt                                                 # or - to read stdin
+ *   design-harness evaluate-copy … --out a.json --out b.json a.txt b.txt   # several files, judged together
  *   design-harness evaluate-copy --labels --context "<the screen, and who uses it>" \
- *     --rules-file <path> [--rules-section "<heading>"] [--lang …] … labels.txt   # a screen's labels
- *   design-harness evaluate-copy [--labels] [--rules-file … --context …] [--lang …] --print-brief   # the brief, nothing sent
+ *     --rules-file <path> [--rules-section "<heading>"] … labels.txt   # a screen's labels
+ *   design-harness evaluate-copy … --print-brief               # the brief, nothing sent
  *
  * The copy file: `# Label` opens a section; `> …` is its message note (what the visitor
  * should take away — printed beside the back-translations for the caller to compare,
@@ -72,7 +64,7 @@
  * and each rewrite with its back-translation. `--out` also writes the JSON. Needs the `claude` CLI on the PATH,
  * signed in.
  *
- * Several copy files one agent holds (a site's pages) go in one command, since an agent's
+ * Several copy files one agent holds go in one command, since an agent's
  * separate commands may wait for one another: every file's calls share one pool,
  * `--concurrency` of them open at once. Each file keeps its own report, its own cap and its
  * own `--out`, given once per file in the files' order; a file that cannot be read or
@@ -82,7 +74,7 @@
  * screen) flagged, every run sent — and stops with exit 1 when that exceeds the cap, printing the count,
  * so a large file is a decision. At the end it prints its calls and what the CLI
  * reports they would cost at API list prices (on a subscription they draw on the plan
- * instead). A call takes about ten seconds; a page's copy, well under a minute.
+ * instead). A call takes about ten seconds; a whole screen's, well under a minute.
  *
  * Exit codes: 0 every sentence passes · 1 bad arguments, no or an invalid settings file,
  * an unreadable file, a missing section or a file over the cap · 2 the CLI or a reply failed for some sentence
@@ -100,12 +92,10 @@ import { cliReplyText, mapLimit } from '../../lib/claudeCli.mjs';
 import { loadPreset, presetNames } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { markdownSection } from '../../lib/markdown.mjs';
-import { recordValues } from '../../lib/records.mjs';
 import {
   aggregateRuns,
   buildLabelsCall,
   buildSentenceCall,
-  copyBrief,
   formatCopyReport,
   labelSets,
   labelsBrief,
@@ -172,36 +162,12 @@ function readSection(file, heading, key) {
   }
 }
 
-/** The brief the run judges by: the site's, from the surface's records, or the rules file's (another text, a screen's labels). */
-function briefFor(parsed, found, language) {
-  const { config, surface, name } = found;
-  const facts = recordValues(surface.records);
-  if (parsed.mode === 'rules' || parsed.mode === 'labels') {
-    const file = resolve(parsed.rulesFile);
-    const rules = parsed.rulesSection ? readSection(file, parsed.rulesSection, '--rules-file') : readText(file, '--rules-file').trim();
-    if (!rules) throw new HarnessError(`--rules-file: ${file} holds no rules`);
-    return (parsed.mode === 'labels' ? labelsBrief : modeBrief)({
-      language,
-      rules,
-      context: parsed.context,
-      productName: facts.productName,
-      productLanguage: surface.languagePreset.name,
-    });
-  }
-  const product = surface.records.product;
-  const at = `surfaces.${name}.records.product`;
-  const context = parsed.context ?? facts.oneParagraph;
-  if (!context) {
-    throw new HarnessError(
-      `surfaces.${name}.records.facts: ${surface.records.facts} has no "${config.defaults.facts.paragraphSection}" section to say what the product is; write it, or pass --context`,
-    );
-  }
-  return copyBrief({
-    language,
-    audience: readSection(product, config.defaults.copy.readerSection, at),
-    voice: readSection(product, config.defaults.copy.voiceSection, at),
-    context,
-  });
+/** The brief the run judges by, from the rules file: a text's sentences, or a screen's labels. */
+function briefFor(parsed, surface, language) {
+  const file = resolve(parsed.rulesFile);
+  const rules = parsed.rulesSection ? readSection(file, parsed.rulesSection, '--rules-file') : readText(file, '--rules-file').trim();
+  if (!rules) throw new HarnessError(`--rules-file: ${file} holds no rules`);
+  return (parsed.mode === 'labels' ? labelsBrief : modeBrief)({ language, rules, context: parsed.context, productLanguage: surface.languagePreset.name });
 }
 
 async function main() {
@@ -209,7 +175,7 @@ async function main() {
   const found = await resolveSurface({ surface: surfaceName });
   if (!found) {
     throw new HarnessError(
-      "evaluate-copy judges by the surface's records (the reader, the voice, the product): run it inside a project with a design-harness.json",
+      "evaluate-copy judges in the surface's language: run it inside a project with a design-harness.json",
     );
   }
   const { config, surface } = found;
@@ -220,7 +186,7 @@ async function main() {
   }
   const preset = presetNames('languages').includes(parsed.lang) ? await loadPreset('languages', parsed.lang) : null;
   const language = preset ? preset.name : languageName(parsed.lang);
-  const brief = briefFor(parsed, found, language);
+  const brief = briefFor(parsed, surface, language);
   if (parsed.printBrief) {
     console.log(brief);
     return 0;

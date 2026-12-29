@@ -3,18 +3,11 @@
  * question, building each reading's CLI call and naming its answer file.
  * Tested by `blind-read.test.mjs`.
  *
- * The question. The plugin ships its questions in `tools/questions/` (rank,
- * section-rank, gallery, likeness, transcribe, headline, piece, section, understand,
- * readme). Five of them, headline, piece, section, understand and readme, are read by someone the
- * surface is for, and are written persona-free: `blind-read` puts the reader paragraph
- * for that question kind (the `## <kind>` section of the surface's reader paragraphs,
- * `audience/reader.md`, `surfaces.<s>.records.reader`; for readme, the README's
- * `PRODUCT.md` → „Who reads the README", `readmeReader`) in front of the body, then one
- * line naming the language (the surface's language preset). `gallery`
- * lists the verdict folders the surface's calibration gallery holds (its
- * subfolders, `verdictFoldersOf`); `transcribe` names the diacritics of the
- * language preset. A question file of the caller's own is used as written,
- * with a persona put in front only when `--reader <kind>` asks for one.
+ * The question. A question file of the caller's is the reader's whole brief, used as written.
+ * The plugin ships one, `readme` (`tools/questions/readme.md`), read by someone a README is
+ * written for and so persona-free: `blind-read` puts the README's `PRODUCT.md` → „Who reads the
+ * README" in front of the body, then one line naming the language (the surface's language
+ * preset).
  */
 import { basename, dirname, resolve } from 'node:path';
 
@@ -23,20 +16,11 @@ import { DEFAULTS } from '../../lib/defaults.mjs';
 export const DEFAULT_MODEL = 'claude-opus-5-5';
 export const DEFAULT_CONCURRENCY = 6;
 
-/** The shipped questions, by name (`tools/questions/<name>.md`). */
-export const QUESTIONS = ['rank', 'section-rank', 'gallery', 'likeness', 'transcribe', 'headline', 'piece', 'section', 'understand', 'readme'];
+/** The shipped question, `tools/questions/readme.md`. */
+export const SHIPPED = 'readme';
 
 /**
- * The question kinds read by someone the surface is for: each takes a reader paragraph,
- * from the surface's `audience/reader.md`, or for `readme` from the README's `PRODUCT.md`.
- */
-export const PERSONA_KINDS = ['headline', 'piece', 'section', 'understand', 'readme'];
-
-/** The verdict folders a gallery reading leaves out: `anchors`, filed by an earlier version, are `blind-set`'s pool. */
-const NOT_GALLERY = new Set(['anchors']);
-
-/**
- * `--question <name|file>` (required), `--reader <kind>`, `--model`, `--effort`,
+ * `--question <readme|file>` (required), `--model`, `--effort`,
  * `--concurrency`, `--out-dir`, `--print-question`, then one or more
  * `<label>=<a.png>[,<b.png>…]` groups — each group is one reading, its pictures
  * seen together by one reader. With `--print-question` no group is needed.
@@ -44,7 +28,6 @@ const NOT_GALLERY = new Set(['anchors']);
  */
 export function parseBlindReadArgs(argv) {
   let question = null;
-  let reader = null;
   let model = DEFAULT_MODEL;
   let effort = null;
   let concurrency = DEFAULT_CONCURRENCY;
@@ -57,14 +40,11 @@ export function parseBlindReadArgs(argv) {
       printQuestion = true;
       continue;
     }
-    if (['--question', '--reader', '--model', '--effort', '--concurrency', '--out-dir'].includes(arg)) {
+    if (['--question', '--model', '--effort', '--concurrency', '--out-dir'].includes(arg)) {
       const value = argv[++i];
       if (!value || value.startsWith('--')) return { error: `${arg} needs a value` };
       if (arg === '--question') question = value;
-      else if (arg === '--reader') {
-        if (!PERSONA_KINDS.includes(value)) return { error: `--reader must be one of ${PERSONA_KINDS.join(', ')}` };
-        reader = value;
-      } else if (arg === '--model') model = value;
+      else if (arg === '--model') model = value;
       else if (arg === '--effort') effort = value;
       else if (arg === '--out-dir') outDir = value;
       else {
@@ -84,43 +64,26 @@ export function parseBlindReadArgs(argv) {
     groups.push({ label, pictures: pictures.map((p) => resolve(p)) });
   }
   if (!question) {
-    return { error: `--question <name|file> is required: a shipped question (${QUESTIONS.join(', ')}) or the reader's whole brief as a file` };
+    return { error: `--question <${SHIPPED}|file> is required: the shipped question, or the reader's whole brief as a file` };
   }
   if (groups.length === 0 && !printQuestion) return { error: 'give at least one <label>=<picture>[,<picture>…]' };
-  return { question, reader, model, effort, concurrency, outDir, printQuestion, groups };
+  return { question, model, effort, concurrency, outDir, printQuestion, groups };
 }
 
 /**
- * Which question `--question` names: a shipped one by its name (`section`, or
- * `section.md`) or by its path under the questions folder, else a file of the
- * caller's. Returns `{ path, kind, shipped }`; `kind` is the shipped question's
- * name, or `reader` (from `--reader`) for a file of the caller's.
+ * Which question `--question` names: the shipped one by its name (`readme`, or `readme.md`), else
+ * a file of the caller's. Returns `{ path, shipped }`.
  * @param {string} arg
- * @param {{ questionsDir: string, cwd?: string, reader?: string|null }} where
+ * @param {{ questionsDir: string, cwd?: string }} where
  */
-export function resolveQuestion(arg, { questionsDir, cwd = process.cwd(), reader = null }) {
-  const bare = arg.replace(/\.md$/, '');
-  if (!arg.includes('/') && QUESTIONS.includes(bare)) {
-    return { path: resolve(questionsDir, `${bare}.md`), kind: reader ?? bare, shipped: true };
-  }
-  const path = resolve(cwd, arg);
-  const name = basename(path).replace(/\.md$/, '');
-  if (dirname(path) === resolve(questionsDir) && QUESTIONS.includes(name)) {
-    return { path, kind: reader ?? name, shipped: true };
-  }
-  return { path, kind: reader, shipped: false };
+export function resolveQuestion(arg, { questionsDir, cwd = process.cwd() }) {
+  if (arg.replace(/\.md$/, '') === SHIPPED) return { path: resolve(questionsDir, `${SHIPPED}.md`), shipped: true };
+  return { path: resolve(cwd, arg), shipped: false };
 }
 
-/** Whether a question of this kind is read by someone the site is for. */
-export function needsPersona(kind) {
-  return PERSONA_KINDS.includes(kind);
-}
-
-/** The line that tells a persona reader the language of what they read (`what`: the website, the README). */
-export function languageLine(preset, what = 'The website') {
-  const name = preset.name;
-  if (preset.code === 'en') return `${what} is in ${name}; quote its words exactly as they are written.`;
-  return `${what} is in ${name}; quote its words exactly as they are written, in ${name}.`;
+/** The line that tells the README's reader the language of what they read. */
+export function languageLine({ code, name }) {
+  return `The README is in ${name}; quote its words exactly as they are written${code === 'en' ? '' : `, in ${name}`}.`;
 }
 
 /**
@@ -148,92 +111,13 @@ export function readmeReader(productText) {
   return `The README you are about to read is written for this reader, and you are that reader:\n\n${text}`;
 }
 
-/** What a gallery reading says each verdict folder holds (folders not named here read by their name); `liked` is an earlier version's second folder of kept pages. */
-const KEPT = ['approved', 'liked'];
-const TURNED_DOWN_WHY = {
-  'too-analogue': 'too analogue: read as stationery or a brand from the past rather than software',
-  'wireframe-like': 'wireframe-like: read as a wireframe, a generated template or a dashboard rather than a finished site',
-};
-
-const listWords = (names) => {
-  const quoted = names.map((n) => `\`${n}\``);
-  return quoted.length > 1 ? `${quoted.slice(0, -1).join(', ')} and ${quoted.at(-1)}` : quoted[0];
-};
-
 /**
- * The verdict folders of a calibration gallery, from the names of its subfolders
- * (hidden ones skipped): the usual ones (`defaults.calibration.verdictFolders`) in
- * their order, then any other by name. A gallery with no subfolder yet — or none at
- * all (`null`) — gives the usual ones, so the question still says what each means.
- * @param {string[]|null} subfolders
+ * The shipped question as the reader's whole system prompt: who they are (`readmeReader`), the
+ * language line, then the body.
+ * @param {{ body: string, readerText: string, preset: { code: string, name: string } }} input
  */
-export function verdictFoldersOf(subfolders) {
-  const names = (subfolders ?? []).filter((n) => n && !n.startsWith('.'));
-  if (names.length === 0) return [...DEFAULTS.calibration.verdictFolders];
-  const usual = DEFAULTS.calibration.verdictFolders.filter((f) => names.includes(f));
-  const other = names.filter((n) => !usual.includes(n)).sort();
-  return [...usual, ...other];
-}
-
-/**
- * The gallery question's list of verdict folders, one Markdown bullet per kind,
- * from the gallery's verdict folders (`verdictFoldersOf`): the kept ones, the
- * references, those turned
- * down (`too-…` and `wireframe-like`, with what the less obvious names mean),
- * then any other folder by its own name. `anchors` is left out.
- * @param {string[]} verdictFolders
- */
-export function galleryFolderLines(verdictFolders) {
-  const folders = verdictFolders.filter((f) => !NOT_GALLERY.has(f));
-  const kept = folders.filter((f) => KEPT.includes(f));
-  const refs = folders.filter((f) => f === 'references');
-  const down = folders.filter((f) => f.startsWith('too-') || f === 'wireframe-like');
-  const other = folders.filter((f) => !kept.includes(f) && !refs.includes(f) && !down.includes(f));
-  const lines = [];
-  if (kept.length) lines.push(`- ${listWords(kept)} — pages the site's owner kept;`);
-  if (refs.length) lines.push("- `references` — pictures of other companies' websites chosen for their finish;");
-  if (down.length) {
-    const why = down.filter((f) => TURNED_DOWN_WHY[f]).map((f) => TURNED_DOWN_WHY[f]);
-    lines.push(`- ${listWords(down)} — pages the owner turned down for that reason${why.length ? ` (${why.join('; ')})` : ''};`);
-  }
-  for (const f of other) lines.push(`- \`${f}\` — pages the owner filed under that name, which is the owner's verdict on them;`);
-  return lines.join('\n');
-}
-
-/**
- * Replaces every `{{name}}` in a question with its value; a placeholder with no
- * value is an error naming it.
- * @param {string} text
- * @param {Record<string, string>} values
- */
-export function fillPlaceholders(text, values) {
-  return text.replace(/\{\{(\w+)\}\}/g, (_, name) => {
-    if (!(name in values)) throw new Error(`the question has a placeholder {{${name}}} the tool does not fill`);
-    return values[name];
-  });
-}
-
-/** The placeholder values of the shipped questions, from the surface (or the defaults). */
-export function questionValues({ preset, verdictFolders }) {
-  return {
-    verdictFolders: galleryFolderLines(verdictFolders),
-    diacritics: preset.diacritics.length ? ` (${preset.diacritics.join(', ')})` : '',
-    transcriptionNote: preset.transcriptionNote ? ` (${preset.transcriptionNote})` : '',
-  };
-}
-
-/**
- * The reader's whole system prompt: for a persona kind, the reader paragraph
- * (the `## <kind>` section of the surface's `audience/reader.md`, given as `readerText`) and
- * the language line in front of the body; the body alone otherwise. The body's
- * placeholders are filled from `values`.
- * @param {{ body: string, kind: string|null, readerText?: string|null, preset: { code: string, name: string }, values: Record<string, string> }} input
- */
-export function assembleQuestion({ body, kind, readerText = null, preset, values }) {
-  const filled = fillPlaceholders(body.trim(), values);
-  if (!needsPersona(kind)) return filled;
-  if (!readerText || !readerText.trim()) throw new Error(`the ${kind} question needs its reader paragraph`);
-  return `${readerText.trim()}\n\n${languageLine(preset, kind === 'readme' ? 'The README' : 'The website')}\n\n${filled}`;
+export function assembleQuestion({ body, readerText, preset }) {
+  return `${readerText.trim()}\n\n${languageLine(preset)}\n\n${body.trim()}`;
 }
 
 /**

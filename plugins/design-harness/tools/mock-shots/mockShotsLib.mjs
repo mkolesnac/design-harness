@@ -915,8 +915,8 @@ export function buildRunCode({
     '  for (const s of steps) {',
     '    await page.setViewportSize({ width: s.viewport.width, height: s.viewport.height });',
     // Load, then wait for the network to go quiet for at most ten seconds: a page
-    // that never goes quiet (analytics, a socket — most live sites the craft bar
-    // names) is captured once loaded rather than failing on the goto's timeout.
+    // that never goes quiet (analytics, a socket, as on most live
+    // sites) is captured once loaded rather than failing on the goto's timeout.
     "    const resp = await page.goto(s.url, { waitUntil: 'load' });",
     "    await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});",
     "    if (resp && resp.status() >= 400) { missing.push(resp.status() + ' ' + s.url); continue; }",

@@ -1,6 +1,6 @@
 /**
- * The image-generation keys: one file per user, outside every repository, so
- * every project, tree and worktree on the machine reads the same keys.
+ * The image-generation key: one file per user, outside every repository, so
+ * every project, tree and worktree on the machine reads the same one.
  *
  *   ~/.config/design-harness/keys.env   ($XDG_CONFIG_HOME/design-harness/keys.env where set)
  *
@@ -16,8 +16,7 @@ import { dirname, join } from 'node:path';
 
 /** The keys the file holds, with what each is for. */
 export const KEYS = {
-  OPENAI_API_KEY: "Impeccable's image generation: comps, renders, generated pieces (platform.openai.com → API keys)",
-  FAL_KEY: 'design-harness image: paintings, photographs, styles, clips (fal.ai → dashboard → keys)',
+  OPENAI_API_KEY: 'the pictures a run makes: comps, and the pictures of a page (platform.openai.com → API keys)',
 };
 
 /** The key file's path for this environment. */
@@ -69,10 +68,10 @@ export function withKeys(env = process.env, read = (p) => (existsSync(p) ? readF
 /** The file's text when it is made: every key named, none filled. */
 export function keysTemplate() {
   const lines = [
-    '# design-harness: the image-generation keys, for every project on this machine.',
-    '# Paste each key after its =, save, and tell Claude it is done. Leave a line empty',
-    '# to go without it: runs then draw what that generator would make in HTML or CSS.',
-    '# Claude never reads this file; `design-harness doctor` says which keys are set.',
+    '# design-harness: the image-generation key, for every project on this machine.',
+    '# Paste it after the =, save, and tell Claude it is done. Leave the line empty to go',
+    '# without it: a run then makes no pictures, and draws in HTML or CSS instead.',
+    '# Claude never reads this file; `design-harness doctor` says whether the key is set.',
     '',
   ];
   for (const [name, what] of Object.entries(KEYS)) lines.push(`# ${what}`, `${name}=`, '');

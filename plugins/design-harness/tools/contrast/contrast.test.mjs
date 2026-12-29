@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'vitest';
 
-import { clashes, formatPair, hexOklch, hueDistance, isLoud, normalizeHex, parseContrastArgs, ratePair, STRONG_CHROMA } from './contrastLib.mjs';
+import { clashes, contrast, formatPair, hexLuminance, hexOklch, hueDistance, isLoud, luminance, normalizeHex, parseContrastArgs, ratePair, STRONG_CHROMA } from './contrastLib.mjs';
+
+describe('luminance and contrast', () => {
+  test('match the WCAG reference values', () => {
+    expect(luminance(255, 255, 255)).toBeCloseTo(1, 5);
+    expect(luminance(0, 0, 0)).toBe(0);
+    expect(contrast(hexLuminance('#ffffff'), hexLuminance('#000000'))).toBeCloseTo(21, 5);
+    expect(contrast(hexLuminance('#099268'), hexLuminance('#ffffff'))).toBeCloseTo(3.95, 2);
+  });
+});
 
 describe('normalizeHex', () => {
   test('accepts six and three digits, with or without #, and rejects the rest', () => {

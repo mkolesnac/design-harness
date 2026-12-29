@@ -1,1 +1,0 @@
-Everything else is built here: a feature, a component, a new screen, laid out like the app's nearest screen of its kind. Where such a build needs a design decision the records do not settle, say so at the end of the reply, with the `/design-harness:improve-app` command that would settle it.

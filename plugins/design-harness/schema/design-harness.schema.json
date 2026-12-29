@@ -23,7 +23,7 @@
       "additionalProperties": false,
       "required": ["kind", "root", "records", "start", "url", "language", "checks"],
       "properties": {
-        "kind": { "description": "site: a marketing site, /design-harness:improve-site's; ui: any other web surface, /design-harness:improve-app's; readme: the repository's README as GitHub shows it, /design-harness:improve-readme's.", "type": "string", "enum": ["site", "ui", "readme"] },
+        "kind": { "description": "ui: the product's app, or another web surface people use, /design-harness:improve-app's; readme: the repository's README as GitHub shows it, /design-harness:improve-readme's. A marketing website is no surface.", "type": "string", "enum": ["ui", "readme"] },
         "root": { "description": "The surface's own folder.", "$ref": "#/$defs/relPath" },
         "records": { "description": "The folder the surface's records follow the layout under.", "$ref": "#/$defs/relPath" },
         "recordPaths": {
@@ -34,15 +34,8 @@
           "properties": {
             "product": { "$ref": "#/$defs/relPath" },
             "design": { "$ref": "#/$defs/relPath" },
-            "identity": { "$ref": "#/$defs/relPath" },
-            "facts": { "$ref": "#/$defs/relPath" },
-            "audience": { "description": "The folder of personas.md, voice.md and reader.md.", "$ref": "#/$defs/relPath" },
-            "personas": { "$ref": "#/$defs/relPath" },
-            "voice": { "$ref": "#/$defs/relPath" },
-            "reader": { "$ref": "#/$defs/relPath" },
             "calibration": { "$ref": "#/$defs/relPath" },
-            "copyExamples": { "$ref": "#/$defs/relPath" },
-            "imageStyles": { "$ref": "#/$defs/relPath" }
+            "copyExamples": { "$ref": "#/$defs/relPath" }
           }
         },
         "start": { "description": "The command that starts the dev server, run from the project root; null when the surface has none. Placeholders {port}, {tree}.", "$ref": "#/$defs/optionalCommand" },

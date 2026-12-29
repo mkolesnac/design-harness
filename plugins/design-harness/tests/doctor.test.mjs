@@ -7,7 +7,7 @@ import { main } from '../lib/cli.mjs';
 import { defaultProbe, formatDoctor, runDoctor } from '../lib/doctor.mjs';
 import { cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 
-const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'ffmpeg', 'python3', 'jq'];
+const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'python3', 'jq'];
 
 /** A probe for a machine with `onPath` installed, claude signed in or not, and the plugin's packages loading. */
 function fakeProbe({ onPath = ALL, signedIn = true, packages = true, skillIn = ['/h'], files = {} } = {}) {
@@ -35,15 +35,15 @@ const doctorWith = async (settings) => byName(await runDoctor({ pluginRoot: '/p'
 
 describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
-    const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
+    const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     expect(checks.map((c) => c.name)).toEqual([
-      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'OPENAI_API_KEY', 'FAL_KEY',
+      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'OPENAI_API_KEY',
     ]);
     expect(checks.filter((c) => c.name !== 'jq').every((c) => c.status === 'ok')).toBe(true);
     expect(byName(checks).jq).toMatchObject({ status: 'info' });
     const { lines, exitCode } = formatDoctor(checks);
     expect(exitCode).toBe(0);
-    expect(lines.at(-1)).toBe('doctor: 12 ok, 0 degraded, 0 missing');
+    expect(lines.at(-1)).toBe('doctor: 10 ok, 0 degraded, 0 missing');
     expect(lines.join('\n')).not.toContain('secret@example.com');
     expect(lines.join('\n')).not.toContain('sk-x');
   });
@@ -61,16 +61,12 @@ describe('doctor', () => {
     expect(noCli['playwright-cli skill']).toBeUndefined();
   });
 
-  test('no ffmpeg and no image keys: degraded, each line saying what is lost, exit 0', async () => {
-    const checks = await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ onPath: ALL.filter((n) => n !== 'ffmpeg') }) });
+  test('no image key: degraded, the line saying what is lost, exit 0', async () => {
+    const checks = await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     const c = byName(checks);
-    expect(c.ffmpeg).toMatchObject({ status: 'degraded', detail: 'not on PATH' });
-    expect(c.ffmpeg.without).toMatch(/animate/);
     expect(c.OPENAI_API_KEY.status).toBe('degraded');
     expect(c.OPENAI_API_KEY.without).toMatch(/no generated pictures/);
     expect(c.OPENAI_API_KEY.detail).toBe('not set: paste it after `OPENAI_API_KEY=` in /h/.config/design-harness/keys.env');
-    expect(c.FAL_KEY.status).toBe('degraded');
-    expect(c.FAL_KEY.detail).toContain('after `FAL_KEY=` in /h/.config/design-harness/keys.env');
     expect(formatDoctor(checks).exitCode).toBe(0);
   });
 
@@ -93,13 +89,10 @@ describe('doctor', () => {
     expect(formatDoctor(checks).exitCode).toBe(0);
   });
 
-  test('each key says where it was found: the environment, the key file, or fal\'s own key file', async () => {
-    const env = { OPENAI_API_KEY: 'sk-x', FAL_KEY: 'k' };
-    const c = byName(await runDoctor({ pluginRoot: '/p', env, home: '/h', probe: fakeProbe(), keysFrom: { OPENAI_API_KEY: 'keys file', FAL_KEY: 'environment' }, keysPath: '/k/keys.env' }));
-    expect(c.OPENAI_API_KEY).toMatchObject({ status: 'ok', detail: 'set in /k/keys.env' });
-    expect(c.FAL_KEY).toMatchObject({ status: 'ok', detail: 'set in the environment' });
-    const falFile = byName(await runDoctor({ pluginRoot: '/p', env: {}, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe({ files: { '/h/.config/fal/key': 'k\n' } }) }));
-    expect(falFile.FAL_KEY).toMatchObject({ status: 'ok', detail: "set in fal's key file /h/.config/fal/key" });
+  test('the key says where it was found: the environment, or the key file', async () => {
+    const found = async (from) => byName(await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x' }, home: '/h', probe: fakeProbe(), keysFrom: { OPENAI_API_KEY: from }, keysPath: '/k/keys.env' })).OPENAI_API_KEY;
+    expect(await found('keys file')).toMatchObject({ status: 'ok', detail: 'set in /k/keys.env' });
+    expect(await found('environment')).toMatchObject({ status: 'ok', detail: 'set in the environment' });
   });
 
   test('old Node, no playwright-cli, claude signed out, packages missing: missing, exit 1', async () => {
@@ -127,13 +120,13 @@ describe('doctor', () => {
   });
 
   test('the settings line: ok when version 2 holds; degraded, naming setup, when missing, version 1, invalid or stale', async () => {
-    const ok = await doctorWith({ state: 'ok', path: '/r/design-harness.json', detail: '/r/design-harness.json: version 2, web (site)' });
-    expect(ok.settings).toMatchObject({ status: 'ok', detail: '/r/design-harness.json: version 2, web (site)' });
+    const ok = await doctorWith({ state: 'ok', path: '/r/design-harness.json', detail: '/r/design-harness.json: version 2, app (ui)' });
+    expect(ok.settings).toMatchObject({ status: 'ok', detail: '/r/design-harness.json: version 2, app (ui)' });
     for (const state of ['none', 'old', 'invalid', 'stale']) {
       const c = await doctorWith({ state, path: '/r/design-harness.json', detail: `the ${state} detail` });
       expect(c.settings.status, state).toBe('degraded');
       expect(c.settings.detail, state).toContain(`the ${state} detail`);
-      expect(c.settings.without, state).toMatch(/every run writes it at its start/);
+      expect(c.settings.without, state).toMatch(/a run on one writes it at its start/);
     }
     expect((await doctorWith({ state: 'stale', path: '/r', detail: 'x' })).settings.detail).toMatch(/^stale — /);
     const records = (await doctorWith({ state: 'records', path: '/r', detail: '/r: no records for app (no PRODUCT.md)', commands: ['/design-harness:improve-app'] })).settings;
@@ -145,12 +138,12 @@ describe('doctor', () => {
   test('doctor in a project reports its settings file through the dispatcher, and makes the key file once', async () => {
     const repo = makeRepo();
     const home = tempDir('dh-home-');
-    const env = { ...process.env, HOME: home, XDG_CONFIG_HOME: '', OPENAI_API_KEY: '', FAL_KEY: '' };
+    const env = { ...process.env, HOME: home, XDG_CONFIG_HOME: '', OPENAI_API_KEY: '' };
     const keys = join(home, '.config/design-harness/keys.env');
     const out = [];
     await main(['doctor'], { pluginRoot: PLUGIN_ROOT, cwd: repo, env, out: (s) => out.push(s), err: () => {} });
-    expect(out.join('\n')).toMatch(/\[degraded\] *settings +no .*design-harness\.json: the project has no settings file yet — without it: no surface is known to a run until it is written: every run writes it at its start/);
-    expect(out[0]).toBe(`made the key file ${keys} (empty, readable by its owner alone): the image keys go there`);
+    expect(out.join('\n')).toMatch(/\[degraded\] *settings +no .*design-harness\.json: the project has no settings file yet — without it: no app or README is known to a run until it is written: a run on one writes it at its start/);
+    expect(out[0]).toBe(`made the key file ${keys} (empty, readable by its owner alone): the image key goes there`);
     expect(statSync(keys).mode & 0o777).toBe(0o600);
     expect(out.join('\n')).toMatch(/\[degraded\] *OPENAI_API_KEY +not set: paste it after/);
     writeFileSync(keys, `${readFileSync(keys, 'utf8')}\nOPENAI_API_KEY=sk-from-file\n`);

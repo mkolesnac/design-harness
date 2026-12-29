@@ -140,7 +140,7 @@ leave. A README's says none of this.
 
 ## 1 — What was there is discarded
 
-Only on „Discard it and make a new one". The creation enters its worktree now, as step 3 says, and in
+Only on „Discard it and write a new one". The creation enters its worktree now, as step 3 says, and in
 it runs `design-harness discard readme`: one commit that
 deletes what the question named and nothing else. The owner's own tree is untouched until the
 merge. Where it exits non-zero nothing is discarded: one line says why, the session leaves the worktree
@@ -158,11 +158,11 @@ and did not finish is gone on with first. Where no setup runs and the owner's wo
 about the product the records do not hold, one background agent writes it into the record that keeps
 such a thing (`docs/settings.md` → „The records"), in the worktree once there is one, and commits.
 
-A correction the owner sends, at any point of the creation, to what setup drafted, to its craft bar
-or to any fact about the product is written as
-`docs/engine/setup.md` → „Step 5 — Check, report and commit" says, in the worktree once there is
-one, so the jobs after it read the corrected records. Saved as „2 — Setup", its section naming the
-surfaces set up, the open lines of setup's report and what the owner corrected.
+A correction the owner sends, at any point of the creation, to what setup drafted or to any fact
+about the product is written as `docs/engine/setup.md` → „Step 5 — Check, report and commit" says,
+in the worktree once there is one, so the jobs after it read the corrected records. Saved as „2 —
+Setup", its section naming the surfaces set up, the open lines of setup's report and what the owner
+corrected.
 
 ## 3 — The worktree
 

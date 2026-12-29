@@ -20,7 +20,7 @@ import { pageStem } from '../mock-shots/mockShotsLib.mjs';
 
 export { pageStem };
 
-const USAGE_HINT = 'design-harness page-text --base <url> --pages /,/pricing/,… [--out <dir>] [--surface NAME]';
+const USAGE_HINT = 'design-harness page-text --base <url> --pages /,/pricing/,… [--out <dir>] [--surface NAME | --site FOLDER]';
 
 /**
  * Parse `argv` (without node and the script). Returns `{ base, pages, out }`,

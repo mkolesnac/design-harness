@@ -190,10 +190,10 @@ describe('the CLI, before any browser opens', () => {
   const repo = makeRepo({ fixture: true });
   const login = (args) => spawnSync(BIN, ['login', ...args], { cwd: repo, encoding: 'utf8' });
 
-  test('a site surface signs no one in', () => {
-    const r = login(['web', '--base', 'http://localhost:9']);
+  test('a README surface signs no one in', () => {
+    const r = login(['readme', '--base', 'http://localhost:9']);
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain('surface "web" is a site surface: a marketing site signs no one in');
+    expect(r.stderr).toContain('surface "readme" is a readme surface: only an app signs anyone in');
   });
 
   test('bad usage names the problem and the usage', () => {

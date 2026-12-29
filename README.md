@@ -1,19 +1,21 @@
 # design-harness
 
-A Claude Code plugin that makes and improves three things in a project: its marketing
-site, its app (the screens its users work in) and its README as GitHub shows it. You
-type one of seven commands in Claude Code, with what you want in your own words. Claude
-makes the change on a separate branch, checks it against photographs of the page, merges
-it into the branch you work on and gives you a link to look at. It pushes nothing.
+A Claude Code plugin that makes marketing sites, and makes and improves two more things in a
+project: its app (the screens its users work in) and its README as GitHub shows it. You type one of
+six commands in Claude Code, with what you want in your own words. Claude makes the change on a
+separate branch, checks it in a browser, merges it into the branch you work on and gives you a link
+to look at. It pushes nothing.
 
-The plugin brings the procedure (the steps every run takes), the tools for capturing,
-measuring and drawing behind one program called `design-harness`, and the commands. A
-project holds only its design records: text files that say what the product is and how it
-looks. The plugin writes them, and its one small settings file, itself.
+The plugin brings the procedure (the steps every run takes), the tools for capturing, measuring and
+drawing behind one program called `design-harness`, and the commands. A project holds only the
+design records of its app and its README: text files that say what the product is and how it looks.
+The plugin writes them, and its one small settings file, itself. Each site it makes is whole in a
+folder of its own.
 
 **How it works**, in plain words and diagrams: what each command does, what you are asked, what you
-see, what happens to a site or a README you already have, and what the plugin keeps in your project.
-Read [`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
+see, what happens to a site, an app or a README you already have, and what the plugin keeps in your
+project. Read
+[`plugins/design-harness/docs/how-it-works.md`](plugins/design-harness/docs/how-it-works.md).
 
 This repository is both the plugin and its marketplace:
 
@@ -39,9 +41,9 @@ claude plugin install design-harness@design-harness
 ```
 
 Claude Code installs the plugin's npm dependencies (`sharp`, `@resvg/resvg-js`) from its
-`package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli` and the
-`claude` CLI signed in; `ffmpeg` only for video, and `python3` only for the reference
-counts in the OpenAI image log.
+`package-lock.json`. The machine needs Node 24 or later, `git`, `playwright-cli` and the `claude`
+CLI signed in. For a README it also needs GitHub's `gh`, signed in; `python3` is used only for the
+reference counts in the OpenAI image log.
 
 ## Set a project up
 
@@ -52,7 +54,7 @@ you want:
 /design-harness:improve-app the invoice list is heavy
 ```
 
-or, for a project with no site, no app or no README yet:
+or, for a new site, or for a project with no app or no README yet:
 
 ```
 /design-harness:create-site
@@ -60,60 +62,49 @@ or, for a project with no site, no app or no README yet:
 /design-harness:create-readme
 ```
 
-The first time a command is about your site, your app or your README, it sets that one
-up before it starts, then goes on with your request. It works in an existing project or,
-with the three create commands, in an empty one. Setup:
+The first time a command is about your app or your README, it sets that one up before it starts,
+then goes on with your request. It works in an existing project or, with the three create commands,
+in an empty git repository. Setup:
 
-1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's
-   packages, `ffmpeg` through Homebrew), and stops only on what you must do yourself;
-2. **asks for the image keys**, which you paste into one file of your own,
-   `~/.config/design-harness/keys.env`, shared by every project on the machine
-   (`OPENAI_API_KEY` for comps and renders, `FAL_KEY` for paintings, photographs and
-   clips). Claude never reads that file and never asks for a key in the conversation.
-   Without the keys, runs draw those pictures in HTML or CSS. For a new app they are not
-   asked for, because its pictures are drawn in code;
-3. **finds the surfaces** (a surface is one thing design runs work on: your site, your app
-   or your README): each folder with a web framework or design records. It asks
-   only what it cannot tell from the code, for example what a folder is that holds both a
-   marketing site and an app;
-4. **writes the records** of the surface you asked about. A marketing site's come from
-   its own pages and a few questions, a new one's from a few questions, while its
-   pages are built on an Astro site `create-site` starts. An app's are drafted from its
-   code (who uses it, what it is for, its design system as built), and the report lists what
-   it understood, for you to correct.
-   A new app's are drafted from what you typed, and `create-app` starts one with React
-   and Vite where the project has no framework of its own. A README's are drafted from
-   the project;
+1. **checks the machine** and fixes what it can (the playwright-cli skill, the plugin's packages),
+   and stops only on what you must do yourself;
+2. **asks for the image key**, for a README: an OpenAI key of your own, which you paste into one
+   file, `~/.config/design-harness/keys.env`, shared by every project on the machine
+   (`OPENAI_API_KEY`). Claude never reads that file and never asks for a key in the conversation.
+   Without the key, and always for an app, pictures are drawn in code;
+3. **finds the surfaces** (a surface is one thing design runs keep records of: your app or your
+   README): each folder with a web framework or design records. It asks only what it cannot tell
+   from the code, for example what a folder is that holds both marketing pages and an app;
+4. **writes the records** of the surface you asked about. An app's are drafted from its code (who
+   uses it, what it is for, its design system as built), and the report lists what it understood,
+   for you to correct. A new app's are drafted from what you typed, and `create-app` starts one with
+   React and Vite where the project has no framework of its own. A README's are drafted from the
+   project;
 5. **checks it all and commits what it wrote** on the branch you are on, because a design
    run works on a copy of the project made from a commit. It pushes nothing.
 
-For the same reason, commit your own changes to a page, a screen, the README or your product's
-notes before you ask for work on them: a run that finds some uncommitted names the files and
-stops before it starts.
+For the same reason, commit your own changes to a screen, the README or your product's notes before
+you ask for work on them: a run that finds some uncommitted names the files and stops before it
+starts.
+
+A site needs no such setup. `create-site` checks the machine and the image key, asks a few questions
+about your product and builds an Astro site in a new folder of the project.
 
 Nothing needs configuring, inspecting or validating by hand.
 
 ## What a project holds
 
-Its **records**, per surface, under the surface's records folder: by default the
-surface's own folder. Setup writes them and the runs keep them up to
-date:
+An app's **records**, in the app's own folder by default. Setup writes them and the runs keep them
+up to date:
 
 ```
-PRODUCT.md              who it is for, what may be claimed, Voice, the trust list,
-                        "What binds every design direction", "The craft bar",
-                        "Design-run instructions"
-DESIGN.md               the look as built (or the app's design rules), in the DESIGN.md format
-IDENTITY.md             marketing sites only: the pages, what every page keeps, what may vary
-product-facts.md        the stamp line, what the product does, may claim, never does
-audience/personas.md    persona cards
-audience/voice.md       optional: the counted voice digest
-audience/reader.md      who the test readers read as (other Claudes who read a page fresh)
+PRODUCT.md              who uses it and for what, "What binds every design direction",
+                        "The craft bar", "Design-run instructions"
+DESIGN.md               the app's design rules, in the DESIGN.md format
 calibration/            the gallery: README.md and one folder per verdict
-copy-examples/<lang>.md native headings and leads, filled by the first run that needs them
 copy-examples/interface/<lang>.md
-                        native labels and interface sentences, filled likewise
-image-styles/           <style>.json and <style>/refs/
+                        real labels and interface sentences from products first built in the
+                        language, filled by the first run that needs them
 ```
 
 A README's records are two, in `docs/readme/` by default: its `PRODUCT.md` (who reads
@@ -121,21 +112,22 @@ the README, what they must be able to do after reading, what may be claimed, the
 pictures it shows) and its `DESIGN.md` (the pictures' light and dark colours and their
 fonts), with its pictures beside them in `pictures/`.
 
-Two sections of `PRODUCT.md` are yours to extend:
+Two sections of an app's `PRODUCT.md` are yours to extend:
 
-- **"The craft bar"**: the sites the surface's craft is held to, one URL per bullet,
-  with your reason where you have one (`- https://example.com/ — why`). Setup takes the sites
-  you name, or takes two that suit the product from the plugin's own list of very well-made ones, names them
-  in its report, and records why each suits.
-- **"Design-run instructions"**: the project's own rules that every run of the surface
-  follows. A bullet binds the whole run; a rule under a heading naming a step
-  (`### 3 — Diagnose`) binds that step. It names the project's other files a run must
-  read, the accounts an app is captured as, and anything else that is the project's
-  alone. A run that learns such a rule offers to write it there.
+- **"The craft bar"**: the apps yours is measured by, one URL per bullet, with your reason where you
+  have one (`- https://example.com/ — why`). It is empty unless you name some.
+- **"Design-run instructions"**: the project's own rules that every run of the surface follows. A
+  bullet binds the whole run; a rule under a heading naming a step (`### 3 — Diagnose`) binds that
+  step. It names the project's other files a run must read, the accounts an app is captured as, and
+  anything else that is the project's alone. A run that learns such a rule offers to write it there.
 
-The project also holds **`design-harness.json`**, written by the plugin and never by
-hand. It says where each surface lives, how it is started and its language. Every key,
-the records and the plugin's defaults are listed in
+**A site** has no records. Everything that belongs to it is in its own folder, whose `CLAUDE.md`
+tells any later Claude session what its pages are for, what is true of the product and which
+examples are made up.
+
+The project also holds **`design-harness.json`**, written by the plugin and never by hand. It says
+where the app and the README live, how the app is started and in which language each is written.
+Every key, the records and the plugin's defaults are listed in
 `plugins/design-harness/docs/settings.md`.
 
 ## The commands
@@ -144,26 +136,27 @@ You type these in a Claude Code session in the project. There are no others:
 
 | Command | What it does |
 |---|---|
-| `/design-harness:create-site` | makes a new marketing site from nothing, every page, on one branch |
+| `/design-harness:create-site` | makes a new marketing site from nothing, every page, in a folder of its own. Typed again, it makes another beside it |
 | `/design-harness:create-app` | makes a new app's main screens, in a look of their own, working in the browser on sample records. It makes no backend. If you have an app, it gives it a new look and keeps what it does |
 | `/design-harness:create-readme` | writes a new README for the repository from nothing |
-| `/design-harness:improve-site` | typed alone: brings the site back in step with the product, then reviews the whole site and fixes what it finds. With words: does what they ask |
 | `/design-harness:improve-app` | typed alone: reviews the whole app and fixes what its screens share. With words: improves the screen they name or describe |
 | `/design-harness:improve-readme` | typed alone: corrects what is no longer true in the README and reviews it. With words: does what they ask as well |
 | `/design-harness:lessons` | writes what your corrections taught Claude into the records, on your yes |
 
-What follows a command is only words, such as `the price card's text is too small`,
-`pricing` or `the yearly price is now $130`. There are no options. If the project has
-several sites or apps, name the one you mean.
+What follows a command is only words, such as `the invoice list is heavy`, `/invoices` or `a calmer
+look`. There are no options. If the project has several apps, name the one you mean.
 
 - **An improve command** keeps the look of what you have. It makes one version of each
   change and never asks you to pick between designs. It is not saved: if it is cut short,
   type it again.
-- **A create command** draws a new look. For a site you pick it from three; for an app
-  Claude picks it. If there is a site or a README already, it asks whether to stop or to
-  discard the old one, and says what would be deleted. An app is never discarded:
-  `create-app` gives it a new look, which you see on two or three screens before the rest is
-  changed. A create command saves its work as it goes: type it again to go on.
+- **A create command** draws a new look. For a site you pick it from three; for an app Claude picks
+  it. A site never replaces another: the new one gets its own folder and takes nothing from the old
+  one. If there is a README already, the command asks whether to stop or to discard it, and says
+  what would be deleted. An app is never discarded: `create-app` gives it a new look, which you see
+  on two or three screens before the rest is changed. A create command saves its work as it goes:
+  type it again to go on.
+- **To change a finished site**, no command is needed. Ask Claude in plain words, such as `the
+  yearly price is now $130`.
 
 Each run merges its work into your branch once it is finished and checked, just before it
 reports. The report says so and gives you a preview link. If the merge can't be made, for
@@ -173,39 +166,56 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 10.x
+## Upgrading from 11.x
 
-11.0.0 makes a new site in a much shorter way. The settings file and the records stay as they are.
+From 12.0.0 on, `create-site` never touches a website you have: each run makes another one in a
+folder of its own. There is no command to improve a website any more. What 11.x wrote for your app
+and your README stays as it is.
 
 - **What is different:**
-  - `create-site` builds three homepages, you pick one, and all other pages are then built at the same
-    time to match it. Before, each page was planned, built and reviewed one after another. Pages are
-    now checked once, for what is broken or untrue, and nobody reviews their design. `improve-site`
-    adds a page to a site the same way.
-  - One instruction file is gone. Its name for the command `design-harness docs path` was
-    `site/structure`. The new one is `site/create`.
-  - Three commands that only the old way used are gone: `design-harness concept-seed`,
-    `design-harness sellers` and `design-harness page-set`. So is the question `visit` of
-    `design-harness blind-read`.
-- **What to change:** if a command, a skill, an agent or a hook of yours names something from that
-  list, take it out. If the "Design-run instructions" of your site's `PRODUCT.md` say how a new page
-  is to be made, know that a new page no longer follows them: say it in your words when you type the
-  command. Nothing else needs a change.
-- **An unfinished new site** that 10.x saved can't be continued. Finish it before you upgrade, or
+  - `create-site` always makes a new site, in a folder of its own (`site`, then `site-2` and so on).
+    It never asks to discard a site you have, and takes nothing from it.
+  - `improve-site` is gone. Ask Claude in plain words for a change to a site.
+  - A site has no records and no entry in `design-harness.json`. An entry with `"kind": "site"` is
+    passed over with a warning, and goes the next time the plugin writes the file. `create-site`
+    leaves one notes file in each site's folder instead, its `CLAUDE.md`.
+  - These commands are gone: `design-harness app-reel`, `blind-set`, `composite-masked`,
+    `craft-bar`, `depth`, `footage`, `glare`, `image`, `lightest-pixel`, `nbsp-diff` and
+    `page-mock`. A tool that needs to know a site is given its folder with `--site <folder>`, no
+    longer `--surface <name>`.
+  - `design-harness blind-read` knows one question by name, `readme`; any other is a file of yours.
+    `design-harness evaluate-copy` is always given its `--context` and its `--rules-file`.
+    `design-harness discard` and `sync-check` work on a README alone.
+  - The names `engine/directions`, `site/copy`, `site/core`, `site/facts`, `site/graphics`,
+    `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/pictures`, `site/readings`,
+    `site/records`, `site/setup`, `site/sync`, `site/verification` and `site/voice` of
+    `design-harness docs path` are gone.
+  - The key `FAL_KEY` and the program `ffmpeg` are no longer used.
+- **What to change:**
+  - If a command, a skill, an agent or a hook of yours names something from that list, take it out.
+  - Make `<!-- design-harness:site -->` the first line of the `CLAUDE.md` in the folder of a site
+    you have, so that the plugin knows what the folder is; make that file if there is none. Delete
+    the section between the two `design-harness:everyday` lines about the site, which still names
+    the old command.
+- **What you can delete:** the notes an earlier version kept about a site, once you have moved what
+  you want to keep into that `CLAUDE.md`. They are the site's `PRODUCT.md`, `DESIGN.md` and
+  `IDENTITY.md`, and the `audience`, `calibration` and `image-styles` folders. If you have an app,
+  keep its own notes and the file of product facts, which it may use.
+- **An unfinished new site** that 11.x saved can't be continued. Finish it before you upgrade, or
   start it fresh.
-- **To upgrade:** move the pin to `11.0.0`, if your project has one ("Pin a version", below), and
+- **To upgrade:** move the pin to `12.0.0`, if your project has one ("Pin a version", below), and
   fetch the new version ("Update", below).
 
-### From 9.x or earlier
+### From 10.x or earlier
 
-The step from 9.x to 10.x is described in the README of the last 10.x version. On the repository's
-GitHub page, open "Tags", pick the newest tag that starts with `10.` and follow "Upgrading from 9.x"
-in its README, then come back here. That section also says where the steps before it are.
+The step from 10.x to 11.x is described in the README of the last 11.x version. On the repository's
+GitHub page, open "Tags", pick the newest tag that starts with `11.` and follow "Upgrading from
+10.x" in its README, then come back here. That section also says where the steps before it are.
 
 ## Choose how your project gets new versions
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version tag, such
-as `11.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a GitHub workflow
+as `12.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a GitHub workflow
 (`.github/workflows/tag-version.yml`) runs the plugin's tests on every push and adds the tag once
 they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub
 page, under "Tags".
@@ -215,9 +225,9 @@ The numbers work like this:
 - **The middle number** goes up with every push.
 - **The first number** goes up when a push breaks something a project may rely on, which is the list
   "Pin a version" (below) points to. The person who makes such a change also writes a section in
-  this README, named after the version it replaces, like "Upgrading from 10.x" above. That new
+  this README, named after the version it replaces, like "Upgrading from 11.x" above. That new
   section is what tells the workflow to raise the first number. The middle number then starts again
-  at 0, as in `11.0.0`.
+  at 0, as in `12.0.0`.
 - **The last number** is always 0.
 
 A project chooses one of three ways to take the plugin:
@@ -245,7 +255,7 @@ here) or to a full commit ID:
 {
   "extraKnownMarketplaces": {
     "design-harness": {
-      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "11.0.0" }
+      "source": { "source": "github", "repo": "mkolesnac/design-harness", "ref": "12.0.0" }
     }
   },
   "enabledPlugins": { "design-harness@design-harness": true }
@@ -254,16 +264,15 @@ here) or to a full commit ID:
 
 To follow `main` instead, leave the `"ref"` out.
 
-Your project's own commands, skills, agents and hooks may start the plugin's skills and
-call its commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a
-project may rely on" lists. That list covers the seven commands, what a run gives back,
-the `design-harness` tools, the doc names, the settings file, the records and the steps
-a rule in your records can be filed under. Nothing on it is renamed, removed or given
-another meaning within a major version (the first number of the tag), so moving to a
-newer tag with the same first number never breaks such a reference. A new major version
-comes with an "Upgrading from" section here that names each change. Anything not on the
-list, such as a heading or a numbered item inside a procedure doc, or what a design run
-does along the way, can change in any release. Don't copy it into your project's files.
+Your project's own commands, skills, agents and hooks may start the plugin's skills and call its
+commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a project may rely on"
+lists. That list covers the six commands, what a run gives back, the `design-harness` tools, the doc
+names, the settings file, the records and the steps a rule in your records can be filed under.
+Nothing on it is renamed, removed or given another meaning within a major version (the first number
+of the tag), so moving to a newer tag with the same first number never breaks such a reference. A
+new major version comes with an "Upgrading from" section here that names each change. Anything not
+on the list, such as a heading or a numbered item inside a procedure doc, or what a design run does
+along the way, can change in any release. Don't copy it into your project's files.
 
 ## Update
 
@@ -286,13 +295,10 @@ Claude Code session uses the version they fetched.
 
 ## Calibration
 
-The copy evaluator (`design-harness evaluate-copy`) is uncalibrated for a language until
-the surface's copy examples for it, the record `copy-examples/<lang>.md`, exist (real
-headings and leads from sites first written in that language) and a run has compared the
-evaluator's verdicts with them. For an app's labels, the file it is calibrated by is
-`copy-examples/interface/<lang>.md` (real labels from products first built in that
-language). Until then, treat its verdicts in that language as a second opinion, not a
-gate.
+The evaluator of an app's labels (`design-harness evaluate-copy --labels`) is uncalibrated for a
+language until the app's examples for it, `copy-examples/interface/<lang>.md`, exist (real labels
+from products first built in that language) and a run has compared the evaluator's verdicts with
+them. Until then, treat its verdicts in that language as a second opinion, not a gate.
 
 ## Develop
 
@@ -304,11 +310,10 @@ tests pass, and that merge counts as the push that gets a version tag.
 
 ### What you need
 
-To work in your own clone, you need write access to this repository on GitHub, and what
-an installed plugin needs (see "Install" above): Node 24 or later, `git`, `playwright-cli`
-and the `claude` CLI signed in. The tests also need `ffmpeg`. The GitHub CLI, `gh`, signed
-in, lets Claude open your pull requests; without it, Claude gives you a link that opens
-one. A cloud session has the repository, Node and `ffmpeg` already.
+To work in your own clone, you need write access to this repository on GitHub, and what an installed
+plugin needs (see "Install" above): Node 24 or later, `git`, `playwright-cli` and the `claude` CLI
+signed in. The GitHub CLI, `gh`, signed in, lets Claude open your pull requests; without it, Claude
+gives you a link that opens one. A cloud session has the repository and Node already.
 
 ### Run the tests
 
@@ -376,10 +381,10 @@ Apache-2.0, with a `NOTICE` that says what was taken and what changed
   ported from Impeccable's engine; each file says what it was derived from and what
   changed;
 - the docs rewritten from Impeccable's guides, each saying what it was derived from:
-  `plugins/design-harness/docs/engine/assessments.md`, `refuse.md`, `directions.md` and `fixes.md`,
-  the last look at a finished page (`plugins/design-harness/docs/site/last-pass.md`),
-  the "`DESIGN.md`" section of `docs/engine/setup.md`, and the design principles of an app's screens
-  (the section "An app's screens" of `docs/ui/core.md`).
+  `plugins/design-harness/docs/engine/assessments.md`, `refuse.md` and `fixes.md`, the last look at
+  a finished page (`plugins/design-harness/docs/site/last-pass.md`), the "`DESIGN.md`" section of
+  `docs/engine/setup.md`, and the design principles of an app's screens (the section "An app's
+  screens" of `docs/ui/core.md`).
 
 The methods in `plugins/design-harness/docs/engine/methods.md` are adapted from Intent
 (github.com/ghaida/intent, CC0-1.0).

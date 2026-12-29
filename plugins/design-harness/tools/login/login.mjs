@@ -208,7 +208,7 @@ async function main() {
   const found = await resolveSurface({ surface: opts.surface });
   if (!found) throw new HarnessError('no settings file: write it first, as docs/settings.md → „Writing the settings" says (login signs in to a surface it names)');
   const s = found.surface;
-  if (s.kind !== 'ui') throw new HarnessError(`surface "${found.name}" is a ${s.kind} surface: a marketing site signs no one in (login is for ui surfaces)`);
+  if (s.kind !== 'ui') throw new HarnessError(`surface "${found.name}" is a ${s.kind} surface: only an app signs anyone in (login is for ui surfaces)`);
   const signInPath = opts.path ?? s.signIn;
   if (!signInPath) {
     throw new HarnessError(

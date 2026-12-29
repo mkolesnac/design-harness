@@ -12,16 +12,14 @@
  *
  * Exit codes: 0 written · 1 bad arguments, a missing file or a picture that could not be read.
  *
- * The pure half is `prepareWebLib.mjs` (arguments) and `tools/image/imageLib.mjs` (pixels),
- * tested by `prepare-web.test.mjs`.
+ * The pure half is `prepareWebLib.mjs`, tested by `prepare-web.test.mjs`.
  */
 import { existsSync, mkdirSync, statSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 import { runMain } from '../../lib/browser/surface.mjs';
 import { loadSharp } from '../../lib/deps.mjs';
-import { clearFaintAlpha, detectPaperColour, stretchPixels, whiteStretchMultipliers } from '../image/imageLib.mjs';
-import { parsePrepareWebArgs } from './prepareWebLib.mjs';
+import { clearFaintAlpha, detectPaperColour, parsePrepareWebArgs, stretchPixels, whiteStretchMultipliers } from './prepareWebLib.mjs';
 
 async function main() {
   const opts = parsePrepareWebArgs(process.argv.slice(2));

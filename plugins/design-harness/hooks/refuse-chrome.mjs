@@ -3,7 +3,7 @@
 // `playwright-cli` and the `design-harness` capture tools instead. What counts, why, and the escape
 // hatch (DESIGN_HARNESS_ALLOW_CHROME=1): `lib/hooks/chromeLib.mjs`, tested in `chrome.test.mjs` beside it.
 //
-// A no-op in a cloud session and in a project without design-harness.json (lib/hooks/gate.mjs).
+// A no-op in a cloud session, and without design-harness.json or a saved run (lib/hooks/gate.mjs).
 // Exit 2 with the reason on stderr blocks the call and tells the agent what to use; anything else
 // is silent. Any failure to read the input exits 0 — this hook must never block on its own error.
 

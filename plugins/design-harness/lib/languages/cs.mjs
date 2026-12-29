@@ -9,10 +9,6 @@
 export default {
   code: 'cs',
   name: 'Czech',
-  /** Marks a transcription of lettering must keep exactly as drawn, letter by letter. */
-  diacritics: ['ř', 'í', 'á', 'ú', 'ů', 'ě', 'š', 'č', 'ž', 'ý', 'é', 'ň', 'ť', 'ď'],
-  /** How a face may draw a mark, for the transcription question (or null). */
-  transcriptionNote: 'many serif faces draw the caron of ď and ť as a short stroke beside the letter',
   nbspRules: [
     {
       id: 'one-letter-word',
@@ -44,10 +40,6 @@ export default {
    * copy evaluator's own (Dr, Mr, Prof …).
    */
   abbreviations: ['MUDr', 'MDDr', 'MVDr', 'RNDr', 'PharmDr', 'PhDr', 'JUDr', 'Ing', 'Mgr', 'Bc', 'doc', 'např', 'tzv', 'tj', 'resp', 'odst', 'písm', 'č'],
-  /** The font subset a face must carry to set the language. */
-  glyphSubset: 'latin-ext',
-  /** Letters a face must carry; many faces lack ě ř ů ť ď ň. */
-  requiredGlyphs: 'áčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ',
   /**
    * Route names that mean the sign-in page, for `design-harness setup`'s `signIn`
    * (compared without case, accents, hyphens or underscores).

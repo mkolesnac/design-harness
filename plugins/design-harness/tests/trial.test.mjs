@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, comparePage, compareSheets, copyName, fixtureSets, identityFor, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, restamp, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, textToHtml, trialFolder, UsageError, verdict } from './trialLib.mjs';
+import { assignLabels, BARS, commitLine, compareSheets, copyName, fixtureSets, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, trialFolder, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -30,7 +30,7 @@ describe('parseArgs', () => {
     });
     expect(parseArgs(['prepare', '--kind', 'look', '--base', 'main', '--intent', 'improves', '--out', 'd', '--samples', '2']).samples).toBe(2);
     expect(parseArgs(['prepare', '--kind', 'page', '--base', 'main', '--intent', 'improves', '--out', 'd']).samples).toBe(2);
-    expect(parseArgs(['prepare', '--kind', 'picture', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
+    expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'HEAD', '--intent', 'no-harm', '--out', 'd', '--samples', '3']).samples).toBe(3);
     expect(parseArgs(['prepare', '--kind', 'readme', '--base', 'main', '--intent', 'improves', '--out', 'd']).kind).toBe('readme');
     expect(() => parseArgs(['prepare', '--kind', 'arguments', '--base', 'main', '--intent', 'improves', '--out', 'd'])).toThrow(/--kind is one of/);
   });
@@ -77,25 +77,6 @@ describe('parseArgs', () => {
 });
 
 describe('the scratch project', () => {
-  test('restamp moves the fixture facts\' stamp to the scratch commit', () => {
-    const facts = readFileSync(join(FIXTURE_PROFILE, 'docs', 'product-facts.md'), 'utf8');
-    const out = restamp(facts, '2026-12-11', 'abcdef123');
-    expect(out).toContain('Verified against the code: 2026-12-11, at commit abcdef123');
-    expect(out).not.toContain('0a1b2c3d4');
-    expect(() => restamp('# Facts\n', '2026-12-11', 'abc')).toThrow(/stamp/);
-  });
-  test('identityFor empties the identity of its pages and its look for a look trial, and leaves it as built for a page trial', () => {
-    const identity = readFileSync(join(FIXTURE_PROFILE, 'site', 'IDENTITY.md'), 'utf8');
-    const headings = (t) => t.split('\n').filter((l) => /^#{1,2} /.test(l));
-    expect(identity).toContain('| Homepage | `/` |');
-    const opened = identityFor('look', identity);
-    expect(headings(opened)).toEqual(headings(identity));
-    expect(opened).not.toContain('| Homepage |');
-    expect(opened).toMatch(/^- \*\*Fixed\*\* — nothing yet\.$/m);
-    expect(opened).toMatch(/## Built so far\n\nNothing built in a look yet\.\n$/);
-    expect(identityFor('page', identity)).toBe(identity);
-    expect(() => identityFor('look', '# The site\n')).toThrow(/no „Pages" section/);
-  });
   test("a README trial opens the fixture README's top picture, so the stage renders two directions; the diagram and the rest stay", () => {
     const product = readFileSync(join(FIXTURE_PROFILE, 'docs', 'readme', 'PRODUCT.md'), 'utf8');
     const out = readmeProductForTrial(product);
@@ -108,9 +89,8 @@ describe('the scratch project', () => {
     expect(() => readmeProductForTrial(out)).toThrow(/nothing to open/);
     expect(() => readmeProductForTrial('# The README\n')).toThrow(/no „## Pictures"/);
   });
-  test('fixtureSets serves the fixture site from the arm\'s own plugin root for both surfaces', () => {
+  test('fixtureSets serves the fixture site from the arm\'s own plugin root for the app', () => {
     const sets = fixtureSets('/r');
-    expect(sets).toContain('web.start=/r/bin/design-harness static-server /r/tests/fixtures/site --port {port}');
     expect(sets).toContain('app.start=/r/bin/design-harness static-server /r/tests/fixtures/site --port {port}');
     expect(sets).toContain('app.urlCommand=null');
   });
@@ -193,8 +173,8 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
       expect(existsSync(join(out, copy, '.git'))).toBe(false);
     }
     expect(readFileSync(join(out, 'plugin-2', 'tests', 'trial.mjs'), 'utf8')).toBe(readFileSync(SCRIPT, 'utf8'));
-    expect(existsSync(join(out, 's1', 'project', 'site', 'DESIGN.md'))).toBe(false);
-    expect(readFileSync(join(out, 's1', 'project', 'site', 'IDENTITY.md'), 'utf8')).toContain('Nothing built in a look yet.');
+    expect(existsSync(join(out, 's1', 'project', 'site'))).toBe(false);
+    expect(existsSync(join(out, 's1', 'project', 'app', 'PRODUCT.md'))).toBe(true);
 
     expect(trial('run', out, '--model', 'm', '--effort', 'high').stderr).toContain('holds no input yet');
     writeFileSync(join(out, 'input', 'input.md'), 'The homepage.');
@@ -338,21 +318,7 @@ describe('the blind pick', () => {
   });
 });
 
-describe('the page two texts are judged on', () => {
-  test('textToHtml draws headings, lists, rules, tables and paragraphs, and shows HTML as text', () => {
-    expect(textToHtml('# The verdicts\n\n**Headline:** Bill a *whole* job\n\n- one\n- two\n  goes on\n\n1. first\n\n---\n')).toBe(
-      '<h2>The verdicts</h2>\n<p><strong>Headline:</strong> Bill a <em>whole</em> job</p>\n<ul><li>one</li><li>two goes on</li></ul>\n<ol><li>first</li></ol>\n<hr>',
-    );
-    expect(textToHtml('| a | b |\n|---|---|')).toBe('<pre>| a | b |\n|---|---|</pre>');
-    expect(textToHtml('<script>x</script> & `a < b`')).toBe('<p>&lt;script&gt;x&lt;/script&gt; &amp; <code>a &lt; b</code></p>');
-  });
-  test('comparePage sets X beside Y, a row per sample', () => {
-    const page = comparePage({ X: ['x one', 'x two'], Y: ['y one', 'y two'] });
-    const at = ['Version X</h1>', 'Version Y</h1>', 'x one', 'y one', 'x two', 'y two'].map((t) => page.indexOf(t));
-    expect(at.every((i) => i > 0)).toBe(true);
-    expect(at).toEqual([...at].sort((a, b) => a - b));
-  });
-
+describe('the page live pages are judged on', () => {
   /** A trial of two samples per arm, each sheet holding `files` (a path with a folder makes that folder). */
   const blindTrial = (...files) => {
     const dir = mkdtempSync(join(tmpdir(), 'trial-blind-'));
@@ -374,14 +340,6 @@ describe('the page two texts are judged on', () => {
     return { dir, printed };
   };
   const shownIn = (html) => JSON.parse(/const shown = (.*);/.exec(html)[1]);
-  test('blind writes the page for texts, prints it last, and it does not say which arm is which', () => {
-    const { dir, printed } = blindTrial('verdicts.md');
-    const page = join(dir, 'blind', 'compare.html');
-    expect(printed).toHaveLength(5);
-    expect(printed.at(-1)).toBe(page);
-    expect(readFileSync(page, 'utf8')).not.toMatch(/base|change/);
-    rmSync(dir, { recursive: true });
-  });
   test('blind writes a page that switches between live pages, and it does not say which arm is which', () => {
     const { dir, printed } = blindTrial('page.html');
     const page = join(dir, 'blind', 'compare.html');
@@ -389,7 +347,7 @@ describe('the page two texts are judged on', () => {
     expect(existsSync(join(dir, 'blind', 'X-2', '01.html'))).toBe(true);
     const html = readFileSync(page, 'utf8');
     expect(shownIn(html)).toEqual({ 'X-1': ['01.html'], 'X-2': ['01.html'], 'Y-1': ['01.html'], 'Y-2': ['01.html'] });
-    expect(html).not.toMatch(/base|change|still|interactive/);
+    expect(html).not.toMatch(/base|change|still/);
     expect(html.match(/data-n=/g)).toHaveLength(2);
     expect(html).toMatch(/<div hidden>Item/);
     rmSync(dir, { recursive: true });

@@ -19,10 +19,10 @@ function plugin(files) {
 
 describe('docReads', () => {
   test('one call for a doc that fits, in the order named, a doc named twice once, and a skill by its folder', () => {
-    const root = plugin({ 'docs/site/core.md': 'a\nb\n', 'docs/engine/steps.md': 'c\n', 'skills/improve-site/SKILL.md': 'd\n' });
-    expect(docReads(root, ['skills/improve-site', 'site/core', 'engine/steps.md', 'docs/site/core.md', 'skills/improve-site/SKILL.md'])).toEqual([
-      { path: join(root, 'skills/improve-site/SKILL.md'), offset: 1, limit: 1 },
-      { path: join(root, 'docs/site/core.md'), offset: 1, limit: 2 },
+    const root = plugin({ 'docs/readme/core.md': 'a\nb\n', 'docs/engine/steps.md': 'c\n', 'skills/improve-readme/SKILL.md': 'd\n' });
+    expect(docReads(root, ['skills/improve-readme', 'readme/core', 'engine/steps.md', 'docs/readme/core.md', 'skills/improve-readme/SKILL.md'])).toEqual([
+      { path: join(root, 'skills/improve-readme/SKILL.md'), offset: 1, limit: 1 },
+      { path: join(root, 'docs/readme/core.md'), offset: 1, limit: 2 },
       { path: join(root, 'docs/engine/steps.md'), offset: 1, limit: 1 },
     ]);
     expect(() => docReads(root, ['skills/nope'])).toThrow(/no skill/);

@@ -6,7 +6,7 @@
 // comment line `measure cannot: <reason>` and passes. Files under the project's `scripts/` folders
 // and tests are never judged.
 //
-// A no-op in a cloud session and in a project without design-harness.json (lib/hooks/gate.mjs).
+// A no-op in a cloud session, and without design-harness.json or a saved run (lib/hooks/gate.mjs).
 // Exit 2 with the reason on stderr blocks the call and tells the agent what to run; anything else
 // is silent. Any failure to read the input exits 0 — this hook must never block on its own error.
 

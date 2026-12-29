@@ -9,8 +9,8 @@
  *             (its hooks are Node, and python3 for the image-spend hook's parser) and
  *             which is shown only for scripts of a project's own
  *
- * The image keys are read from the environment, then from the user's key file
- * (lib/keys.mjs), which `doctor` makes, empty, where there is none; a key's value
+ * The image key is read from the environment, then from the user's key file
+ * (lib/keys.mjs), which `doctor` makes, empty, where there is none; its value
  * is never printed, only where it was found.
  *
  * Inside a project, a last line reports its settings file (design-harness.json):
@@ -128,7 +128,7 @@ export async function runDoctor({
   onPath('git', { status: 'missing', without: 'no project root, main tree or worktree state; every command that reads the settings fails', versionArgs: ['--version'] });
   const playwrightCli = onPath('playwright-cli', {
     status: 'missing',
-    without: 'no browser captures or measurements (mock-shots, app-shots, measure, page-mock, detect-overlay, site-walks, find-path, craft-bar)',
+    without: 'no browser captures or measurements (mock-shots, app-shots, measure, detect-overlay, load-speed, find-path)',
     versionArgs: ['--version'],
   });
   // The skill playwright-cli ships, installed where Claude Code finds skills: the
@@ -150,7 +150,7 @@ export async function runDoctor({
 
   const claude = probe.which('claude', env);
   if (!claude) {
-    add('claude', 'missing', 'not on PATH', 'no blind reads or copy evaluation (blind-read, blind-set, find-path, evaluate-copy call `claude -p`)');
+    add('claude', 'missing', 'not on PATH', 'no blind reads or copy evaluation (blind-read, find-path, evaluate-copy call `claude -p`)');
   } else {
     const r = probe.run(claude, ['auth', 'status', '--json'], { env });
     let loggedIn = false;
@@ -163,7 +163,7 @@ export async function runDoctor({
       // not JSON: treated as signed out below
     }
     if (loggedIn) add('claude', 'ok', `signed in${method} (${claude})`);
-    else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, blind-set, find-path, evaluate-copy call `claude -p`)');
+    else add('claude', 'missing', `not signed in: run \`claude auth login\` (${claude})`, 'no blind reads or copy evaluation (blind-read, find-path, evaluate-copy call `claude -p`)');
   }
 
   // A README run sees its README as GitHub shows it: md-preview renders it through
@@ -177,11 +177,6 @@ export async function runDoctor({
     else add('gh', 'degraded', `not signed in: run \`gh auth login\` (${gh})`, noGh);
   }
 
-  onPath('ffmpeg', {
-    status: 'degraded',
-    without: 'no video: `image animate` and `image finish` cannot encode clips and `composite-masked` cannot write one; still pictures are unaffected',
-    versionArgs: ['-version'],
-  });
   // Only the image-spend hook calls python3, to read which generate-image calls a command
   // made. Without it every image is still logged (a background command that names
   // generate-image is queued whether or not it runs it), without its reference count.
@@ -204,26 +199,18 @@ export async function runDoctor({
   for (const pkg of ['sharp', '@resvg/resvg-js']) {
     const r = await probe.loadFromPlugin(pluginRoot, pkg);
     if (r.ok) add(pkg, 'ok', `${r.version}, loads from the plugin's node_modules`);
-    else add(pkg, 'missing', `${r.error}; run \`npm ci\` in ${pluginRoot}`, 'no image processing (crop, contrast, lightest-pixel, option-sheet, prepare-web, composites, SVG previews)');
+    else add(pkg, 'missing', `${r.error}; run \`npm ci\` in ${pluginRoot}`, 'no image processing (crop, vision, option-sheet, prepare-web, SVG previews)');
   }
 
-  // The keys: from the environment, or from the user's key file (lib/keys.mjs),
+  // The key: from the environment, or from the user's key file (lib/keys.mjs),
   // which the dispatcher has already added to `env`; `keysFrom` says which.
   const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');
   const fill = (name) => `not set: paste it after \`${name}=\` in ${keysPath}`;
   if ((env.OPENAI_API_KEY || '').trim() !== '') add('OPENAI_API_KEY', 'ok', where('OPENAI_API_KEY'));
-  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no Impeccable image generation: comps are skipped, new homepages are planned without a drawing and have no generated pictures, generated pieces drawn in HTML (docs/site/graphics.md → „Without image generation")');
-
-  // fal's own key file (~/.config/fal/key) still counts, after the environment and ours.
-  const falFile = join(home, '.config', 'fal', 'key');
-  let fal = null;
-  if ((env.FAL_KEY || '').trim() !== '') fal = where('FAL_KEY');
-  else if (probe.exists(falFile) && probe.readFile(falFile).trim() !== '') fal = `set in fal's key file ${falFile}`;
-  if (fal) add('FAL_KEY', 'ok', fal);
-  else add('FAL_KEY', 'degraded', fill('FAL_KEY'), 'no `design-harness image` (generate, adopt, train, animate): what it would make falls back as docs/site/graphics.md → „Without image generation" says');
+  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no generated pictures: looks are chosen without comps, and a new homepage is planned without a drawing and has none');
 
   if (settings) {
-    const fix = 'no surface is known to a run until it is written: every run writes it at its start';
+    const fix = 'no app or README is known to a run until it is written: a run on one writes it at its start, and a website needs none';
     if (settings.state === 'ok') add('settings', 'ok', settings.detail);
     else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
     else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);

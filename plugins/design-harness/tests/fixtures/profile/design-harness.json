@@ -1,32 +1,12 @@
 {
   "version": 2,
   "surfaces": {
-    "web": {
-      "kind": "site",
-      "root": "site",
-      "records": "site",
-      "recordPaths": {
-        "facts": "docs/product-facts.md",
-        "audience": "docs/design/audience",
-        "calibration": "docs/design/site-calibration",
-        "copyExamples": "docs/design/copy-examples",
-        "imageStyles": "docs/design/image-styles"
-      },
-      "start": "npm --prefix site run dev -- --port {port}",
-      "url": "http://localhost:{port}",
-      "urlCommand": null,
-      "language": "en",
-      "checks": ["npm --prefix site run check", "npm --prefix site test", "npm --prefix site run build"],
-      "signIn": null
-    },
     "app": {
       "kind": "ui",
       "root": "app",
       "records": "app",
       "recordPaths": {
-        "facts": "docs/product-facts.md",
-        "copyExamples": "docs/design/copy-examples",
-        "imageStyles": "docs/design/image-styles"
+        "copyExamples": "docs/design/copy-examples"
       },
       "start": "npm --prefix app run dev -- --port {port}",
       "url": "http://localhost:{port}",

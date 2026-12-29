@@ -1,10 +1,8 @@
 /**
  * The pure half of `evaluate-copy`: reading its arguments and the copy file,
  * cutting the copy into sentences, or into a screen's set of labels (`--labels`), the
- * brief (for the site, built round the reader and the voice cut from the surface's
- * PRODUCT.md and the product's paragraph, or `--context`; for any other text and for a
- * screen's labels, round `--context` and the rules `--rules-file` holds, or its
- * `--rules-section`), the request per sentence or per screen, and the reading and
+ * brief (round `--context` and the rules `--rules-file` holds, or its `--rules-section`),
+ * the request per sentence or per screen, and the reading and
  * printing of the model's replies. No process spawning and no file reads here;
  * the CLI does both. Tested by `evaluate-copy.test.mjs`.
  *
@@ -40,13 +38,6 @@ export const DEFAULT_MAX_REQUESTS = 150;
  */
 export const DEFAULT_CONCURRENCY = 24;
 
-/**
- * What a run judges: the marketing site's copy (`site`), unless `--rules-file` names
- * the rules of another kind of text (`rules`), or `--labels` reads a screen's labels as
- * a set by those rules (`labels`).
- */
-export const DEFAULT_MODE = 'site';
-
 /** Language names the brief uses for codes without a preset; any other value is taken as the language's name as given. */
 const LANGUAGES = {
   cs: 'Czech',
@@ -69,23 +60,20 @@ export function languageName(code) {
 }
 
 /**
- * Reads `[--lang <code>] [--context <text>] [--rules-file <path> [--rules-section <heading>]]
+ * Reads `--context <text> --rules-file <path> [--rules-section <heading>] [--lang <code>]
  * [--labels] [--model m] [--runs n] [--effort e] [--max-requests n] [--out file]…
  * [--concurrency n] [--print-brief] <copy.txt… | ->`. `defaults` come from the settings: the language
  * (`surfaces.<s>.language`), the model (`defaults.copy.model`) and the cap
  * (`defaults.copy.maxRequests`).
  *
- * `--context` says what the text is; for the site's copy it stands in for the product's
- * paragraph. `--rules-file` judges another kind of text than the site's (a support reply,
- * an e-mail, the product's own screens) by the rules that file holds — its
- * `--rules-section` (a heading, `## Voice`), else the whole file — and then needs
- * `--context`. `--labels` reads each section of the copy file as one screen's labels, all
- * judged in one call as interface text, and so needs `--rules-file` and `--context` too.
+ * `--context` says what the text is (a lead on the product's screen, an e-mail, a support
+ * reply), and `--rules-file` names the file whose rules it is judged by: its
+ * `--rules-section` (a heading, `## Voice`), else the whole file. `--labels` reads each
+ * section of the copy file as one screen's labels, all judged in one call as interface text.
  * Several copy files are judged together; `--out` is then given once per file, in the
  * files' order, or not at all.
  * Returns `{ lang, mode, model, outs, concurrency, runs, effort, maxRequests, files,
- * printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `site`, with
- * `--rules-file` `rules`, and with `--labels` `labels`.
+ * printBrief, context, rulesFile, rulesSection }` or `{ error }`; `mode` is `rules`, or with `--labels` `labels`.
  * @param {string[]} argv
  * @param {{ lang?: string|null, model?: string|null, maxRequests?: number }} [defaults]
  */
@@ -146,15 +134,15 @@ export function parseCopyArgs(argv, defaults = {}) {
   if (!lang) return { error: '--lang is required (for example --lang de): the evaluator judges the copy as that language' };
   if (!model) return { error: '--model is required outside a project (defaults.copy.model names it)' };
   if (rulesSection && !rulesFile) return { error: '--rules-section needs --rules-file (the file the section is read from)' };
-  if (labels && !rulesFile) return { error: "--labels needs --rules-file: a screen's labels are judged as interface text, by the rules its writers follow" };
-  if (rulesFile && !context) return { error: '--rules-file needs --context: what the text is, in a sentence (a support reply to a customer who wrote in about an invoice)' };
+  if (!rulesFile) return { error: '--rules-file is required: the file whose rules the text is judged by' };
+  if (!context) return { error: '--context is required: what the text is, in a sentence (a support reply to a customer who wrote in about an invoice)' };
   if (files.length === 0 && !printBrief) return { error: 'give the copy file (or - for stdin)' };
   if (files.includes('-') && files.length > 1) return { error: '- (stdin) is read alone, not beside other copy files' };
   if (outs.length > 0 && files.length > 0 && outs.length !== files.length) {
     return { error: `--out is given once per copy file, in the files' order: ${files.length} copy file(s), ${outs.length} --out` };
   }
   if (new Set(outs).size !== outs.length) return { error: '--out names one file twice: each copy file needs its own' };
-  const mode = labels ? 'labels' : rulesFile ? 'rules' : DEFAULT_MODE;
+  const mode = labels ? 'labels' : 'rules';
   return { lang, mode, model, outs, concurrency, runs, effort, maxRequests, files, printBrief, context, rulesFile, rulesSection };
 }
 
@@ -282,15 +270,6 @@ export function labelSets(sections) {
 }
 
 /**
- * The language a sentence of the site may carry a construction over from: English, or —
- * when the site is in English — any other.
- * @param {string} language the copy's language name
- */
-export function siteSourceLanguage(language) {
-  return language === 'English' ? 'another language' : 'English';
-}
-
-/**
  * The second question every brief asks, apart from the translation question and held to its
  * rule — a „yes" names the pattern: would a reader sense that a language model wrote this.
  * The patterns are the reader's alone. No writer is handed them or told to sound human, which
@@ -322,60 +301,6 @@ text goes back to its writer, so answer "yes" to either only when you can name w
 JSON only.`;
 
 /**
- * The brief every sentence of the site is judged by: who reads it (the reader section of
- * the surface's PRODUCT.md), the house voice (its voice section), what the product is (the
- * product facts → „In one paragraph", or the run's `--context`) and the one test — would a native
- * copywriter in this language have written this sentence — asked as two deciding questions:
- * is it carried over from another language, and does it read as written by a language model
- * (`generatedQuestion`). It names no rejected wording
- * and no candidate to beat, so a sentence is never judged by comparison.
- * @param {{ language: string, audience: string, voice: string, context: string }} input
- */
-export function copyBrief({ language, audience, voice, context }) {
-  const source = siteSourceLanguage(language);
-  return `You are a senior native ${language} copywriter and editor. You have written marketing copy for
-software companies in ${language} for years, and you read with a native speaker's ear: you notice at once a
-sentence that is grammatical but that no native writer would produce — a construction carried over from
-${source}, a calque, an unnatural word order, a noun chain, officialese, a word in the wrong register, a
-pronoun or phrase that sounds translated.
-
-The copy is from the marketing website of this product:
-${context}
-
-Who reads it:
-${audience}
-
-The house voice the site holds itself to:
-${voice}
-
-You get ONE sentence of the site, and the rest of its section as context. Judge only that sentence, on its
-own: whether a native ${language} copywriter writing for this reader would have written it this way. The
-context is there so you understand what the sentence refers to; do not judge it, and do not judge the
-sentence by how it compares with anything else. Correct facts are not your concern; keep the meaning.
-
-Return:
-- "verdict": "natural" (a native copywriter could have written it as it stands), "awkward" (understandable,
-  but a native writer would not put it this way) or "unnatural" (reads as translated, or wrong);
-- "problems": the exact words that are off, each with why, in English (empty when natural);
-- "translated": "yes" when a native ${language} reader would sense this sentence was carried over from ${source}
-  or written by someone who is not a native speaker — a construction, idiom, word order or turn of phrase of
-  ${source} in ${language} words; "no" when it reads as written in ${language} from the start, even if you would
-  polish it. Register, tone, word choice you would merely improve and fit for the reader are not translation;
-- "carried_over": when "translated" is "yes", the exact words that give it away and the pattern of ${source}
-  behind them; otherwise an empty string;
-${generatedQuestion(language)}
-- "rewrite": how a native ${language} copywriter would say this same sentence for this reader, in ${language}.
-  If the sentence is already how you would write it, return it unchanged. Do not shorten, add claims or
-  polish for its own sake. ${REWRITE_RULE};
-- "difference": "none" (unchanged), "minor" (punctuation, or one word swapped for a near-synonym) or
-  "material" (a different construction, word order or wording a reader would notice);
-- "back_translation": a close, literal English translation of the ORIGINAL sentence (not of your rewrite),
-  keeping its structure, so a reader without ${language} sees what it actually says;
-- "rewrite_back_translation": the same for your rewrite.
-${DECIDING_RULE}`;
-}
-
-/**
  * The languages a text judged by its own rules (`--rules-file`) may carry a construction
  * over from: English (when
  * the text is not in English), and the product's own language when the text is in another,
@@ -393,14 +318,16 @@ export function sourceLanguages(language, productLanguage) {
 
 /**
  * The brief the sentences of a text judged by its own rules are read by (`--rules-file`):
- * the same one test as the site's — would a native writer in this language have written
- * it, as the same two deciding questions — asked of a native writer of that kind of text, with `--context` saying what the
+ * the one test — would a native writer in this language have written it, asked as two
+ * deciding questions: is it carried over from another language, and does it read as written
+ * by a language model (`generatedQuestion`) — put to a native writer of that kind of text, with `--context` saying what the
  * text is, the rules (`--rules-section` of the file, else the whole file) as the rules its
  * writers follow, the languages its constructions may be carried over from, and the
- * product's on-screen labels (in the product's language) and its name left unjudged.
- * @param {{ language: string, rules: string, context: string, productName: string|null, productLanguage: string }} input
+ * product's on-screen labels (in the product's language) and its name left unjudged. It names no
+ * rejected wording and no candidate to beat, so a sentence is never judged by comparison.
+ * @param {{ language: string, rules: string, context: string, productLanguage: string }} input
  */
-export function modeBrief({ language, rules, context, productName, productLanguage }) {
+export function modeBrief({ language, rules, context, productLanguage }) {
   const sources = sourceLanguages(language, productLanguage);
   return `You are a senior native ${language} writer. For years you have written this kind of text in ${language}
 for a software company whose staff all speak ${language} natively, and you read with a native speaker's ear: you
@@ -416,7 +343,7 @@ ${rules}
 
 The product's screens, buttons and fields named in the text in quotation marks, and menu paths with arrows
 („Settings → New item"), are what the reader sees on screen, which is in ${productLanguage}: they stay as written
-and are not judged.${productName ? ` Neither is the product name ${productName}.` : ''}
+and are not judged. Neither is the product's name.
 
 You get ONE sentence of the text, and the rest of the text as context. Judge only that sentence, on its own:
 whether a native ${language} writer of this text, writing to this reader, would have written it this way. The
@@ -455,9 +382,9 @@ ${DECIDING_RULE}`;
  * missing its verb; read as a set, the labels also show a clash — one thing named two
  * ways, two forms of address, two ways of capitalising — which is advice (`problems` and
  * the rewrite, so an `edit`), never a FAIL.
- * @param {{ language: string, rules: string, context: string, productName: string|null, productLanguage: string }} input
+ * @param {{ language: string, rules: string, context: string, productLanguage: string }} input
  */
-export function labelsBrief({ language, rules, context, productName, productLanguage }) {
+export function labelsBrief({ language, rules, context, productLanguage }) {
   const sources = sourceLanguages(language, productLanguage);
   return `You are a senior native ${language} interface writer. For years you have written the words of software
 screens in ${language} — buttons, field labels, column headings, tabs, menu entries, status tags, screen
@@ -471,7 +398,9 @@ The screen: ${context}
 The rules its writers follow, including who reads it (they may be written in another language — judge the
 ${language} labels by native ${language} usage, not by them):
 ${rules}
-${productName ? `\nThe product name ${productName} is not judged.\n` : ''}
+
+The product's name is not judged.
+
 You get the labels of ONE screen to judge, numbered, and the screen's other labels as context. Labels are short
 by convention: a noun names a screen, a column or a field, a verb and its object a button, an adjective or a
 participle a status. Never mark a label down for being short or for having no verb. Judge each label on its own:

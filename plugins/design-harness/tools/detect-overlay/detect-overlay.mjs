@@ -9,9 +9,9 @@
  *   design-harness detect-overlay --base http://localhost:4321 \
  *        --pages /,/pricing/,/features/invoices/ --out <scratch>/assessment-b \
  *        [--viewports 1366x768,390x844] [--rules-off id,id] [--session NAME] [--wait 3000]
- *        [--surface NAME] [--signed-out]
+ *        [--surface NAME | --site FOLDER] [--signed-out]
  *
- * Defaults from the settings (`--surface`, else the first `site` surface): the viewports are `surfaces.<s>.viewports.default`,
+ * Defaults from the settings (`--surface`, or `--site` for a website; else the settings file's first surface): the viewports are `surfaces.<s>.viewports.default`,
  * the dev chrome of the surface's framework preset is hidden, and the rules of
  * `defaults.detector.off` are switched off, on a `ui` surface with those of
  * `defaults.detector.offOnUi` (`--rules-off` names the list instead;
@@ -66,7 +66,7 @@ import {
 } from './detectOverlayLib.mjs';
 
 const USAGE =
-  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--rules-off id,id] [--session NAME] [--wait MS] [--surface NAME] [--signed-out]';
+  'usage: design-harness detect-overlay --base http://host:port --pages /,/a/ --out DIR [--viewports 1366x768,390x844] [--rules-off id,id] [--session NAME] [--wait MS] [--surface NAME | --site FOLDER] [--signed-out]';
 
 /** Impeccable's in-page detector, as the plugin carries it. */
 const DETECT_JS = join(dirname(fileURLToPath(import.meta.url)), 'detect.js');

@@ -30,7 +30,6 @@ const SCANNED = [
   'skills/create-site',
   'skills/improve-app',
   'skills/improve-readme',
-  'skills/improve-site',
   'skills/lessons',
     'agents/dry-run-walker.md',
   'agents/page-builder.md',

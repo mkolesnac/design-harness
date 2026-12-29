@@ -1,6 +1,6 @@
 ---
 name: page-builder
-description: Designs and builds one whole page of a website from a short request, a description of the product and, for a homepage, a direction. Started by the making of a new site alone, one for each of its homepages and one for each other page (docs/site/create.md), and for a page an improve run is asked to add, never to change a page that exists.
+description: Designs and builds one whole page of a website from a short request, a description of the product and, for a homepage, a direction. Started by the making of a new site alone, one for each of its homepages and one for each other page (docs/site/create.md), never to change a page that exists.
 tools: Bash, Read, Edit, Write
 model: inherit
 effort: high

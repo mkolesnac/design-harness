@@ -29,8 +29,7 @@ export const DEFAULT_WAIT_MS = 1200;
 
 /**
  * An element that plays by itself stops while the pointer or the focus is on it, and plays
- * again no sooner than `RESUME_MS` after they leave (`docs/site/interactive.md` → „How it
- * behaves"). `HOLD_MS` is how far apart the two pictures of a held state are taken, shorter
+ * again no sooner than `RESUME_MS` after they leave. `HOLD_MS` is how far apart the two pictures of a held state are taken, shorter
  * than that, so a stop that holds shows them alike; a pause is pictured `RESUME_MS` and more
  * after the focus has left its control, so the element would have played again by then.
  */
@@ -44,8 +43,7 @@ export const RESUME_MS = 3000;
 export const REST_APART_MS = 2500;
 
 /**
- * A step an element plays by itself is told over 500 to 1600 ms (`docs/site/interactive.md` →
- * „A step it plays by itself is told, not switched"), mostly; its longest motion under
+ * A step an element plays by itself is told over 500 to 1600 ms, mostly; its longest motion under
  * `SWITCH_MS` is a switch, a miss, and one between the two a `look`. A step is waited for
  * `STEP_WATCH_MS` at most.
  */
@@ -484,8 +482,7 @@ export function judge(passes, between, area, { moves = false } = {}) {
   const notes = [];
   const passed = [];
   const { mouse } = passes;
-  // It plays by itself: two pictures at rest differ. It may (docs/site/interactive.md → „How it
-  // behaves"), but then it stops while it is used, and its uses are read from it held.
+  // It plays by itself: two pictures at rest differ. It may, but then it stops while it is used, and its uses are read from it held.
   const plays = changed(mouse.rest, mouse.restAgain);
   const firstFrame = mouse.shots[0].frame;
   /** What one change does past the calm limits, `say` putting its share of the window in words. */

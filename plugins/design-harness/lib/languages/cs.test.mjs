@@ -23,9 +23,6 @@ describe('language presets', () => {
   test('every preset carries the same keys', () => {
     const keys = (p) => Object.keys(p).sort();
     expect(keys(cs)).toEqual(keys(en));
-    expect(cs.requiredGlyphs).toContain('ř');
-    expect(cs.diacritics).toContain('ů');
-    expect(en.requiredGlyphs).toBe('');
   });
 
   test('every preset names its sign-in route words and its common words', () => {

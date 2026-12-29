@@ -4,7 +4,7 @@
  * styles and scripts it asks for, and the places its jump links land on.
  *
  * Usage:
- *   design-harness link-check --surface <s> [--base http://localhost:4321] \
+ *   design-harness link-check (--surface <s> | --site <folder>) [--base http://localhost:4321] \
  *     [--start /,/new/] [--external [--own-host <domain>|none]] [--max 500] [--out FILE.json]
  *
  * It starts at `--start` (the front page), reads each page's HTML as served (no browser)

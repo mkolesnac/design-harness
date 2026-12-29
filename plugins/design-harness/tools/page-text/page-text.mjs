@@ -5,7 +5,7 @@
  *
  * Usage:
  *   design-harness page-text --base http://localhost:4321 \
- *     --pages /,/pricing/,/features/invoices/ [--out <dir>] [--surface NAME]
+ *     --pages /,/pricing/,/features/invoices/ [--out <dir>] [--surface NAME | --site FOLDER]
  *
  * For each page: its path and HTTP status, `<title>`, then what stands for the page
  * outside the site: its meta description (what a search result shows), its browser-tab
@@ -22,7 +22,7 @@
  *
  * It fetches the HTML (no browser), so it reads what the page ships, not what
  * CSS hides; the framework preset's dev-only pieces (a dev toolbar) are
- * stripped first, as `page-mock` strips them. Use it on this worktree's own dev server,
+ * stripped first. Use it on this worktree's own dev server,
  * never the project's deployed site; it also reads another site's words.
  *
  * Exit codes: 0 every page read · 1 bad arguments or an invalid settings file · 2 a

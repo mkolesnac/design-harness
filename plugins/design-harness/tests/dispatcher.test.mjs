@@ -34,7 +34,7 @@ function fakePlugin() {
   writeFileSync(join(root, 'docs', 'site', 'core.md'), '# core\n');
   mkdirSync(join(root, 'tools'));
   const record = (via) =>
-    `require('node:fs').writeFileSync(process.argv[2], JSON.stringify({ via: '${via}', args: process.argv.slice(3), cwd: process.cwd(), root: process.env.DESIGN_HARNESS_PLUGIN_ROOT, keys: [process.env.OPENAI_API_KEY ?? null, process.env.FAL_KEY ?? null] }));\n` +
+    `require('node:fs').writeFileSync(process.argv[2], JSON.stringify({ via: '${via}', args: process.argv.slice(3), cwd: process.cwd(), root: process.env.DESIGN_HARNESS_PLUGIN_ROOT, keys: [process.env.OPENAI_API_KEY ?? null] }));\n` +
     'process.exit(Number(process.env.FAKE_EXIT || 0));\n';
   writeFileSync(join(root, 'tools', 'rec.cjs'), record('node'));
   writeFileSync(join(root, 'tools', 'rec-sh.cjs'), record('sh'));
@@ -196,11 +196,13 @@ describe('main', () => {
     const { root, tools } = fakePlugin();
     const home = tempDir('dh-home-');
     mkdirSync(join(home, '.config', 'design-harness'), { recursive: true });
-    writeFileSync(join(home, '.config', 'design-harness', 'keys.env'), 'OPENAI_API_KEY=from-file\nFAL_KEY=fal-file\n');
+    writeFileSync(join(home, '.config', 'design-harness', 'keys.env'), 'OPENAI_API_KEY=from-file\n');
     const outFile = join(tempDir(), 'rec.json');
-    const env = { PATH: process.env.PATH, HOME: home, FAL_KEY: 'fal-env' };
+    const env = { PATH: process.env.PATH, HOME: home };
     expect((await run(['rec-node', outFile], { pluginRoot: root, tools, env })).code).toBe(0);
-    expect(JSON.parse(readFileSync(outFile, 'utf8')).keys).toEqual(['from-file', 'fal-env']);
+    expect(JSON.parse(readFileSync(outFile, 'utf8')).keys).toEqual(['from-file']);
+    expect((await run(['rec-node', outFile], { pluginRoot: root, tools, env: { ...env, OPENAI_API_KEY: 'from-env' } })).code).toBe(0);
+    expect(JSON.parse(readFileSync(outFile, 'utf8')).keys).toEqual(['from-env']);
   });
 
   test('config subcommands and flags are checked', async () => {
@@ -213,12 +215,12 @@ describe('main', () => {
 
   test('config show prints JSON with --json and key: value lines without', async () => {
     const repo = makeRepo({ fixture: true });
-    const json = await run(['config', 'show', '--surface', 'web', '--json', '--port', '4000'], { cwd: repo });
+    const json = await run(['config', 'show', '--surface', 'readme', '--json', '--port', '4000'], { cwd: repo });
     expect(json.code).toBe(0);
     const config = JSON.parse(json.out);
-    expect(config.surfaces.web.url).toBe('http://localhost:4000');
-    const text = await run(['config', 'show', '--surface=web'], { cwd: repo });
-    expect(text.out.split('\n')).toContain(`surfaces.web.records.product: ${join(repo, 'site/PRODUCT.md')}`);
+    expect(config.surfaces.readme.url).toBe('http://localhost:4000');
+    const text = await run(['config', 'show', '--surface=app'], { cwd: repo });
+    expect(text.out.split('\n')).toContain(`surfaces.app.records.product: ${join(repo, 'app/PRODUCT.md')}`);
   });
 
   test('config show checks first: it has git ignore the run folders once, and exits 1 saying what to do on an error', async () => {
@@ -226,12 +228,12 @@ describe('main', () => {
     const first = await run(['config', 'show'], { cwd: repo });
     expect(first.code).toBe(0);
     expect(first.err).toContain('git now ignores .design-harness/, .playwright-cli/, .claude/worktrees/ in this clone');
-    const again = await run(['config', 'show', '--surface', 'web'], { cwd: repo });
+    const again = await run(['config', 'show', '--surface', 'readme'], { cwd: repo });
     expect(again.err).not.toContain('git now ignores');
     expect(again.code).toBe(0);
     expect(again.out).toMatch(/^imageKeys\.OPENAI_API_KEY: (true|false)$/m);
     rmSync(join(repo, 'app/PRODUCT.md'));
-    const otherSurface = await run(['config', 'show', '--surface', 'web'], { cwd: repo });
+    const otherSurface = await run(['config', 'show', '--surface', 'readme'], { cwd: repo });
     expect(otherSurface.code).toBe(0);
     expect(otherSurface.err).not.toContain('no records');
     const whole = await run(['config', 'show'], { cwd: repo });
@@ -247,19 +249,19 @@ describe('main', () => {
     expect(stale.code).toBe(1);
     expect(stale.err).toMatch(/is out of date \(\d+ problems?\); write it again as docs\/settings\.md → „Writing the settings" says:/);
     expect(stale.err).toContain('surfaces.app.root:');
-    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 2, surfaces: { web: { kind: 'site' } } }));
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ version: 2, surfaces: { app: { kind: 'ui' } } }));
     const bad = await run(['config', 'show'], { cwd: repo });
     expect(bad.code).toBe(1);
-    expect(bad.err).toContain('surfaces.web.root: required key missing');
+    expect(bad.err).toContain('surfaces.app.root: required key missing');
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
     const old = await run(['config', 'show'], { cwd: repo });
     expect(old.code).toBe(1);
     expect(old.err).toMatch(/version: is a version-1 settings file .*\(setup replaces it\)/);
   });
 
-  test('imageKeys says whether each key is set, never its value; fal\'s own key file counts', () => {
-    expect(imageKeys({ HOME: '/h', OPENAI_API_KEY: 'sk', FAL_KEY: ' ' }, () => false)).toEqual({ OPENAI_API_KEY: true, FAL_KEY: false });
-    expect(imageKeys({ HOME: '/h' }, (p) => p === '/h/.config/fal/key', () => 'k\n')).toEqual({ OPENAI_API_KEY: false, FAL_KEY: true });
+  test('imageKeys says whether each key is set, never its value', () => {
+    expect(imageKeys({ OPENAI_API_KEY: 'sk' })).toEqual({ OPENAI_API_KEY: true });
+    expect(imageKeys({ OPENAI_API_KEY: ' ' })).toEqual({ OPENAI_API_KEY: false });
   });
 
   test('parseShowArgs', () => {
@@ -291,15 +293,15 @@ describe('main', () => {
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     const { port } = server.address();
     try {
-      const up = await run(['config', 'show', '--surface', 'web', '--port', String(port), '--wait', '5'], { cwd: repo });
+      const up = await run(['config', 'show', '--surface', 'readme', '--port', String(port), '--wait', '5'], { cwd: repo });
       expect(up.code).toBe(0);
-      expect(up.out).toContain(`surfaces.web.url: http://localhost:${port}`);
+      expect(up.out).toContain(`surfaces.readme.url: http://localhost:${port}`);
     } finally {
       await new Promise((r) => server.close(r));
     }
-    const down = await run(['config', 'show', '--surface', 'web', '--port', String(port), '--wait', '1'], { cwd: repo });
+    const down = await run(['config', 'show', '--surface', 'readme', '--port', String(port), '--wait', '1'], { cwd: repo });
     expect(down.code).toBe(1);
-    expect(down.err).toContain(`nothing answered at surfaces.web.url (http://localhost:${port}) within 1 s`);
+    expect(down.err).toContain(`nothing answered at surfaces.readme.url (http://localhost:${port}) within 1 s`);
   }, 15000);
 });
 

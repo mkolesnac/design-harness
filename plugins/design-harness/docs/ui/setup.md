@@ -33,13 +33,15 @@ reading.
 
 One `AskUserQuestion` call, or none where nothing is left to ask. A question the code has a reading
 for (items 1 and 2) is not asked: its reading, marked „(from the code)", stands in the setup's
-report, where a word of the owner's corrects it. The questions offer „Leave it open" last. Typing goes under „Other", as
-`docs/site/setup.md` → S1 → „Typing goes under Other" says: each question's text says what to type
-there, and a question with no reading and no other option offers „I'll type it under Other" before
-„Leave it open".
+report, where a word of the owner's corrects it. The questions offer „Leave it open" last.
 
-1. **Who uses it.** „Who uses `<root>/`, and in which roles? Type your own under
-   Other." — the code's reading (the roles it checks, the screens each reaches).
+**Typing goes under Other.** Each question's text says what to type there. The tool takes no question
+with one option, so one with no reading and no other option offers „I'll type it under Other" before
+„Leave it open"; its description says that picking it leaves the question open and that the answer is
+typed under Other instead. Words that only decline („I don't know") leave it open too.
+
+1. **Who uses it.** „Who uses `<root>/`, and in which roles? Type your own under Other." — the
+   code's reading (the roles it checks, the screens each reaches).
 2. **What it is for.** „What is `<root>/` for — the one job its main screen does? Type
    your own under Other." — the code's reading (the landing route and what it shows).
 3. **How runs sign in** — asked only where `surfaces.<u>.signIn` names a sign-in page.
@@ -111,9 +113,7 @@ there, and a question with no reading and no other option offers „I'll type it
   only — „# Calibration gallery", then one line saying the owner's reactions are filed
   here as pictures, one folder per verdict, made when the first picture is filed
   (`/design-harness:lessons`). No verdict folder is made.
-- **No product facts, persona cards or readers' paragraphs**: they are a site's. A line
-  of the app that states a fact of the product's domain rests on the source „Design-run
-  instructions" name, else on the code (`docs/ui/core.md` → 4).
+
 - **No interface examples**: `copy-examples/interface/` stays absent — the first
   product-UI run in the language fills it.
 
@@ -122,18 +122,19 @@ there, and a question with no reading and no other option offers „I'll type it
 For `/design-harness:create-app`, in place of U1 and U2. There is no code to read a user from, so the
 app is understood from the owner's words, and what they leave out is drafted, never asked.
 
-1. **What it is for** is read in the brief, the README, the product facts, the marketing site's
-   `PRODUCT.md`, and the code of a backend the project has (its schema, its API). Only where none of
-   them says it, one question: „What should the app do, and for whom? One or two sentences are enough,
-   or the path of a file that describes it. Type it under Other." — „I'll type it under Other", then
-   „Stop here for now": the job then returns that under `FOR THE CALLER:`, and the creation throws its
-   record away (`design-harness run discard <its id>`) and ends with one line. „I'll type it under
-   Other" picked with nothing typed is asked once more, then read as that.
+1. **What it is for** is read in the brief, the README, the project's website
+   (`docs/engine/setup.md` → „What a setup covers"), and the code of a backend the project has (its
+   schema, its API). Only where none of them says it, one question: „What should the app do, and for
+   whom? One or two sentences are enough, or the path of a file that describes it. Type it under
+   Other." — „I'll type it under Other", then „Stop here for now": the job then returns that under
+   `FOR THE CALLER:`, and the creation throws its record away (`design-harness run discard <its
+   id>`) and ends with one line. „I'll type it under Other" picked with nothing typed is asked once
+   more, then read as that.
 2. **Drafted from that**, each line marked „(drafted by Claude, `<today>`)" where nothing states it:
    who uses it and in which roles, the one job its main screen does, where and how often it is used,
-   on which screens, and its language (the site's, else that of the owner's words; where the plugin
-   has no preset for it, `en` in the settings alone, the report saying that a preset is missing). No
-   figure, price, customer or feature is drafted that no source names.
+   on which screens, and its language (the website's, else that of the owner's words; where the
+   plugin has no preset for it, `en` in the settings alone, the report saying that a preset is
+   missing). No figure, price, customer or feature is drafted that no source names.
 3. **The folder.** The framework's starter where the project holds one, used as it is. Else a new
    folder, `app` unless the owner's words name another (where it is taken, `web-app`, `web-app-2` and
    so on), made from the project root with the package manager the project uses:

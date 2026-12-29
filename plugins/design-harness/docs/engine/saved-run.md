@@ -21,9 +21,9 @@ another window. With none, it goes on and says nothing of it. Where the owner as
 to go on with one that has already reported, `run list --all` names it.
 
 **The question.** Where there is one, one `AskUserQuestion` call, one question, asked before any
-other, written for an owner who may have forgotten it: „You have unfinished work: `<what, in
-plain words>`, from `<when>`. `<What is done, and what the owner picked>`. `<What is left>`. Go on with it?" — no
-step numbers, no file names. Its options:
+other, written for an owner who may have forgotten it: „You have unfinished work: `<what, in plain
+words>`, from `<when>`. `<What is done, and what the owner picked>`. `<What is left>`. Go on with
+it?" — no step numbers, no file names. Its options:
 
 - „Continue (Recommended)" — its description names the step it goes on at, in plain words →
   „Going on with a run", below;
@@ -33,18 +33,21 @@ step numbers, no file names. Its options:
   <id>`, then the creation starts from its beginning, with the words typed now, or, with none, the
   saved request;
 - „Something else" — „This work stays saved, and you start on another request." → the saved
-  creations stay, and this one starts from its beginning with the words it was typed with.
+  creations stay, and this one starts from its beginning with the words it was typed with. For a
+  site it reads „Make another site" — „This work stays saved, and you start on a new site beside
+  it."
 
 **Where there are several**, the options are the three saved last, „Continue: <what, in plain
 words>" each, the first marked „(Recommended)", then „Something else", and the question's text names
 any left out; one to throw away is named under „Other": it is discarded, and the question is asked
 again where others are left.
 
-**One still open in another window** is never gone on with beside it: two sessions editing one
-worktree undo each other's work. The question then says so in its text, with when it was last saved,
-and its options are „Leave it to that window (Recommended)", which ends this command with one line,
-and „Go on here instead", whose description says the other window must not go on with it (`run resume
-… --take-over`).
+**One still open in another window** is never gone on with beside it (a site's is left to that
+window, and the new site is started without a question): two sessions editing one worktree undo each
+other's work. The question then says so in its text, with when it was last saved, and its options
+are „Leave it to that window (Recommended)", which ends this command with one line, and „Go on here
+instead", whose description says the other window must not go on with it (`run resume …
+--take-over`).
 
 **One this session holds** whose work is in the conversation is not asked about and not resumed: the
 session goes on with it, in its worktree, entered again by its path (`EnterWorktree`) where the
@@ -54,11 +57,11 @@ asked about and resumed as any other. One the owner stopped is resumed all the s
 ## A creation's jobs
 
 A site's creation has none: it does its steps itself (`docs/site/create.md`). Each job of another
-(`setup`, `app`, `new-look`, `screens`, `readme`: `docs/engine/create.md` → „The jobs") is saved as a part of its creation, with `--part-of <the
-creation's id>`, and asks nothing about unfinished work. `run list` names it only beside that id
-(`run list --part-of <id>`): it is gone on with through the creation. Where the creation goes on, an
-unfinished job for the same thing is continued („Going on with a run", below), and any other is
-thrown away (`design-harness run discard <id>`).
+(`setup`, `app`, `new-look`, `screens`, `readme`: `docs/engine/create.md` → „The jobs") is saved as
+a part of its creation, with `--part-of <the creation's id>`, and asks nothing about unfinished
+work. `run list` names it only beside that id (`run list --part-of <id>`): it is gone on with
+through the creation. Where the creation goes on, an unfinished job for the same thing is continued
+(„Going on with a run", below), and any other is thrown away (`design-harness run discard <id>`).
 
 ## Saving as the run goes
 
@@ -95,7 +98,8 @@ from, so they are written for that reader, as the run goes:
   the picture itself is not kept;
 - then one section per finished step, headed with the step's name as it is saved: what it found and
   what it decided, with the reason; what each agent returned, or the file that holds it; each file
-  made and what it is, the key of a blind set included; every value a later step takes from this one;
+  made and what it is, the key of a blind set included; every value a later step takes from this
+  one;
 - in the section of the step they came in, the words the owner typed outside a question, a
   correction or a wish, verbatim. Their answers to questions are saved by the plugin's hook and are
   not copied here.
@@ -128,22 +132,23 @@ owner went on with it there: the run stops at once, with one line saying so.
    Where it says the worktree and its branch are gone, the creation enters a new one and repeats the
    steps it no longer lists as finished.
 3. **What the project changed meanwhile.** Where the files it prints touch the surface's root or a
-   record of the surface, the creation brings them in before it takes up a job: `git merge --no-edit
-   <the commit the main tree sits on>`. Where the last finished step is phases built side by side
-   whose files are not committed yet, they are committed first, in one commit, by an agent, since a
-   resume after the merge would no longer put them back (`docs/engine/steps.md` → 5 → „Phases built
-   side by side"). A conflict is given up (`git merge --abort`): the creation goes on from the
-   commit it started on, and the report says the branch will conflict. In a new look for an app the
-   merge is the `screens` job's (`docs/ui/new-look-screens.md` → 1), and no capture is taken again.
-   Else, after a merge, only what the changed files reach is done again, once items 4 and 5 are done
-   and before item 6: the captures of the pages they draw, and each finding and line of copy that
-   rests on them, checked against the new captures. What the owner picked stands; where a change
-   leaves a pick nothing to stand on (its section is gone), the report says so.
+   record of the surface (for a site: its folder, or a file `product.md` was written from), the
+   creation brings them in before it takes up a job: `git merge --no-edit <the commit the main tree
+   sits on>`. Where the last finished step is phases built side by side whose files are not
+   committed yet, they are committed first, in one commit, by an agent, since a resume after the
+   merge would no longer put them back (`docs/engine/steps.md` → 5 → „Phases built side by side"). A
+   conflict is given up (`git merge --abort`): the creation goes on from the commit it started on,
+   and the report says the branch will conflict. In a new look for an app the merge is the `screens`
+   job's (`docs/ui/new-look-screens.md` → 1), and no capture is taken again. Else, after a merge,
+   only what the changed files reach is done again, once items 4 and 5 are done and before item 6:
+   the captures of the pages they draw, and each finding and line of copy that rests on them,
+   checked against the new captures. What the owner picked stands; where a change leaves a pick
+   nothing to stand on (its section is gone), the report says so. For a site, `product.md` and
+   `pages.md` are corrected from the changed files before a page is built.
 4. Read what the run reads: its docs in their order, the settings resolved once more in the worktree
-   (a new site's once they are written; until then its server is started as `docs/site/create.md` → 3
-   says)
-   (`docs/engine/steps.md` → 0 → „Resolve the settings once"; a `setup` job reads them as
-   `docs/engine/setup.md` → „Step 3 — The settings" says), then `run.md` whole.
+   (`docs/engine/steps.md` → 0 → „Resolve the settings once"; a site has none, and its server is
+   started as `docs/site/create.md` → 3 says; a `setup` job reads them as `docs/engine/setup.md` →
+   „Step 3 — The settings" says), then `run.md` whole.
 5. Start again what did not outlive the session, when a step first needs it: the dev server
    (`docs/engine/steps.md` → 1 → „The surface's dev server"), and the sign-in where the saved one
    has expired.
@@ -161,11 +166,11 @@ The run then says in one line what it goes on with, and saves as before.
 
 - **A job** runs `design-harness run finish` right after its report: the creation goes on, and holds
   what the job found in its own notes.
-- **A creation** is saved at its report („5 — Report", a site's „8 — Report"): by that name it is no longer offered as
-  unfinished (a site's last pass, cut short, is not made again; where the owner waits for it, one
-  line says so, and that the site is whole without it). When the owner says the work is done, it is
-  finished as „The end" of its own doc says, which removes the record of each job still
-  saved; thrown away, it takes its jobs, its worktree and its branch with it.
+- **A creation** is saved at its report („5 — Report", a site's „8 — Report"): by that name it is no
+  longer offered as unfinished (a site's last pass, cut short, is not made again; where the owner
+  waits for it, one line says so, and that the site is whole without it). When the owner says the
+  work is done, it is finished as „The end" of its own doc says, which removes the record of each
+  job still saved; thrown away, it takes its jobs, its worktree and its branch with it.
 - **One that stops for something the owner must put right first** (a server that does not start, a
   sign-in that fails) is left saved: the same command goes on from there.
 - **A worktree to remove.** `ExitWorktree` removes only a worktree entered by name in this session.

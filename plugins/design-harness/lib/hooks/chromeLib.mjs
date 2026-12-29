@@ -3,7 +3,7 @@
 // instead.
 //
 // Why a refusal: the procedure judges captures at the surface's viewports (`surfaces.<s>.viewports`),
-// reads them as files (crop, lightest-pixel, measure, the option sheets) and signs in from the saved
+// reads them as files (crop, measure, the option sheets) and signs in from the saved
 // sign-in. A screenshot from the user's own Chrome has none of that — its size is the window's, its
 // pixels carry the user's zoom, extensions and colour scheme, it is an image in the agent's context
 // rather than a file — and driving it takes over the browser the user is working in. When the

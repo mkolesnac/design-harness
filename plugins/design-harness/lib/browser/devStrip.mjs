@@ -1,7 +1,7 @@
 /**
  * The one place a browser tool gets framework-specific dev chrome from: the CSS
- * that hides a dev server's toolbar in a capture, the strips that turn a served
- * page into a static copy, and the tag that wraps an interactive island. The
+ * that hides a dev server's toolbar in a capture, the strips that leave a served
+ * page as a build would write it, and the tag that wraps an interactive island. The
  * values live in the framework preset (lib/frameworks/<name>.mjs) named by
  * `surfaces.<s>.framework`; this module turns a preset into what the tools use.
  *
@@ -14,7 +14,7 @@ import nonePreset from '../frameworks/none.mjs';
  * What a tool needs from a framework preset:
  *   name       the preset's name
  *   hideCss    CSS added to every captured page ('' when the framework adds no chrome)
- *   strips     [{ what, re }] removed in order from a served page saved as a static file
+ *   strips     [{ what, re }] removed in order from a dev server's page
  *   strip(html) the page with every strip applied
  *   islandTag  the element that wraps a hydrated component, or null
  */

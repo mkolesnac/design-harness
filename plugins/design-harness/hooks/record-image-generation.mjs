@@ -29,8 +29,8 @@
  * output with no IMAGE line records nothing.
  *
  * The ledger is <main tree>/.design-harness/openai-usage.jsonl (`ledgerFile`), shared by
- * every worktree of the project. Nothing happens in a cloud session or in a project
- * without design-harness.json (lib/hooks/gate.mjs). A failure here never blocks anything.
+ * every worktree of the project. Nothing happens in a cloud session, or without
+ * design-harness.json or a saved run of the session (lib/hooks/gate.mjs). A failure here never blocks anything.
  */
 
 import { execFileSync } from 'node:child_process';

@@ -3,48 +3,71 @@
  * framework's dev strip, the viewports, the canvas colour and the records it
  * reads.
  *
- * A tool takes `--surface <name>`; without it the settings file's first `site`
- * surface is used, else its first surface. Outside a project — no git
- * repository, or no design-harness.json at its root — a tool still runs on its own built-in defaults (a folder of mocks needs
- * no settings); `--surface` then is an error. A settings file that is present but
+ * A tool takes `--surface <name>`, a surface of the settings file, or `--site <folder>`, a
+ * website's folder: a website has no settings, and its framework and its source are read from
+ * the folder itself. With neither, the settings file's first surface is used. Outside a project
+ * (no git repository, or no design-harness.json at its root) a tool still runs on its own
+ * built-in defaults (a folder of mocks needs no settings), and so where the file names only the
+ * websites of an earlier version; `--surface` then is an error. A settings file that is
  * version 1 or invalid is always an error, naming every bad key.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-import { loadConfig, PLUGIN_ROOT, primarySurface } from '../config.mjs';
+import { loadConfig, loadPreset, namesOnlyWebsites, PLUGIN_ROOT, primarySurface, surfaceLayout } from '../config.mjs';
+import { DEFAULTS } from '../defaults.mjs';
 import { HarnessError, UsageError } from '../errors.mjs';
 import { projectContext } from '../projectRoot.mjs';
 
+const VALUE = {
+  '--surface': '--surface needs the name of a surface of the settings file',
+  '--site': "--site needs a website's folder",
+};
+
 /**
- * Takes `--surface <name>` (or `--surface=<name>`) out of `argv`. Returns
- * `{ surface, rest }`; `surface` is undefined when the option is absent.
- * Throws a UsageError when it has no value or is given twice.
+ * Takes `--surface <name>` or `--site <folder>` (or either with `=`) out of `argv`. Returns
+ * `{ surface, rest }`; `surface` is the name, `{ site: <folder> }`, or undefined when neither
+ * option is there. Throws a UsageError where one has no value, or two are given.
  */
 export function takeSurfaceOption(argv) {
   const rest = [];
   let surface;
   for (let i = 0; i < argv.length; i += 1) {
-    const a = argv[i];
-    let value;
-    if (a === '--surface') {
-      value = argv[i + 1];
-      i += 1;
-    } else if (a.startsWith('--surface=')) {
-      value = a.slice('--surface='.length);
-    } else {
-      rest.push(a);
+    const option = Object.keys(VALUE).find((o) => argv[i] === o || argv[i].startsWith(`${o}=`));
+    if (!option) {
+      rest.push(argv[i]);
       continue;
     }
-    if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError('--surface needs the name of a surface of the settings file');
-    if (surface !== undefined) throw new UsageError('--surface is given twice');
-    surface = value;
+    const value = argv[i] === option ? argv[(i += 1)] : argv[i].slice(option.length + 1);
+    if (value === undefined || value === '' || value.startsWith('--')) throw new UsageError(VALUE[option]);
+    if (surface !== undefined) throw new UsageError(`${option} is given beside another --surface or --site: a tool runs for one`);
+    surface = option === '--site' ? { site: value } : value;
   }
   return { surface, rest };
 }
 
+/** A website's folder as a surface: what its files say, the plugin's defaults for the rest. */
+async function siteSurface(folder, ctx, cwd, pluginRoot) {
+  const root = resolve(cwd, folder);
+  if (!statSync(root, { throwIfNoEntry: false })?.isDirectory()) throw new HarnessError(`--site ${folder}: ${root} is not a folder`);
+  const layout = surfaceLayout(ctx?.projectRoot ?? root, root);
+  const surface = {
+    kind: 'site',
+    root,
+    records: {},
+    framework: layout.framework,
+    frameworkPreset: await loadPreset('frameworks', layout.preset, pluginRoot),
+    pagesDir: layout.pagesDir,
+    srcGlob: layout.srcGlob,
+    viewports: structuredClone(DEFAULTS.viewports.site),
+    canvasHex: DEFAULTS.canvasHex,
+  };
+  return { name: folder, surface, config: { ...ctx, surfaces: { [folder]: surface } } };
+}
+
 /**
- * The project's settings resolved for one surface, or null when the working
- * directory has no settings file. Returns `{ name, surface, config }`.
+ * The surface a tool runs for (`takeSurfaceOption`'s `surface`), or null when none is named and
+ * the working directory has no settings file. Returns `{ name, surface, config }`.
  */
 export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot = PLUGIN_ROOT } = {}) {
   let ctx = null;
@@ -53,6 +76,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
   } catch {
     ctx = null;
   }
+  if (typeof surface === 'object') return siteSurface(surface.site, ctx, cwd, pluginRoot);
   if (!ctx || !existsSync(ctx.settingsPath)) {
     if (surface !== undefined) {
       const where = ctx ? `${ctx.settingsPath} does not exist; write it as docs/settings.md → „Writing the settings" says` : `${cwd} is not inside a git repository`;
@@ -60,6 +84,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
     }
     return null;
   }
+  if (surface === undefined && namesOnlyWebsites(ctx.settingsPath)) return null;
   const { config: all } = await loadConfig({ cwd, runUrl: false, pluginRoot });
   const names = Object.keys(all.surfaces);
   const name = primarySurface(all, surface);
@@ -76,6 +101,7 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
  */
 export async function surfaceBase(found, base, { cwd = process.cwd() } = {}) {
   if (base) return base;
+  if (found.surface.kind === 'site') throw new HarnessError(`--site ${found.name}: give --base <the URL the site's server answers at>`);
   const { config } = await loadConfig({ cwd, surface: found.name, runUrl: true });
   const s = config.surfaces[found.name];
   if (!s.url && s.urlCommand?.includes('{port}')) {

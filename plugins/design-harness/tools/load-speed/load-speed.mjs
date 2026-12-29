@@ -5,14 +5,14 @@
  * page jumps while it loads (the cumulative layout shift), and what is downloaded.
  *
  * Usage:
- *   design-harness load-speed --surface <s> --pages /,/pricing/ \
+ *   design-harness load-speed --site <folder> --pages /,/pricing/ \
  *     [--dir <built folder>] [--runs 3] [--out FILE.json] [--session NAME]
  *
  * It measures the pages the site's build wrote, never a dev server's, whose scripts and
  * styles are not what a visitor downloads. The folder is `--dir`, else the first of the
- * usual ones under the surface's root that holds an index.html (`lib/builtSite.mjs`:
+ * usual ones under the site's folder (or, with `--surface`, the surface's root) that holds an index.html (`lib/builtSite.mjs`:
  * dist, build, out, …); the tool serves it itself, text compressed as a host sends it,
- * and builds nothing. Without `--dir`, a build older than a source file of the surface is
+ * and builds nothing. Without `--dir`, a build older than a source file there is
  * refused, naming the file: it is not the site as it is now.
  *
  * Each page is loaded `--runs` times from an empty cache, with the phone, the connection
@@ -49,7 +49,7 @@ function folderToMeasure(opts, found) {
     return null;
   }
   if (!found) {
-    console.error('load-speed: no settings file names the site: give --dir <the folder its build writes>');
+    console.error('load-speed: give --site <the site's folder>, or --dir <the folder its build writes>');
     return null;
   }
   const { root, records } = found.surface;

@@ -8,10 +8,6 @@
 export default {
   code: 'en',
   name: 'English',
-  /** Marks a transcription of lettering must keep exactly as drawn (none beyond ASCII letters). */
-  diacritics: [],
-  /** How a face may draw a mark, for the transcription question (or null). */
-  transcriptionNote: null,
   nbspRules: [
     {
       id: 'number-unit',
@@ -25,10 +21,6 @@ export default {
    * copy evaluator's own (Dr, Mr, Prof …).
    */
   abbreviations: [],
-  /** The font subset a face must carry to set the language. */
-  glyphSubset: 'latin',
-  /** Letters beyond ASCII a face must carry (none for English). */
-  requiredGlyphs: '',
   /**
    * Route names that mean the sign-in page, for `design-harness setup`'s `signIn`
    * (compared without case, accents, hyphens or underscores).

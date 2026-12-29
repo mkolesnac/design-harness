@@ -2,25 +2,24 @@
 
 Read at step 0 by every design run: an improve run (`docs/engine/improve.md`) and each job of a
 creation that builds something (`docs/engine/create.md` → „The jobs"). This file holds the steps a
-run takes, in order. The procedure of the surface's kind (`docs/site/` for a surface of kind `site`,
-`docs/ui/` for `ui`, `docs/readme/` for `readme`; „the procedure" below) adds to them or replaces
-them under the same step numbers and section names; where it is silent, the step here applies as
-written.
+run takes, in order. The procedure of the surface's kind (`docs/ui/` for a surface of kind `ui`,
+`docs/readme/` for `readme`; „the procedure" below) adds to them or replaces them under the same
+step numbers and section names; where it is silent, the step here applies as written.
 
 **A surface's particulars live in its procedure and its records**, so no run reads another
 surface's, but for three passages, and applies nothing else of them: the opening of an app's „A
 second area:" bullets, which `docs/engine/improve.md` matches a note against; `PRODUCT.md` →
-„Design-run instructions" → `### 2 — Capture` of another surface whose screens the run captures, for
-the variables that hold its account's credentials (2 → „Signing in"); and what
-`docs/engine/setup.md` → „The everyday section", item 1, fills another surface's section from (5 →
-„The everyday sections"). What a project adds to the procedure for one surface it writes in that
-surface's `PRODUCT.md` → „Design-run instructions" (step 0).
+„Design-run instructions" → `### 2 — Capture` of another surface whose screens the run captures (a
+README's pictures of the app), for the variables that hold its account's credentials (2 → „Signing
+in"); and what `docs/engine/setup.md` → „The everyday section", item 1, fills another surface's
+section from (5 → „The everyday sections"). What a project adds to the procedure for one surface it
+writes in that surface's `PRODUCT.md` → „Design-run instructions" (step 0).
 
 Paths written `skills/…`, `agents/…` and `docs/…` are under the plugin root; an agent is handed a
 doc by its absolute path (`design-harness docs path <name>`; `design-harness help` prints the root
 on its last line). Settings, records and the plugin's defaults are named by their path in the output
 of `design-harness config show` (`surfaces.<s>.records.product`, `surfaces.<s>.checks`,
-`defaults.images.clipCap` …), `<s>` being the run's surface; step 0 resolves them.
+`defaults.readme.pictures` …), `<s>` being the run's surface; step 0 resolves them.
 
 The design judgement is the plugin's own: the assessments (`docs/engine/assessments.md`, with
 `docs/engine/refuse.md`), the fixes the builder follows (`docs/engine/fixes.md`) and the methods
@@ -96,16 +95,15 @@ file is the procedure's alone:
 - **Look at a page only through a `design-harness` tool or `playwright-cli`.** A capture, a check of
   what a page shows or a state probed by hand is taken with the `design-harness` tool that does the
   job, called with `--surface` and the surface whose page it looks at — the run's (also for a page
-  no surface serves: a craft-bar site, a scratchpad mock), or another surface a step captures (2) —
-  (`mock-shots`, `app-shots`, `site-walks`, `measure` and `detect-overlay` drive `playwright-cli`
-  and, against a `ui` surface's server, load its saved sign-in; `page-text` and `page-mock` read the
-  served markup with no browser and no sign-in, so a signed-in screen's words are read from its
-  capture), else with `playwright-cli` itself in a named session of your own — on a signed-in
-  screen, the one `app-shots --session <name> --keep-open` left open — closing only that session
-  (`playwright-cli --help` lists its commands). Reading a status or a served file that is not a page
-  (a redirect, a stylesheet) is not bound by this rule. Never Claude in Chrome or another tool that
-  drives the owner's own browser, whatever a reference you were handed says of „the live site" or
-  „browser automation".
+  no surface serves: a scratchpad mock), or another surface a step captures (2) — (`mock-shots`,
+  `app-shots`, `site-walks`, `measure` and `detect-overlay` drive `playwright-cli` and, against a
+  `ui` surface's server, load its saved sign-in; `page-text` reads the served markup with no browser
+  and no sign-in, so a signed-in screen's words are read from its capture), else with
+  `playwright-cli` itself in a named session of your own — on a signed-in screen, the one `app-shots
+  --session <name> --keep-open` left open — closing only that session (`playwright-cli --help` lists
+  its commands). Reading a status or a served file that is not a page (a redirect, a stylesheet) is
+  not bound by this rule. Never Claude in Chrome or another tool that drives the owner's own
+  browser, whatever a reference you were handed says of „the live site" or „browser automation".
 
 Once the run sits in a worktree (step 1), every agent prompt — a blind agent's too, a `blind-read`
 question aside — also carries these two rules verbatim:
@@ -168,16 +166,16 @@ Then:
   surface's. Where step 1 then enters a worktree, both commands are run once more inside it, since
   the paths, `{tree}` and the dev server's URL are that tree's; their output replaces this one.
   Settings that do not resolve (the command exits non-zero, naming the key) stop the run here with
-  that message. A step that captures another surface `<u>` (a marketing site's pictures of the
-  product) resolves it when it first needs it, with `design-harness config show --surface <u> --port
-  auto` run in the run's tree once this surface's server answers (so its port is another), and finds
-  or starts `<u>`'s server as step 1 → „The surface's dev server" says, for `<u>`. Where `<u>` has
-  no records yet, `--surface <u>` is refused: the command is run without it, its `surfaces.<u>.…`
-  lines read; where the run starts `<u>`'s server, it waits for it with `curl -s -o /dev/null
-  --retry 45 --retry-delay 2 --retry-connrefused <its URL>` (its Bash `timeout` `150000`) in place
-  of `--wait` (with a `urlCommand`, for `http://localhost:<that port>`, the URL then read from
-  `config show --port <that port>`). A server the run started for another surface is stopped before
-  the report (7), once no step left needs it.
+  that message. A step that captures another surface `<u>` (a README's pictures of the app) resolves
+  it when it first needs it, with `design-harness config show --surface <u> --port auto` run in the
+  run's tree once this surface's server answers (so its port is another), and finds or starts
+  `<u>`'s server as step 1 → „The surface's dev server" says, for `<u>`. Where `<u>` has no records
+  yet, `--surface <u>` is refused: the command is run without it, its `surfaces.<u>.…` lines read;
+  where the run starts `<u>`'s server, it waits for it with `curl -s -o /dev/null --retry 45
+  --retry-delay 2 --retry-connrefused <its URL>` (its Bash `timeout` `150000`) in place of `--wait`
+  (with a `urlCommand`, for `http://localhost:<that port>`, the URL then read from `config show
+  --port <that port>`). A server the run started for another surface is stopped before the report
+  (7), once no step left needs it.
 - **The surface's own rules.** Read `PRODUCT.md` → „Design-run instructions"
   (`surfaces.<s>.records.product`) now and hold it through the run: a bullet outside a step's
   heading binds the whole run (or, where it names the steps it binds, those steps); a rule under a
@@ -191,10 +189,10 @@ Then:
   this conversation, so every agent prompt carries the section's whole-run bullets verbatim, and the
   rules under the headings of the steps the agent works in, with the files they name by path — save
   a blind agent's: an agent whose prompt the procedure lists whole, as one that „gets only" what it
-  reads (the site's copy reader and writer, `docs/site/copy.md`; the agent that checks the before findings, 6, item 2; every
-  reader run through `design-harness blind-read`) gets only what its passage gives it, since a rule
-  it has read is what its reading must not have seen. A rule reaches a blind reading only where the
-  rule names that reading.
+  reads (the agent that checks the before findings, 6, item 2; every reader run through
+  `design-harness blind-read`) gets only what its passage gives it, since a rule it has read is what
+  its reading must not have seen. A rule reaches a blind reading only where the rule names that
+  reading.
 - **The route is the entry point, not the boundary**, for a run on the whole surface: merging a page
   with another, removing one, moving a block to another page, renaming a navigation entry are
   legitimate outputs; step 4 keeps them in their own tier, each built only when the run recommends
@@ -226,13 +224,12 @@ A creation's job skips the first two items: it works in the creation's worktree,
 - **What the run works on must be committed.** A worktree holds only what is committed, so a run
   about to enter one first reads, in the tree the session sits in, `git status --porcelain
   --untracked-files=all` for the whole project. The run ends where that lists the surface's record
-  `product`, `identity` or `design`, or a file the scope is drawn from: its page or screen, or the
-  README; a component, layout, stylesheet, data file or picture that one uses; for the whole
-  surface, any page's or screen's. One line names those files, and the settings file with them
-  where that list holds it, says that they are to be committed first, and gives the command to type
-  then: the one the owner typed, its words with it. Any other file stops nothing: one only another
-  page uses, a test, a `CLAUDE.md`, the settings file alone („Isolation", item 4), the product facts
-  and the voice digest, which a run reads as committed.
+  `product` or `design`, or a file the scope is drawn from: its page or screen, or the README; a
+  component, layout, stylesheet, data file or picture that one uses; for the whole surface, any
+  page's or screen's. One line names those files, and the settings file with them where that list
+  holds it, says that they are to be committed first, and gives the command to type then: the one
+  the owner typed, its words with it. Any other file stops nothing: one only another page uses, a
+  test, a `CLAUDE.md`, the settings file alone („Isolation", item 4).
 - **Isolation.** The run **enters a worktree now** (`EnterWorktree`, named for the surface and the
   scope, e.g. `improve-homepage`; `improve-homepage-2`, and so on, where a worktree of that name, or
   a branch named so or `worktree-<that name>`, which `EnterWorktree` makes, is there already, as
@@ -354,18 +351,15 @@ in: every tool above run with `--surface <s>` against its server loads the surfa
 for this tree (`docs/settings.md` → „The saved sign-ins") before its first page. Before any agent
 that captures this surface is spawned, the orchestrator makes sure one is saved, once per tree and
 surface; where `<stateDir>/sign-in/<tree>/<s>.json` exists (`config show` gives `stateDir` and
-`tree`), nothing is asked — save where the procedure asks whose sign-in it is and this session
-does not say (a site's pictures of the product: `docs/site/app-pictures.md`
-→ „Its sign-in"):
+`tree`), nothing is asked:
 
-- **The account** is the one the procedure names (for a site's pictures of the product, the demo
-  account the owner names). Its credentials come from the session: the variables of the environment
-  the captured surface's „Design-run instructions" name for that account (under `### 2 — Capture`),
-  or what the owner told the session for this tree. Where the session has none, ask the owner once
-  (`AskUserQuestion`: the account's e-mail and password, or „I'll sign in myself in the browser").
-  Never write the credentials down — not in the scratchpad, a states file, the report or a record;
-  where the session has them as variables, pass the variables, not their values (`--user "$<VAR>" --password
-  "$<VAR>"`).
+- **The account** is the one the procedure names. Its credentials come from the session: the
+  variables of the environment the captured surface's „Design-run instructions" name for that
+  account (under `### 2 — Capture`), or what the owner told the session for this tree. Where the
+  session has none, ask the owner once (`AskUserQuestion`: the account's e-mail and password, or
+  „I'll sign in myself in the browser"). Never write the credentials down — not in the scratchpad, a
+  states file, the report or a record; where the session has them as variables, pass the variables,
+  not their values (`--user "$<VAR>" --password "$<VAR>"`).
 - **Sign in** with `design-harness login <s> --base <the surface's URL> --user <u> --password <p>`;
   with the owner's „I'll sign in myself", `design-harness login <s> --base <URL>` run in the
   background — a headed browser opens on the sign-in page, and the state is saved once the owner has
@@ -422,8 +416,6 @@ in scope. **What step 2b inventories is the procedure's.**
 
 ## 2c — Inventory the embedded surfaces, then scope them
 
-Surfaces of kind `ui`; a `site` surface skips them.
-
 - **Inline disclosures are page content and are always opened.**
 - **Every overlay the page can open is judged.** List every Modal, Drawer, Popover, document window,
   row-click detail and route the page can open, those opened from inside an overlay included (the
@@ -445,9 +437,6 @@ Surfaces of kind `ui`; a `site` surface skips them.
 
 ## 2d — Inventory the siblings
 
-Surfaces of kind `ui`. A `site` surface runs it only where its procedure says so
-(`docs/site/core.md` → „2b — The site inventory").
-
 Surfaces that share this one's *kind* — the other record-detail drawers, the other list pages, the
 other create modals. List them; each is captured once, in its common state. Siblings share the
 **frame** — header and identity block, where the primary action sits, the order of common sections,
@@ -461,9 +450,8 @@ fields join 2b's field table and its states the capture list.
 Run the two assessments (`docs/engine/assessments.md` → „The two assessments") as background
 `general-purpose` agents. **Assessment B starts right after step 1**, beside the inventory and
 capture agents, since it needs only the live page; **Assessment A — and beside it any agent the
-procedure starts with it — starts when the captures and the inventories are back.** On a site's page
-a run builds whole neither runs here (`docs/site/core.md` → 3), nor on a README that does not exist
-yet.
+procedure starts with it — starts when the captures and the inventories are back.** Neither runs on
+a README that does not exist yet.
 
 - **Assessment A — design review.** Prompt: `docs/engine/assessments.md` → „Assessment A — design
   review" with the sections it names, the surface's `PRODUCT.md` and `DESIGN.md` by path (a surface
@@ -487,20 +475,20 @@ yet.
     surfaces the inventory found by `docs/engine/methods.md` → „A task across surfaces", and judges
     the labels and the way there by → „The way around" → „Labels" and „Wayfinding"; what it finds
     goes to the structural tier.
-  - **On a page read top to bottom as sections** — a marketing page, a product's public landing page
-    — it also reads the page whole, from the full-page capture, since a section judged alone says
-    nothing about the ones around it. It returns one line per section: what carries it (a picture, a
-    number, a table, a list, a grid of cards, tabs, a timeline, a quote, type alone), its parts in
-    the order they stand (heading, lead, link, picture), and each separate thing it claims or shows
-    beside what its heading says. Two sections whose parts are the same and differ only in the side
-    the picture stands on, or in whether the lead stands under the heading or beside it, are one
+  - **On a page read top to bottom as sections** — a public landing page the app serves — it also
+    reads the page whole, from the full-page capture, since a section judged alone says nothing
+    about the ones around it. It returns one line per section: what carries it (a picture, a number,
+    a table, a list, a grid of cards, tabs, a timeline, a quote, type alone), its parts in the order
+    they stand (heading, lead, link, picture), and each separate thing it claims or shows beside
+    what its heading says. Two sections whose parts are the same and differ only in the side the
+    picture stands on, or in whether the lead stands under the heading or beside it, are one
     pattern. Where more than half of the sections between the first screen and the close are one
     pattern, it returns a **page-level finding** that stands above the per-section findings, and
     proposes the body anew from what each section holds — several parallel items as a grid or tabs,
     a sequence as steps, one proof as one picture or one number, a claim believed from a sentence as
-    type alone (on a site, only where its heading makes the point on its own: `docs/site/page.md` → „Each section makes its point to a visitor who skims") — merging or splitting sections where
-    the content asks for it. A section that claims more than its heading says is a finding of its
-    own: each claim gets a heading of its own, or moves to the section that is its.
+    type alone — merging or splitting sections where the content asks for it. A section that claims
+    more than its heading says is a finding of its own: each claim gets a heading of its own, or
+    moves to the section that is its.
   - **It looks for improvements, not only defects**: a different layout, section order, structure or
     component that would make the surface easier to use or more engaging is a finding even when
     nothing on the current surface is broken, ranked by the outcome the surface's `PRODUCT.md`
@@ -523,10 +511,9 @@ yet.
   `--rules-off <ids>` is given the whole list, since it replaces the default one: those checks and
   the defaults', each default as the instructions' value replaces it (`--rules-off ''` where that
   leaves none). **An exempt item**, one the surface's procedure exempts, is a „Refuse" item that is
-  earned (by the instructions, or as `docs/engine/refuse.md` → „Earning an item" says, on a site
-  with `docs/site/core.md` → 3 → „The „Refuse" list on this site"), or one that procedure names: its
-  rule stays on, and a finding on it is read as the surface's procedure says, elsewhere left unfixed
-  and named in the report (7).
+  earned (by the instructions, or as `docs/engine/refuse.md` → „Earning an item" says), or one that
+  procedure names: its rule stays on, and a finding on it is read as the surface's procedure says,
+  elsewhere left unfixed and named in the report (7).
 
 When they return (and whatever the procedure runs before the synthesis is done), synthesize them
 (`docs/engine/assessments.md` → „The synthesis"). Then take the user's notes (step 0). Record the
@@ -535,31 +522,29 @@ before score (`docs/engine/assessments.md` → „The score" → „Its record")
 
 **A P1 or P2 finding whose recommended fix a binding rule blocks is the owner's call.** Where the
 fix of a finding the run would build needs something a binding rule rules out — a standing rule of
-the surface's `PRODUCT.md`, the fixed core of its `IDENTITY.md` (where the surface keeps one), a
-dated owner decision, or a rule `DESIGN.md` or the surface's design-system skill states as a rule
-rather than as a description of today's build (on a site, never what its pages have only not done:
-`docs/site/core.md` → 3 → „The identity's open layer") — the run asks the owner right after the
-synthesis, before anything is drawn for it: the finding with the picture that shows it, the rule by
-name, the fix it blocks, and the narrower fix it allows. The options are the narrower fix, „Allow
-the fix here — this run only" (built as a named deviation; no record changes) and „Leave it", the
-run's recommendation first and marked „(Recommended)"; where the rule is an honesty or legal rule
-(`PRODUCT.md`'s truth rules for pictures and claims), only the narrower fix and „Leave it" are
-offered. At most three such questions per run, in A's order; the rest are reported open with A's
-words, as is a blocked finding outside what the note asks. A finding narrowed or left is reported
-open — never reported as kept on the run's own reading of a rule. A creation's job asks none: the
-narrower fix is built, and the rule named under „what needs the owner".
+the surface's `PRODUCT.md`, a dated owner decision, or a rule `DESIGN.md` or the surface's
+design-system skill states as a rule rather than as a description of today's build — the run asks
+the owner right after the synthesis, before anything is drawn for it: the finding with the picture
+that shows it, the rule by name, the fix it blocks, and the narrower fix it allows. The options are
+the narrower fix, „Allow the fix here — this run only" (built as a named deviation; no record
+changes) and „Leave it", the run's recommendation first and marked „(Recommended)"; where the rule
+is an honesty or legal rule (`PRODUCT.md`'s truth rules for pictures and claims), only the narrower
+fix and „Leave it" are offered. At most three such questions per run, in A's order; the rest are
+reported open with A's words, as is a blocked finding outside what the note asks. A finding narrowed
+or left is reported open — never reported as kept on the run's own reading of a rule. A creation's
+job asks none: the narrower fix is built, and the rule named under „what needs the owner".
 
 **Decide what the change needs**, and say which:
 
 - **Fixes** — the findings are local: copy, hierarchy, spacing, type, colour, contrast, states,
   responsiveness. Map each finding to the fix that builds it, a section of `docs/engine/fixes.md`:
-  Clarify, Layout, Typeset, Distill, Quieter, Bolder (a site's only), Colorize, Adapt, Harden,
-  Onboard, Animate, Delight or Optimize.
+  Clarify, Layout, Typeset, Distill, Quieter, Colorize, Adapt, Harden, Onboard, Animate, Delight or
+  Optimize.
 - **Rework** — a part, or the whole page or screen, needs another composition than the one it has,
   which no local fix gives it. One version is drawn, in the look the surface has, as the procedure
   says; where its checks fail it is mended once, and failing again, today's stays and the report
-  says so. In doubt between fixes and a rework, the fixes. A new page of a site is
-  made as `docs/site/create.md` → 6 says, a new README as `docs/readme/core.md` does.
+  says so. In doubt between fixes and a rework, the fixes. A new README is made as
+  `docs/readme/core.md` says.
 - **Structural** — at least one structural proposal is worth building. Its build goes through step
   5's structural route, built in the run phase by phase.
 
@@ -596,20 +581,12 @@ reads when they like, not a question the run waits on:
 - **Structure and siblings.** A structural proposal is built, and a frame change carried to the
   siblings, where the run recommends it and the procedure lets it; the questions its plan would need
   are answered by the recommendation and printed as assumptions.
-- **A generated moving picture is built as its still** (on a surface whose pictures may move, as its
-  procedure or `PRODUCT.md` says; elsewhere pictures stay still). The report offers its motion in
-  one sentence plus what the visitor learns from it that the still does not tell; a clip is paid
-  for, so it is made only when the owner says so, with `design-harness image animate --brief`
-  (`defaults.images.clipCap` clips per brief at most; a miss at the cap goes back to the owner). On
-  a site, what `docs/site/pictures.md` → „Depth pictures" and „Video sections" say comes first;
-  elsewhere footage is no picture a run builds: the report names it, with the place it would stand.
-- **Motion built in code** — a CSS or SVG animation in the page, a dot travelling a loop — is not a
-  clip: it is part of the design, built in the page and judged from a filmstrip: motion that plays
-  as the page loads or comes into view with `design-harness mock-shots … --element <selector>
-  --frames 8`, motion the page's scroll drives with `--scroll-frames` in place of `--frames`, motion
-  a press starts with a `film` step of `design-harness app-shots`; under reduced motion it stands as
-  its final frame (an interactive element, on its item chosen at rest: `docs/site/interactive.md` →
-  „The maker" → „4. How it behaves").
+- **Motion** is part of the design where the surface's procedure lets it move: made in code, built
+  in the page and judged from a filmstrip: motion that plays as the page loads or comes into view
+  with `design-harness mock-shots … --element <selector> --frames 8`, motion the page's scroll
+  drives with `--scroll-frames` in place of `--frames`, motion a press starts with a `film` step of
+  `design-harness app-shots`; under reduced motion it stands as its final frame (an interactive
+  element, on its item chosen at rest).
 
 Every one of these is the owner's to undo after seeing the result.
 
@@ -837,10 +814,7 @@ A structural build is verified on every surface it touched.
   walk the „Design-run instructions" have it take), and named „not judged", with why, where nothing
   does; each finding the builder left unfixed, with why; and each finding on an exempt item, the
   diagnosis's too, with its rule and page.
-- What the procedure adds to the report, and every record the run found behind, with what makes it
-  so (the facts' commits or the stamp's age; the digest's export day) and the command for it: for
-  the product facts `/design-harness:improve-site` typed alone; for the voice digest
-  `/design-harness:improve-site` with the new exports named (`docs/site/voice.md`).
+- What the procedure adds to the report.
 - **The merge.** A run that built, or committed anything on its branch, merges it into the branch
   the owner's main tree has checked out once everything above is written and before the report is
   shown: `design-harness run merge`, from the run's worktree. It fast-forwards that branch where it
@@ -911,10 +885,7 @@ applies:
   names it, else a folder named for the reaction in the owner's words — `too-<word>` in lower case
   where the owner judged a quality („heavy", „long"), else two or three of the owner's words for the
   fault, in lower case joined by hyphens (`hides-minimum-fee`) — made when its first picture is
-  filed), never a sentence in a record (5 → „The owner's reactions stay in the run"). Where the
-  procedure files the owner's reactions at steps of its own, those govern and this step proposes no
-  picture but the ones that passage hands to it (a marketing site: `docs/site/core.md` → 5 → „The
-  owner's reactions"). Where it names none (a product UI), this step proposes them. A surface that
+  filed), never a sentence in a record (5 → „The owner's reactions stay in the run"). A surface that
   keeps no gallery (a README) files none: its reactions are named only;
 - a criterion a judgement should apply → the surface's `PRODUCT.md`, only in the owner's words,
   credited to them;

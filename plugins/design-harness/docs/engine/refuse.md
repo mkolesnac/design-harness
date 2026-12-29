@@ -1,11 +1,9 @@
 # The „Refuse" list
 
-The category's defaults a builder does not reach for unless the brief, or the look the
-build keeps, earns them, the
-craft habits that go with them, and two rules of direction. The builder of a `site` or
-`ui` surface reads this doc whole, with `docs/engine/assessments.md` → „The craft floor"
-(`docs/engine/steps.md` → 5); a README's builder reads neither. How a site earns an item
-is its own rule, `docs/site/core.md` → 3 → „The „Refuse" list on this site".
+The category's defaults a builder does not reach for unless the brief, or the look the build keeps,
+earns them, the craft habits that go with them, and two rules of direction. The builder of a `ui`
+surface reads this doc whole, with `docs/engine/assessments.md` → „The craft floor"
+(`docs/engine/steps.md` → 5); a README's builder reads neither.
 
 Derived from Impeccable (github.com/pbakaus/impeccable, skill 4.8.0, Apache-2.0): the
 „Refuse" section of its `craft-floor.md`, with that guide's „Motion" check, the taste
@@ -18,14 +16,12 @@ mean this list, item for item; ones that ban the eyebrow say so in their own wor
 
 ## Earning an item
 
-These are the category's defaults, not bans: the brief's own words (the spec, what was
-picked for it, its named deviations) and the committed look the build keeps (its incumbent,
-`docs/engine/assessments.md` → „Polish") earn any of them, save an item the project bans:
-one its „Design-run instructions" ban in so many words, and on a site the item `PRODUCT.md`
-→ „What binds every design direction" holds. No brief earns such an item. On a `site`
-surface `docs/site/core.md` → 3 → „The „Refuse" list on this site" also says how an item is
-earned. Reaching for one where the axis is free means the builder was not deciding; seeing
-that means rewriting the element, not softening it.
+These are the category's defaults, not bans: the brief's own words (the spec, what was picked for
+it, its named deviations) and the committed look the build keeps (its incumbent,
+`docs/engine/assessments.md` → „Polish") earn any of them, save an item the project bans: one its
+„Design-run instructions" ban in so many words. No brief earns such an item. Reaching for one where
+the axis is free means the builder was not deciding; seeing that means rewriting the element, not
+softening it.
 
 ## Page scaffolds
 
