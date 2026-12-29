@@ -324,13 +324,16 @@ Claude in the background) reads it and takes out or rewords what tells how your 
 by step, so that the homepages show what a customer has in the end. A second helper then works out
 what makes people want your product, what there is to show of it, who buys and uses it, how much
 they know about such things, and how they choose. From that it plans three different homepages: what
-the visitor goes through, the look, what is seen in each part and what moves. It has each page drawn
-once, as one tall picture. You aren't shown the plans or the drawings.
+the visitor goes through, the look, what is seen in each part and what moves. Most of each page
+shows what a customer has in the end, and what needs explaining is kept short. The helper has each
+page drawn once, as one tall picture. You aren't shown the plans or the drawings.
 
-Three more helpers then build one page each, all at the same time. Each gets the description, its own
-plan and drawing, and the same short request: make the homepage look professional, polished and
+Three more helpers then build one page each, all at the same time. Each gets the description, its
+own plan and drawing, and the same short request: make the homepage look professional, polished and
 beautiful. None gets a fixed rule about which colours, layout or pictures to use, because what suits
-one product can be wrong for another. The three can still differ in quality.
+one product can be wrong for another. The plan does say how large and how many pictures of finished
+work are, when people choose your product by looking at what it makes. The three can still differ in
+quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
 three new ones. The choice is asked at most three times, and the third time what you type is built
@@ -350,7 +353,9 @@ page mends what is marked on it. A part that is still broken is taken out. No re
 design of any page, so if a page looks weaker to you than the homepage, say so.
 
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
-customer or quote is made up. The report lists the examples, so you can replace them with real ones.
+quote is made up, and nobody is said to be a customer who isn't. The site doesn't say that they are
+made up. Claude tells you about them when you choose the homepage, and the report lists them, so you
+can replace them with real ones.
 Without an image key (your own key to a paid picture service, see "The first time: setup"), the pages
 come without generated pictures, and the homepages are planned without a drawing.
 

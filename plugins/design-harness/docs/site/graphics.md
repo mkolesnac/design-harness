@@ -67,7 +67,8 @@ picture, in the scratchpad:
     where it stands are listed, checked and must come out clean, whatever this file says of a text's
     form, small lines or extra words. Where they do not, or there is no picture maker, the part
     shown, and no more, is drawn in HTML;
-  - **never called what it is not**: no line says a customer has it, counts it, dates it, gives a
+  - **shown as a real one is, and never called what it is not**: no line on the page calls it made
+    up, a sample or a placeholder (the data of an element to use: `docs/site/interactive.md`), and none says a customer has it, counts it, dates it, gives a
     result or a quote it brought, or links to it as live. The page's own facts, customers, quotes
     and numbers are no material: none is ever made up;
   - **ready to be replaced**: a file or a component of its own, so a real one takes its place in the
