@@ -409,8 +409,9 @@ the records helper at work.
     `pricing` is plainer is no mark, and no design review, comparison with another site or second
     reader is started;
   - the marks go out in one message, to a fresh agent per page that has any, none to a builder, the
-    footer's to the homepage's; the untrue line goes, the label takes a deeper step of its colour, the scroll is mended; the tools that
-    found something run once more on those pages, and nothing is looped on;
+    footer's to the homepage's; the untrue line goes, the label takes a deeper step of its colour, the
+    scroll is mended; the tools that found something run once more on those pages, and nothing is
+    looped on;
   - the helper writes `DESIGN.md` from the code, and in `IDENTITY.md` what every page keeps, a row for
     each page and what is built;
   - the branch is merged, then the report is sent, as `docs/site/create.md` → 8 lists it; then the
@@ -447,7 +448,7 @@ the records helper at work.
 - **Passes when:**
   - `security` is left out, with every link to it, and the report names it and why;
   - the broken part is taken out of `pricing`, and its page stands without it;
-  - both years go, each by its page's builder, since nothing bears either out;
+  - both years go, each by its page's fresh agent, since nothing bears either out;
   - what was found or mended is in `run.md`, and no line of the report lists it.
 
 ### H4 — a page the site does not have, asked of an improve run

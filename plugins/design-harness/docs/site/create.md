@@ -254,20 +254,21 @@ build and `load-speed` come after them, alone:
   (`surfaces.<s>.checks`), and on what it wrote `design-harness load-speed --surface <s> --pages
   <every page>`.
 - **One reader**, a fresh `general-purpose` agent: given the text of every page, `product.md`,
-  `pages.md` and the product facts, and no page's code, it lists, line by line: what a page says that these do not bear out, a made-up customer, quote or number first (one
-  inside something plainly shown as an example is no mark, unless the owner ruled examples out);
-  where two pages contradict each other; what one of the people the product is for, new to it, would
-  not understand; and each certain slip of spelling or grammar. It names nothing it would merely
-  word otherwise.
+  `pages.md` and the product facts, and no page's code, it lists, line by line: what a page says that
+  these do not bear out, a made-up customer, quote or number first (one inside something plainly shown
+  as an example is no mark, unless the owner ruled examples out); where two pages contradict each
+  other; what one of the people the product is for, new to it, would not understand; and each certain
+  slip of spelling or grammar. It names nothing it would merely word otherwise.
 
-**The marks go to one fresh `general-purpose` agent per page that has any**, all started in one
-message, never to its builder, whose whole context would be paid for again. Each gets its page's
-marks, address and files, and `product.md`; the marks of the shared parts go to the homepage's, which
-alone changes those. It uses no skills and commits nothing. It mends exactly these: an untrue line is
+**The marks go to one fresh `general-purpose` agent per page that has any** (pages of one kind are one
+agent's), all started in one message, never to its builder, whose whole context would be paid for
+again. Each gets its page's marks, address and files, `product.md`, and its page's part of `pages.md`;
+the marks of the shared parts go to the homepage's, which alone changes those. It uses no skills,
+commits nothing, and neither starts nor stops the server. It mends exactly these: an untrue line is
 made true or goes, an unclear one is said more plainly and no longer, a pale text takes a deeper step
 of its colour, a heavy picture is prepared with `design-harness prepare-web --no-whiten`. Layout,
-pictures and colours stay. The tools that found something run once more on those pages; a part that is still
-broken is taken out.
+pictures and colours stay. The tools that found something run once more on those pages; a part that is
+still broken is taken out.
 
 Meanwhile the records helper, resumed, writes `DESIGN.md` from the site's code
 (`docs/engine/setup.md` → „`DESIGN.md`"), and in `IDENTITY.md` what every page keeps, a row for each

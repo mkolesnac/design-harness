@@ -267,8 +267,12 @@ taken as recommended.
   one by hand, and its row in `IDENTITY.md` → „Pages" and „Built so far". What another page now says
   at length that belongs on it is reported, not moved.
 - **It is checked once and mended once**, as `docs/site/create.md` → „7 — One check, one round"
-  says, on this page and the doors to it, by its builder; what the check finds elsewhere is
-  reported. Then it gets its last pass (`docs/site/last-pass.md`).
+  says, on this page and the doors to it, with one difference: the marks go to its builder, resumed,
+  which has just joined the page to the site and makes its last pass too, and to no fresh agent. What
+  the check finds elsewhere is reported. How commands are grouped into calls is, for the check's tools
+  and for the builder, as that section and the builder's own instructions say, in a worktree too: what
+  the rules of `docs/engine/steps.md` → „Who does what" say of it is left out of their prompts. Then it
+  gets its last pass (`docs/site/last-pass.md`).
 
 ## 7 — The report
 
