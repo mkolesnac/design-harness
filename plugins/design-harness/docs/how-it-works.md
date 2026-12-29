@@ -347,8 +347,8 @@ name them in the words after the command.
 links, errors, text too pale to read, a page that runs over the edge of a phone, slow loading.
 One reader who has seen nothing of the work compares every page with what is true of your product,
 and marks spelling mistakes and what a stranger wouldn't understand. A fresh helper for each
-page mends what is marked on it. A part that is still broken is taken out. No reviewer judges the design of any page, so if a
-page looks weaker to you than the homepage, say so.
+page mends what is marked on it. A part that is still broken is taken out. No reviewer judges the
+design of any page, so if a page looks weaker to you than the homepage, say so.
 
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
 customer or quote is made up. The report lists the examples, so you can replace them with real ones.
@@ -677,7 +677,7 @@ chat does the work itself.
 
 A new site is simpler. The chat leads the work itself. It starts one helper that plans the homepages,
 one for each page (three for the homepages you pick from), one that writes the notes about your
-product, and one reader at the end.
+product, one reader at the end, and a fresh one for each page that needs mending.
 
 ### Give it your customers' words
 
