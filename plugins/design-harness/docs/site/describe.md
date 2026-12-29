@@ -44,6 +44,6 @@ For a new site, one fresh `general-purpose` agent goes through the text above th
 stays as it is. Its prompt: the file, this doc, no other file and no skill, and that it mends the
 file. It has read none of the sources, so it takes the text as a buyer would. Sentence by sentence,
 and clause by clause, it asks whether that is something „What people have by it" wants told. What is
-not, above all something its user does, says, picks or is given to check on the way, goes, or is
-said as what they have by it. It adds no fact, and says in a line or two what it took out. The
-homepages are planned once that is back.
+not, above all something its user does, says, picks or is given to check on the way, is said as what
+they have by it where such a thing is in it, and goes where none is. It adds no fact, and says in a
+line or two what it took out. The homepages are planned once that is back.
