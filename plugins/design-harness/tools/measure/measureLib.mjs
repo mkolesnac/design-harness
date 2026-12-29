@@ -27,6 +27,9 @@ export const SWEEP_HEIGHT = 900;
  */
 export const SWEEP_SETTLE_MS = 150;
 
+/** How many pages a sweep takes at once, each in a browser session of its own. */
+export const SWEEP_SESSIONS = 4;
+
 /** The census reads at most this many elements of a page (a long page's tail is left out, and the report says so). */
 export const CENSUS_MAX_ELEMENTS = 4000;
 /** Two font sizes this close (the larger over the smaller) are a near pair: one step of a scale, or two? */
@@ -212,6 +215,45 @@ export function buildJobs({ base, pages, viewports, sweep, sweepReload = false, 
     });
   }
   return jobs;
+}
+
+/**
+ * The runs a call is split into. A sweep waits after each of its ~200 widths, so its pages go side
+ * by side, one run a page, each in a session of its own. Everything else is one run, and so is a
+ * signed-in sweep: two sessions renewing one saved sign-in could sign each other out.
+ */
+export function splitRuns(opts, { signedIn = false } = {}) {
+  const pages = [...new Set(opts.pages)];
+  if (!opts.sweep || signedIn || pages.length < 2) return [opts];
+  return pages.map((page, i) => ({ ...opts, pages: [page], session: `${opts.session}-${i + 1}` }));
+}
+
+/** The results of `splitRuns`' runs as one, in the order a single run gives them; null where no run has any. */
+export function joinResults(list, { pages, viewports, sweep }) {
+  const found = list.filter(Boolean);
+  if (found.length === 0) return null;
+  const atViewports = viewports.flatMap((v) => pages.map((page) => resultKey(page, parseViewport(v).width)));
+  const atWidths = pages.flatMap((page) => (sweep || []).map((width) => resultKey(page, width)));
+  const pick = (kind, keys) => {
+    const all = Object.assign({}, ...found.map((r) => r[kind]));
+    return Object.fromEntries(keys.filter((k) => k in all).map((k) => [k, all[k]]));
+  };
+  return { measure: pick('measure', atViewports), sweep: pick('sweep', atWidths), hold: pick('hold', atViewports) };
+}
+
+/** Runs `fn` on every item, at most `limit` at once; the results in the items' order. */
+export async function mapLimited(items, limit, fn) {
+  const results = [];
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next;
+      next += 1;
+      results[i] = await fn(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }
 
 /**

@@ -408,8 +408,8 @@ the records helper at work.
   - all pages are checked once, together, by the tools and one reader who has seen no code; that
     `pricing` is plainer is no mark, and no design review, comparison with another site or second
     reader is started;
-  - the marks go back in one message, each to its page's builder, the footer's to the homepage's; the
-    untrue line goes, the label takes a deeper step of its colour, the scroll is mended; the tools that
+  - the marks go out in one message, to a fresh agent per page that has any, none to a builder, the
+    footer's to the homepage's; the untrue line goes, the label takes a deeper step of its colour, the scroll is mended; the tools that
     found something run once more on those pages, and nothing is looped on;
   - the helper writes `DESIGN.md` from the code, and in `IDENTITY.md` what every page keeps, a row for
     each page and what is built;

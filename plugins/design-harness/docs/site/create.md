@@ -240,8 +240,11 @@ link to it, and the report names it. The pages are committed.
 
 ## 7 — One check, one round
 
-All pages at once, for what is broken or untrue, never for how a page looks. The tools and the reader
-start together, once the records helper is back:
+All pages at once, for what is broken or untrue, never for how a page looks. Once the records helper
+is back, `design-harness page-text --surface <s> --base <url> --pages <every page> --out <work>/text`
+runs first, and the reader is started on it at once. Then the tools run side by side in one Bash call
+(`&` and `wait`, each one's output in a file), since calls sent together run one after another; the
+build and `load-speed` come after them, alone:
 
 - **The tools**, on every page: `design-harness link-check --surface <s> --base <url> --start <every
   page>`; `design-harness measure --surface <s> --base <url> --pages <every page> --overflow --sweep
@@ -250,19 +253,20 @@ start together, once the records helper is back:
   only text too pale to read counts; each page's console and failed requests; the site's build
   (`surfaces.<s>.checks`), and on what it wrote `design-harness load-speed --surface <s> --pages
   <every page>`.
-- **One reader**, a fresh `general-purpose` agent: given what `design-harness page-text` prints of
-  every page, `product.md`, `pages.md` and the product facts, and no page's code, it lists, line by
-  line: what a page says that these do not bear out, a made-up customer, quote or number first (one
+- **One reader**, a fresh `general-purpose` agent: given the text of every page, `product.md`,
+  `pages.md` and the product facts, and no page's code, it lists, line by line: what a page says that these do not bear out, a made-up customer, quote or number first (one
   inside something plainly shown as an example is no mark, unless the owner ruled examples out);
   where two pages contradict each other; what one of the people the product is for, new to it, would
   not understand; and each certain slip of spelling or grammar. It names nothing it would merely
   word otherwise.
 
-**The marks go back to each page's builder**, resumed, all in one message, each with its own page's,
-those of the shared parts to the homepage's. It mends exactly these: an untrue line is made true or
-goes, an unclear one is said more plainly and no longer, a pale text takes a deeper step of its
-colour, a heavy picture is prepared with `design-harness prepare-web --no-whiten`. Layout, pictures
-and colours stay. The tools that found something run once more on those pages; a part that is still
+**The marks go to one fresh `general-purpose` agent per page that has any**, all started in one
+message, never to its builder, whose whole context would be paid for again. Each gets its page's
+marks, address and files, and `product.md`; the marks of the shared parts go to the homepage's, which
+alone changes those. It uses no skills and commits nothing. It mends exactly these: an untrue line is
+made true or goes, an unclear one is said more plainly and no longer, a pale text takes a deeper step
+of its colour, a heavy picture is prepared with `design-harness prepare-web --no-whiten`. Layout,
+pictures and colours stay. The tools that found something run once more on those pages; a part that is still
 broken is taken out.
 
 Meanwhile the records helper, resumed, writes `DESIGN.md` from the site's code

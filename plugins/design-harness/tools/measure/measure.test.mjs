@@ -20,13 +20,58 @@ import {
   buildRunCode,
   formatResults,
   isNavigationRace,
+  joinResults,
+  mapLimited,
   overflowRanges,
   mergeLineRects,
   parseArgs,
   parseRunResult,
   parseSweep,
   resultKey,
+  splitRuns,
 } from './measureLib.mjs';
+
+describe('pages swept side by side', () => {
+  const opts = { pages: ['/', '/a/'], viewports: ['1366x768', '390x844'], sweep: [320, 328], session: 'm' };
+
+  test('each page is a run in a session of its own', () => {
+    expect(splitRuns(opts).map((r) => [r.pages, r.session])).toEqual([[['/'], 'm-1'], [['/a/'], 'm-2']]);
+  });
+
+  test('one page, no sweep or a saved sign-in is one run', () => {
+    expect(splitRuns({ ...opts, pages: ['/'] })).toEqual([{ ...opts, pages: ['/'] }]);
+    expect(splitRuns({ ...opts, sweep: null })).toEqual([{ ...opts, sweep: null }]);
+    expect(splitRuns(opts, { signedIn: true })).toEqual([opts]);
+  });
+
+  test("the runs' results are joined in the order of a single run", () => {
+    const part = (page) => ({
+      measure: { [resultKey(page, 1366)]: { overflow: null }, [resultKey(page, 390)]: { overflow: null } },
+      sweep: { [resultKey(page, 320)]: {}, [resultKey(page, 328)]: {} },
+      hold: {},
+    });
+    const joined = joinResults([part('/a/'), part('/')], opts);
+    const jobs = buildJobs({ base: 'http://x:1', ...opts });
+    expect(Object.keys(joined.measure)).toEqual(jobs.filter((j) => j.kind === 'measure').map((j) => j.key));
+    expect(Object.keys(joined.sweep)).toEqual(jobs.filter((j) => j.kind === 'sweep').map((j) => j.key));
+    expect(Object.keys(joinResults([null, part('/')], opts).sweep)).toEqual([resultKey('/', 320), resultKey('/', 328)]);
+    expect(joinResults([null, null], opts)).toBeNull();
+  });
+
+  test('at most so many go at once, their results in order', async () => {
+    let running = 0;
+    let most = 0;
+    const results = await mapLimited([3, 1, 2, 1, 1], 2, async (n) => {
+      running += 1;
+      most = Math.max(most, running);
+      await new Promise((r) => setTimeout(r, n * 5));
+      running -= 1;
+      return n * 10;
+    });
+    expect(results).toEqual([30, 10, 20, 10, 10]);
+    expect(most).toBe(2);
+  });
+});
 
 describe('parseSweep', () => {
   test('a range with a step includes both ends', () => {
