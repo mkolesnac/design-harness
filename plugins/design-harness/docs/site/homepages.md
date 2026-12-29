@@ -12,12 +12,10 @@ a good idea may serve two of them.
 
 Answered in `<folder>/product-read.md`, a few lines each. All that is known of the product is what
 `product.md` and the files it names tell: how it must surely work, or what is known of products like
-it, is on no page as a fact, and no headline promises more.
+it, is on no page as a fact. What people have by the product may be put strongly; a fact or a
+feature is never made up.
 
-- **What makes someone want it?** Three to five reasons, the strongest first, a line each, and each
-  one thing alone: something its buyers hope for, or a doubt they bring to any product of this kind,
-  which this one settles. A sum of what the product does is no reason, unless having it together is
-  what they want it for.
+- **What makes someone want it?** The one thing its buyers have to see, feel or understand first.
 - **What is there to show?** What its customers have, or can do, in the end, what changes in their
   day, the place and the people, what it makes or holds: for each, what a stranger would see at a
   glance. Screens that are mostly text can be drawn as what they tell, a state, an amount or a
@@ -46,13 +44,11 @@ It speaks to those who decide to have it, mostly who buys; where others who use 
 what they get is as plain to them. Each has:
 
 - **The page as a whole.** What the visitor goes through from top to bottom, what holds it together,
-  and what in the product asks for it. It is built on one of the reasons, named in the direction's
-  first line: it opens with that, and most of its parts show it, each from another side. A part
-  shows it where a stranger who saw that part alone would name that reason. Two homepages may be
-  built on the same one. How it is used, step by step, and what keeps its user safe take one part
-  together at most, but for the one of them its reason is about. What else `product.md` tells is
-  what the page must be true to, not its plan: one picture may carry three points of it, and the
-  rest is said in a line, or in one part together near the end.
+  and what in the product asks for it. It opens with what makes someone want the product, and comes
+  back to that from other sides on the way down. How it is used, step by step, and what keeps its
+  user safe take one part together at most, but for the one of them the first answer is about. The
+  points in `product.md` are what the page must be true to, not its plan: one picture may carry
+  three of them, and another may need only a line near the end.
 - **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
   are like. It is current, as on the best-made sites of today, and how far it goes from what
   companies like this one usually do follows from how its buyers choose. A line says what a visitor
@@ -83,10 +79,11 @@ scroll, a row to pull along, something to try. This is no list to work through.
 ## Then each page drawn, once
 
 Not where the prompt says that no picture can be made. Each page is drawn whole, as
-`<folder>/<name>.png`, the three in one `design-harness generate-image --batch <file.json>` (`size`
-`1024x3072`, `quality` `high`; the Bash `timeout` `600000`). Its prompt has the product and who
-comes to the page in two or three sentences, what holds the page together, its look, and for each
-part its headline, what is seen there, every example as the direction describes it, and how it is
-composed. It says that this is one whole website homepage from top to bottom, edge to edge,
-finished, and as roomy as a real one, where a window shows one part at a time, or two. All other
-details are left to the image model. One that fails is asked for once more.
+`<folder>/<name>.png`, the three in one `design-harness generate-image --batch <file.json>` (a list,
+each with its `prompt`, `out`, `size` `1024x3072`, `quality` `high`; the Bash `timeout` `600000`).
+Its prompt has the product and who comes to the page in two or three sentences, what holds the page
+together, its look, and for each part its headline, what is seen there, every example as the
+direction describes it, and how it is composed. It says that this is one whole website homepage from
+top to bottom, edge to edge, finished, and as roomy as a real one, where a window shows one part at
+a time, or two. All other details are left to the image model. One that fails is asked for once
+more.

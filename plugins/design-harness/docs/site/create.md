@@ -254,11 +254,12 @@ build and `load-speed` come after them, alone:
   (`surfaces.<s>.checks`), and on what it wrote `design-harness load-speed --surface <s> --pages
   <every page>`.
 - **One reader**, a fresh `general-purpose` agent: given the text of every page, `product.md`,
-  `pages.md` and the product facts, and no page's code, it lists, line by line: what a page says that
-  these do not bear out, a made-up customer, quote or number first (one inside something plainly shown
-  as an example is no mark, unless the owner ruled examples out); where two pages contradict each
-  other; what one of the people the product is for, new to it, would not understand; and each certain
-  slip of spelling or grammar. It names nothing it would merely word otherwise.
+  `pages.md` and the product facts, and no page's code, it lists, line by line: what a page says
+  that these do not bear out, a made-up customer, quote or number first (one inside something
+  plainly shown as an example is no mark, unless the owner ruled examples out, and neither is what
+  people have by the product put strongly, with no fact or feature made up); where two pages
+  contradict each other; what one of the people the product is for, new to it, would not understand;
+  and each certain slip of spelling or grammar. It names nothing it would merely word otherwise.
 
 **The marks go to one fresh `general-purpose` agent per page that has any** (pages of one kind are one
 agent's), all started in one message, never to its builder, whose whole context would be paid for

@@ -388,9 +388,8 @@ the records helper at work.
 - **Passes when:**
   - one agent plans the three first: it is given `product.md` with the files that names and
     `docs/site/homepages.md`, no reference site and no record; it answers the three questions on the product, writes three
-    directions, each built on one of the reasons it listed and with the examples it shows described,
-    and draws the three pages in one batch, one drawing a page; the owner is asked and shown nothing
-    of it;
+    directions that follow from the answers, with the examples they show described, and draws the
+    three pages in one batch, one drawing a page; the owner is asked and shown nothing of it;
   - three builders then start in one message, each with the request word for word, only the page's
     name changing; each opens its own direction and drawing, and of `docs/site/homepage-build.md`
     „The page" and the parts its direction asks for; none is given another doc of the plugin, a
