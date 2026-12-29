@@ -21,11 +21,17 @@ feature is never made up.
   glance. Screens that are mostly text can be drawn as what they tell, a state, an amount or a
   difference, with hardly a word. What is shown comes from the product or its customers' life, and
   is not a thing that stands for it. Where nobody gave a real example of what is shown, one is made
-  up and labelled on the page as one, finished and believable, unless `product.md` rules it out.
-  Where the product makes things for others, the subject is what it does for any of them: one of
-  them shown large, or the same one all the way down, easily turns the page into that other's site.
-  Something abstract may give a page its mood, with nothing in it to be worked out. Where nothing
-  shows a point well, words carry it, and type, colour or movement the look.
+  up, unless `product.md` rules it out, and shown as a real showcase is, as finished and as
+  believable: it carries no web address, email or telephone number that could be somebody's, and
+  nothing on the page calls it made up, a sample or a placeholder, save the data in something to
+  try. Nor does anything say what is untrue of it, that a customer ordered, uses or praised it; the
+  headline over it says what the reader can have. And a page with a made-up example on it does not
+  say that the product invents or makes up nothing, in a list or a small line either, though
+  `product.md` does. The owner is told of it, not the visitor. Where people choose the product by
+  looking at finished pieces of what it makes, they want to see enough finished pieces, unlike each
+  other, to tell whether they would like theirs. Something abstract may give a page its mood, with
+  nothing in it to be worked out. Where nothing shows a point well, words carry it, and type, colour
+  or movement the look.
 - **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
   it; what their work or day is, how much they know of the technique behind such a product, and
   which words, signs and pictures they read there without a thought, and which the least expert of
@@ -44,37 +50,83 @@ It speaks to those who decide to have it, mostly who buys; where others who use 
 what they get is as plain to them. Each has:
 
 - **The page as a whole.** What the visitor goes through from top to bottom, what holds it together,
-  and what in the product asks for it. It opens with what makes someone want the product, and comes
-  back to that from other sides on the way down. How it is used, step by step, and what keeps its
-  user safe take one part together at most, but for the one of them the first answer is about. The
-  points in `product.md` are what the page must be true to, not its plan: one picture may carry
-  three of them, and another may need only a line near the end.
+  and what in the product asks for it. It opens with what makes someone want the product, and most
+  of its parts go on showing that: more of what people have, can do or can count on in the end,
+  finished, something new to look at each time. What else there is to tell, how it is used, what it
+  does beside that, what keeps its user safe, what it needs and leaves out, is kept short: a line
+  beside what it explains, or one part or two for all of it together, but for whatever the first
+  answer is about. The points in `product.md` are what the page must be true to, not its plan. One
+  picture may carry three of them, and another may need only a line.
 - **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
   are like. It is current, as on the best-made sites of today, and how far it goes from what
   companies like this one usually do follows from how its buyers choose. A line says what a visitor
   feels, and what kind of product they take this for, before reading a word: this kind, for these
-  people. However strong its colours or large its type, the eye finds rest on every screen. The page
-  looks like a website and is not dressed up as an object; a real thing in a picture is fine.
+  people. However strong its colours or large its type, the eye finds rest on every screen; however
+  quiet they are, something on each holds it that a page for just any product would not have there,
+  be it only the type or a colour, and the look says what. The page looks like a website and is not
+  dressed up as an object; a real thing in a picture is fine.
 - **The first screen.** The words alone, or the words with something a stranger understands at once,
-  beside them, below them, across the whole width or behind them. An example customer's thing leaves
-  the screen this product's own.
+  beside them, below them, across the whole width or behind them. What is seen first is what a
+  stranger takes the site to be about: something of one customer's, their shop, their goods or their
+  site, shown large there, or in the part after it, makes this that customer's site, unless what is
+  seen with it shows at once what this product does there.
 - **The way down.** The parts in their order, each with its headline, its one point and what is seen
-  there, said so that it can be made: six generated pictures at most on a page, none where the
-  prompt says so, the rest drawn or made in code. With the words covered a stranger still takes the
-  point from it, or else the words stand alone. Where several examples are shown, in the first
-  screen too, each one to be looked at singly is described by itself, what it is and how it looks,
-  and a crowd of them by what it holds and how it varies; they differ as much as the real ones
-  would. A list or a table is text: its two or three most telling lines are mostly enough. Then how
-  the part is composed: what the eye goes to first, what is large and what is small, the words close
-  to what they speak of, so that the visitor is led down the page and not from side to side. Where
-  one part ends and the next begins is plain, even where two flow into each other. A part may do
-  without a headline or a picture now and then; busy parts and quiet ones make a rhythm.
+  there, said so that it can be made: ten generated pictures at most on a page, none where the
+  prompt says so, the rest drawn or made in code. A headline read with nothing else already says
+  something of the product that a stranger understands, and with its line it tells them what they
+  would get by it, what it does, what it asks of them or who is behind it: a feature's name, a
+  customer's name or a slogan by itself does not. With the words covered a stranger still takes the
+  point from what is seen, or else the words stand alone. Where several examples are shown, in the
+  first screen too, each one to be looked at singly is described by itself, what it is and how it
+  looks, and a crowd of them by what it holds and how it varies; they differ as much as the real
+  ones would. A list or a table is text: its two or three most telling lines are mostly enough. Then
+  how the part is composed: what the eye goes to first, what is large and what is small, the words
+  close to what they speak of, so that the visitor is led down the page and not from side to side.
+  Where one part ends and the next begins is plain, even where two flow into each other. A part may
+  do without a headline or a picture now and then; busy parts and quiet ones make a rhythm.
 - **What moves, and what can be used**, and what the visitor gets by it: nothing, with the reason,
-  one thing or most of the page.
+  one thing or most of the page. What can be clicked or filled in is the product or the page itself;
+  an example customer's screen is looked at, since nobody came to use that, unless using it is how
+  the product is understood. One way of showing, such as a before and after to drag, is used in one
+  part of a page, two at the most.
 
 A page can also have an illustration that moves, a gradient or a picture made of characters drawn
 live in code, sections that melt into one another, a first screen that opens into the next on
 scroll, a row to pull along, something to try. This is no list to work through.
+
+**A page as a portfolio.** Only where the answer above is that people choose the product chiefly by
+looking at finished pieces of what it makes, a site, a print, a restored photograph, is the page its
+portfolio. This then holds before what is said above, but for what the owner fixed and what
+`product.md` rules out: where few pieces are real and none may be made up, those few are shown
+larger.
+
+- **The first screen** shows finished work for several unlike customers, together, each piece large
+  enough to be judged as design at a glance, a site about a third of a laptop window wide or more,
+  and none so much larger that this is taken for its customer's site. A row of them may run past the
+  window's edges. The words above are few and close together, so that the work fills a third of a
+  laptop's first window or more and is seen there, not only its upper edge.
+- **The parts below** show it in number and large, several customers' pieces together every time:
+  one part or two are given over to it and fill the window, each composed in a way of its own. No
+  part is about one made-up customer, unless the change made to their thing is what people buy, and
+  no headline has a customer's name, trade or story in it: a name stands at most by its piece, no
+  larger than running text. The few biggest things the product does are told together in one part,
+  as if from far above, a line or two each. None of them gets a part of its own, save one the
+  visitor tries for themselves, or an example made up to illustrate it, one customer's thing before
+  and after a change least of all.
+- **Work is seen to the end.** Down to the last part no window of the page holds words alone, and
+  what stands by them is again several customers' work. What the product costs, needs and leaves out
+  shares that last part with how to start.
+- **A piece** is shown as a designer shows their best work: the real one where it may be shown, else
+  a finished generated picture, the design and what it is set against thought out as for a real
+  client, and not a card with a name, a slogan and a sign drawn in code. Where no picture can be
+  made, or the ten are used, it is drawn in code, as finished as that. It has one place on the page,
+  and so has the customer it is for: whoever is in one part is in no other, but for a piece that
+  runs on into the next part as the page scrolls.
+- **The look and what moves.** The work is what the eye goes to first. The page round it, its
+  ground, its type and its marks, sets it off and never competes with it: calm where the work brings
+  the colour, stronger where it has little. Some of the work moves by itself, slowly, and goes where
+  the visitor's hand takes it, so that more of it is seen; where all of it stands still, the
+  direction says why.
 
 ## Then each page drawn, once
 

@@ -21,7 +21,14 @@ made first, before the layout, and made finished: as a generated picture, a draw
 where it moves or is used. Where it shows the product's own screen, that is caught at a glance,
 mostly with few words in it; of a list or a table two or three telling lines are mostly enough.
 Around it a heading and a line or two are mostly enough, and what a visitor decides by stays on the
-page. What stands side by side lines up.
+page. Small type above a headline that only numbers the part, or names its kind or a customer, tells
+a stranger nothing and is left out. Where the direction makes the page a portfolio, its pieces have
+the share of the window given there, on a large monitor too, where they grow with it, and each is a
+finished picture: the real one, or a generated one, or without either, or where it moves or is used,
+made in code as finished as that. A made-up example shows no web address, email or telephone number
+that could be somebody's, nothing calls it made up, a sample or a placeholder, save the data in
+something to try, and nothing says that a customer ordered, uses or praised it, or, on the same
+page, that the product makes nothing up. What stands side by side lines up.
 
 ## A field drawn live in code
 
