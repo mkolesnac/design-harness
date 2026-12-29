@@ -323,10 +323,9 @@ gets, what it costs, how to start, what it doesn't do and where to get help. One
 Claude in the background) reads it and takes out or rewords what tells how your product is used step
 by step, so that the homepages show what a customer has in the end. A second helper then works out
 what makes people want your product, what there is to show of it, who buys and uses it, how much
-they know about such things, and how they choose. From that it plans three different homepages, each
-built on one reason to want your product: what the visitor goes through, the look, what is seen in
-each part and what moves. It has each page drawn once, as one tall picture. You aren't shown the
-plans or the drawings.
+they know about such things, and how they choose. From that it plans three different homepages: what
+the visitor goes through, the look, what is seen in each part and what moves. It has each page drawn
+once, as one tall picture. You aren't shown the plans or the drawings.
 
 Three more helpers then build one page each, all at the same time. Each gets the description, its own
 plan and drawing, and the same short request: make the homepage look professional, polished and
