@@ -73,6 +73,12 @@ what they get is as plain to them. Each has:
   sites of today. How much it differs from what companies like this one usually do depends on how
   its buyers choose. A line says what a visitor feels, and what kind of product they take this for,
   before reading a word: this kind, for these people.
+  A page may fill a large monitor, but it is not the laptop page made bigger: in any one window of it
+  only one or two things are large, such as a headline, a figure, a picture or a group seen as one,
+  and running text, labels and buttons stay at an ordinary reading size. At most one picture on the
+  page fills the whole window, unless the owner asked for more; a field drawn behind the words is
+  not counted, and a picture held in place while it changes counts as one, as does a first screen
+  with what it opens into.
   However strong its colours or large its type, the page has a neutral or a muted tone to come back
   to, and the eye finds rest on every screen; however quiet they are, something on each holds it
   that a page for just any product would not have there, be it only the type or a colour, and the
