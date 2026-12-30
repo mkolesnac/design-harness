@@ -59,7 +59,7 @@ feature is never made up.
 
 ## Then each homepage, as a direction
 
-250 to 350 words each, the descriptions of its examples aside, in `<folder>/<name>.md`. Every choice
+300 to 400 words each, the descriptions of its examples aside, in `<folder>/<name>.md`. Every choice
 follows from those answers, and from what the owner fixed. The page speaks at the level of the
 people the product is for, neither over their heads nor down to them, in its words, in its typefaces
 down to the smallest label and in what its pictures show. What the least expert of those it speaks
@@ -74,7 +74,11 @@ what they get is as plain to them. Each has:
   does beside that, what keeps its user safe, what it needs and leaves out, is kept short: a line
   beside what it explains, or one part or two for all of it together, but for whatever the first
   answer is about. The points in `product.md` are what the page must be true to, not its plan. One
-  picture may carry three of them, and another may need only a line.
+  picture may carry three of them, and another may need only a line. Where `product.md` names the
+  parts of a product people have in place of several, how much is in it is one of the things they
+  want: every one of these is on the page, even where that makes a list longer, and in one place all
+  of them are taken in at a glance, with what matters most to these people standing out from the
+  rest. A section for each, one after the other, does not tell that by itself.
 - **The look.** Its colours; its typefaces, by name; what its pictures are like. The colours are a
   palette, beautiful together, each with its share of the page and the parts it is seen in, all the
   way down: in its grounds, its type, its drawings, its pictures or what stands behind them, and not
@@ -104,6 +108,17 @@ what they get is as plain to them. Each has:
   that a page for just any product would not have there, be it only the type or a colour, and the
   look says what. The page looks like a website and is not dressed up as an object; a real thing in
   a picture is fine.
+- **The finish.** What the page is made of when it is looked at closely, which is where a stranger
+  tells careful work from a template: the surface of its grounds and of what stands on them, how a
+  part, and a thing within a part, is set off from the next, and the shape of what holds a picture
+  or a text. It is one idea, said in two or three sentences so that it can be made, which comes from
+  this look and from what is shown, and it is seen in every part, down to the header and the footer:
+  evenly, where that is the look, or more richly in the one or two places the eye should go to and
+  quietly in the others. You have a finish that comes first here too, the same rounded box with a
+  thin border or a soft shadow round each thing: a page has it only where the direction says what it
+  does for this one that it would not do for just any product's page. Bare and flat is a finish as
+  well, where it is meant and the direction says why in the same way. It is noticed after the words
+  and what is shown, and never makes either harder to take in.
 - **The first screen.** The words alone, or the words with something a stranger understands at once,
   beside them, below them, across the whole width or behind them. What is seen first is what a
   stranger takes the site to be about: something of one customer's, their shop, their goods or their
@@ -129,7 +144,10 @@ what they get is as plain to them. Each has:
   one thing or most of the page. What can be clicked or filled in is the product or the page itself;
   an example customer's screen is looked at, since nobody came to use that, unless using it is how
   the product is understood. One way of showing, such as a before and after to drag, is used in one
-  part of a page, two at the most.
+  part of a page, two at the most. Said here too is what answers the visitor's pointer, beyond the
+  buttons and links, and what it gives them there, such as more of what they look at, where it
+  leads, a closer look, or the feel of a product people choose by its feel. What answers only to
+  show that it can, as a card that lifts on any page, gives them nothing and does not.
 
 A page can also have an illustration that moves, a gradient or a picture made of characters drawn
 live in code, sections that melt into one another, a first screen that opens into the next on
@@ -176,8 +194,8 @@ Not where the prompt says that no picture can be made. Each page is drawn whole,
 `<folder>/<name>.png`, the three in one `design-harness generate-image --batch <file.json>` (a list,
 each with its `prompt`, `out`, `size` `1024x3072`, `quality` `high`; the Bash `timeout` `600000`).
 Its prompt has the product and who comes to the page in two or three sentences, what holds the page
-together, its look, and for each part its headline, what is seen there, every example as the
-direction describes it, and how it is composed. It says that this is one whole website homepage from
-top to bottom, edge to edge, finished, and as roomy as a real one, where a window shows one part at
-a time, or two. All other details are left to the image model. One that fails is asked for once
-more.
+together, its look, its finish, and for each part its headline, what is seen there, every example as
+the direction describes it, and how it is composed. It says that this is one whole website homepage
+from top to bottom, edge to edge, finished, and as roomy as a real one, where a window shows one
+part at a time, or two. All other details are left to the image model. One that fails is asked for
+once more.

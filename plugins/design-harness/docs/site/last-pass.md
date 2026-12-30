@@ -45,11 +45,12 @@ The page is finished and its idea is settled. Look at it on screen as a visitor 
 unfinished in it, and fix that, once.
 
 **Stays exactly as it is:** the idea, the sections and their order, how each is laid out, what every
-picture shows, what moves, the words, the typefaces and the colours of the look, save that a text
-colour too weak to read takes a deeper or paler step of itself, or the tint named below. Make no new
-picture, and add no section, effect, decoration or motion. A fault that only a change to one of
-these would solve is left, and named in your return. **What is meant is no fault**, though a line
-below would call it one: whatever a visitor would take as intended.
+picture shows, what moves, the words, the typefaces, how surfaces, borders and corners are made, and
+the colours of the look, save that a text colour too weak to read takes a deeper or paler step of
+itself, or the tint named below. Make no new picture, and add no section, effect, decoration or
+motion. A fault that only a change to one of these would solve is left, and named in your return.
+**What is meant is no fault**, though a line below would call it one: whatever a visitor would take
+as intended.
 
 **Look for** what slipped:
 

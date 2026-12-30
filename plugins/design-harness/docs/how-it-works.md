@@ -239,29 +239,31 @@ flowchart TD
   class setup,pick,review you
 ```
 
-**It starts with a few questions**, all at once, and only what your project can't answer: where to
-read about your product, what a visitor can do today, whether quotes and examples it found may be
-shown, and whether it may photograph and record your app. If your app has a sign-in, you can name a
-demo account (Claude may then also add made-up entries, to record the app at work), sign in yourself
-in a window it opens, or have Claude make example pictures. Then Claude tells you in about five
-lines what it understood, which pages the site will have and what it guessed. You confirm nothing.
-If a line is wrong, say so, and it is corrected while the work goes on.
+**It starts with a few questions**, all at once, and only what your project can't answer: where
+to read about your product, what a visitor can do today, whether quotes, customers and examples
+it found may be shown, and whether it may photograph and record your app. If your app has a
+sign-in, you can name a demo account (Claude may then also add made-up entries, to record the app
+at work), sign in yourself in a window it opens, or have Claude make example pictures. Then
+Claude tells you in about five lines what it understood, which pages the site will have and what
+it guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work
+goes on.
 
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
 one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
 look, so you pick a page and its look together.
 
-The three follow from your product. Claude first writes a short description of it: what a customer
-gets, what it costs, how to start, what it doesn't do and where to get help. One helper (another
-Claude in the background) reads it and takes out or rewords what tells how your product is used step
-by step, so that the homepages show what a customer has in the end. A second helper then works out
-what makes people want your product, what there is to show of it, who buys and uses it, how much
-they know about such things, and how they choose. From that it plans three different homepages: what
-the visitor goes through, the look, what is seen in each part and what moves. Each look has colours
-that go together, mostly several, and at most one of the three may be close to the looks Claude
-tends to give any product. Most of each page shows what a customer has in the end, and what needs
-explaining is kept short. The helper has each page drawn once, as one tall picture. You aren't shown
-the plans or the drawings.
+The three follow from your product. Claude first writes a short description of it: what a
+customer gets, what it costs, how to start, what it doesn't do and where to get help. One helper
+(another Claude in the background) reads it and takes out or rewords what tells how your product
+is used step by step, so that the homepages show what a customer has in the end. A second helper
+then works out what makes people want your product, what there is to show of it, who buys and
+uses it, how much they know about such things, and how they choose. From that it plans three
+different homepages: what the visitor goes through, the look, what is seen in each part, what
+moves and what answers the mouse. The look goes down to the small things, such as how edges and
+backgrounds are made. Each look has colours that go together, mostly several, and at most one of
+the three may be close to the looks Claude tends to give any product. Most of each page shows
+what a customer has in the end, and what needs explaining is kept short. The helper has each page
+drawn once, as one tall picture. You aren't shown the plans or the drawings.
 
 Three more helpers then build one page each, all at the same time. Each gets the description, its
 own plan and drawing, and the same short request: make the homepage look professional, polished and

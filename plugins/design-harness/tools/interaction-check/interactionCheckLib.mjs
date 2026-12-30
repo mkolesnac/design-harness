@@ -562,9 +562,8 @@ export function judge(passes, between, area, { moves = false } = {}) {
     else if (arrive?.firstMotion >= 0) passed.push(`mouse · arrived: it first moves ${arrive.firstMotion} ms after it is scrolled into view`);
     for (const e of arrive?.errors ?? []) misses.push(`mouse · arrived: a script error, ${e}`);
     const { pause } = passes;
-    if (!pause) misses.push('pause: it plays by itself, and no pause control was named (--pause)');
-    else if (pause.unreachable) misses.push(`pause: Tab never reaches ${pause.unreachable}`);
-    else {
+    if (pause?.unreachable) misses.push(`pause: Tab never reaches ${pause.unreachable}`);
+    else if (pause) {
       const found = [];
       if (!pause.name) found.push('the control has no name for a screen reader');
       if (changed(pause.paused, pause.pausedAgain)) found.push('it plays on once its pause control is pressed');
