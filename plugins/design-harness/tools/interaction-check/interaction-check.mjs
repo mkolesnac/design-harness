@@ -38,10 +38,9 @@
  * frame's corner and, once a step under way has finished its own motion, it is pictured twice
  * 2.5 s apart, which must differ (`mouse · resting`); every press and touch is pictured again
  * 2 s later, and so is every control the focus reaches; those pictures must be alike. Its loop keeps the calm limits
- * of a use. `--pause` names its pause control: a sixth pass reaches it with Tab, presses
- * Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must stand
- * still. Without `--pause`, an element that plays misses. Whether it plays again once left is a
- * note. And it must play when a visitor scrolls to it: one more pass puts the pointer still in
+ * of a use. `--pause` names its pause control, where it has one: a sixth pass reaches it with Tab,
+ * presses Enter, takes the focus and the pointer away and pictures it twice after 4.5 s; it must
+ * stand still. Whether it plays again once left is a note. And it must play when a visitor scrolls to it: one more pass puts the pointer still in
  * the window's middle at the page's top and turns the wheel until the frame stands under it,
  * then pictures it 2.5 s and 5.5 s later; one of them must differ from the first, since a page scrolled under a still
  * pointer changes nothing (`mouse · arrived`), and its first motion must start within 1.2 s of

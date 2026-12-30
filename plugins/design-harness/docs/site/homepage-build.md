@@ -9,9 +9,10 @@ designs, and of the rest only what its direction asks for.
 composed. It is far shorter than a page, and yours gives each part the room it needs. The direction
 says what the page is made of, what moves and what can be used, and it holds where a still picture
 cannot show that: a row to pull along is drawn as a grid, a moving thing as one frame of it. The
-picture's lettering and small details are the image model's: the typefaces are those the direction
-names, and the words the direction's or yours, each true to `product.md` and plain to the people the
-page is for. Without a picture, the direction is where you start.
+picture's lettering and small details are the image model's: the typefaces and the finish are those
+the direction names, the finish made with care wherever surfaces, edges and corners meet, and the
+words the direction's or yours, each true to `product.md` and plain to the people the page is for.
+Without a picture, the direction is where you start.
 
 **The page is rich to look at and light to read.** What the direction wants seen in each part is
 made first, before the layout, and made finished: as a generated picture, a drawing, the picture or
@@ -61,7 +62,7 @@ beside them.
   judged by the scene's own clock, since a machine without a graphics chip draws it slower. In a
   generated picture the movement is mostly in what is drawn over it, in layers of their own: the
   picture itself bent far enough to be seen looks like rubber.
-- With reduced motion it draws one whole frame, once. What moves by itself has a small pause button.
+- With reduced motion it draws one whole frame, once.
 
 ## Sections that melt into one another
 
@@ -94,12 +95,12 @@ beside them.
 ## A recording of the app
 
 - The file is served from the page's own folder, in a `<video muted loop playsinline
-  preload="none">` with its poster and a small pause button, and plays only while in view. On a
-  phone it is the phone's recording, else a part of the screen that can be read there. With reduced
-  motion and without script the poster stands in its place, as a picture: without script a
-  `<noscript>` style hides the video and shows it, since a browser lays its own player over a video.
+  preload="none">` with its poster, and plays only while in view. On a phone it is the phone's
+  recording, else a part of the screen that can be read there. With reduced motion and without
+  script the poster stands in its place, as a picture: without script a `<noscript>` style hides the
+  video and shows it, since a browser lays its own player over a video.
 - It belongs to the page: its corners, edge and shadow, or how it fills its part from edge to edge,
-  are the page's look, and it is never shown wider than its file. A browser window or a device is
+  are the page's finish, and it is never shown wider than its file. A browser window or a device is
   drawn round it only where that tells a stranger something the recording alone does not, such as
   where the app is used.
 - It is large enough that what changes in it is followed at a glance, and nothing else in the window
@@ -110,12 +111,21 @@ beside them.
 - **All of it:** its first frame is a finished picture, and so is what stands without script and
   with reduced motion. It is moved by transforms, or drawn in a canvas with the pixel ratio capped
   at 2, with no new package, and only while in view. What the visitor looks at is sharp: a bend, a
-  blur or a tilt lies on what arrives or leaves.
+  blur or a tilt lies on what arrives, leaves or steps back for something else to be looked at; a
+  thing whose surface, fall or depth is what is shown may bend, turn or tilt, by itself or with the
+  visitor's hand.
 - **What plays by itself** starts within half a second of coming into view. A step is led from one
   state to the next, eased, over 0.5 to 1.6 s, never switched; the next follows after 2 to 3 s, and
-  a loop of steps is over in about ten seconds. A resting pointer does not stop it; a press, a touch
-  or the keyboard does, and from then on it answers the visitor. What moves for longer than five
-  seconds has a small pause button.
+  a loop of steps is over in about ten seconds. A resting pointer may show more of it, but does not
+  stop it; a press, a touch or the keyboard does, and from then on it answers the visitor. Where
+  several pictures in one part play, each for a point of its own, they move so little that the eye
+  can stay with one, or take turns: the first starts at once, and the others wait as finished
+  pictures.
+- **What answers the pointer** begins to within a fifth of a second, and when the pointer leaves it
+  eases back or rests at what was last pointed at. Pointing moves neither the thing out from under
+  the pointer nor anything outside its own group. What it shows or leads to, the keyboard's focus
+  shows too. What a visitor on a phone would miss without it stands there from the start or comes
+  with a tap.
 - **What the scroll changes** leaves the scroll to the visitor. Where it goes through states, they
   are two to four, each clear at a glance, about a screen of scroll for each where the page holds
   it. A change is spread over 300 px of scroll or more, and the state stands whole and still between

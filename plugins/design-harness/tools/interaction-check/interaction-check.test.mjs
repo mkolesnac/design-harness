@@ -225,10 +225,10 @@ describe('judge, an element that plays by itself', () => {
     unseen.mouse.loopStep = 0;
     expect(judged(unseen, HELD).notes).toEqual(["calm · its loop's step: no CSS or Web Animations motion was seen in 8 s; a step that only switches looks cheap, so watch one"]);
   });
-  test('a pause control missing, out of Tab\'s reach or without a name', () => {
+  test('a pause control out of Tab\'s reach or without a name misses; having none does not', () => {
     const none = playing();
     delete none.pause;
-    expect(judged(none, HELD).misses).toEqual(['pause: it plays by itself, and no pause control was named (--pause)']);
+    expect(judged(none, HELD).misses).toEqual([]);
     const far = playing();
     far.pause = { unreachable: '.pause' };
     expect(judged(far, HELD).misses).toEqual(['pause: Tab never reaches .pause']);
