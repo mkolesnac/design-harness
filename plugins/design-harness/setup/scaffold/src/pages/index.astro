@@ -1,16 +1,17 @@
 ---
 /*
- * The homepage — a placeholder: the product's name and a paragraph on it, so the site
- * builds and serves before the homepage is built.
+ * The homepage — a placeholder: the product's name, so the site builds and serves
+ * before the homepage is built.
  */
 import Base from '../layouts/Base.astro';
+
+const productName = {{productNameString}};
 ---
 
-<Base title="{{productName}}">
+<Base title={productName}>
   <main>
     <section>
-      <h1>{{productName}}</h1>
-      <p>{{productParagraph}}</p>
+      <h1>{productName}</h1>
     </section>
   </main>
 </Base>

@@ -48,6 +48,7 @@ export const SETS = {
       'setup/templates/',
       'setup/scaffold/',
       'tools/discard/',
+      'tools/new-site/',
       'lib/defaults.mjs',
       ...fixture('docs/product-facts.md', 'site/', 'app/PRODUCT.md', 'app/CLAUDE.md', 'README.md'),
     ],
