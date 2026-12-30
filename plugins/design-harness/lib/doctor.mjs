@@ -177,6 +177,11 @@ export async function runDoctor({
     else add('gh', 'degraded', `not signed in: run \`gh auth login\` (${gh})`, noGh);
   }
 
+  onPath('ffmpeg', {
+    status: 'degraded',
+    without: 'no recording of an app at work on a new website (app-reel); still pictures are unaffected',
+    versionArgs: ['-version'],
+  });
   // Only the image-spend hook calls python3, to read which generate-image calls a command
   // made. Without it every image is still logged (a background command that names
   // generate-image is queued whether or not it runs it), without its reference count.

@@ -62,10 +62,11 @@ term of design or marketing. A question whose answer is typed says „Type it un
   agree to be quoted?" — „Yes, real and agreed", „No, leave them off".
 - **Real things the product made were found** (a finished document, a picture of a result). „May the
   site show these: `<each, with where it is>`?" — „Yes, show them", „No".
-- **The project has an app with a sign-in**, and its records name no demo account whose variables are
-  set. „May Claude photograph your app for the website? Visitors see whatever is in the account. To
-  name a demo account, type its e-mail and the environment variable that holds its password under
-  Other." — „I'll sign in myself in the browser", „Make example pictures instead".
+- **The project has an app with a sign-in**, and its records name no demo account whose variables
+  are set. „May Claude photograph and record your app for the website? Visitors see whatever is in
+  the account. In a demo account Claude may also add entries, to show the app at work: type its
+  e-mail and the environment variable that holds its password under Other." — „I'll sign in myself
+  in the browser", „Make example pictures instead".
 - **The image key is missing** (`doctor`'s `OPENAI_API_KEY` line). As `docs/engine/setup.md` → „Step
   2 — The image key" words it; **the key file is never read, printed or asked for.**
 
@@ -97,8 +98,9 @@ opened now, when the file is written, not before.
 **The app's captures** are taken first, unless the owner chose example pictures. An app the settings
 do not name yet is written to them (`docs/settings.md` → „Writing the settings"). The owner signs in
 in the window `design-harness login <the app's surface>` opens, told so in a line, or the account's
-variables are used; then one agent takes three to six main screens into `<work>/app/`
-(`docs/site/app-pictures.md` → „The capture command"). Where that fails, the site does without.
+variables are used; then one agent takes three to six main screens into `<work>/app/`, and records a
+moment or two of it at work where there is one worth it (`docs/site/app-pictures.md`). Where that
+fails, the site does without.
 
 **The owner reads what was understood**, in about five lines: what the product is and for whom, what
 it costs, what the site's button asks for, the pages, and what in it is a guess. It asks for nothing;
@@ -268,6 +270,7 @@ report is sent, in plain words, holding only what applies, in this order:
   is as it was;
 - the pages, a line each, and any page left out, with why;
 - the examples to replace with real ones, by what they show and where;
+- the made-up entries left in the app's demo account;
 - what only the owner can give: a fact, proof or a picture nobody else has;
 - that a change to it is asked for in plain words, in any session, and that the command typed again
   makes another site beside it;

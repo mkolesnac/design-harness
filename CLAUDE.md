@@ -25,6 +25,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   lib/doctor.mjs, lib/docs.mjs      `doctor`; `docs path`, `docs reads`
   lib/keys.mjs                      the user's image-key file, read by the dispatcher, made by doctor
   lib/builtSite.mjs                 where a site's build leaves its pages, and whether it is older than the source
+  lib/ffmpeg.mjs                    ffmpeg from PATH, for the tool that records an app
   lib/browser/                      what the browser tools share; signIn.mjs: the saved sign-in a tool loads
   lib/sheets.mjs                    which sheets a session made for the owner, and which it showed (`show`, `require-sheet-link`)
   lib/frameworks/<name>.mjs         framework presets (dev-toolbar CSS, dev-only strips, island tag)
@@ -44,7 +45,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   docs/engine/create.md, improve.md   how an app's or a README's creation goes, job by job (a site's: docs/site/create.md); how an improve run starts and what it may ask
   docs/engine/steps.md              the steps every design run takes; assessments.md, how a run judges and finishes, with refuse.md, the „Refuse" list; fixes.md, how a builder makes each kind of fix; methods.md, the methods its assessments use; saved-run.md, how a creation is saved and gone on with
   docs/engine/setup.md              a surface made ready, by an improve or a create skill, and the DESIGN.md format; its parts in docs/{ui,readme}/setup.md
-  docs/site/                        a new marketing site: create.md, all of it, read by the session itself; describe.md, how its product is described; app-pictures.md, how its app is photographed; homepages.md and homepage-build.md, how its three homepages are planned and what their builders read; last-pass.md, its small faults mended once it can be used. A finished site has no command: it is changed in plain words, from the CLAUDE.md in its folder
+  docs/site/                        a new marketing site: create.md, all of it, read by the session itself; describe.md, how its product is described; app-pictures.md, how its app is photographed and recorded; homepages.md and homepage-build.md, how its three homepages are planned and what their builders read; last-pass.md, its small faults mended once it can be used. A finished site has no command: it is changed in plain words, from the CLAUDE.md in its folder
   docs/ui/                          the product-UI procedure; create.md, a new app's screens and look; new-look.md and new-look-screens.md, an app that exists in a new look
   docs/readme/                      the README procedure
   docs/settings.md                  the settings file, the records layout, the plugin's defaults
