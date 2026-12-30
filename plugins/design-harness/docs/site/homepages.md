@@ -63,12 +63,13 @@ what they get is as plain to them. Each has:
   what stands behind them, and not on links and buttons alone, though a quiet part may do without. A
   neutral ground with one accent, or with none, is not one yet. You have looks that come first
   whatever the product is: before the directions, write the first three that come to mind here at
-  the end of `product-read.md`, each with its ground, its kind of headline type and its accent. But
-  for what the owner fixed or asked for, at most one of the three homepages has one of those, a near
-  relative under another name, or no palette, and its direction says which answer above asks for it.
-  The look is current, as on the best-made sites of today, and how far it goes from what companies
-  like this one usually do follows from how its buyers choose. A line says what a visitor feels, and
-  what kind of product they take this for, before reading a word: this kind, for these people.
+  the end of `product-read.md`, each with its ground, its kind of headline type and its accent. At
+  most one of the three homepages may use a look from that list, a close relative of one, or a
+  look with no palette. Its direction then says which answer above calls for it. What the owner
+  fixed or asked for is exempt from this limit. Every look is current, as on the best-made sites of
+  today. How much it differs from what companies like this one usually do depends on how its buyers
+  choose. A line says what a visitor feels, and what kind of product they take this for, before
+  reading a word: this kind, for these people.
   However strong its colours or large its type, the eye finds rest on every screen; however quiet
   they are, something on each holds it that a page for just any product would not have there, be it
   only the type or a colour, and the look says what. The page looks like a website and is not
