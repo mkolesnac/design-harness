@@ -14,27 +14,27 @@ names, and the words the direction's or yours, each true to `product.md` and pla
 page is for. Without a picture, the direction is where you start.
 
 **The page is rich to look at and light to read.** What the direction wants seen in each part is
-made first, before the layout, and made finished: as a generated picture, a drawing, or in code
-where it moves or is used. Where it shows the product's own screen, that is caught at a glance,
-mostly with few words in it; of a list or a table two or three telling lines are mostly enough.
-Around it a heading and a line or two are mostly enough, and what a visitor decides by stays on the
-page. A page may fill a large monitor, but it is not the laptop page made bigger: in any one window
-of it only one or two things are large, such as a headline, a figure, a picture or a group seen as
-one, and running text, labels and buttons stay at an ordinary reading size. At most one picture on
-the page fills the whole window, unless the owner asked for more; a field drawn behind the words is
-not counted, and a picture held in place while it changes counts as one, as does a first screen with
-what it opens into. Small type above a headline that only numbers the part, or names its kind or a
-customer, tells a stranger nothing and is left out. Texts that do the same job have one size, save
-where the difference is plainly meant, and no two sizes are nearly alike. Nothing meant to be read
-is under 13 px, save in the picture of an example or of a product's screen, and running text never
-stands on a glaring colour. Where the direction makes the page a portfolio, the limits on what is
-large do not hold for its pieces: they have the share of the window given there, on a large monitor
-too, where they grow with it, and each is a finished picture: the real one, or a generated one, or
-without either, or where it moves or is used, made in code as finished as that. A made-up example
-shows no web address, email or telephone number that could be somebody's, nothing calls it made up,
-a sample or a placeholder, save the data in something to try, and nothing says that a customer
-ordered, uses or praised it, or, on the same page, that the product makes nothing up. What stands
-side by side lines up.
+made first, before the layout, and made finished: as a generated picture, a drawing, the picture or
+recording it names, or in code where it moves or is used. Where it shows the product's own screen,
+that is caught at a glance, mostly with few words in it; of a list or a table two or three telling
+lines are mostly enough. Around it a heading and a line or two are mostly enough, and what a visitor
+decides by stays on the page. A page may fill a large monitor, but it is not the laptop page made
+bigger: in any one window of it only one or two things are large, such as a headline, a figure, a
+picture or a group seen as one, and running text, labels and buttons stay at an ordinary reading
+size. At most one picture on the page fills the whole window, unless the owner asked for more; a
+field drawn behind the words is not counted, and a picture held in place while it changes counts as
+one, as does a first screen with what it opens into. Small type above a headline that only numbers
+the part, or names its kind or a customer, tells a stranger nothing and is left out. Texts that do
+the same job have one size, save where the difference is plainly meant, and no two sizes are nearly
+alike. Nothing meant to be read is under 13 px, save in the picture of an example or of a product's
+screen, and running text never stands on a glaring colour. Where the direction makes the page a
+portfolio, the limits on what is large do not hold for its pieces: they have the share of the window
+given there, on a large monitor too, where they grow with it, and each is a finished picture: the
+real one, or a generated one, or without either, or where it moves or is used, made in code as
+finished as that. A made-up example shows no web address, email or telephone number that could be
+somebody's, nothing calls it made up, a sample or a placeholder, save the data in something to try,
+and nothing says that a customer ordered, uses or praised it, or, on the same page, that the product
+makes nothing up. What stands side by side lines up.
 
 ## A field drawn live in code
 
@@ -78,6 +78,20 @@ A gradient, light, or a picture made of characters or dots, behind the words.
   85 % of the hold the next section stands whole and still.
 - Without script and with reduced motion nothing is held: two ordinary sections. It works on a
   phone.
+
+## A recording of the app
+
+- The file is served from the page's own folder, in a `<video muted loop playsinline
+  preload="none">` with its poster and a small pause button, and plays only while in view. On a
+  phone it is the phone's recording, else a part of the screen that can be read there. With reduced
+  motion and without script the poster stands in its place, as a picture: without script a
+  `<noscript>` style hides the video and shows it, since a browser lays its own player over a video.
+- It belongs to the page: its corners, edge and shadow, or how it fills its part from edge to edge,
+  are the page's look, and it is never shown wider than its file. A browser window or a device is
+  drawn round it only where that tells a stranger something the recording alone does not, such as
+  where the app is used.
+- It is large enough that what changes in it is followed at a glance, and nothing else in the window
+  draws the eye from it while that happens.
 
 ## Anything else that moves
 

@@ -19,19 +19,23 @@ feature is never made up.
 - **What is there to show?** What its customers have, or can do, in the end, what changes in their
   day, the place and the people, what it makes or holds: for each, what a stranger would see at a
   glance. Screens that are mostly text can be drawn as what they tell, a state, an amount or a
-  difference, with hardly a word. What is shown comes from the product or its customers' life, and
-  is not a thing that stands for it. Where nobody gave a real example of what is shown, one is made
-  up, unless `product.md` rules it out, and shown as a real showcase is, as finished and as
-  believable: it carries no web address, email or telephone number that could be somebody's, and
-  nothing on the page calls it made up, a sample or a placeholder, save the data in something to
-  try. Nor does anything say what is untrue of it, that a customer ordered, uses or praised it; the
-  headline over it says what the reader can have. And a page with a made-up example on it does not
-  say that the product invents or makes up nothing, in a list or a small line either, though
-  `product.md` does. The owner is told of it, not the visitor. Where people choose the product by
-  looking at finished pieces of what it makes, they want to see enough finished pieces, unlike each
-  other, to tell whether they would like theirs. Something abstract may give a page its mood, with
-  nothing in it to be worked out. Where nothing shows a point well, words carry it, and type, colour
-  or movement the look.
+  difference, with hardly a word. A recording of the app at work, where `product.md` names one, is
+  looked at on the sheet of its frames, and is for a point that is taken sooner from seeing it
+  happen than from a still or from words. It stands in the part that makes that point, and in the
+  first screen only where nothing else shows sooner what people want the product for, and the plan
+  says why. Many a page is better without one. What is shown comes from the product or its
+  customers' life, and is not a thing that stands for it. Where nobody gave a real example of what
+  is shown, one is made up, unless `product.md` rules it out, and shown as a real showcase is, as
+  finished and as believable: it carries no web address, email or telephone number that could be
+  somebody's, and nothing on the page calls it made up, a sample or a placeholder, save the data in
+  something to try. Nor does anything say what is untrue of it, that a customer ordered, uses or
+  praised it; the headline over it says what the reader can have. And a page with a made-up example
+  on it does not say that the product invents or makes up nothing, in a list or a small line either,
+  though `product.md` does. The owner is told of it, not the visitor. Where people choose the
+  product by looking at finished pieces of what it makes, they want to see enough finished pieces,
+  unlike each other, to tell whether they would like theirs. Something abstract may give a page its
+  mood, with nothing in it to be worked out. Where nothing shows a point well, words carry it, and
+  type, colour or movement the look.
 - **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
   it; what their work or day is, how much they know of the technique behind such a product, and
   which words, signs and pictures they read there without a thought, and which the least expert of
@@ -91,18 +95,19 @@ what they get is as plain to them. Each has:
   seen with it shows at once what this product does there.
 - **The way down.** The parts in their order, each with its headline, its one point and what is seen
   there, said so that it can be made: ten generated pictures at most on a page, none where the
-  prompt says so, the rest drawn or made in code. A headline read with nothing else already says
-  something of the product that a stranger understands, and with its line it tells them what they
-  would get by it, what it does, what it asks of them or who is behind it: a feature's name, a
-  customer's name or a slogan by itself does not. With the words covered a stranger still takes the
-  point from what is seen, or else the words stand alone. Where several examples are shown, in the
-  first screen too, each one to be looked at singly is described by itself, what it is and how it
-  looks, and a crowd of them by what it holds and how it varies; they differ as much as the real
-  ones would. A list or a table is text: its two or three most telling lines are mostly enough. Then
-  how the part is composed: what the eye goes to first, what is large and what is small, the words
-  close to what they speak of, so that the visitor is led down the page and not from side to side.
-  Where one part ends and the next begins is plain, even where two flow into each other. A part may
-  do without a headline or a picture now and then; busy parts and quiet ones make a rhythm.
+  prompt says so, the rest drawn, made in code, or a picture or recording that `product.md` names. A
+  headline read with nothing else already says something of the product that a stranger understands,
+  and with its line it tells them what they would get by it, what it does, what it asks of them or
+  who is behind it: a feature's name, a customer's name or a slogan by itself does not. With the
+  words covered a stranger still takes the point from what is seen, or else the words stand alone.
+  Where several examples are shown, in the first screen too, each one to be looked at singly is
+  described by itself, what it is and how it looks, and a crowd of them by what it holds and how it
+  varies; they differ as much as the real ones would. A list or a table is text: its two or three
+  most telling lines are mostly enough. Then how the part is composed: what the eye goes to first,
+  what is large and what is small, the words close to what they speak of, so that the visitor is led
+  down the page and not from side to side. Where one part ends and the next begins is plain, even
+  where two flow into each other. A part may do without a headline or a picture now and then; busy
+  parts and quiet ones make a rhythm.
 - **What moves, and what can be used**, and what the visitor gets by it: nothing, with the reason,
   one thing or most of the page. What can be clicked or filled in is the product or the page itself;
   an example customer's screen is looked at, since nobody came to use that, unless using it is how

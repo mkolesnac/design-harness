@@ -639,7 +639,7 @@ and headings below a step, the order of a run's work, its agents, its questions 
 - **The commands**, `design-harness <command>`, each with the options its `--help` prints: `setup`,
   `config`, `docs`, `doctor`, `help`; and the tools `context`, `critique-storage`,
   `generate-image`, `static-server`, `md-preview`, `doc-rules`, `readme-pictures`, `mock-shots`,
-  `login`, `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-text`,
+  `login`, `app-shots`, `app-reel`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-text`,
   `link-check`, `option-sheet`, `show`, `contrast`, `vision`, `detect-overlay`, `site-walks`,
   `blind-read`, `find-path`, `evaluate-copy`, `openai-usage`, `prepare-web`, `sync-check`, `run`,
   `new-site`, `discard`, `wait-files`.

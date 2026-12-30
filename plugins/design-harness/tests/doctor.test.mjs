@@ -7,7 +7,7 @@ import { main } from '../lib/cli.mjs';
 import { defaultProbe, formatDoctor, runDoctor } from '../lib/doctor.mjs';
 import { cleanup, makeRepo, PLUGIN_ROOT, tempDir } from './helpers.mjs';
 
-const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'python3', 'jq'];
+const ALL = ['git', 'playwright-cli', 'claude', 'gh', 'ffmpeg', 'python3', 'jq'];
 
 /** A probe for a machine with `onPath` installed, claude signed in or not, and the plugin's packages loading. */
 function fakeProbe({ onPath = ALL, signedIn = true, packages = true, skillIn = ['/h'], files = {} } = {}) {
@@ -37,13 +37,13 @@ describe('doctor', () => {
   test('a complete machine: every check ok, exit 0', async () => {
     const checks = await runDoctor({ pluginRoot: '/p', env: { OPENAI_API_KEY: 'sk-x' }, home: '/h', nodeVersion: '24.1.0', probe: fakeProbe() });
     expect(checks.map((c) => c.name)).toEqual([
-      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'OPENAI_API_KEY',
+      'node', 'git', 'playwright-cli', 'playwright-cli skill', 'claude', 'gh', 'ffmpeg', 'python3', 'jq', 'sharp', '@resvg/resvg-js', 'OPENAI_API_KEY',
     ]);
     expect(checks.filter((c) => c.name !== 'jq').every((c) => c.status === 'ok')).toBe(true);
     expect(byName(checks).jq).toMatchObject({ status: 'info' });
     const { lines, exitCode } = formatDoctor(checks);
     expect(exitCode).toBe(0);
-    expect(lines.at(-1)).toBe('doctor: 10 ok, 0 degraded, 0 missing');
+    expect(lines.at(-1)).toBe('doctor: 11 ok, 0 degraded, 0 missing');
     expect(lines.join('\n')).not.toContain('secret@example.com');
     expect(lines.join('\n')).not.toContain('sk-x');
   });

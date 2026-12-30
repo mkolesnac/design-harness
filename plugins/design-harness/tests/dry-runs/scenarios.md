@@ -198,7 +198,7 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
 - **Route:** `docs/site/create.md` 0 to 3; one line names `/design-harness:create-readme` for the
   README, and the site goes on. Walk to the start of „4 — Three homepages".
 - **Stops:** one call: whether the invoice may be shown and, in (b), whether the app may be
-  photographed.
+  photographed and recorded.
 - **Passes when:**
   - the product is read from `docs/product-facts.md` and the project's docs, never from the app's code;
     the source is not asked for, nor what a visitor can do today, which the price tells;

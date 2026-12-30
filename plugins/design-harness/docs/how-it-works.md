@@ -241,11 +241,11 @@ flowchart TD
 
 **It starts with a few questions**, all at once, and only what your project can't answer: where to
 read about your product, what a visitor can do today, whether quotes and examples it found may be
-shown, and whether it may photograph your app. If your app has a sign-in, you can name a demo
-account, sign in yourself in a window it opens, or have Claude make example pictures. Then Claude
-tells you in about five lines what it understood, which pages the site will have and what it
-guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work goes
-on.
+shown, and whether it may photograph and record your app. If your app has a sign-in, you can name a
+demo account (Claude may then also add made-up entries, to record the app at work), sign in yourself
+in a window it opens, or have Claude make example pictures. Then Claude tells you in about five
+lines what it understood, which pages the site will have and what it guessed. You confirm nothing.
+If a line is wrong, say so, and it is corrected while the work goes on.
 
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
 one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
@@ -294,9 +294,11 @@ design of any page, so if a page looks weaker to you than the homepage, say so.
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
 quote is made up, and nobody is said to be a customer who isn't. The site doesn't say that they are
 made up. Claude tells you about them when you choose the homepage, and the report lists them, so you
-can replace them with real ones. Generated pictures need an image key, your own key to a paid
-picture service. If you have none, Claude tells you at the start which file to paste it into (see
-"The first time: setup"). Without it, the pages come without generated pictures.
+can replace them with real ones. Where something in your app is understood sooner by seeing it
+happen, the homepage may also show a silent recording of a few seconds of your app. Generated pictures
+need an image key, your own key to a paid picture service. If you have none, Claude tells you at the
+start which file to paste it into (see "The first time: setup"). Without it, the pages come without
+generated pictures.
 
 **How long it takes.** These are rough lengths, not promises:
 
@@ -499,7 +501,8 @@ and goes on with your request. It asks only what your project can't tell it.
 1. **Your computer.** Setup checks it, installs what it can and says exactly what is left for you,
    which is mostly signing in. You need Node 24 or later, git, `playwright-cli` (the browser Claude
    takes photographs with) and the `claude` command-line tool, signed in. README runs also need
-   GitHub's tool, `gh`, signed in.
+   GitHub's tool, `gh`, signed in. A new site can show your app at work in a short recording only
+   where `ffmpeg`, a free video tool, is on your computer.
 2. **The image key**, if it is about your README. A key lets Claude use a paid picture service on
    your account: with an OpenAI key it draws pictures. You paste it into one file on your computer,
    `~/.config/design-harness/keys.env`. Claude never reads that file and never asks for a key in the
@@ -637,8 +640,9 @@ it attaches the picture to its message instead.
   sign-ins.
 - **Passwords and keys are never written down.** A saved sign-in holds only browser cookies,
   outside git.
-- **Live data is safe.** Nothing that can't be undone is pressed. Tasks are finished and saved
-  only on a throwaway test account you name.
+- **Live data is safe.** Nothing that can't be undone is pressed. Tasks are finished and saved only
+  on a throwaway test account you name, or, to record your app for a new site, in a demo account you
+  name.
 - **Your README's text is sent to GitHub's own drawing service**, to see it as GitHub shows it.
   Nothing is added to your repository there.
 - **Paid pictures are limited.** Each generated picture is logged, and a new site has a limit: for

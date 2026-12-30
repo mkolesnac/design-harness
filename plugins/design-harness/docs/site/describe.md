@@ -47,7 +47,9 @@ picture is to show or look like.
   made up;
 - the logo's file, and what the owner fixed or asked for, in their words;
 - the captures of the app and the real things that may be shown, by path, or that nothing made up may
-  be shown where the owner said so.
+  be shown where the owner said so;
+- each recording of the app, for the homepage: its files, the sheet of its frames, whose first is
+  the finished state, and what happens in it.
 
 ## Before it is used
 

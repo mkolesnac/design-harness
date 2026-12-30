@@ -77,6 +77,12 @@ export const TOOLS = [
     summary: 'capture routes state by state at the surface\'s judging viewport, the dev chrome hidden',
   },
   {
+    name: 'app-reel',
+    run: 'node',
+    path: 'tools/app-reel/app-reel.mjs',
+    summary: 'a short silent loop of the app at work, for a website: a scripted task recorded frame by frame in the real app, zoomed onto what matters, with no jump where it repeats (needs ffmpeg)',
+  },
+  {
     name: 'interaction-check',
     run: 'node',
     path: 'tools/interaction-check/interaction-check.mjs',
