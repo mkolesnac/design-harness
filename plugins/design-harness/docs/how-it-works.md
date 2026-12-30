@@ -270,9 +270,9 @@ one product can be wrong for another. A few rules only keep each homepage easy o
 doesn't get a new background colour in every section, no text is tiny, and longer text never stands
 on a glaring colour. So that no page looks zoomed in on a large monitor, only one or two things are
 large at a time, and at most one picture fills the whole window, unless you asked for more. The
-exception is the finished work on a page that works as a gallery, because people choose your product
-by looking at what it makes. There the plan says how large and how many those pictures are. The
-three can still differ in quality.
+exception is a page that works as a gallery of finished work, which is planned only when people
+choose your product by looking at what it makes. There the plan says how large and how many those
+pictures are. The three can still differ in quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
 three new ones. The choice is asked at most three times, and the third time what you type is built
