@@ -146,11 +146,11 @@ owner went on with it there: the run stops at once, with one line saying so.
    nothing to stand on (its section is gone), the report says so. For a site, `product.md` and
    `pages.md` are corrected from the changed files before a page is built.
 4. Read what the run reads: its docs in their order, the settings resolved once more in the worktree
-   (`docs/engine/steps.md` → 0 → „Resolve the settings once"; a site has none, and its server is
-   started as `docs/site/create.md` → 3 says; a `setup` job reads them as `docs/engine/setup.md` →
-   „Step 3 — The settings" says), then `run.md` whole.
+   (`docs/engine/steps.md` → 0 → „Resolve the settings once"; a site has none; a `setup` job reads
+   them as `docs/engine/setup.md` → „Step 3 — The settings" says), then `run.md` whole.
 5. Start again what did not outlive the session, when a step first needs it: the dev server
-   (`docs/engine/steps.md` → 1 → „The surface's dev server"), and the sign-in where the saved one
+   (`docs/engine/steps.md` → 1 → „The surface's dev server"; a site's as
+   `docs/site/create.md` → 3 says), and the sign-in where the saved one
    has expired.
 6. Go on at the first step not finished, from its beginning. Files a step not finished left in the
    folder are written over, never judged or built from. Commits it had made on the branch, which

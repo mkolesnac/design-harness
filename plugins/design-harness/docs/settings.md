@@ -647,7 +647,7 @@ list here and the plugin disagree.
   `login`, `app-shots`, `interaction-check`, `measure`, `load-speed`, `crop`, `page-text`,
   `link-check`, `option-sheet`, `show`, `contrast`, `vision`, `detect-overlay`, `site-walks`,
   `blind-read`, `find-path`, `evaluate-copy`, `openai-usage`, `prepare-web`, `sync-check`, `run`,
-  `discard`, `wait-files`.
+  `new-site`, `discard`, `wait-files`.
 - **The docs**, by the names `design-harness docs path <name>` takes, to hand an agent whole:
   `engine/assessments`, `engine/conduct`, `engine/create`, `engine/deputy`, `engine/fixes`,
   `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`,

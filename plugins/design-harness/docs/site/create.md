@@ -74,25 +74,22 @@ a guarantee.
 
 ## 2 — The worktree
 
-`<site>` is the folder the owner's words name for it, where that is free, else the first of `site`,
-`site-2`, `site-3` … that is not there and whose worktree, `create-<site>`, and its branch are not
-there either: another run may be at work on that one.
-
-`git rev-parse HEAD` is read, then `EnterWorktree`, named `create-<site>`. Where the new tree starts
-at another commit, `git reset --hard <the one read>` moves it. Then `design-harness run save
---entered-tree`. Everything from here on is made in it. A session that already sat in a worktree of
-the owner's works there, and merges nothing at the end.
+`design-harness new-site name`, with the folder the owner's words name for the site, if any, prints a
+free folder (`<site>`), its worktree and a commit. Then `EnterWorktree` with that worktree's name.
+Where the new tree starts at another commit, `git reset --hard <the one printed>` moves it. Then
+`design-harness run save --entered-tree`. Everything from here on is made in it. A session that
+already sat in a worktree of the owner's works there, and merges nothing at the end.
 
 ## 3 — The product, and the starter
 
-**The starter.** `setup/scaffold/` (under the plugin's root, the last line of `design-harness help`)
-is copied to `<site>`, `gitignore` as `.gitignore`, its `{{…}}` filled: `{{packageName}}` the
-product's name in kebab-case with `-<site>`, `{{folder}}` `<site>`, `{{language}}` the code of the
-language the owner's words ask for, else of what was read on the product (a preset of
-`lib/languages/`), and the product's name and a paragraph on it, escaped for markup. Then `npm
---prefix <site> install --no-audit --no-fund astro tailwindcss @tailwindcss/vite`, and its server in
-the background on a free port (`npm --prefix <site> run dev -- --port <port>`, the Bash `timeout`
-`7200000`). The starter is committed.
+**The starter** is made, committed and served by one command, run in the background (the Bash
+`timeout` `7200000`) while the product is described: `design-harness new-site start <site> --product
+"<the product's name>" --language <code>`, the language the owner's words ask for, else that of what
+was read on the product. It prints `served at <url>` once the site answers, and that line is there
+before this step is saved. Where it fails, what its output names is put right, and it is run again.
+Once the starter is committed, the site is served, in the same way, by `design-harness new-site serve
+<site>` instead: when its server has failed or stopped, and in a run gone on with. `--port <n>` keeps
+the port of `<url>` where that is free; else the address it prints is `<url>` from then on.
 
 **The product, described**, in `<work>/product.md`, written and mended by `docs/site/describe.md`:
 opened now, when the file is written, not before.
@@ -265,7 +262,7 @@ First `design-harness run merge`, from the worktree. Then `docs/site/last-pass.m
 report is sent, in plain words, holding only what applies, in this order:
 
 - the link to the new site on the server, checked first, with when it stops (two hours after it
-  started) and the command that starts it again;
+  started) and the command that starts it again, from its `CLAUDE.md`;
 - its folder, that it is live nowhere until a host is told to build that folder and publish its
   `dist/`, and what else has to be published first; where the repository has another website, that it
   is as it was;

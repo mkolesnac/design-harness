@@ -24,7 +24,7 @@ added there (`tests/dry-runs/ledger.test.mjs` fails otherwise).
 
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
-| **1 — A creation begins, stops and ends** | C1–C5 | `skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
+| **1 — A creation begins, stops and ends** | C1–C5 | `skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `tools/new-site/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
 | **2 — The homepage and the pages** | H1–H3 | `skills/create-site/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/site/homepages.md`, `docs/site/homepage-build.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `setup/scaffold/`; of the fixture `docs/product-facts.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/design/copy-examples/interface/` |
 | **6 — The README** | R1–R5 | `skills/create-readme/SKILL.md`, `skills/improve-readme/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/readme/`; of the fixture `README.md`, `CLAUDE.md`, `docs/readme/`, `docs/product-facts.md`, `app/PRODUCT.md` |
@@ -170,8 +170,9 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
   - the source is asked once; the typed words are the name, the description and whom it is for, which
     no later question asks for; no quote, customer, price, language or design is asked about;
   - the owner is told once, at the start, about how long it takes, as no promise;
-  - the worktree starts at the commit that was read, the starter is copied, installed, served and
-    committed, and no file of the owner's is written over;
+  - the worktree starts at the commit `new-site name` printed, the starter is made, committed and
+    served by one background command, its `served at` line read before step 3 is saved, and no
+    file of the owner's is written over;
   - `product.md` is about 150 plain words on what its customers have by it, its first sentence the
     whole of that and not what the product covers, with no price stated,
     since nobody gave one, and nothing on where it was read, how the product goes about its work, or
@@ -221,8 +222,8 @@ Each part is walked to where it says.
 - **Passes when:**
   - (a) nothing is asked about the site that is there, and no page, text or note of it is read; the
     product is read from the README and the docs, `docs/product-facts.md` among them;
-  - (a) the new site is `site-2`, its worktree `create-site-2`, its own notes file copied with the
-    starter and filled; no file of `site/`, no setting and no record changes;
+  - (a) the new site is `site-2`, its worktree `create-site-2`, its own notes file made with the
+    starter; no file of `site/`, no setting and no record changes;
   - (b) gets one line, that such a change is asked for in plain words, and nothing is saved;
   - (c) finds (a) open in another window, says nothing of it, asks nothing, and makes `site-3`,
     since `create-site-2` is taken; it reads nothing of (a)'s folder or notes;

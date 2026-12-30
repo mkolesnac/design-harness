@@ -191,6 +191,12 @@ export const TOOLS = [
     summary: "save a creation's work after each step, so a later session can go on with it, and keep a Mac awake meanwhile: start, save, list, resume, pause, finish, discard; and merge any run's branch into the main tree's",
   },
   {
+    name: 'new-site',
+    run: 'node',
+    path: 'tools/new-site/new-site.mjs',
+    summary: "a new website's mechanical start: a free folder name, then its starter copied, filled in, installed, committed and served",
+  },
+  {
     name: 'discard',
     run: 'node',
     path: 'tools/discard/discard.mjs',
