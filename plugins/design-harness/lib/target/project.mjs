@@ -8,7 +8,8 @@
  * crates/context/src/context.rs, target_slug.rs and target_args.rs, ported to
  * Node. The behaviour is the engine's, branch for branch, but that it reads no
  * Impeccable settings (`.impeccable/config.json`'s `projectRoots`, the
- * IMPECCABLE_CONTEXT_DIR variable) and no surface briefs.
+ * IMPECCABLE_CONTEXT_DIR variable) and no surface briefs, and knows only the slug that
+ * ends in a hash for a long target, not the cut one the engine wrote before it.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -845,27 +846,19 @@ export function kebab(value) {
   return `${tail}-${hash.slice(0, SLUG_HASH_LEN)}`;
 }
 
-export function legacyKebab(value) {
-  const u = normalizedKebab(value);
-  if (u === null || u.length <= SLUG_MAX) return u;
-  return u.slice(u.length - SLUG_MAX).replace(/^-/, '');
-}
-
-function slugFromTargetUsing(resolved, cwd, slugger) {
+/** The slug of a resolved target, a path or a URL; null where it has none. */
+export function slugFromTarget(resolved, cwd) {
   if (resolved === null || resolved === undefined) return null;
   const trimmed = resolved.trim();
   if (!trimmed) return null;
   const lower = trimmed.toLowerCase();
   if (lower.startsWith('http://') || lower.startsWith('https://')) {
     const u = parseEngineUrl(trimmed);
-    return u ? slugger(`${u.hostname}${u.pathname}`) : null;
+    return u ? kebab(`${u.hostname}${u.pathname}`) : null;
   }
   const abs = isAbsolute(trimmed) ? trimmed : resolve(cwd, trimmed);
   let rel = relative(cwd, abs);
   if (rel.startsWith('..') || isAbsolute(rel)) rel = basename(abs);
   if (rel === '' || rel === '.') return null;
-  return slugger(rel);
+  return kebab(rel);
 }
-
-export const slugFromTarget = (resolved, cwd) => slugFromTargetUsing(resolved, cwd, kebab);
-export const legacySlugFromTarget = (resolved, cwd) => slugFromTargetUsing(resolved, cwd, legacyKebab);

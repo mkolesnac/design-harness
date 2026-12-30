@@ -407,14 +407,13 @@ against a loud set produce a dull one. So:
   prompt or a question whose reader is given nothing else, a dry run's criteria, a rule in a
   template a project's own record starts from, and what `CLAUDE.md`, the commands and the docs for
   people say in short.
-- **What a project may rely on changes only in a major release.** Consuming projects
-  call the plugin from their own files by what `docs/settings.md` → „What a project may
-  rely on" lists, and that section says what may change when. A change that renames,
-  removes or changes the meaning of anything on it is avoided where an addition does the
-  job; where it cannot be, it waits for a release whose tag's first number moves, which
-  the README's „Upgrading from `<N>`.x" section describes, each old name beside its new
-  one. An addition joins the list in its own commit. `tests/interface.test.mjs` fails
-  until the section says what the plugin now is.
+- **Nothing is kept for an older version.** Consuming projects call the plugin from their own
+  files by what `docs/settings.md` → „What a project may rely on" lists. A change adds, renames
+  or removes a name on that list freely, in the same commit as the list
+  (`tests/interface.test.mjs` fails until it says what the plugin now is), and leaves nothing
+  behind for the old one: no second name, no reading of a file or a record as it was before, no
+  note on how to upgrade. What a run meets that the plugin no longer writes, it treats as it
+  treats any file that does not hold.
 - **The owner's guide follows the procedure.** `docs/how-it-works.md` describes the
   plugin in plain terms, with diagrams, for a project's owner and anyone new to the
   plugin. A change that alters what it says — a step, a stop, a route, a record, a

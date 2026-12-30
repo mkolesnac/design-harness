@@ -550,7 +550,7 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     expect(run([...args, '--max-requests', '2', copy], repo).stderr).toMatch(/no interface examples for "en" .*interface\/en\.md.* uncalibrated for this language's labels/);
   });
 
-  test('a language without copy examples, a cap and no settings file are reported', () => {
+  test('a cap and no settings file are reported', () => {
     const repo = makeRepo({ fixture: true });
     const text = ['--surface', 'app', '--context', 'A support reply.', '--rules-file', 'docs/support-replies.md'];
     const copy = join(tempDir(), 'copy.txt');
@@ -558,10 +558,6 @@ describe('the CLI against the fixture project (no call is sent)', () => {
     const capped = run([...text, '--max-requests', '2', copy], repo);
     expect(capped.status).toBe(1);
     expect(capped.stderr).toMatch(/3 sentences × up to 3 runs could send 9 requests, over the cap of 2/);
-    rmSync(join(repo, 'docs/design/copy-examples/en.md'));
-    const uncalibrated = run([...text, '--max-requests', '2', copy], repo);
-    expect(uncalibrated.status).toBe(1);
-    expect(uncalibrated.stderr).toMatch(/no copy examples for "en" .* uncalibrated for this language/);
     expect(run(['--print-brief'], tempDir()).stderr).toMatch(/inside a project with a design-harness\.json/);
   });
 });

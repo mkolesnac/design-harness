@@ -9,14 +9,10 @@
 // a few turns of an agent carrying a few hundred thousand tokens of context.
 //
 // The escape hatch is a line `measure cannot: <reason>` anywhere in the script (as a comment), for
-// a measurement the shipped tools genuinely lack. The older marker `measure.mjs cannot:` is
-// accepted too, so scripts that already carry it keep passing.
+// a measurement the shipped tools genuinely lack.
 
 /** The marker that lets a script through, with the reason the shipped tools fall short. */
 export const ESCAPE_MARKER = 'measure cannot:';
-
-/** Every marker accepted: the current one and the one scripts written before the plugin carry. */
-export const ESCAPE_MARKERS = [ESCAPE_MARKER, 'measure.mjs cannot:'];
 
 const LOADS_A_PAGE = /\b(?:page\.goto|setViewportSize)\s*\(/;
 const READS_GEOMETRY_OR_STYLE = /\b(?:getBoundingClientRect|getComputedStyle)\s*\(/;
@@ -28,7 +24,7 @@ const RUNS_IN_THE_PAGE = /\b(?:evaluate|\$\$?eval)\s*\(/;
  */
 export function isHandMeasureScript(text) {
   if (typeof text !== 'string' || text.length === 0) return false;
-  if (ESCAPE_MARKERS.some((m) => text.includes(m))) return false;
+  if (text.includes(ESCAPE_MARKER)) return false;
   return LOADS_A_PAGE.test(text) && READS_GEOMETRY_OR_STYLE.test(text) && RUNS_IN_THE_PAGE.test(text);
 }
 

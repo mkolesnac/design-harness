@@ -64,12 +64,11 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
 ## Rules
 
 - **What a project may rely on is the plugin's interface.** Consuming projects name only
-  what `docs/settings.md` → „What a project may rely on" lists; a rename,
-  removal or change of meaning there waits for a major release (`docs/maintaining.md` →
-  „Changing the procedure"). Nobody tags by hand: `.github/workflows/tag-version.yml`
-  tags each push to main, moving the first number only when the push adds the README's
-  „## Upgrading from `<N>`.x" section for the current major. A new skill, tool or doc joins that list in the same commit:
-  `tests/interface.test.mjs` fails otherwise.
+  what `docs/settings.md` → „What a project may rely on" lists. A new skill, tool or doc joins that
+  list, and a renamed or removed one leaves it, in the same commit: `tests/interface.test.mjs`
+  fails otherwise. Nothing is kept for an older version: no old name, no old file format, no note
+  on how to upgrade (`docs/maintaining.md` → „Changing the procedure"). Nobody tags by hand:
+  `.github/workflows/tag-version.yml` tags each push to main.
 - **No project content in the plugin.** The repository is public and generic: no tracked
   file, file name or commit message names a project the plugin serves, its domain or its
   paths. No test can know those words: the session that commits reads its staged diff
@@ -107,7 +106,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   `docs/settings.md` (`lib/settingsDoc.test.mjs` fails without its heading), and the
   fixture settings file `tests/fixtures/profile/design-harness.json`, which sets every
   key, each optional one with a real value somewhere (`tests/config.test.mjs` fails
-  otherwise), and which `setup` must detect as written, but for `urlCommand`
+  otherwise), and which `setup` must detect as written, but for `urlCommand` and `recordPaths`
   (`tests/setup.test.mjs`). Paths in the file are relative to the project root;
   `config show` prints them absolute. A project's file is written by `setup`, never by
   hand.

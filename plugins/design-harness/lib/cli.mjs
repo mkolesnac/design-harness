@@ -17,7 +17,7 @@
  *   design-harness <tool> --help        the tool's header comment
  *   design-harness help
  *
- * Exit codes: 0 done · 1 the command failed (a missing, version-1 or invalid settings file, a missing
+ * Exit codes: 0 done · 1 the command failed (a missing or invalid settings file, a missing
  * file, a failed check) · 2 used wrongly · 127 the tool is not in this copy of
  * the plugin · otherwise the tool's own exit code.
  */

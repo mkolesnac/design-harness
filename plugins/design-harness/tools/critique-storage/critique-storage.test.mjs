@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { legacySlugFromTarget, slugFromTarget } from '../../lib/target/project.mjs';
+import { slugFromTarget } from '../../lib/target/project.mjs';
 import {
   insertClosedFlag,
   isReadySlug,
@@ -262,45 +262,6 @@ describe('close', () => {
       out: '',
       err: `Error: Cannot close snapshot without frontmatter: ${join(critiqueDir(root), '2026-05-12T10-00-00Z__home.md')}\n`,
     });
-  });
-});
-
-describe('long targets and their pre-hash slugs', () => {
-  it('finds, trends and closes a legacy snapshot that records the target', async () => {
-    const root = project();
-    const target = 'https://example.com/a-very-long-directory-structure-with-many-segments/component-name';
-    const legacy = legacySlugFromTarget(target, root);
-    expect(legacy).not.toBe(slugFromTarget(target, root));
-    const name = `2026-05-12T18-30-00Z__${legacy}.md`;
-    snapshot(root, name, `---\ntarget_identity: ${JSON.stringify(resolveTargetIdentity(target, root))}\nslug: ${legacy}\n---\n# Legacy critique\n`);
-    expect((await run(root, ['latest', target, '--json'])).out).toContain(name);
-    expect((await run(root, ['trend', target, '5'])).out).toContain(legacy);
-    expect((await run(root, ['close', target, name])).code).toBe(0);
-    expect(readFileSync(join(critiqueDir(root), name), 'utf8')).toContain('closed: true');
-  });
-
-  it('needs a matching identity when two long targets share a legacy slug', async () => {
-    const root = project();
-    const target = 'https://example.com/first-prefix-that-is-long-enough/a-very-long-shared-tail/component-name';
-    const collision = 'https://example.com/second-prefix-that-is-long-enough/a-very-long-shared-tail/component-name';
-    const legacy = legacySlugFromTarget(target, root);
-    expect(legacySlugFromTarget(collision, root)).toBe(legacy);
-    const unidentified = `2026-05-12T18-30-00Z__${legacy}.md`;
-    snapshot(root, unidentified, `---\nslug: ${legacy}\n---\n# Ambiguous legacy critique\n`);
-    expect((await run(root, ['latest', target])).code).toBe(2);
-    expect((await run(root, ['latest', collision])).code).toBe(2);
-    expect((await run(root, ['trend', target, '5'])).out.trim()).toBe('[]');
-    expect((await run(root, ['close', target, unidentified])).code).toBe(2);
-    expect((await run(root, ['latest', legacy])).out).toContain('# Ambiguous legacy critique');
-    expect((await run(root, ['close', legacy, unidentified])).code).toBe(0);
-
-    const identified = `2026-05-12T18-31-00Z__${legacy}.md`;
-    snapshot(root, identified, `---\ntarget_identity: ${JSON.stringify(resolveTargetIdentity(target, root))}\nslug: ${legacy}\n---\n# Identified\n`);
-    expect((await run(root, ['latest', target])).code).toBe(0);
-    expect((await run(root, ['latest', collision])).code).toBe(2);
-    expect((await run(root, ['trend', collision, '5'])).out.trim()).toBe('[]');
-    expect((await run(root, ['close', collision, identified])).code).toBe(2);
-    expect((await run(root, ['close', target, identified])).code).toBe(0);
   });
 });
 

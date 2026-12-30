@@ -166,52 +166,6 @@ work stays on the run's own branch. To take a run back, ask Claude to undo it.
 `plugins/design-harness/docs/settings.md` → "The commands the skills call" lists the
 `design-harness` commands Claude runs on the way. You never type them.
 
-## Upgrading from 11.x
-
-From 12.0.0 on, `create-site` never touches a website you have: each run makes another one in a
-folder of its own. There is no command to improve a website any more. What 11.x wrote for your app
-and your README stays as it is.
-
-- **What is different:**
-  - `create-site` always makes a new site, in a folder of its own (`site`, then `site-2` and so on).
-    It never asks to discard a site you have, and takes nothing from it.
-  - `improve-site` is gone. Ask Claude in plain words for a change to a site.
-  - A site has no records and no entry in `design-harness.json`. An entry with `"kind": "site"` is
-    passed over with a warning, and goes the next time the plugin writes the file. `create-site`
-    leaves one notes file in each site's folder instead, its `CLAUDE.md`.
-  - These commands are gone: `design-harness app-reel`, `blind-set`, `composite-masked`,
-    `craft-bar`, `depth`, `footage`, `glare`, `image`, `lightest-pixel`, `nbsp-diff` and
-    `page-mock`. A tool that needs to know a site is given its folder with `--site <folder>`, no
-    longer `--surface <name>`.
-  - `design-harness blind-read` knows one question by name, `readme`; any other is a file of yours.
-    `design-harness evaluate-copy` is always given its `--context` and its `--rules-file`.
-    `design-harness discard` and `sync-check` work on a README alone.
-  - The names `engine/directions`, `site/copy`, `site/core`, `site/facts`, `site/graphics`,
-    `site/improve`, `site/interactive`, `site/look`, `site/page`, `site/pictures`, `site/readings`,
-    `site/records`, `site/setup`, `site/sync`, `site/verification` and `site/voice` of
-    `design-harness docs path` are gone.
-  - The key `FAL_KEY` and the program `ffmpeg` are no longer used.
-- **What to change:**
-  - If a command, a skill, an agent or a hook of yours names something from that list, take it out.
-  - Make `<!-- design-harness:site -->` the first line of the `CLAUDE.md` in the folder of a site
-    you have, so that the plugin knows what the folder is; make that file if there is none. Delete
-    the section between the two `design-harness:everyday` lines about the site, which still names
-    the old command.
-- **What you can delete:** the notes an earlier version kept about a site, once you have moved what
-  you want to keep into that `CLAUDE.md`. They are the site's `PRODUCT.md`, `DESIGN.md` and
-  `IDENTITY.md`, and the `audience`, `calibration` and `image-styles` folders. If you have an app,
-  keep its own notes and the file of product facts, which it may use.
-- **An unfinished new site** that 11.x saved can't be continued. Finish it before you upgrade, or
-  start it fresh.
-- **To upgrade:** move the pin to `12.0.0`, if your project has one ("Pin a version", below), and
-  fetch the new version ("Update", below).
-
-### From 10.x or earlier
-
-The step from 10.x to 11.x is described in the README of the last 11.x version. On the repository's
-GitHub page, open "Tags", pick the newest tag that starts with `11.` and follow "Upgrading from
-10.x" in its README, then come back here. That section also says where the steps before it are.
-
 ## Choose how your project gets new versions
 
 Every change to the plugin lands on the `main` branch. Each push to `main` gets a version tag, such
@@ -220,15 +174,10 @@ as `12.0.0`, on the newest commit it brings. Nobody makes these tags by hand: a 
 they pass, and no tag is ever moved once made. The versions are listed on the repository's GitHub
 page, under "Tags".
 
-The numbers work like this:
+The middle number goes up with every push. The first and the last number stay as they are.
 
-- **The middle number** goes up with every push.
-- **The first number** goes up when a push breaks something a project may rely on, which is the list
-  "Pin a version" (below) points to. The person who makes such a change also writes a section in
-  this README, named after the version it replaces, like "Upgrading from 11.x" above. That new
-  section is what tells the workflow to raise the first number. The middle number then starts again
-  at 0, as in `12.0.0`.
-- **The last number** is always 0.
+A new version can rename or remove something your project's own files call. The plugin keeps no old
+names and writes no upgrade notes, so a pinned version is how you choose when to take such a change.
 
 A project chooses one of three ways to take the plugin:
 
@@ -268,11 +217,10 @@ Your project's own commands, skills, agents and hooks may start the plugin's ski
 commands. Keep them to what `plugins/design-harness/docs/settings.md` → "What a project may rely on"
 lists. That list covers the six commands, what a run gives back, the `design-harness` tools, the doc
 names, the settings file, the records and the steps a rule in your records can be filed under.
-Nothing on it is renamed, removed or given another meaning within a major version (the first number
-of the tag), so moving to a newer tag with the same first number never breaks such a reference. A
-new major version comes with an "Upgrading from" section here that names each change. Anything not
-on the list, such as a heading or a numbered item inside a procedure doc, or what a design run does
-along the way, can change in any release. Don't copy it into your project's files.
+The list always describes the version it comes with. When you move your project to a newer version,
+check the names your files use against that version's list. Anything not on the list, such as a
+heading or a numbered item inside a procedure doc, or what a design run does along the way, changes
+without notice. Don't copy it into your project's files.
 
 ## Update
 

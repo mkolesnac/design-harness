@@ -119,10 +119,10 @@ describe('doctor', () => {
     expect(absent.jq.without).toBeUndefined();
   });
 
-  test('the settings line: ok when version 2 holds; degraded, naming setup, when missing, version 1, invalid or stale', async () => {
+  test('the settings line: ok when version 2 holds; degraded, naming setup, when missing, invalid or stale', async () => {
     const ok = await doctorWith({ state: 'ok', path: '/r/design-harness.json', detail: '/r/design-harness.json: version 2, app (ui)' });
     expect(ok.settings).toMatchObject({ status: 'ok', detail: '/r/design-harness.json: version 2, app (ui)' });
-    for (const state of ['none', 'old', 'invalid', 'stale']) {
+    for (const state of ['none', 'invalid', 'stale']) {
       const c = await doctorWith({ state, path: '/r/design-harness.json', detail: `the ${state} detail` });
       expect(c.settings.status, state).toBe('degraded');
       expect(c.settings.detail, state).toContain(`the ${state} detail`);
@@ -150,7 +150,7 @@ describe('doctor', () => {
     writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
     const old = [];
     await main(['doctor'], { pluginRoot: PLUGIN_ROOT, cwd: repo, env, out: (s) => old.push(s), err: () => {} });
-    expect(old.join('\n')).toMatch(/\[degraded\] *settings +.*is a version-1 settings file/);
+    expect(old.join('\n')).toMatch(/\[degraded\] *settings +.*invalid — .*version: required key missing/);
     expect(old.join('\n')).toMatch(new RegExp(`\\[ok\\] *OPENAI_API_KEY +set in ${keys.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
     expect(old.join('\n')).not.toContain('sk-from-file');
     expect(old.join('\n')).not.toContain('made the key file');

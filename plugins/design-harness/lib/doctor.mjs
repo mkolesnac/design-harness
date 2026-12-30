@@ -15,7 +15,7 @@
  *
  * Inside a project, a last line reports its settings file (design-harness.json):
  * ok when it is version 2 and every path it records is there; degraded when it is
- * missing, version 1, invalid or stale (a recorded path gone): a run writes it at its start
+ * missing, invalid or stale (a recorded path gone): a run writes it at its start
  * where it finds it so.
  *
  * `projectRoot`, when doctor runs inside a git repository, is where a project-level
@@ -213,7 +213,6 @@ export async function runDoctor({
     const fix = 'no app or README is known to a run until it is written: a run on one writes it at its start, and a website needs none';
     if (settings.state === 'ok') add('settings', 'ok', settings.detail);
     else if (settings.state === 'none') add('settings', 'degraded', `${settings.detail}: the project has no settings file yet`, fix);
-    else if (settings.state === 'old') add('settings', 'degraded', `${settings.detail}`, fix);
     else if (settings.state === 'stale') add('settings', 'degraded', `stale — ${settings.detail}`, fix);
     else if (settings.state === 'records') add('settings', 'degraded', settings.detail, `a surface without PRODUCT.md has nothing to judge against: ${settings.commands.map((c) => `\`${c}\``).join(' or ')} writes its records first`);
     else add('settings', 'degraded', `invalid — ${settings.detail}`, fix);

@@ -170,7 +170,7 @@ export const TOOLS = [
     name: 'openai-usage',
     run: 'node',
     path: 'tools/openai-usage/openai-usage.mjs',
-    summary: "what the project's OpenAI calls spent, from the ledger: Impeccable's generated images by day (and evaluator runs an older ledger holds)",
+    summary: "what the project's OpenAI calls spent, from the ledger: the generated images, by day",
   },
   {
     name: 'prepare-web',

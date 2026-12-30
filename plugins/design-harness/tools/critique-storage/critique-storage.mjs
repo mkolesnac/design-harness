@@ -9,8 +9,9 @@
  * (context.rs and target_slug.rs). Its output, exit codes and the files it writes
  * are the engine's, byte for byte, except that the usage line names
  * `design-harness critique-storage`, the command that runs this, the folder is the
- * plugin's own (`.design-harness/critique/`, not Impeccable's `.impeccable/critique/`)
- * and the metadata variable is DESIGN_HARNESS_CRITIQUE_META.
+ * plugin's own (`.design-harness/critique/`, not Impeccable's `.impeccable/critique/`),
+ * the metadata variable is DESIGN_HARNESS_CRITIQUE_META, and a long target's snapshots
+ * are looked for under its one slug, not also under the one the engine wrote before it.
  *
  * Usage (as `design-harness critique-storage <sub> …`):
  *   slug   <target>                       print the target's stable slug
@@ -32,7 +33,7 @@ import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { parseEngineUrl } from '../../lib/target/engineUrl.mjs';
-import { exists, legacySlugFromTarget, resolveProjectRoot, slugFromTarget } from '../../lib/target/project.mjs';
+import { exists, resolveProjectRoot, slugFromTarget } from '../../lib/target/project.mjs';
 
 const USAGE = 'usage: design-harness critique-storage <slug|write|latest|trend|close> [args]\n';
 
@@ -399,13 +400,6 @@ function readNewestSnapshotForIdentity(slug, want, cwd, env) {
   return hits.at(-1) ?? null;
 }
 
-/** The newer of two snapshots by path; on a tie, the second (Rust's max_by). */
-function newer(a, b) {
-  if (a === null) return b;
-  if (b === null) return a;
-  return byteCompare(b.path, a.path) >= 0 ? b : a;
-}
-
 /** Inserts `\nclosed: true` before the first frontmatter block's closing `---`. */
 export const insertClosedFlag = (body) => body.replace(/^(---\r?\n[\s\S]*?)(\r?\n---)/, (_, a, b) => `${a}\nclosed: true${b}`);
 
@@ -439,29 +433,6 @@ export const isReadySlug = (value) => value !== '' && /^[a-z0-9-]+$/.test(value)
 function coerceSlug(value, cwd) {
   if (value === undefined || value === '') return null;
   return isReadySlug(value) ? value : slugFromTarget(value, cwd);
-}
-
-function slugCandidates(value, cwd) {
-  if (value === undefined || value === '') return [];
-  if (isReadySlug(value)) return [value];
-  const slugs = [];
-  const slug = slugFromTarget(value, cwd);
-  if (slug !== null) slugs.push(slug);
-  const legacy = legacySlugFromTarget(value, cwd);
-  if (legacy !== null && !slugs.includes(legacy)) slugs.push(legacy);
-  return slugs;
-}
-
-function readNewestSafeSnapshotForSlugs(slugs, targetIdentity, cwd, env) {
-  const current = slugs.length ? readNewestSnapshot(slugs[0], cwd, env) : null;
-  const legacy = targetIdentity !== null && slugs.length > 1 ? readNewestSnapshotForIdentity(slugs[1], targetIdentity, cwd, env) : null;
-  return newer(current, legacy);
-}
-
-function readNewestSnapshotForIdentitySlugs(slugs, targetIdentity, cwd, env) {
-  const current = slugs.length ? readNewestSnapshotForIdentity(slugs[0], targetIdentity, cwd, env) : null;
-  const legacy = targetIdentity !== null && slugs.length > 1 ? readNewestSnapshotForIdentity(slugs[1], targetIdentity, cwd, env) : null;
-  return newer(current, legacy);
 }
 
 /** strerror text as Rust's io::Error prints it: `<text> (os error N)`. */
@@ -570,8 +541,8 @@ function latest(rest, io) {
   const { cwd, env } = io;
   const target = rest[0] ?? '';
   const format = rest[1];
-  const slugs = slugCandidates(rest[0], cwd);
-  if (slugs.length === 0 || (format !== undefined && format !== '' && format !== '--json')) {
+  const slug = coerceSlug(rest[0], cwd);
+  if (slug === null || (format !== undefined && format !== '' && format !== '--json')) {
     io.err('usage: latest <slug-or-target> [--json]\n');
     return 1;
   }
@@ -579,11 +550,10 @@ function latest(rest, io) {
   const targetPath = resolveLocalTargetPath(target, cwd);
   const targetIdentity = resolveTargetIdentity(target, cwd);
   const readySlug = isReadySlug(target);
-  const newestForSlug = readNewestSafeSnapshotForSlugs(slugs, targetIdentity, cwd, env);
+  const newestForSlug = readNewestSnapshot(slug, cwd, env);
   if (newestForSlug === null) return 2;
-  let snap = readNewestSnapshotForIdentitySlugs(slugs, targetIdentity, cwd, env);
-  // Identity-less snapshots are safe only under the current, collision-resistant slug.
-  if (snap === null && !readySlug) snap = readNewestSnapshotForIdentity(slugs[0], null, cwd, env);
+  let snap = readNewestSnapshotForIdentity(slug, targetIdentity, cwd, env);
+  if (snap === null && !readySlug) snap = readNewestSnapshotForIdentity(slug, null, cwd, env);
   snap ??= newestForSlug;
   if (metaClosed(snap)) return 2;
   const recorded = snapshotTargetIdentity(snap);
@@ -617,12 +587,12 @@ function close(rest, io) {
   const { cwd, env } = io;
   const slugArg = rest[0] ?? '';
   const snapshotFile = rest[1];
-  const slugs = slugCandidates(rest[0], cwd);
-  if (slugs.length === 0 || !snapshotFile || rest.length > 2) {
+  const slug = coerceSlug(rest[0], cwd);
+  if (slug === null || !snapshotFile || rest.length > 2) {
     io.err('usage: close <resolved-target> <snapshot-file>\n');
     return 1;
   }
-  if (basename(snapshotFile) !== snapshotFile || !isSnapshotName(snapshotFile) || !slugs.some((s) => snapshotFile.endsWith(`__${s}.md`))) return 2;
+  if (basename(snapshotFile) !== snapshotFile || !isSnapshotName(snapshotFile) || !snapshotFile.endsWith(`__${slug}.md`)) return 2;
   const snapshotPath = join(getCritiqueDir(cwd, env), snapshotFile);
   try {
     if (!lstatSync(snapshotPath).isFile()) return 2;
@@ -631,10 +601,8 @@ function close(rest, io) {
   }
   const snapshot = readSnapshotAt(snapshotPath);
   if (snapshot === null) return 2;
-  // A slug and a file name do not prove ownership: a modern snapshot's recorded identity must match.
+  // A slug and a file name do not prove ownership: the identity a snapshot records must match.
   const recorded = snapshotTargetIdentity(snapshot);
-  const legacyMatch = slugs.length > 1 && snapshotFile.endsWith(`__${slugs[1]}.md`);
-  if (legacyMatch && recorded === null) return 2;
   if (recorded !== null && recorded !== resolveTargetIdentity(slugArg, cwd)) return 2;
   let p;
   try {
@@ -651,18 +619,9 @@ function close(rest, io) {
 
 function trend(rest, io) {
   const { cwd, env } = io;
-  const slugs = slugCandidates(rest[0], cwd);
-  if (slugs.length === 0) slugs.push('null');
+  const slug = coerceSlug(rest[0], cwd) ?? 'null';
   const limit = rest[1] ? jsNumber(rest[1]) : 5;
-  const targetIdentity = resolveTargetIdentity(rest[0] ?? '', cwd);
-  const all = listSnapshots(`__${slugs[0]}.md`, cwd, env);
-  if (slugs.length > 1) {
-    for (const p of listSnapshots(`__${slugs[1]}.md`, cwd, env)) {
-      const s = readSnapshotAt(p);
-      if ((s === null ? null : snapshotTargetIdentity(s)) === targetIdentity) all.push(p);
-    }
-  }
-  all.sort(byteCompare);
+  const all = listSnapshots(`__${slug}.md`, cwd, env);
   const rows = sliceLast(all, limit).map((f) => parseFrontmatter(safeRead(f) ?? ''));
   io.out(`${jsonPretty(rows)}\n`);
   return 0;

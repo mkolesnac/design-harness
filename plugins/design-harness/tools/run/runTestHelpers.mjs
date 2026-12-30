@@ -57,9 +57,9 @@ export function start(s, repo, ...args) {
   return { id: idOf(r.out), folder: folderOf(r.out), out: r.out };
 }
 
-/** One page's job of the creation `whole`, saved by session `s`. */
+/** One screens job of the creation `whole`, saved by session `s`. */
 export function startPart(s, cwd, whole) {
-  const r = s.run(cwd, 'start', '--command', 'page', '--scratch', s.scratch, '--surface', 'web', '--scope', 'pricing', '--part-of', whole);
+  const r = s.run(cwd, 'start', '--command', 'screens', '--scratch', s.scratch, '--surface', 'web', '--scope', 'pricing', '--part-of', whole);
   expect(r.err).toBe('');
   return { id: idOf(r.out), folder: folderOf(r.out), out: r.out };
 }

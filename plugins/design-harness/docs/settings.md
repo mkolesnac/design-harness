@@ -12,7 +12,7 @@ for a project's app and its README: a marketing website has none of it (below, �
 - **Writing it.** `design-harness setup` detects the project's surfaces and writes the file; the
   owner is asked only about what it could not settle (below, „Writing the settings"). Every improve
   command, `/design-harness:lessons` and a setup write it at their start when the file is missing,
-  is version 1, or records a path that is gone; an improve command also adds a surface made since
+  is invalid, or records a path that is gone; an improve command also adds a surface made since
   it was written. Nobody edits it by hand: a correction is an answer to a skill's question, and
   setup rewrites the file.
 - **Reading it.** Every step resolves the settings once, with `design-harness config
@@ -30,7 +30,7 @@ for a project's app and its README: a marketing website has none of it (below, �
   holds another version's; warnings go to standard error, the named surface's alone with
   `--surface`. A record that is normally absent until a run fills it is not checked. On an
   error nothing is printed on standard output and the command exits 1. `design-harness
-  doctor` reports the file's state on its last line: missing, version 1, invalid, stale (a
+  doctor` reports the file's state on its last line: missing, invalid, stale (a
   recorded path gone), a surface with no records, or ok.
 - **Paths** in the file are relative to the project root.
 - **What has no setting.** What a run does is its command's and its note's, and how it goes
@@ -67,10 +67,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 
 - **Type:** the number `2`. Required.
 - **Setup:** writes it.
-- **Read by:** the loader. A file without `version` is design-harness 1.x's: the loader
-  refuses it, and setup, run again, replaces it, keeps it as `<main
-  tree>/.design-harness/design-harness.v1.json` and prints what to move from it into which
-  record.
+- **Read by:** the loader, which refuses a file with another version or none; setup, run again,
+  replaces such a file, or one that is not JSON, and keeps it as `<main tree>/.design-harness/design-harness.replaced.json`.
 
 ### `surfaces`
 
@@ -85,8 +83,7 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 
 ### `surfaces.<s>.kind`
 
-- **Type:** `"ui"` or `"readme"`. Required. An entry whose kind is `"site"`, which an earlier
-  version wrote for a marketing website, is passed over with a warning (below, „Websites").
+- **Type:** `"ui"` or `"readme"`. Required.
 - **Setup:** `readme` where the records are a README's — a `PRODUCT.md` with a heading,
   at level 2 or 3, that opens with `defaults.readme.readerSection` („Who reads the
   README"); `ui` otherwise. With no records in the surface's folder, or records that read as a
@@ -127,9 +124,9 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
 - **Type:** object, record name → path, for records that live outside the records folder.
   **Default:** `{}`. Its keys are the records' names (below, „The records"): `product`, `design`,
   `calibration` and `copyExamples`.
-- **Setup:** for each record not found in the layout, the place it is found instead: the current
-  file's own `recordPaths`, then, for the copy examples, `docs/design/copy-examples/`. Only a path
-  that exists is recorded.
+- **Setup:** never detected: kept from the current file where the path still exists, else given with
+  `--set <s>.recordPaths.<record>=<path>` by a setup that finds a record outside the layout. A path
+  that is gone is left out, and the surface **unsure** of it.
 - **Read by:** the loader. `config show`'s check: each path must exist; one that is gone
   makes the file stale, and it is written again.
 
@@ -185,8 +182,8 @@ Each entry gives: **Type** (and **Default** where the key may be left out); **Se
   presets' `commonWords` in `PRODUCT.md` and `DESIGN.md`; else **unsure**
   (setup `--yes` without it stops and names the key).
 - **Read by:** the loader, which merges the preset as `surfaces.<s>.languagePreset` („Presets");
-  the copy, written in it; `design-harness evaluate-copy` (its `--lang` default and the copy
-  examples file); `blind-read` and `find-path` (the line telling a reader the language); the
+  the copy, written in it; `design-harness evaluate-copy` (its `--lang` default and the
+  interface examples file); `blind-read` and `find-path` (the line telling a reader the language); the
   non-breaking-space hook; `site-walks` (the send words it never presses, the values it fills a
   form with). A code with no preset fails `config show`'s check, naming the known ones.
 
@@ -241,11 +238,14 @@ only what it leaves open („Writing the settings").
 2. **Per surface** it detects each key as its entry above says, keeps where each value came from,
    and lists as `unsure` the values it could not settle: the `kind` of a surface with no records or
    with a website's, a `language` nothing states, a `ui` surface's `signIn` no route names, the
-   `start` of a package with no `dev` script. A value the current file holds, or one given with
-   `--set`, is never unsure.
+   `start` of a package with no `dev` script, the `recordPaths` where a path the current file holds
+   is gone. Any other value the current file holds, or one given with `--set`, is never unsure. A
+   `kind` there is none of is not held: it is detected again, and unsure. A record name there is
+   none of is left out.
 3. **A second run** keeps every value of the current file that still holds, the owner's
-   corrections among them, and detects again only what is gone and a surface the file does
-   not have. With `--surface <name>` only that surface is detected; the others are kept.
+   corrections among them, and detects again only a folder that is gone and a surface the file
+   does not have. With `--surface <name>` only that surface is detected; the others are kept, save
+   one of a `kind` there is none of, which is left out, and named, until a setup of the whole project.
 4. **`--dry-run`** prints each surface's values with where each came from, which are
    unsure, and any problem that would stop it being written (`to correct: …`: a value
    missing, an unknown preset, a folder that is not there); `--json` prints the same as
@@ -269,15 +269,12 @@ its pages, the product as the site tells it, and the examples to replace. Its fi
 
 - **A tool** that needs to know a site's framework, viewports or source is told of it with `--site
   <folder>`, in place of `--surface <s>`, and with `--base <url>` where it opens pages.
-- **`setup` leaves a website out**, naming the folder: one with that line, one whose records folder
-  holds an `IDENTITY.md`, and one the settings file names with the kind `site`, both of which an
-  earlier version wrote. `config show` passes over such an entry with a warning. The files an earlier
-  version kept for a website stay where they are, the project's own.
+- **`setup` leaves a website out**, naming the folder: one with that line.
 
 ## Writing the settings
 
 The one way the settings file is written: by a setup (`docs/engine/setup.md`), and at the start of
-any command that finds it missing, version 1 or stale (`config show` fails saying to write it
+any command that finds it missing, invalid or stale (`config show` fails saying to write it
 again), or that is about a surface added since the file was written. From the project root:
 
 1. **Detect.** `design-harness setup --dry-run --json` (with `--surface <s>` where only
@@ -289,7 +286,8 @@ again), or that is about a surface added since the file was written. From the pr
    `--set` — the `kind` (screens in which the product's users work are `ui`; pages that sell the
    product to visitors are a website, and documentation, a component gallery, an example or an
    e-mail preview is no design surface: each is left out with `--drop`), the language its words are
-   in, where one signs in or that nobody does, the command that serves it. A value the reading
+   in, where one signs in or that nobody does, the command that serves it, the new place of a record
+   whose path is gone (found nowhere, it is left out, and nobody is asked). A value the reading
    leaves in doubt, as where one folder holds the marketing pages and the app, is one
    `AskUserQuestion` question naming the surface's folder, four questions to a call; the `kind`
    questions go first, in a call of their own, since a surface left out there is asked nothing
@@ -416,9 +414,8 @@ surface's hold in full is `docs/readme/run.md` → „The records".
   and the date it was read.
 - **Written by:** the run of a `ui` surface that first needs them (`docs/ui/core.md` → 3 → „A language
   without interface examples").
-- **Read by:** whoever writes the surface's lines, and `design-harness evaluate-copy --labels`.
-  Without `--labels` it calls itself uncalibrated unless a `<language>.md` beside that folder holds
-  real headings and leads, which an earlier version's runs on a website wrote.
+- **Read by:** whoever writes the surface's lines, and `design-harness evaluate-copy --labels`,
+  which calls itself uncalibrated for the language without them.
 - **When absent, or quoting no label:** not checked by `config show`; the run fills it first.
 
 ### The everyday section of a surface's `CLAUDE.md`
@@ -603,14 +600,12 @@ keeps its own in the `.design-harness/` of the folder they run for, which git ig
 
 A project's own files — its commands, skills, agents and hooks, and its `CLAUDE.md`
 files outside the everyday section — may name what this section lists, and nothing
-else of the plugin. Nothing on the list is renamed, removed or given another meaning
-except in a release whose tag's first number moves, with a section of the README,
-„Upgrading from `<N>`.x", that names each old name and its new one; a project that pins a tag
-(README → „Pin a version") meets such a change only when it moves the pin. An addition is
-made in any release and joins the list in the same commit. Everything else changes in any
-release: what happens inside a step, the numbering and headings below a step, the order of a
-run's work, its agents, its questions and its stops. `tests/interface.test.mjs` fails when a
-list here and the plugin disagree.
+else of the plugin. The list is what the plugin has now: a name on it may be added, renamed or
+removed in any release, and the list changes in the same commit, with nothing kept for the old
+name; a project that pins a tag (README → „Pin a version") meets such a change only when it moves
+the pin. What is not on the list changes without notice: what happens inside a step, the numbering
+and headings below a step, the order of a run's work, its agents, its questions and its stops.
+`tests/interface.test.mjs` fails when a list here and the plugin disagree.
 
 - **What a project's text may do with it.** Start a skill with its arguments, call a command, hand
   an agent a doc by its name, and write its records. A project's command that starts a run leaves
@@ -655,8 +650,8 @@ list here and the plugin disagree.
   `settings`, `site/app-pictures`, `site/create`, `site/describe`, `site/homepage-build`,
   `site/homepages`, `site/last-pass`, `ui/core`, `ui/create`, `ui/new-look`, `ui/new-look-screens`,
   `ui/run`, `ui/second-area`,
-  `ui/setup`, `ui/whole-surface`. The name is stable; a heading or a step number inside the doc is
-  not.
+  `ui/setup`, `ui/whole-surface`. A heading or a step number inside the doc is not
+  one of them.
 - **The settings file**, `design-harness.json`, version 2, written by `setup` alone, save that
   `discard` takes out the entry of the README it discards; a project reads it through
   `design-harness config show`, whose output this doc describes („What `config show` adds").
@@ -667,8 +662,7 @@ list here and the plugin disagree.
     instructions" and „Who reads the README" among them;
   - in a `readme` surface's `DESIGN.md`, the frontmatter's `colors:` and `typography:`
     tokens by name, each colour's dark-mode twin by its name and `-dark`;
-  - in `PRODUCT.md`, the marker `<!-- design-harness:product-schema 1 -->` (an earlier
-    version wrote `<!-- impeccable:product-schema 1 -->`, read the same) and, in
+  - in `PRODUCT.md`, the marker `<!-- design-harness:product-schema 1 -->` and, in
     „Design-run instructions", the bullets that open `**A second area: <name>**`;
   - in a surface's `CLAUDE.md`, the everyday section's two marker lines.
 - **A website's folder**: that its `CLAUDE.md` opens with `<!-- design-harness:site -->` (above,
@@ -677,5 +671,5 @@ list here and the plugin disagree.
   heading names them: `0 — Scope`, `1 — Worktree`, `2 — Capture`, `3 — Diagnose`,
   `4 — Print the recommendation`, `5 — Build`, `6 — Verify`, `7 — Report`,
   `8 — Learnings` — the number binds the rule to the step, and the words after it open
-  the step's heading in `docs/engine/steps.md`. The numbers and these words are stable;
-  the sub-steps (`2b`, `2c` …), their items and their headings are not.
+  the step's heading in `docs/engine/steps.md`. The sub-steps (`2b`, `2c` …), their items and
+  their headings are no names a rule is filed under.

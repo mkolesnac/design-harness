@@ -50,7 +50,7 @@ From the project root of the tree the session sits in now — a run's worktree, 
 session is in one:
 
 1. **Check the settings** as `docs/engine/steps.md` → 0 → „The settings file is current" says:
-   `design-harness config show`; where it says the settings file is missing, version 1 or out of
+   `design-harness config show`; where it says the settings file is missing, invalid or out of
    date, `docs/settings.md` → „Writing the settings" (only what neither setup nor the code settles is asked). A
    settings file setup writes here is named in the report and committed with the lessons (Step 4).
 2. **The surfaces**, from item 1's `design-harness config show` output, run without `--surface` —

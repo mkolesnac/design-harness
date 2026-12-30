@@ -31,7 +31,7 @@ import { basename, join, resolve, sep } from 'node:path';
 import { PLUGIN_ROOT } from '../../lib/config.mjs';
 import { HarnessError } from '../../lib/errors.mjs';
 import { awakeLine, holdAwake, letSleep, processStart } from './awake.mjs';
-import { COMMANDS, NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
+import { NOTES_FILE, REPORTED_MAX_DAYS, holderOf, isReported, isTextFile, mergeBlockers, movePaths, newId, notesHoldStep, otherPluginRoots, porcelainPaths, withStep } from './runLib.mjs';
 
 const RUNS = 'runs';
 /** Folders never copied: installed packages and clones are fetched again, not saved. */
@@ -427,20 +427,15 @@ export function saveRun(ctx, { id, step, enteredTree, goesOn }, me) {
   return { run, copied };
 }
 
-/** Whether this version saves runs of the kind: a creation, or a part of one. */
-const isKept = (run) => Boolean(run.partOf) || COMMANDS.includes(run.command);
-
 /**
  * A reported run whose branch is merged or gone, or that nobody came back to, is over: its
  * record goes, its branch stays. A branch `run merge` merged is the run's own doing, at its
  * report, while the owner may still ask for changes: that run is over once its branch is gone
- * (or `run finish` drops it), or nobody came back to it. A run of a kind that is not saved
- * (an earlier version of the plugin's) cannot be gone on with, and goes after the same days.
+ * (or `run finish` drops it), or nobody came back to it.
  */
 function isOver(ctx, run, now) {
-  if (!isReported(run) && isKept(run)) return false;
+  if (!isReported(run)) return false;
   if (now - savedAt(ctx.stateDir, run) > REPORTED_MAX_DAYS * 86400000) return true;
-  if (!isKept(run)) return false;
   if (!run.tree?.branch) return false;
   const head = branchHead(ctx.mainTree, run.tree.branch);
   if (head === null) return true;
@@ -470,7 +465,7 @@ export function listRuns(ctx, { command, all, 'part-of': partOf }, me, now = Dat
       drop(ctx, run);
       continue;
     }
-    if (!isKept(run) || (run.partOf ?? null) !== (partOf ?? null)) continue;
+    if ((run.partOf ?? null) !== (partOf ?? null)) continue;
     if ((command && run.command !== command) || (!all && isReported(run))) continue;
     rows.push({ run, holder, saved: savedAt(ctx.stateDir, run), answers: readAnswers(ctx.stateDir, run.id) });
   }

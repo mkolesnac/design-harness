@@ -95,7 +95,7 @@ describe('resolveSurface', () => {
     await expect(resolveSurface({ cwd: makeRepo(), surface: { site: 'gone' } })).rejects.toThrow(/--site gone: .* is not a folder/);
   });
 
-  test('a version-1 or invalid settings file is an error, never a silent default', async () => {
+  test('an invalid settings file is an error, never a silent default', async () => {
     const repo = makeRepo();
     writeFileSync(join(repo, 'design-harness.json'), '{"language":"en"}');
     await expect(resolveSurface({ cwd: repo })).rejects.toThrow(HarnessError);

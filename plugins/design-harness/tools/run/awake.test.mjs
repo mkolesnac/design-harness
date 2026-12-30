@@ -90,7 +90,7 @@ test('`run pause` keeps the run saved, from the creation and from one of its job
   const paused = s.run(repo, 'pause');
   expect(paused.err).toBe('');
   expect(paused.out).toContain(`run ${id} is paused and stays saved`);
-  s.run(repo, 'start', '--command', 'homepage', '--part-of', id, '--scratch', s.scratch);
+  s.run(repo, 'start', '--command', 'app', '--part-of', id, '--scratch', s.scratch);
   expect(s.run(repo, 'pause').out).toContain(`run ${id} is paused`);
   expect(JSON.parse(readFileSync(join(record(repo, id), 'awake.json'), 'utf8'))).toEqual({ paused: true });
   expect(s.run(repo, 'list').out).toContain(id);

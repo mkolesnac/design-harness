@@ -1,22 +1,15 @@
 /**
  * The pure half of `openai-usage`, and the ledger it reads: what the project's OpenAI
  * calls spend, written to one ledger shared by every worktree, so a month's bill can be
- * traced to the runs that made it. Two kinds of line:
+ * traced to the runs that made it. A line is one generated image (`design-harness
+ * generate-image`, the OpenAI picture maker): the model, size and quality it printed on
+ * success, and how many reference images its call sent. generate-image discards the tokens
+ * the Images API reports and keeps no log, so a line counts the image and its kind, never
+ * its tokens. It is written by the plugin's hook after every Bash call that printed one
+ * (`parseImageLines` reads the line, unchanged).
  *
- * - an evaluator run that called the Responses API: the request count and the tokens,
- *   from the `usage` block the API returns. Only a ledger begun before the copy evaluator
- *   moved to `claude -p` holds these: nothing writes them any more, and they are still
- *   read so such a ledger's totals stay whole;
- * - one generated image (`design-harness generate-image`, the OpenAI picture maker for
- *   comps, plates and paintings): the model, size and quality it printed on success, and
- *   how many reference images its call sent. generate-image discards the tokens the
- *   Images API reports and keeps no log, so an image line counts the image and its kind,
- *   never its tokens. It is written by the plugin's hook after every Bash call that
- *   printed one (`parseImageLines` reads the line, unchanged).
- *
- * The ledger is `<main tree>/.design-harness/openai-usage.jsonl`, one JSON line per run or
- * image. Read it with `design-harness openai-usage` (totals by day and tool; images by
- * size and quality).
+ * The ledger is `<main tree>/.design-harness/openai-usage.jsonl`, one JSON line per image.
+ * Read it with `design-harness openai-usage` (images by day, size and quality).
  *
  * Tested by `openai-usage.test.mjs`; `appendLedger` touches the disk.
  */
@@ -25,45 +18,6 @@ import { dirname, join } from 'node:path';
 
 /** The ledger's file name under the project state folder. */
 export const LEDGER_NAME = 'openai-usage.jsonl';
-
-/** A zeroed tally. */
-export function emptyUsage() {
-  return { requests: 0, input: 0, cached: 0, output: 0, reasoning: 0 };
-}
-
-/**
- * Adds one reply's `usage` to a tally (a reply without one still counts as a request).
- * @param {ReturnType<typeof emptyUsage>} total
- * @param {object|undefined} usage the Responses API `usage` block
- */
-export function addUsage(total, usage) {
-  return {
-    requests: total.requests + 1,
-    input: total.input + (usage?.input_tokens ?? 0),
-    cached: total.cached + (usage?.input_tokens_details?.cached_tokens ?? 0),
-    output: total.output + (usage?.output_tokens ?? 0),
-    reasoning: total.reasoning + (usage?.output_tokens_details?.reasoning_tokens ?? 0),
-  };
-}
-
-/** A whole number with its thousands grouped by a non-breaking space: `33 000`. */
-export function groupThousands(v) {
-  return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-}
-
-/** `12 requests · input 33 000 (cached 21 000) · output 7 400 (reasoning 5 600)`. */
-export function formatUsage(total) {
-  const n = groupThousands;
-  return `${total.requests} requests · input ${n(total.input)} tokens (cached ${n(total.cached)}) · output ${n(total.output)} (reasoning ${n(total.reasoning)})`;
-}
-
-/**
- * One ledger line.
- * @param {{ tool: string, model: string, effort: string|null, total: ReturnType<typeof emptyUsage>, at: Date, detail?: object }} input
- */
-export function ledgerEntry({ tool, model, effort, total, at, detail = {} }) {
-  return { at: at.toISOString(), tool, model, effort, ...total, ...detail };
-}
 
 /**
  * What a `generate-image` call asked for, from its arguments (starting at the
@@ -113,9 +67,9 @@ export function parseImageLines(text) {
 
 /**
  * One ledger line for one generated image.
- * @param {{ image: ReturnType<typeof parseImageLines>[number], refs: number|null, at: Date, backfilled?: boolean }} input
+ * @param {{ image: ReturnType<typeof parseImageLines>[number], refs: number|null, at: Date }} input
  */
-export function imageLedgerEntry({ image, refs, at, backfilled = false }) {
+export function imageLedgerEntry({ image, refs, at }) {
   return {
     at: at.toISOString(),
     tool: 'generate-image',
@@ -127,7 +81,6 @@ export function imageLedgerEntry({ image, refs, at, backfilled = false }) {
     quality: image.quality,
     refs,
     out: image.out,
-    ...(backfilled ? { backfilled: true } : {}),
   };
 }
 
@@ -149,9 +102,9 @@ export function appendLedger(entry, file) {
 }
 
 /**
- * Ledger lines folded by day and tool, for the report script.
+ * The ledger's images folded by day, for the report script.
  * @param {string} text the ledger file's content
- * @returns {{ day: string, tool: string, runs: number, requests: number, input: number, cached: number, output: number, reasoning: number }[]}
+ * @returns {{ day: string, images: number, kinds: Record<string, number>, qualities: Record<string, number> }[]}
  */
 export function summarizeLedger(text) {
   const rows = new Map();
@@ -163,24 +116,21 @@ export function summarizeLedger(text) {
     } catch {
       continue;
     }
-    const key = `${String(e.at).slice(0, 10)}\t${e.tool}`;
-    const row = rows.get(key) ?? { day: String(e.at).slice(0, 10), tool: e.tool, runs: 0, ...emptyUsage(), images: 0, estimated: 0, kinds: {}, qualities: {} };
-    row.runs += 1;
-    for (const k of ['requests', 'input', 'cached', 'output', 'reasoning', 'images']) row[k] += e[k] ?? 0;
-    if (e.estimated) row.estimated += e.images ?? 0;
-    if (e.images) row.qualities[e.quality ?? '?'] = (row.qualities[e.quality ?? '?'] ?? 0) + e.images;
-    if (e.images) {
-      const kind = imageKind(e);
-      row.kinds[kind] = (row.kinds[kind] ?? 0) + e.images;
-    }
-    rows.set(key, row);
+    if (!e.images) continue;
+    const day = String(e.at).slice(0, 10);
+    const row = rows.get(day) ?? { day, images: 0, kinds: {}, qualities: {} };
+    row.images += e.images;
+    row.qualities[e.quality ?? '?'] = (row.qualities[e.quality ?? '?'] ?? 0) + e.images;
+    const kind = imageKind(e);
+    row.kinds[kind] = (row.kinds[kind] ?? 0) + e.images;
+    rows.set(day, row);
   }
-  return [...rows.values()].sort((a, b) => (a.day + a.tool).localeCompare(b.day + b.tool));
+  return [...rows.values()].sort((a, b) => a.day.localeCompare(b.day));
 }
 
 /**
  * `gpt-image-2.6-flare 1536x1024 high, 2 refs` — what one image line was, the unit OpenAI
- * prices an image by. A backfilled line whose references could not be read says „refs ?".
+ * prices an image by. A line whose references could not be read says „refs ?".
  */
 export function imageKind(e) {
   const refs = e.refs === null || e.refs === undefined ? ', refs ?' : e.refs ? `, ${e.refs} ref${e.refs === 1 ? '' : 's'}` : '';
@@ -188,25 +138,22 @@ export function imageKind(e) {
 }
 
 /**
- * `5 images, 2 of them estimated (m 1536x1024 high ×3, …)`, most frequent kind first. An
- * estimated image is a backfilled background generation whose output was gone: the run
- * reported completing, and its size and quality are its flags or the binary's usual
- * defaults rather than what it printed.
+ * `5 images (m 1536x1024 high ×3, …)`, most frequent kind first.
  */
-export function formatImages(images, kinds, estimated = 0) {
-  return `${imageCount(images, estimated)}${kindList(kinds)}`;
+export function formatImages(images, kinds) {
+  return `${imageCount(images)}${kindList(kinds)}`;
 }
 
-/** `31 images, 10 of them estimated · high 28, medium 3` — one day's line. */
-export function formatImageDay(images, qualities, estimated = 0) {
+/** `31 images · high 28, medium 3` — one day's line. */
+export function formatImageDay(images, qualities) {
   const parts = Object.entries(qualities)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([quality, n]) => `${quality} ${n}`);
-  return `${imageCount(images, estimated)}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
+  return `${imageCount(images)}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
 }
 
-function imageCount(images, estimated) {
-  return `${images} image${images === 1 ? '' : 's'}${estimated ? `, ${estimated} of them estimated` : ''}`;
+function imageCount(images) {
+  return `${images} image${images === 1 ? '' : 's'}`;
 }
 
 function kindList(kinds) {

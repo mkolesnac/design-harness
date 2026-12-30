@@ -23,7 +23,7 @@ describe('the arguments', () => {
     expect(parseArgs(['start', '--command', 'create-site', '--scratch', '/s', '--surface', 'web'])).toEqual({ verb: 'start', command: 'create-site', scratch: '/s', surface: 'web' });
     expect(parseArgs(['resume', '20261214-7f3a', '--scratch', '/s', '--take-over'])).toEqual({ verb: 'resume', id: '20261214-7f3a', scratch: '/s', 'take-over': true });
     expect(parseArgs(['finish'])).toEqual({ verb: 'finish' });
-    for (const part of ['setup', 'homepage', 'page', 'app', 'new-look', 'screens', 'readme']) {
+    for (const part of ['setup', 'app', 'new-look', 'screens', 'readme']) {
       expect(parseArgs(['start', '--command', part, '--scratch', '/s', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'start', command: part, scratch: '/s', 'part-of': '20261214-7f3a' });
     }
     expect(parseArgs(['list', '--part-of', '20261214-7f3a'])).toEqual({ verb: 'list', 'part-of': '20261214-7f3a' });
@@ -33,7 +33,7 @@ describe('the arguments', () => {
     [[], 'no command'], [['begin'], 'unknown command'], [['start', '--scratch', '/s'], '--command'], [['start', '--command', 'lessons', '--scratch', '/s'], '--command'],
     [['start', '--command', 'improve', '--scratch', '/s'], '--command'], [['start', '--command', 'sync', '--scratch', '/s'], '--command'],
     [['start', '--command', 'create-site', '--scratch', '/s', '--auto'], 'unknown option'],
-    [['start', '--command', 'homepage', '--scratch', '/s'], 'needs --part-of'], [['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a'], 'part of no other run'],
+    [['start', '--command', 'screens', '--scratch', '/s'], 'needs --part-of'], [['start', '--command', 'create-site', '--scratch', '/s', '--part-of', '20261214-7f3a'], 'part of no other run'],
     [['save', '--goes-on'], '--step'], [['start', '--command', 'create-site'], '--scratch'], [['resume', '--scratch', '/s'], 'id'], [['resume', '../x', '--scratch', '/s'], 'not a run'], [['discard'], 'id'],
     [['save', '--step', ' '], 'name'], [['save', '--all'], 'unknown option'], [['start', '--command', 'create-readme', '--scratch', '/s', '--replace', '..'], 'not a run'],
     [['list', '--part-of', 'x'], 'not a run'],
@@ -338,7 +338,7 @@ describe('the end of a run', () => {
     expect(listed).toContain(wholeId);
     expect(listed).not.toContain(setupId);
     expect(listed).not.toContain(page.id);
-    expect(two.run(repo, 'list', '--command', 'page').out).toContain('no unfinished run');
+    expect(two.run(repo, 'list', '--command', 'screens').out).toContain('no unfinished run');
     const parts = two.run(repo, 'list', '--part-of', wholeId).out;
     expect(parts).toContain(`part of: ${wholeId}`);
     expect(parts).toContain(setupId);
@@ -360,21 +360,6 @@ describe('the end of a run', () => {
     const part = idOf(one.run(repo, 'start', '--command', 'setup', '--scratch', one.scratch, '--part-of', again).out);
     expect(one.run(repo, 'finish', again).code).toBe(0);
     expect(existsSync(record(repo, part))).toBe(false);
-  });
-
-  test('a run an earlier version saved and this one does not is never listed, stays two weeks, then goes', () => {
-    const repo = makeRepo();
-    const one = session('one');
-    const { id } = start(one, repo);
-    const file = join(record(repo, id), 'run.json');
-    writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, 'utf8')), command: 'improve', scope: 'web/pricing', auto: false }));
-    const two = session('two');
-    expect(two.run(repo, 'list', '--all').out).toContain('no unfinished run');
-    expect(existsSync(record(repo, id))).toBe(true);
-    const old = new Date(Date.now() - 15 * 86400000);
-    utimesSync(join(record(repo, id), 'saved'), old, old);
-    expect(two.run(repo, 'list').out).toContain('no unfinished run');
-    expect(existsSync(record(repo, id))).toBe(false);
   });
 
   test('a session on no run is told so', () => {

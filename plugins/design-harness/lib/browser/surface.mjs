@@ -7,14 +7,13 @@
  * website's folder: a website has no settings, and its framework and its source are read from
  * the folder itself. With neither, the settings file's first surface is used. Outside a project
  * (no git repository, or no design-harness.json at its root) a tool still runs on its own
- * built-in defaults (a folder of mocks needs no settings), and so where the file names only the
- * websites of an earlier version; `--surface` then is an error. A settings file that is
- * version 1 or invalid is always an error, naming every bad key.
+ * built-in defaults (a folder of mocks needs no settings); `--surface` then is an error. A
+ * settings file that is invalid is always an error, naming every bad key.
  */
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { loadConfig, loadPreset, namesOnlyWebsites, PLUGIN_ROOT, primarySurface, surfaceLayout } from '../config.mjs';
+import { loadConfig, loadPreset, PLUGIN_ROOT, primarySurface, surfaceLayout } from '../config.mjs';
 import { DEFAULTS } from '../defaults.mjs';
 import { HarnessError, UsageError } from '../errors.mjs';
 import { projectContext } from '../projectRoot.mjs';
@@ -84,7 +83,6 @@ export async function resolveSurface({ cwd = process.cwd(), surface, pluginRoot 
     }
     return null;
   }
-  if (surface === undefined && namesOnlyWebsites(ctx.settingsPath)) return null;
   const { config: all } = await loadConfig({ cwd, runUrl: false, pluginRoot });
   const names = Object.keys(all.surfaces);
   const name = primarySurface(all, surface);

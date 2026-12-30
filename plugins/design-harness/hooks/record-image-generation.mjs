@@ -12,9 +12,7 @@
  * sent is read from the command (shell_invocations.py beside this file), matched to the
  * image by its `--out` path, or taken from the command when every call in it sent the same
  * number; a `--batch` call's are read from its file; otherwise the image records
- * `refs: null`. A call counts as the dispatcher's (`design-harness generate-image`); a 4.x
- * call's form (`design-harness impeccable generate-image`, `impeccable generate-image`) is
- * no longer a command and counts nothing.
+ * `refs: null`. A call counts as the dispatcher's (`design-harness generate-image`).
  *
  * A command that exits non-zero comes as PostToolUseFailure, its output in `error`: a batch
  * of which one picture failed has printed a line for each of the others, which were billed.
