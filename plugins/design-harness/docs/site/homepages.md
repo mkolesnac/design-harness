@@ -35,12 +35,21 @@ feature is never made up.
   product by looking at finished pieces of what it makes, they want to see enough finished pieces,
   unlike each other, to tell whether they would like theirs. Something abstract may give a page its
   mood, with nothing in it to be worked out. So may a scene, still or moving, where what people get
-  is hard to see at a glance: it claims to show nothing of the product, and the direction says why
-  this mood is right for these people and what in the scene would not suit just any product. A thing
-  everybody knows from life, where it is meant to look real, looks crude as soon as its shape, its
-  surface or its movement is a little off: where code cannot bring it close to a photograph of it,
-  it is a generated picture, with what moves drawn over it, or the scene is another one. Where
-  nothing shows a point well, words carry it, and type, colour or movement the look.
+  is hard to see at a glance: it is a picture of what the product does, or of a place where it does
+  it or its customers live and work, seen from as far off as a layman sees it; the data, the code
+  and the screens it works on are no scene. The page's palette, where it has one, is seen in the
+  scene itself, more than one of its colours, neutrals aside, with a large share of it, and what is
+  grey by nature takes them from the light on it or from what stands round it. Where it moves,
+  something large in it moves, or many things together, all the time and not now and then, so that
+  nobody takes it for a still picture. Anyone who sees it before reading a word may not know yet
+  what the site offers, or may think of a product close to it, but does not take it for a site about
+  another subject. One that needs the product's name, a saying or an explanation to be linked to it
+  stands for something, and is not used, however beautiful: then it is another scene, the mood is
+  abstract, or the words stand alone. A thing everybody knows from life, where it is meant to look
+  real, looks crude as soon as its shape, its surface or its movement is a little off: where code
+  cannot bring it close to a photograph of it, it is a generated picture, with what moves drawn over
+  it, or the scene is another one. Where nothing shows a point well, words carry it, and type,
+  colour or movement the look.
 - **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
   it; what their work or day is, how much they know of the technique behind such a product, and
   which words, signs and pictures they read there without a thought, and which the least expert of
@@ -69,19 +78,21 @@ what they get is as plain to them. Each has:
 - **The look.** Its colours; its typefaces, by name; what its pictures are like. The colours are a
   palette, beautiful together, each with its share of the page and the parts it is seen in, all the
   way down: in its grounds, its type, its drawings, its pictures or what stands behind them, and not
-  on links and buttons alone, though a quiet part may do without. A neutral ground with one accent,
-  or with none, is not one yet. No page puts a new colour behind every part, which wears the visitor
-  out, in soft colours too: its grounds are few enough, or each near enough to the next, that it
-  reads as one page from its top to its end, and a part that breaks from them is rare enough to be
-  an event. A picture as wide as the window is a ground too, in the colours that fill it. You have
-  looks that come first whatever the product is: before the directions, write the first three that
-  come to mind here at the end of `product-read.md`, each with its ground, its kind of headline type
-  and its accent. At most one of the three homepages may use a look from that list, a close relative
-  of one, or a look with no palette. Its direction then says which answer above calls for it. What
-  the owner fixed or asked for is exempt from this limit. Every look is current, as on the best-made
-  sites of today. How much it differs from what companies like this one usually do depends on how
-  its buyers choose. A line says what a visitor feels, and what kind of product they take this for,
-  before reading a word: this kind, for these people.
+  on links and buttons alone, though a quiet part may do without. A neutral ground with nothing but
+  accents on it, or with none, is not one yet. Neutral is what a stranger would call grey, white or
+  black, whatever its tint or name; a soft pink or green they would call by its colour is not.
+  Colours with only a small share of the page between them are accents. No page puts a new colour
+  behind every part, which wears the visitor out, in soft colours too: its grounds are few enough,
+  or each near enough to the next, that it reads as one page from its top to its end, and a part
+  that breaks from them is rare enough to be an event. A picture as wide as the window is a ground
+  too, in the colours that fill it. You have looks that come first whatever the product is: before
+  the directions, write the first three that come to mind here at the end of `product-read.md`, each
+  with its ground, its kind of headline type and its accent. At most one of the three homepages may
+  use a look from that list, a close relative of one, or a look with no palette. Its direction then
+  says which answer above calls for it. What the owner fixed or asked for is exempt from this limit.
+  Every look is current, as on the best-made sites of today. How much it differs from what companies
+  like this one usually do depends on how its buyers choose. A line says what a visitor feels, and
+  what kind of product they take this for, before reading a word: this kind, for these people.
   A page may fill a large monitor, but it is not the laptop page made bigger: in any one window of it
   only one or two things are large, such as a headline, a figure, a picture or a group seen as one,
   and running text, labels and buttons stay at an ordinary reading size. At most one picture on the
