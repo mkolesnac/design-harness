@@ -36,9 +36,10 @@ somebody's, nothing calls it made up, a sample or a placeholder, save the data i
 and nothing says that a customer ordered, uses or praised it, or, on the same page, that the product
 makes nothing up. What stands side by side lines up.
 
-## A field drawn live in code
+## A field or a scene drawn live in code
 
-A gradient, light, or a picture made of characters or dots, behind the words.
+A gradient, light, a picture made of characters or dots, or a scene in depth, behind the words or
+beside them.
 
 - A `<canvas aria-hidden="true">`, in plain script or WebGL, no new package. The section's ground is
   set in CSS too, so the words stand on it if the canvas never draws.
@@ -47,9 +48,19 @@ A gradient, light, or a picture made of characters or dots, behind the words.
   view or the tab is hidden.
 - Characters are measured after the fonts have loaded, drawn once into a sprite sheet and placed
   from it with `drawImage`: `fillText` for each of them in each frame is too slow on a large window.
-- It moves slowly, with no jump where its loop starts again, and is calm under the words. Their
-  contrast is checked at the moment it is lowest.
-- With reduced motion it draws one whole frame, once.
+- A scene has one thing the eye goes to first, light that agrees throughout, and a colour found in
+  the page too. Its edge is meant: cropped by the window, faded into the ground, or framed as the
+  page frames its pictures.
+- It is there within a second or two and moves slowly from then on, with no jump where its loop
+  starts again, and is calm under the words and the menu, whose contrast is checked at the moment it
+  is lowest.
+- That a scene moves is seen at the first look: two pictures a second apart differ plainly, with no
+  searching. Then the words keep the eye: what moves goes evenly and gently, as its weight would
+  have it go, with no jolt and no flicker, which pictures a fifth of a second apart, over five
+  seconds, show. Both are judged by the scene's own clock, since a machine without a graphics chip
+  draws it slower. In a generated picture the movement is mostly in what is drawn over it, in layers
+  of their own: the picture itself bent far enough to be seen looks like rubber.
+- With reduced motion it draws one whole frame, once. What moves by itself has a small pause button.
 
 ## Sections that melt into one another
 
