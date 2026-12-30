@@ -58,12 +58,20 @@ what they get is as plain to them. Each has:
   answer is about. The points in `product.md` are what the page must be true to, not its plan. One
   picture may carry three of them, and another may need only a line.
 - **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
-  are like. It is current, as on the best-made sites of today, and how far it goes from what
-  companies like this one usually do follows from how its buyers choose. A line says what a visitor
-  feels, and what kind of product they take this for, before reading a word: this kind, for these
-  people. However strong its colours or large its type, the eye finds rest on every screen; however
-  quiet they are, something on each holds it that a page for just any product would not have there,
-  be it only the type or a colour, and the look says what. The page looks like a website and is not
+  are like. The colours are a palette, beautiful together, each with its share of the page and the
+  parts it is seen in, all the way down: in its grounds, its type, its drawings, its pictures or
+  what stands behind them, and not on links and buttons alone, though a quiet part may do without. A
+  neutral ground with one accent, or with none, is not one yet. You have looks that come first
+  whatever the product is: before the directions, write the first three that come to mind here at
+  the end of `product-read.md`, each with its ground, its kind of headline type and its accent. But
+  for what the owner fixed or asked for, at most one of the three homepages has one of those, a near
+  relative under another name, or no palette, and its direction says which answer above asks for it.
+  The look is current, as on the best-made sites of today, and how far it goes from what companies
+  like this one usually do follows from how its buyers choose. A line says what a visitor feels, and
+  what kind of product they take this for, before reading a word: this kind, for these people.
+  However strong its colours or large its type, the eye finds rest on every screen; however quiet
+  they are, something on each holds it that a page for just any product would not have there, be it
+  only the type or a colour, and the look says what. The page looks like a website and is not
   dressed up as an object; a real thing in a picture is fine.
 - **The first screen.** The words alone, or the words with something a stranger understands at once,
   beside them, below them, across the whole width or behind them. What is seen first is what a
@@ -123,10 +131,11 @@ larger.
   and so has the customer it is for: whoever is in one part is in no other, but for a piece that
   runs on into the next part as the page scrolls.
 - **The look and what moves.** The work is what the eye goes to first. The page round it, its
-  ground, its type and its marks, sets it off and never competes with it: calm where the work brings
-  the colour, stronger where it has little. Some of the work moves by itself, slowly, and goes where
-  the visitor's hand takes it, so that more of it is seen; where all of it stands still, the
-  direction says why.
+  ground, its type and its marks, sets it off and never competes with it: its colours are chosen
+  with the pieces beside them, so that page and work are beautiful together and the pieces stay as
+  unlike as they are, and stronger where the work has little colour of its own. Some of the work
+  moves by itself, slowly, and goes where the visitor's hand takes it, so that more of it is seen;
+  where all of it stands still, the direction says why.
 
 ## Then each page drawn, once
 
