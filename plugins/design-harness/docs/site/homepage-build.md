@@ -48,18 +48,19 @@ beside them.
   view or the tab is hidden.
 - Characters are measured after the fonts have loaded, drawn once into a sprite sheet and placed
   from it with `drawImage`: `fillText` for each of them in each frame is too slow on a large window.
-- A scene has one thing the eye goes to first, light that agrees throughout, and a colour found in
-  the page too. Its edge is meant: cropped by the window, faded into the ground, or framed as the
-  page frames its pictures.
+- A scene has one thing the eye goes to first, light that agrees throughout, and the page's palette
+  in it. Its edge is meant: cropped by the window, faded into the ground, or framed as the page
+  frames its pictures.
 - It is there within a second or two and moves slowly from then on, with no jump where its loop
   starts again, and is calm under the words and the menu, whose contrast is checked at the moment it
   is lowest.
 - That a scene moves is seen at the first look: two pictures a second apart differ plainly, with no
-  searching. Then the words keep the eye: what moves goes evenly and gently, as its weight would
-  have it go, with no jolt and no flicker, which pictures a fifth of a second apart, over five
-  seconds, show. Both are judged by the scene's own clock, since a machine without a graphics chip
-  draws it slower. In a generated picture the movement is mostly in what is drawn over it, in layers
-  of their own: the picture itself bent far enough to be seen looks like rubber.
+  searching. A few small parts that glow or sway where they are leave it a still picture. Then the
+  words keep the eye: what moves goes evenly and gently, as its weight would have it go, with no
+  jolt and no flicker, which pictures a fifth of a second apart, over five seconds, show. Both are
+  judged by the scene's own clock, since a machine without a graphics chip draws it slower. In a
+  generated picture the movement is mostly in what is drawn over it, in layers of their own: the
+  picture itself bent far enough to be seen looks like rubber.
 - With reduced motion it draws one whole frame, once. What moves by itself has a small pause button.
 
 ## Sections that melt into one another
