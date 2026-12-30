@@ -19,13 +19,16 @@ where it moves or is used. Where it shows the product's own screen, that is caug
 mostly with few words in it; of a list or a table two or three telling lines are mostly enough.
 Around it a heading and a line or two are mostly enough, and what a visitor decides by stays on the
 page. Small type above a headline that only numbers the part, or names its kind or a customer, tells
-a stranger nothing and is left out. Where the direction makes the page a portfolio, its pieces have
-the share of the window given there, on a large monitor too, where they grow with it, and each is a
-finished picture: the real one, or a generated one, or without either, or where it moves or is used,
-made in code as finished as that. A made-up example shows no web address, email or telephone number
-that could be somebody's, nothing calls it made up, a sample or a placeholder, save the data in
-something to try, and nothing says that a customer ordered, uses or praised it, or, on the same
-page, that the product makes nothing up. What stands side by side lines up.
+a stranger nothing and is left out. Texts that do the same job have one size, save where the
+difference is plainly meant, and no two sizes are nearly alike. Nothing meant to be read is under 13
+px, save in the picture of an example or of a product's screen, and running text never stands on a
+glaring colour. Where the direction makes the page a portfolio, its pieces have the share of the
+window given there, on a large monitor too, where they grow with it, and each is a finished picture:
+the real one, or a generated one, or without either, or where it moves or is used, made in code as
+finished as that. A made-up example shows no web address, email or telephone number that could be
+somebody's, nothing calls it made up, a sample or a placeholder, save the data in something to try,
+and nothing says that a customer ordered, uses or praised it, or, on the same page, that the product
+makes nothing up. What stands side by side lines up.
 
 ## A field drawn live in code
 

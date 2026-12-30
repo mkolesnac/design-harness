@@ -57,23 +57,27 @@ what they get is as plain to them. Each has:
   beside what it explains, or one part or two for all of it together, but for whatever the first
   answer is about. The points in `product.md` are what the page must be true to, not its plan. One
   picture may carry three of them, and another may need only a line.
-- **The look.** Its colours, on one ground or on several; its typefaces, by name; what its pictures
-  are like. The colours are a palette, beautiful together, each with its share of the page and the
-  parts it is seen in, all the way down: in its grounds, its type, its drawings, its pictures or
-  what stands behind them, and not on links and buttons alone, though a quiet part may do without. A
-  neutral ground with one accent, or with none, is not one yet. You have looks that come first
-  whatever the product is: before the directions, write the first three that come to mind here at
-  the end of `product-read.md`, each with its ground, its kind of headline type and its accent. At
-  most one of the three homepages may use a look from that list, a close relative of one, or a
-  look with no palette. Its direction then says which answer above calls for it. What the owner
-  fixed or asked for is exempt from this limit. Every look is current, as on the best-made sites of
-  today. How much it differs from what companies like this one usually do depends on how its buyers
-  choose. A line says what a visitor feels, and what kind of product they take this for, before
-  reading a word: this kind, for these people.
-  However strong its colours or large its type, the eye finds rest on every screen; however quiet
-  they are, something on each holds it that a page for just any product would not have there, be it
-  only the type or a colour, and the look says what. The page looks like a website and is not
-  dressed up as an object; a real thing in a picture is fine.
+- **The look.** Its colours; its typefaces, by name; what its pictures are like. The colours are a
+  palette, beautiful together, each with its share of the page and the parts it is seen in, all the
+  way down: in its grounds, its type, its drawings, its pictures or what stands behind them, and not
+  on links and buttons alone, though a quiet part may do without. A neutral ground with one accent,
+  or with none, is not one yet. No page puts a new colour behind every part, which wears the visitor
+  out, in soft colours too: its grounds are few enough, or each near enough to the next, that it
+  reads as one page from its top to its end, and a part that breaks from them is rare enough to be
+  an event. A picture as wide as the window is a ground too, in the colours that fill it. You have
+  looks that come first whatever the product is: before the directions, write the first three that
+  come to mind here at the end of `product-read.md`, each with its ground, its kind of headline type
+  and its accent. At most one of the three homepages may use a look from that list, a close relative
+  of one, or a look with no palette. Its direction then says which answer above calls for it. What
+  the owner fixed or asked for is exempt from this limit. Every look is current, as on the best-made
+  sites of today. How much it differs from what companies like this one usually do depends on how
+  its buyers choose. A line says what a visitor feels, and what kind of product they take this for,
+  before reading a word: this kind, for these people.
+  However strong its colours or large its type, the page has a neutral or a muted tone to come back
+  to, and the eye finds rest on every screen; however quiet they are, something on each holds it
+  that a page for just any product would not have there, be it only the type or a colour, and the
+  look says what. The page looks like a website and is not dressed up as an object; a real thing in
+  a picture is fine.
 - **The first screen.** The words alone, or the words with something a stranger understands at once,
   beside them, below them, across the whole width or behind them. What is seen first is what a
   stranger takes the site to be about: something of one customer's, their shop, their goods or their

@@ -265,9 +265,11 @@ the plans or the drawings.
 
 Three more helpers then build one page each, all at the same time. Each gets the description, its
 own plan and drawing, and the same short request: make the homepage look professional, polished and
-beautiful. None gets a fixed rule about which colours, layout or pictures to use, because what suits
-one product can be wrong for another. The plan does say how large and how many pictures of finished
-work are, when people choose your product by looking at what it makes. The three can still differ in
+beautiful. Nothing fixes in advance which colours, layout or pictures a page has, because what
+suits one product can be wrong for another. A few rules only keep each homepage easy on the eyes:
+it doesn't get a new background colour in every section, no text is tiny, and longer text never
+stands on a glaring colour. The plan also says how large and how many pictures of finished work
+are, when people choose your product by looking at what it makes. The three can still differ in
 quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
