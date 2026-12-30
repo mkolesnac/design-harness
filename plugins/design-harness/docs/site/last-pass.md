@@ -59,9 +59,10 @@ below would call it one: whatever a visitor would take as intended.
   side by side as equals share a size and a baseline.
 - **Contrast** — body text at least 4.5:1, large text and controls 3:1, over a picture too. Grey
   text that looks washed out on a coloured ground takes a tint of the ground or of the main text.
-- **Text** — heading, text and label are told apart at once, by size, weight or colour; nothing
-  meant to be read is too small; running text has at most 75 characters a line; no heading breaks
-  badly or leaves a word alone by accident.
+- **Text** — heading, text and label are told apart at once, by size, weight or colour; texts that
+  do the same job have one size, and sizes that are nearly alike become one; nothing meant to be
+  read is under 13 px, save in the picture of an example or of a product's screen; running text has
+  at most 75 characters a line; no heading breaks badly or leaves a word alone by accident.
 - **Pictures** — what a picture is there to show can be made out at its size, and nothing a visitor
   would want whole is cropped, covered, blurred or squeezed.
 - **Small parts** — icons in one style and weight; buttons and links with a hover and a visible
