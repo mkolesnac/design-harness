@@ -23,12 +23,10 @@
  * The language is the surface's (`surfaces.<s>.language`) unless `--lang` names another;
  * the model is `defaults.copy.model` and the request cap `defaults.copy.maxRequests`.
  *
- * Calibration. The evaluator has no calibration of its own for a language: it is
- * uncalibrated for a language until `<surfaces.<s>.records.copyExamples>/<lang>.md` holds
- * real native headings and leads and a run has compared its verdicts on them (a native
- * line should not fail); for a screen's labels (`--labels`), until
- * `<…copyExamples>/interface/<lang>.md` holds real native labels. A run in a language
- * without the file it is calibrated by says so.
+ * Calibration. The evaluator has no calibration of its own for a language: with `--labels` it
+ * is uncalibrated until `<surfaces.<s>.records.copyExamples>/interface/<lang>.md` holds real
+ * native labels and a run has compared its verdicts on them (a native label should not fail),
+ * and says so where that file is missing. A text's sentences have no such file.
  *
  * Usage:
  *   design-harness evaluate-copy --context "<what the text is>" --rules-file <path> \
@@ -213,13 +211,11 @@ async function main() {
     const spent = { calls: 0, costUsd: 0, perCall: [] };
     texts.push({ file, where, spent, asked: units.map((unit) => ({ unit, spent, runs: [] })) });
   }
-  const examples = labels
-    ? join(surface.records.copyExamples, 'interface', `${parsed.lang}.md`)
-    : join(surface.records.copyExamples, `${parsed.lang}.md`);
-  if (!existsSync(examples)) {
-    console.error(
-      `evaluate-copy: note — no ${labels ? 'interface examples' : 'copy examples'} for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language${labels ? "'s labels" : ''}.`,
-    );
+  if (labels) {
+    const examples = join(surface.records.copyExamples, 'interface', `${parsed.lang}.md`);
+    if (!existsSync(examples)) {
+      console.error(`evaluate-copy: note — no interface examples for "${parsed.lang}" (${examples}): the evaluator is uncalibrated for this language's labels.`);
+    }
   }
   for (const { where, asked } of texts) {
     const plan = requestPlan(asked.length, parsed.runs);

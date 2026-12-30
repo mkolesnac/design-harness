@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ESCAPE_MARKER, ESCAPE_MARKERS, REFUSAL, isExemptPath, isHandMeasureScript } from './handMeasureLib.mjs';
+import { ESCAPE_MARKER, REFUSAL, isExemptPath, isHandMeasureScript } from './handMeasureLib.mjs';
 
 // The shape a design session once wrote four times in one run (trimmed).
 const MEASURE_PAIR = `async (page) => {
@@ -25,13 +25,6 @@ describe('isHandMeasureScript', () => {
 
   it('lets a script through that carries the escape marker with its reason', () => {
     expect(isHandMeasureScript(`// ${ESCAPE_MARKER} measures after dragging a slider\n${MEASURE_PAIR}`)).toBe(false);
-  });
-
-  it('accepts the older marker too, so scripts that carry it keep passing', () => {
-    expect(ESCAPE_MARKERS).toContain('measure.mjs cannot:');
-    for (const marker of ESCAPE_MARKERS) {
-      expect(isHandMeasureScript(`// ${marker} reads a canvas pixel\n${MEASURE_PAIR}`)).toBe(false);
-    }
   });
 
   it('ignores a screenshot script that measures nothing', () => {

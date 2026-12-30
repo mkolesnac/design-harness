@@ -5,9 +5,8 @@
  * „Design-run instructions" may name opens a step of the engine, and every name the
  * plugin reads in a record is still read.
  *
- * The list is the plugin's interface to consuming projects, which pin a tag and call it
- * from their own commands. A rename or a removal fails here, so it is made on purpose:
- * in a release whose tag's first number moves, with an upgrade note in the README.
+ * The list is the plugin's interface to consuming projects, which call it from their own
+ * commands. A rename or a removal fails here until the list says the same.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -48,7 +47,7 @@ const sorted = (xs) => [...new Set(xs)].sort();
 
 /**
  * The `##` and `###` headings each record's template writes, as projects' records hold
- * them: a heading renamed here breaks every project whose records were written before.
+ * them and the runs read them by name.
  */
 const RECORD_TEMPLATE_HEADINGS = {
   'ui-PRODUCT.template.md': ['Users', 'Product Purpose', 'Operating Context', 'Usage figures', 'Brand Commitments', 'Perception checks', 'Product Principles', 'What binds every design direction', 'The craft bar', 'Design-run instructions', '2 — Capture'],
@@ -130,7 +129,6 @@ describe('docs/settings.md → „What a project may rely on"', () => {
       expect(product).toMatch(new RegExp(`^## ${heading}$`, 'm'));
     }
     expect(records).toContain('<!-- design-harness:product-schema 1 -->');
-    expect(records).toContain('<!-- impeccable:product-schema 1 -->');
     expect(product).toContain('<!-- design-harness:product-schema 1 -->');
     expect(records).toContain('`**A second area: <name>**`');
     expect(read('docs/ui/second-area.md')).toContain('„A second area:"');

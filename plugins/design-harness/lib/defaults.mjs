@@ -1,6 +1,6 @@
 /**
- * The plugin's defaults: every value that was a profile key in 1.0.0 and is no
- * setting in 2.0.0, the records layout a surface's records follow, and the web
+ * The plugin's defaults: every value a run needs that is no
+ * setting, the records layout a surface's records follow, and the web
  * frameworks `design-harness setup` recognises. `docs/settings.md` documents each
  * one; `config show` prints them as `defaults`.
  *

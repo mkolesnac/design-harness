@@ -84,10 +84,9 @@ project needs one (`git init` and a first commit are the owner's).
 - **It passes but does not name the surface**, one that exists: added as `docs/settings.md` →
   „Writing the settings" says, with `--surface <s>`, the other surfaces kept as they are.
 - **It fails** (for a new app nothing is written or asked yet: its own item, below) — the settings
-  file missing, version 1 or out of date: write the settings as `docs/settings.md` → „Writing the
+  file missing, invalid or out of date: write the settings as `docs/settings.md` → „Writing the
   settings" says, where `design-harness setup --dry-run --json` finds a surface; where it finds none
-  („no surface found", exit 1), none are written yet. What setup prints of a version-1 file goes
-  into the report.
+  („no surface found", exit 1), none are written yet.
 - **A README the settings do not name**: setup finds a README's surface by its records alone, a
   `PRODUCT.md` with „Who reads the README", so its records come first (step 4), then its
   settings: `design-harness setup --yes --surface readme` where the settings name other surfaces,
@@ -97,10 +96,10 @@ project needs one (`git init` and a first commit are the owner's).
   „A new app", item 5).
 
 **Records already there** — a file at a path step 4 writes, a `CLAUDE.md` in the surface's records
-folder, or a record in one of the places `docs/settings.md` → „`surfaces.<s>.recordPaths`" lists —
-are kept as they are and named under `FOR THE CALLER:`; setup records the path of one outside the
-layout. Only a missing record is written. A surface's `<root>/CLAUDE.md`, kept so, takes the
-everyday section (below); nothing else of it changes.
+folder, or a record of the surface found elsewhere in the repository — are kept as they are and named
+under `FOR THE CALLER:`; the path of one outside the layout is given to setup, with
+`--set <s>.recordPaths.<record>=<path>`. Only a missing record is written. A surface's
+`<root>/CLAUDE.md`, kept so, takes the everyday section (below); nothing else of it changes.
 
 ## Step 4 — The records
 
@@ -141,7 +140,7 @@ Nothing is asked for it.
      that `PRODUCT.md` → „Design-run instructions" names standing in place of the default's, written
      „1440 × 900 and 390 × 844";
    - `{{stamp}}`, in the first line — `surfaces.<s>.everydayStamp`, which says the text of which
-     version this is: by it `config show` finds a section an older plugin wrote.
+     version this is: by it `config show` finds a section that is out of date.
 
    Grep the result for `{{`: none may remain.
 
@@ -157,7 +156,7 @@ Nothing is asked for it.
    - **a file with neither line** — the section is appended at its end, after one
      blank line, and nothing else of the file changes;
    - **a file with both lines** — what lies between them, the two lines included, is
-     replaced by the section, so a surface set up by an older plugin takes today's text;
+     replaced by the section, so it takes today's text;
      where the section already holds that text, the file is unchanged;
    - **a file with one of the two lines only** — it is left as it is, and the report
      names it under „What only the owner can give" with the line that is missing.
@@ -252,8 +251,7 @@ surface with no look built yet has no `DESIGN.md`.
 
 Derived from Impeccable's `document.md` (github.com/pbakaus/impeccable, skill 4.8.0,
 Apache-2.0), rewritten as the plugin's own text. Left out: its questions to the user, its
-seed mode, its sidecar file, its live panel and its reading of the live site. A project's
-„Design-run instructions" that cite `document.md` mean this section.
+seed mode, its sidecar file, its live panel and its reading of the live site.
 
 ## Step 5 — Check, report and commit
 

@@ -15,14 +15,11 @@ const BIN = join(PLUGIN_ROOT, 'bin', 'design-harness');
 
 describe('what the plugin names', () => {
   test('nothing in the plugin calls Impeccable, downloads its engine or reads its folders', () => {
-    // The README's „Upgrading from 4.x" maps the old names to the new; the NOTICE says what
-    // was derived; maintaining.md's „Impeccable's detector", the source notes and a word on
-    // what a 4.x project leaves behind name where things came from; the tests check they are
-    // gone, and detect.js is Impeccable's own file. Nothing else names the old command, the
+    // The NOTICE says what was derived; maintaining.md's „Impeccable's detector" and the
+    // source notes name where things came from; the tests check they are gone, and detect.js is Impeccable's own file. Nothing else names the old command, the
     // vendored folder or Impeccable's state folders.
     const gone = /design-harness impeccable\b|skills\/impeccable\b|~\/\.impeccable\b|\.impeccable\/|live-server|engine-probe|IMPECCABLE_(?!CONFIG__)[A-Z_]+/;
     const ALLOWED = new Set([
-      'README.md',
       'plugins/design-harness/NOTICE',
       'plugins/design-harness/docs/maintaining.md',
     ]);
@@ -30,22 +27,15 @@ describe('what the plugin names', () => {
       ALLOWED.has(rel) ||
       rel.endsWith('.test.mjs') ||
       rel === 'plugins/design-harness/tools/detect-overlay/detect.js' ||
-      /\b4\.x\b|before 5\.0/.test(para) ||
       /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel) ||
       (/^plugins\/design-harness\/(tools|lib\/target)\//.test(rel) && /is not read|not Impeccable's|reads no\b/.test(para));
     expect(namingGone(gone, allowed)).toEqual([]);
   });
 
-  test("PRODUCT.md's marker is the plugin's: Impeccable's older one is named only as what an earlier setup wrote", () => {
-    // A template or the fixture writing the old marker would hand it to new projects; the
-    // settings doc names it beside the new one, so a run reading an older file takes it the same.
+  test("PRODUCT.md's marker is the plugin's, never Impeccable's", () => {
     const old = /impeccable:product-schema/;
-    const allowed = (rel, para) =>
-      rel.endsWith('.test.mjs') ||
-      /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel) ||
-      (rel === 'plugins/design-harness/docs/settings.md' &&
-        para.replace(/\s+/g, ' ').includes('<!-- design-harness:product-schema 1 -->') &&
-        /earlier\s+version/.test(para));
+    const allowed = (rel) =>
+      rel.endsWith('.test.mjs') || /^plugins\/design-harness\/tests\/dry-runs\/(passed\.json|walks\/)/.test(rel);
     expect(namingGone(old, allowed)).toEqual([]);
   });
 

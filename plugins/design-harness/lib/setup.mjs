@@ -5,12 +5,12 @@
  *                        [--set <surface>.<key>=<value>]... [--drop <surface>]...
  *
  * Detects every surface of the project at the working directory and, per surface,
- * its kind, root, records folder, recordPaths, start command, URL, language, checks
- * and sign-in page, with where each value came from and which values the detection
- * could not settle (`unsure`: whether a folder with no records, or with a website's, is an
+ * its kind, root, records folder, start command, URL, language, checks and sign-in page
+ * (recordPaths are kept from the current file, or given with --set), with where each value came from and which values the detection
+ * could not settle (`unsure`: a path in recordPaths that is gone, whether a folder with no records, or with a website's, is an
  * app at all, a language nothing states, a product UI's sign-in page no route names, a start
  * command a package with no dev script lacks). A marketing website is no surface: the folder of
- * one `/design-harness:create-site` made, or an earlier version set up, is left out and named. A records folder whose PRODUCT.md has „Who reads
+ * one `/design-harness:create-site` made is left out and named. A records folder whose PRODUCT.md has „Who reads
  * the README" is the README's surface (kind `readme`), rooted at the folder of the
  * README file. With --yes it writes the file (version 2) and
  * prints it, and has git ignore the folders runs write into a tree (.design-harness/,
@@ -32,9 +32,8 @@
  *                      `app.recordPaths.copyExamples=docs/copy-examples`
  *   --drop <surface>   leave a detected surface out, a website say (repeatable)
  *
- * A version-1 file (the hand-written profile of design-harness 1.x) is replaced; it
- * is kept as <main tree>/.design-harness/design-harness.v1.json, and what of it the
- * settings file does not hold is listed with the record it belongs in.
+ * A settings file that is not one this plugin reads (not JSON, or no `version` 2) is replaced;
+ * it is kept as <main tree>/.design-harness/design-harness.replaced.json.
  *
  * Exit codes: 0 written (or printed, with --dry-run) · 1 nothing to detect, or the
  * result is invalid · 2 used wrongly.
@@ -44,7 +43,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statS
 import { basename, dirname, join, relative, resolve } from 'node:path';
 
 import { BUILT_PAGES } from './builtSite.mjs';
-import { checkSettings, currentSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings, versionProblem } from './config.mjs';
+import { checkSettings, loadPreset, loadSchema, PLUGIN_ROOT, presetNames, relPath, surfaceLayout, validateSettings } from './config.mjs';
 import { DEFAULTS, frameworkOf, KINDS, RECORD_PATH_KEYS, RECORDS, SETTINGS_VERSION, SITE_MARK } from './defaults.mjs';
 import { HarnessError, UsageError } from './errors.mjs';
 import { projectContext } from './projectRoot.mjs';
@@ -125,12 +124,11 @@ export function scanProject(projectRoot) {
 }
 
 /**
- * Whether a folder is a marketing website's, by what this plugin wrote there: the line
- * `/design-harness:create-site` leaves in its `CLAUDE.md`, or the `IDENTITY.md` an earlier
- * version's setup did.
+ * Whether a folder is a marketing website's: its `CLAUDE.md` opens with the line
+ * `/design-harness:create-site` leaves there.
  */
-export function isWebsite(rootAbs, recordsAbs = rootAbs) {
-  return (readText(join(rootAbs, 'CLAUDE.md')) ?? '').trimStart().startsWith(SITE_MARK) || isFile(join(recordsAbs ?? rootAbs, 'IDENTITY.md'));
+export function isWebsite(rootAbs) {
+  return (readText(join(rootAbs, 'CLAUDE.md')) ?? '').trimStart().startsWith(SITE_MARK);
 }
 
 /** Whether records read as a marketing website's: a PRODUCT.md that names a visitor and a conversion path. */
@@ -320,82 +318,6 @@ export function detectSignIn(projectRoot, rootAbs, pagesAbs, words) {
   return { value: null, from: 'no route named login or signin, nor by the language’s sign-in words' };
 }
 
-/** The 1.0.0 profile's record keys, as recordPaths candidates (record name → path). */
-export function legacyRecordPaths(v1) {
-  if (!v1 || typeof v1 !== 'object') return {};
-  const out = {};
-  const put = (name, value) => {
-    if (typeof value === 'string' && value) out[name] = value.replace(/^\.\//, '').replace(/\/+$/, '');
-  };
-  put('calibration', v1.calibration?.dir);
-  put('copyExamples', v1.copy?.examplesDir);
-  return out;
-}
-
-/** Where 1.0.0's site-init put the records it wrote outside a surface's folder. */
-export const ONE_ZERO_PLACES = {
-  calibration: ['docs/design/calibration'],
-  copyExamples: ['docs/design/copy-examples'],
-};
-
-/**
- * The recordPaths of a surface: for each record not in the layout under its
- * records folder, the place it is found instead — the previous file's record keys
- * first, then where 1.0.0 put it.
- */
-export function detectRecordPaths(projectRoot, recordsRel, candidates = {}, candidatesFrom = 'the current file', kind = null) {
-  const recordsAbs = resolve(projectRoot, recordsRel);
-  const out = {};
-  const from = {};
-  const exists = (rel, want) => (want === 'dir' ? isDir(resolve(projectRoot, rel)) : isFile(resolve(projectRoot, rel)));
-  for (const [name, rec] of Object.entries(RECORDS)) {
-    // A record limited to other kinds is never looked for (a README has no gallery).
-    if (kind && rec.kinds && !rec.kinds.includes(kind)) continue;
-    if ((rec.want === 'dir' ? isDir : isFile)(join(recordsAbs, rec.path))) continue;
-    const options = [candidates[name], ...(ONE_ZERO_PLACES[name] ?? [])].filter(Boolean);
-    const hit = options.find((rel) => exists(rel, rec.want));
-    if (hit && resolve(projectRoot, hit) !== join(recordsAbs, rec.path)) {
-      out[name] = hit;
-      from[name] = hit === candidates[name] ? candidatesFrom : 'where 1.0.0 put it';
-    }
-  }
-  return { value: out, from };
-}
-
-/** What a version-1 file holds that the settings file does not, each with where it belongs now. */
-export function notCarriedOver(v1, { surfaceRecords = {} } = {}) {
-  if (!v1 || typeof v1 !== 'object') return [];
-  const lines = [];
-  const productOf = (name) => `${surfaceRecords[name] ?? '<records>'}/PRODUCT.md`;
-  const first = Object.keys(surfaceRecords)[0];
-  const sites = v1.craftBar?.sites;
-  if (Array.isArray(sites) && sites.length) {
-    lines.push(`craftBar.sites (${sites.join(', ')}) → ${productOf(first)} → „The craft bar", one URL per bullet, with the owner's reason where they gave one`);
-  }
-  for (const [name, s] of Object.entries(v1.surfaces ?? {})) {
-    if (s?.kind === 'marketing-site') {
-      lines.push(`surfaces.${name} (${s.root}) → dropped: a website has no settings (docs/settings.md → „Websites")`);
-      continue;
-    }
-    if (s?.walks) lines.push(`surfaces.${name}.walks (${s.walks}) → dropped: the plugin's own walker finds the forms and flows`);
-    if (s?.login) lines.push(`surfaces.${name}.login (${s.login}) → dropped: \`design-harness login ${name}\` signs in once and keeps the browser state`);
-    if (Array.isArray(s?.viewports?.owner) && s.viewports.owner.length) lines.push(`surfaces.${name}.viewports.owner (${s.viewports.owner.join(', ')}) → dropped: the plugin's viewports are defaults`);
-    if (s?.canvasHex) lines.push(`surfaces.${name}.canvasHex (${s.canvasHex}) → DESIGN.md's frontmatter colour \`canvas\` (where it is not there)`);
-    if (s?.devServer?.env && Object.keys(s.devServer.env).length) lines.push(`surfaces.${name}.devServer.env → dropped: put the variables in the start command`);
-    if (Array.isArray(s?.inboundSources) && s.inboundSources.length) lines.push(`surfaces.${name}.inboundSources → ${productOf(name)} → „Design-run instructions"`);
-  }
-  for (const [hook, value] of Object.entries(v1.hooks ?? {})) {
-    if (value !== null && value !== undefined && !(hook === 'isolation' && value === 'worktree')) {
-      lines.push(`hooks.${hook} (${JSON.stringify(value)}) → dropped: a run does this itself; a rule of the project's own goes into PRODUCT.md → „Design-run instructions"`);
-    }
-  }
-  if (v1.pictures?.appCapture) lines.push('pictures.appCapture → dropped: pictures of the product are captured from a ui surface with a saved sign-in');
-  for (const [mode, m] of Object.entries(v1.copy?.modes ?? {})) {
-    if (mode !== 'site' && m) lines.push(`copy.modes.${mode} → dropped: \`design-harness evaluate-copy\` takes --context, --rules-file and --rules-section`);
-  }
-  return lines;
-}
-
 function surfaceName(rootRel, taken, previousByRoot) {
   const prev = previousByRoot[rootRel];
   let name = prev && !taken.has(prev) ? prev : null;
@@ -419,16 +341,12 @@ const normRoot = (r) => (typeof r === 'string' ? r.replace(/^\.\//, '').replace(
 
 /**
  * Detects the project's surfaces. `previous` is the current settings file's
- * content (any version) or null. Returns { surfaces: [{ name, settings, from, unsure }], websites }
+ * content, or null where there is none this plugin reads. Returns { surfaces: [{ name, settings, from, unsure }], websites }
  * where `from` says, per key, where the value came from; and `websites`, the folders left
  * out as marketing websites'.
  */
-export async function detectSurfaces(projectRoot, { previous: written = null, pluginRoot = PLUGIN_ROOT } = {}) {
+export async function detectSurfaces(projectRoot, { previous = null, pluginRoot = PLUGIN_ROOT } = {}) {
   const presets = await Promise.all(presetNames('languages', pluginRoot).map((n) => loadPreset('languages', n, pluginRoot)));
-  const isV2 = written && versionProblem(written) === null;
-  const current = isV2 ? currentSettings(written) : { settings: written, websites: [] };
-  const previous = current.settings;
-  const v1 = previous && !isV2 ? previous : null;
   const scanned = scanProject(projectRoot);
   const { packages } = scanned;
   // A README's records folder is a surface of its own, never another surface's records.
@@ -469,9 +387,7 @@ export async function detectSurfaces(projectRoot, { previous: written = null, pl
     }
   }
 
-  // The folders an earlier settings file named as a website's, and those that say so themselves.
-  const named = new Set([...current.websites.map((w) => normRoot(w.root)), ...Object.values(v1?.surfaces ?? {}).filter((s) => s?.kind === 'marketing-site').map((s) => normRoot(s.root))]);
-  const websites = roots.filter((r) => named.has(r) || isWebsite(resolve(projectRoot, r), resolve(projectRoot, records[r] ?? r)));
+  const websites = roots.filter((r) => isWebsite(resolve(projectRoot, r)));
   roots = roots.filter((r) => !websites.includes(r));
 
   const previousByRoot = {};
@@ -500,32 +416,21 @@ export async function detectSurfaces(projectRoot, { previous: written = null, pl
     const checks = DEFAULTS.checkScripts.filter((s) => s in scripts).map((s) => scriptCommand(manager, root, s));
     from.checks = checks.length ? `package.json scripts: ${DEFAULTS.checkScripts.filter((s) => s in scripts).join(', ')}` : 'no check, typecheck, lint, test or build script';
     const language = detectLanguage(projectRoot, rootAbs, records[root] ? recordsAbs : null, presets);
-    if (!language.value && typeof v1?.language === 'string') {
-      language.value = v1.language;
-      language.from = 'the version-1 file’s language';
-    }
     from.language = language.from;
     const preset = presets.find((p) => p.code === language.value);
     const words = (preset ? [preset] : presets).flatMap((p) => p.signInWords ?? []);
     const signIn = detectSignIn(projectRoot, rootAbs, surfaceLayout(projectRoot, rootAbs).pagesDir, words);
     from.signIn = signIn.from;
-    const v1Surface = v1 ? Object.values(v1.surfaces ?? {}).find((s) => normRoot(s?.root) === root) : null;
-    const urlCommand = v1Surface?.devServer?.urlCommand ?? null;
-    from.urlCommand = urlCommand ? 'the version-1 file' : 'none: the URL is `url` with its placeholders filled';
-    const paths = detectRecordPaths(projectRoot, recordsRel, legacyRecordPaths(v1), 'the version-1 file’s record keys');
-    from.recordPaths = Object.keys(paths.value).length
-      ? Object.entries(paths.from)
-          .map(([k, f]) => `${k} from ${f}`)
-          .join('; ')
-      : 'every record in the layout (or not written yet)';
+    from.urlCommand = 'none: the URL is `url` with its placeholders filled';
+    from.recordPaths = 'every record in the layout (or not written yet)';
     const settings = {
       kind: 'ui',
       root,
       records: recordsRel,
-      recordPaths: paths.value,
+      recordPaths: {},
       start,
       url: DEFAULTS.url,
-      urlCommand,
+      urlCommand: null,
       language: language.value,
       checks,
       signIn: signIn.value,
@@ -538,15 +443,15 @@ export async function detectSurfaces(projectRoot, { previous: written = null, pl
     if (!signIn.value) unsure.push('signIn');
     if (!start && pkg) unsure.push('start');
     const name = surfaceName(root, taken, previousByRoot);
-    if (isV2 && previous.surfaces[name] && previous.surfaces[name].kind !== 'readme' && normRoot(previous.surfaces[name].root) === root) {
+    if (previous?.surfaces?.[name] && previous.surfaces[name].kind !== 'readme' && normRoot(previous.surfaces[name].root) === root) {
       // A value the current file holds was the owner's to correct, and stands.
-      const prev = previous.surfaces[name];
-      keepPrevious(settings, from, prev, projectRoot);
-      unsure = unsure.filter((k) => !(k in prev));
+      const prev = usable(previous.surfaces[name]);
+      const gone = keepPrevious(settings, from, prev, projectRoot);
+      unsure = [...unsure.filter((k) => !(k in prev)), ...(gone ? ['recordPaths'] : [])];
     }
     out.push({ name, settings, from, unsure });
   }
-  for (const recordsRel of readmeDirs) out.push(detectReadme(projectRoot, recordsRel, { previous: isV2 ? previous : null, presets, taken }));
+  for (const recordsRel of readmeDirs) out.push(detectReadme(projectRoot, recordsRel, { previous, presets, taken }));
   // The current file's order first, then web surfaces and READMEs, then by folder.
   const order = Object.keys(previous?.surfaces ?? {});
   const rank = (x) => (order.includes(x.name) ? order.indexOf(x.name) : order.length + KINDS.indexOf(x.settings.kind));
@@ -574,17 +479,12 @@ function detectReadme(projectRoot, recordsRel, { previous, presets, taken }) {
   };
   const found = recordsLanguage(['PRODUCT.md', 'DESIGN.md'].map((f) => readText(join(recordsAbs, f)) ?? '').join('\n'), presets);
   from.language = found ? `the records read as ${found.name} (PRODUCT.md, DESIGN.md)` : 'the records’ language is unclear';
-  const paths = detectRecordPaths(projectRoot, recordsRel, {}, 'the current file', 'readme');
-  from.recordPaths = Object.keys(paths.value).length
-    ? Object.entries(paths.from)
-        .map(([k, f]) => `${k} from ${f}`)
-        .join('; ')
-    : 'every record in the layout (or not written yet)';
+  from.recordPaths = 'every record in the layout (or not written yet)';
   const settings = {
     kind: 'readme',
     root,
     records: recordsRel,
-    recordPaths: paths.value,
+    recordPaths: {},
     start: null,
     url: DEFAULTS.url,
     urlCommand: null,
@@ -601,16 +501,27 @@ function detectReadme(projectRoot, recordsRel, { previous, presets, taken }) {
   }
   taken.add(name);
   if (prevEntry) {
-    keepPrevious(settings, from, prevEntry[1], projectRoot);
-    unsure = unsure.filter((k) => !(k in prevEntry[1]));
+    const prev = usable(prevEntry[1]);
+    const gone = keepPrevious(settings, from, prev, projectRoot);
+    unsure = [...unsure.filter((k) => !(k in prev)), ...(gone ? ['recordPaths'] : [])];
   }
   return { name, settings, from, unsure };
 }
 
+/** A surface's entry in the current file without what no file can hold: a kind or a record there is none of. */
+function usable(prev) {
+  const { kind, recordPaths, ...rest } = prev;
+  return {
+    ...rest,
+    ...(KINDS.includes(kind) ? { kind } : {}),
+    ...(recordPaths && typeof recordPaths === 'object' ? { recordPaths: Object.fromEntries(Object.entries(recordPaths).filter(([k]) => RECORD_PATH_KEYS.includes(k))) } : {}),
+  };
+}
+
 /**
- * A surface the current (version-2) file already has keeps every value of it that
- * still holds (the owner's corrections survive a second setup); only a folder or a
- * record path that is gone is detected again.
+ * A surface the current file already has keeps every value of it that
+ * still holds (the owner's corrections survive a second setup); a folder that is gone is
+ * detected again, and a record path that is gone is left out. Returns whether one was.
  */
 function keepPrevious(settings, from, prev, projectRoot) {
   const keep = (key) => {
@@ -619,16 +530,20 @@ function keepPrevious(settings, from, prev, projectRoot) {
     if (JSON.stringify(detected) !== JSON.stringify(prev[key])) from[key] = `kept from the current file (detected: ${show(detected)})`;
   };
   for (const key of ['kind', 'start', 'url', 'urlCommand', 'language', 'checks', 'signIn']) {
-    if (key in prev && !(key === 'signIn' && prev.kind !== 'ui')) keep(key);
+    if (key in prev && !(key === 'signIn' && settings.kind !== 'ui')) keep(key);
   }
   if (typeof prev.records === 'string' && isDir(resolve(projectRoot, prev.records))) keep('records');
   if (prev.recordPaths && typeof prev.recordPaths === 'object') {
     const still = Object.fromEntries(Object.entries(prev.recordPaths).filter(([, p]) => typeof p === 'string' && existsSync(resolve(projectRoot, p))));
-    const merged = { ...settings.recordPaths, ...still };
-    const added = Object.keys(still).filter((k) => settings.recordPaths[k] !== still[k]);
-    settings.recordPaths = merged;
-    if (added.length) from.recordPaths = `${from.recordPaths}; kept from the current file: ${added.join(', ')}`;
+    const gone = Object.entries(prev.recordPaths).filter(([k]) => !(k in still));
+    settings.recordPaths = still;
+    const said = [];
+    if (Object.keys(still).length) said.push('kept from the current file');
+    if (gone.length) said.push(`gone: ${gone.map(([k, p]) => `${k} from ${p}`).join(', ')}`);
+    if (said.length) from.recordPaths = said.join('; ');
+    return gone.length > 0;
   }
+  return false;
 }
 
 /** A `key=value` correction's value: JSON where it parses as JSON (arrays, null, quoted strings), else the text. */
@@ -728,9 +643,10 @@ export function formatSurface(name, settings, from, unsure = []) {
   return lines;
 }
 
+/** Where a settings file that could not be read is kept once it is replaced. */
 function backupPath(stateDir) {
-  let p = join(stateDir, 'design-harness.v1.json');
-  for (let i = 2; existsSync(p); i++) p = join(stateDir, `design-harness.v1.${i}.json`);
+  let p = join(stateDir, 'design-harness.replaced.json');
+  for (let i = 2; existsSync(p); i++) p = join(stateDir, `design-harness.replaced.${i}.json`);
   return p;
 }
 
@@ -749,8 +665,10 @@ export async function runSetup(args, io) {
   }
   const ctx = projectContext(io.cwd);
   const schema = loadSchema(pluginRoot);
-  const previous = existsSync(ctx.settingsPath) ? readJson(ctx.settingsPath) : null;
-  const previousState = !previous ? (existsSync(ctx.settingsPath) ? 'unreadable' : 'none') : versionProblem(previous) === null ? 'v2' : 'v1';
+  const exists = existsSync(ctx.settingsPath);
+  const read = exists ? readJson(ctx.settingsPath) : null;
+  const previous = read?.version === SETTINGS_VERSION ? read : null;
+  const previousState = previous ? 'read' : exists ? 'unreadable' : 'none';
   const detection = await detectSurfaces(ctx.projectRoot, { previous, pluginRoot });
   let found = detection.surfaces;
   if (opts.surface !== undefined) {
@@ -766,7 +684,7 @@ export async function runSetup(args, io) {
     if (!s) throw new UsageError(`--set ${c.surface}.${c.key}: no such surface detected (${found.map((x) => x.name).join(', ') || 'none'})`);
     applyCorrection(s.settings, c.key, c.value);
     s.from[c.key.split('.')[0]] = 'set on the command line';
-    s.unsure = s.unsure.filter((k) => k !== c.key);
+    s.unsure = s.unsure.filter((k) => k !== c.key.split('.')[0]);
   }
   if (!found.length && !opts.surface) {
     throw new HarnessError(
@@ -774,16 +692,16 @@ export async function runSetup(args, io) {
     );
   }
 
-  const keptOthers = previousState === 'v2' && opts.surface !== undefined ? Object.fromEntries(Object.entries(currentSettings(previous).settings.surfaces).filter(([n]) => n !== opts.surface)) : {};
-  const v1 = previousState === 'v1' ? previous : null;
-  const notCarried = notCarriedOver(v1, { surfaceRecords: Object.fromEntries(found.map((s) => [s.name, s.settings.records])) });
+  const keptOthers = previous && opts.surface !== undefined ? Object.fromEntries(Object.entries(previous.surfaces ?? {}).filter(([n, s]) => n !== opts.surface && KINDS.includes(s?.kind)).map(([n, s]) => [n, usable(s)])) : {};
+
+  const droppedOthers = previous && opts.surface !== undefined ? Object.keys(previous.surfaces ?? {}).filter((n) => n !== opts.surface && !(n in keptOthers)) : [];
 
   const text = !opts.json;
   if (text) {
     io.out(`design-harness setup: ${ctx.projectRoot}`);
-    if (previousState === 'v1') io.out(`The settings file ${ctx.settingsPath} is version 1 (design-harness 1.x): it is replaced.`);
-    else if (previousState === 'v2') io.out(`The settings file ${ctx.settingsPath} exists: what of it still holds is kept, the rest detected again.`);
-    else if (previousState === 'unreadable') io.out(`The settings file ${ctx.settingsPath} is not valid JSON: it is replaced.`);
+    if (previous) io.out(`The settings file ${ctx.settingsPath} exists: what of it still holds is kept, the rest detected again.`);
+    else if (previousState === 'unreadable') io.out(`The settings file ${ctx.settingsPath} is not one this plugin reads: it is replaced.`);
+    if (droppedOthers.length) io.out(`Left out, of a kind there is none of, until setup runs without --surface: ${droppedOthers.join(', ')}`);
     if (detection.websites.length) io.out(`Left out, a website, which needs no settings: ${detection.websites.join(', ')}`);
     io.out('');
   }
@@ -809,7 +727,7 @@ export async function runSetup(args, io) {
 
   let backup = null;
   if (!opts.dryRun) {
-    if (previousState === 'v1' || previousState === 'unreadable') {
+    if (previousState === 'unreadable') {
       mkdirSync(ctx.stateDir, { recursive: true });
       backup = backupPath(ctx.stateDir);
       writeFileSync(backup, readFileSync(ctx.settingsPath));
@@ -827,7 +745,6 @@ export async function runSetup(args, io) {
           previous: previousState,
           surfaces: Object.fromEntries(found.map((s) => [s.name, { settings: s.settings, from: s.from, unsure: s.unsure, problems: s.problems ?? [] }])),
           websites: detection.websites,
-          notCarriedOver: notCarried,
           written: !opts.dryRun,
           excluded,
           ...(backup ? { previousKeptAt: backup } : {}),
@@ -839,12 +756,7 @@ export async function runSetup(args, io) {
     );
     return 0;
   }
-  if (notCarried.length) {
-    io.out('Not carried over from the version-1 file (the settings file holds none of it):');
-    for (const line of notCarried) io.out(`  - ${line}`);
-    io.out('');
-  }
-  if (backup) io.out(`The version-1 file is kept as ${backup}.`);
+  if (backup) io.out(`The file it replaces is kept as ${backup}.`);
   io.out(opts.dryRun ? `Would write ${ctx.settingsPath} (--dry-run: nothing written):` : `Wrote ${ctx.settingsPath}:`);
   io.out(content.trimEnd());
   if (excluded.length) io.out(`git now ignores ${excluded.join(', ')} in this clone (added to its .git/info/exclude): design runs write them into the tree.`);

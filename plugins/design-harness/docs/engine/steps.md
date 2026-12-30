@@ -153,7 +153,7 @@ Then:
 - **The settings file is current.** The plugin writes `design-harness.json` itself. Run
   `design-harness config show` from the project root: it checks the file and every record it points
   to first, and has git ignore the folders runs write into a tree (`docs/settings.md` → „Checking
-  it"). Where it fails saying the file is missing, is version 1 or is out of date, write it as
+  it"). Where it fails saying the file is missing, invalid or out of date, write it as
   `docs/settings.md` → „Writing the settings" says — asking only what
   neither it nor the code settles — and run it again. Another surface's missing records are only a
   warning, and never stop the run.

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 import { afterAll, describe, expect, test } from 'vitest';
@@ -8,7 +8,7 @@ import { main } from '../lib/cli.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { SITE_MARK } from '../lib/defaults.mjs';
 import { HarnessError } from '../lib/errors.mjs';
-import { detectSurfaces, htmlLang, notCarriedOver, parseSetupArgs, recordsLanguage, runSetup, scriptCommand } from '../lib/setup.mjs';
+import { detectSurfaces, htmlLang, parseSetupArgs, recordsLanguage, runSetup, scriptCommand } from '../lib/setup.mjs';
 import cs from '../lib/languages/cs.mjs';
 import en from '../lib/languages/en.mjs';
 import { BIN, cleanup, FIXTURE_PROFILE, makeRepo, PLUGIN_ROOT } from './helpers.mjs';
@@ -113,20 +113,16 @@ describe('detection', () => {
     expect(surfaces[0].unsure).toEqual([]);
   });
 
-  test("a website is left out by create-site's mark, by the records of an earlier version, and by the settings file that named it", async () => {
+  test("a website is left out by create-site's mark", async () => {
     const page = { 'package.json': { scripts: { dev: 'astro dev' }, dependencies: { astro: '^5' } }, 'src/layouts/Base.astro': '<html lang="en"></html>\n' };
     const at = (folder) => Object.fromEntries(Object.entries(page).map(([p, c]) => [`${folder}/${p}`, c]));
     const repo = write(makeRepo(), {
       ...at('site'), 'site/CLAUDE.md': `${SITE_MARK}\n# The site\n`,
-      ...at('site-2'), 'site-2/IDENTITY.md': '# The site\'s identity\n',
-      ...at('www'),
       ...at('app'), 'app/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
     });
-    const previous = { version: 2, surfaces: { www: { kind: 'site', root: 'www', records: 'www' } } };
-    const { surfaces, websites } = await detectSurfaces(repo, { previous });
+    const { surfaces, websites } = await detectSurfaces(repo);
     expect(surfaces.map((s) => s.name)).toEqual(['app']);
-    expect([...websites].sort()).toEqual(['site', 'site-2', 'www']);
-    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify(previous));
+    expect(websites).toEqual(['site']);
     const r = await setup(repo, ['--yes']);
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/Left out, .*website/);
@@ -202,13 +198,14 @@ describe('detection', () => {
     expect((await detectSurfaces(words)).surfaces[0].settings.signIn).toBe('/account/logon');
   });
 
-  test('the fixture project is detected as its settings file says, but for the URL command no detection can know', async () => {
+  test('the fixture project is detected as its settings file says, but for the URL command and the record paths no detection can know', async () => {
     const repo = makeRepo({ fixture: true });
     const expected = JSON.parse(readFileSync(join(FIXTURE_PROFILE, 'design-harness.json'), 'utf8'));
     const { surfaces, websites } = await detectSurfaces(repo);
     expect(websites).toEqual(['site']);
     expect(surfaces.map((s) => s.name)).toEqual(['app', 'readme']);
     expected.surfaces.app.urlCommand = null;
+    expected.surfaces.app.recordPaths = {};
     expect(surfaces.map((s) => s.settings)).toEqual(Object.values(expected.surfaces));
   });
 
@@ -381,69 +378,49 @@ describe('setup writes the settings file', () => {
     expect((await setup(repo, ['--yes', '--surface', 'blog'])).error.message).toMatch(/--surface blog: no such surface detected \(detected: /);
   });
 
-  test('a version-1 file: refused by the loader, replaced by setup, kept in the state folder, what it held listed with where it goes', async () => {
-    const repo = write(makeRepo(), {
-      'app/package.json': { scripts: { dev: 'vite', build: 'vite build' }, devDependencies: { vite: '^7' } },
-      'app/PRODUCT.md': `# Product\n\n${ENGLISH}\n`,
-      'app/index.html': '<html lang="en"></html>\n',
-      'site/package.json': { scripts: { dev: 'astro dev' }, dependencies: { astro: '^5' } },
-      'design-harness.json': {
-        language: 'en',
-        market: 'us',
-        copy: { examplesDir: 'docs/design/copy-examples', model: 'm', modes: { site: {}, replies: { rulesFile: 'r.md' } } },
-        surfaces: {
-          marketing: { kind: 'marketing-site', root: 'site' },
-          product: {
-            kind: 'product-ui',
-            root: 'app',
-            devServer: { start: 'x', url: 'y', urlCommand: 'node url.mjs {tree}' },
-            viewports: { owner: ['2560x1440'] },
-            canvasHex: '#fbfaf7',
-          },
-        },
-        hooks: { isolation: 'worktree', landing: '/land', plan: ['/plan', '/build'] },
-      },
-    });
-    await expect(loadConfig({ cwd: repo })).rejects.toThrow(/is a version-1 settings file .*: write it again as docs\/settings\.md → „Writing the settings" says \(setup replaces it\)/);
-    const before = readFileSync(join(repo, 'design-harness.json'), 'utf8');
-    const r = await setup(repo, ['--yes', '--set', 'product.signIn=null']);
-    expect(r.error?.details ?? r.error).toBeNull();
+  test('a file that is not one this plugin reads is replaced, and kept in the state folder', async () => {
+    const repo = singleApp();
+    const before = '{ "surfaces": { "web": { "root": "." } } }';
+    writeFileSync(join(repo, 'design-harness.json'), before);
+    const r = await setup(repo, ['--yes']);
     expect(r.code).toBe(0);
-    expect(r.out).toContain('is version 1 (design-harness 1.x): it is replaced.');
-    expect(r.file.surfaces).toEqual({
-      product: {
-        kind: 'ui',
-        root: 'app',
-        records: 'app',
-        recordPaths: {},
-        start: 'npm --prefix app run dev -- --port {port}',
-        url: 'http://localhost:{port}',
-        urlCommand: 'node url.mjs {tree}',
-        language: 'en',
-        checks: ['npm --prefix app run build'],
-        signIn: null,
-      },
-    });
-    const kept = join(repo, '.design-harness', 'design-harness.v1.json');
+    expect(r.out).toContain('is not one this plugin reads: it is replaced.');
+    expect(Object.keys(r.file.surfaces)).toEqual(['app']);
+    const kept = join(repo, '.design-harness', 'design-harness.replaced.json');
     expect(readFileSync(kept, 'utf8')).toBe(before);
-    expect(r.out).toContain(`The version-1 file is kept as ${kept}.`);
-    for (const line of [
-      'surfaces.marketing',
-      'surfaces.product.viewports.owner (2560x1440) → dropped',
-      'surfaces.product.canvasHex (#fbfaf7) → DESIGN.md',
-      'hooks.landing ("/land") → dropped',
-      'hooks.plan (["/plan","/build"]) → dropped',
-      'copy.modes.replies → dropped',
-    ]) {
-      expect(r.out).toContain(line);
-    }
-    expect(r.out).not.toContain('hooks.isolation');
-    await expect(loadConfig({ cwd: repo, runUrl: false })).resolves.toBeTruthy();
+    expect(r.out).toContain(`The file it replaces is kept as ${kept}.`);
   });
 
-  test('notCarriedOver says nothing of a version-2 file or nothing', () => {
-    expect(notCarriedOver(null)).toEqual([]);
-    expect(notCarriedOver({ hooks: { isolation: 'worktree', landing: null } })).toEqual([]);
+  test('a kind or a record there is none of is never kept: the surface is detected again, the rest of its entry stands', async () => {
+    const repo = write(monorepo(), {
+      'packages/shop/package.json': { scripts: { dev: 'vite' }, devDependencies: { vite: '^7' } },
+      'packages/shop/index.html': '<html lang="en"></html>\n',
+      'docs/notes/x.md': 'x\n',
+    });
+    await setup(repo, ['--yes', '--set', 'shop.signIn=/welcome', '--set', 'app.urlCommand=node scripts/url.mjs {tree}']);
+    const file = JSON.parse(readFileSync(join(repo, 'design-harness.json'), 'utf8'));
+    file.surfaces.app.recordPaths = { notes: 'docs/notes', copyExamples: 'docs/notes' };
+    file.surfaces.shop.kind = 'poster';
+    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify(file));
+    await expect(loadConfig({ cwd: repo })).rejects.toThrow(/write it again/);
+    const dry = JSON.parse((await setup(repo, ['--dry-run', '--json'])).out);
+    expect(dry.surfaces.shop.unsure).toEqual(['kind']);
+    expect(dry.surfaces.shop.settings).toMatchObject({ kind: 'ui', signIn: '/welcome' });
+    const one = await setup(repo, ['--yes', '--surface', 'app']);
+    expect(Object.keys(one.file.surfaces)).toEqual(['app']);
+    expect(one.out).toMatch(/^Left out, of a kind there is none of, .*: shop$/m);
+    expect(one.file.surfaces.app).toMatchObject({ recordPaths: { copyExamples: 'docs/notes' }, urlCommand: 'node scripts/url.mjs {tree}' });
+    expect(one.out).toMatch(/recordPaths copyExamples → docs\/notes {3}\(kept from the current file\)/);
+  });
+
+  test('a record path that is gone is left out, and the surface unsure of it', async () => {
+    const repo = write(monorepo(), { 'docs/notes/x.md': 'x\n' });
+    await setup(repo, ['--yes', '--set', 'app.recordPaths.copyExamples=docs/notes']);
+    rmSync(join(repo, 'docs/notes'), { recursive: true });
+    const { app } = JSON.parse((await setup(repo, ['--dry-run', '--json'])).out).surfaces;
+    expect(app.unsure).toEqual(['recordPaths']);
+    expect(app.settings.recordPaths).toEqual({});
+    expect(app.from.recordPaths).toBe('gone: copyExamples from docs/notes');
   });
 });
 

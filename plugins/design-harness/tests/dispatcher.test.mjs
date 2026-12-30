@@ -253,10 +253,6 @@ describe('main', () => {
     const bad = await run(['config', 'show'], { cwd: repo });
     expect(bad.code).toBe(1);
     expect(bad.err).toContain('surfaces.app.root: required key missing');
-    writeFileSync(join(repo, 'design-harness.json'), JSON.stringify({ language: 'en' }));
-    const old = await run(['config', 'show'], { cwd: repo });
-    expect(old.code).toBe(1);
-    expect(old.err).toMatch(/version: is a version-1 settings file .*\(setup replaces it\)/);
   });
 
   test('imageKeys says whether each key is set, never its value', () => {
