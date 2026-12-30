@@ -257,9 +257,11 @@ Claude in the background) reads it and takes out or rewords what tells how your 
 by step, so that the homepages show what a customer has in the end. A second helper then works out
 what makes people want your product, what there is to show of it, who buys and uses it, how much
 they know about such things, and how they choose. From that it plans three different homepages: what
-the visitor goes through, the look, what is seen in each part and what moves. Most of each page
-shows what a customer has in the end, and what needs explaining is kept short. The helper has each
-page drawn once, as one tall picture. You aren't shown the plans or the drawings.
+the visitor goes through, the look, what is seen in each part and what moves. Each look has colours
+that go together, mostly several, and at most one of the three may be close to the looks Claude
+tends to give any product. Most of each page shows what a customer has in the end, and what needs
+explaining is kept short. The helper has each page drawn once, as one tall picture. You aren't shown
+the plans or the drawings.
 
 Three more helpers then build one page each, all at the same time. Each gets the description, its
 own plan and drawing, and the same short request: make the homepage look professional, polished and
