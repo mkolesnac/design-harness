@@ -253,21 +253,23 @@ look, so you pick both together.
 
 The three follow from your product. Claude first writes a short sheet of facts about it: what
 customers have by it and who they are, what it costs, how to start, what it doesn't do and where to
-get help. A helper (another Claude in the background) then gives each homepage a start of its own, so
-that the three don't come out alike: what fills the first screen, one main colour, the headline and
-its typeface.
+get help. A helper (another Claude in the background) then writes nine different starts, each a few
+lines on how a homepage could begin: what fills the first screen, the main colour, the main
+background, the headline and its font. Three of the nine are picked at random, one for each
+homepage. Left to choose freely, Claude tends to the same few favourites, such as a cream
+background, and picking at random keeps them from coming back every time.
 
 Three more helpers then build one homepage each, all at the same time. Each gets the sheet, its start
 and the same short request: make the homepage look professional, polished and beautiful, like the
 site of a well-funded software company.
 
 Everything beyond the start is the builder's to decide: the layout further down, the other colours,
-the backgrounds, the pictures and what moves. No plan fixes them in advance, because in our
-comparisons pages made that freely came out better than pages made by detailed design rules. The
-request also names what a helper can make besides pictures and photographs, such as moving light, a
-scene drawn live, sections that flow into one another or your product shown at work, and where to
-read how each is made well. If Claude finds that people choose your product by looking at what it
-makes, such as prints or websites, the request also asks for many finished pieces.
+the pictures and what moves. No plan fixes them in advance, because in our comparisons pages made
+that freely came out better than pages made by detailed design rules. The request also names what a
+helper can make besides pictures and photographs, such as moving light, a scene drawn live, sections
+that flow into one another or your product shown at work, and where to read how each is made well.
+If Claude finds that people choose your product by looking at what it makes, such as prints or
+websites, the request also asks for many finished pieces.
 
 The three builders don't see each other's pages, so some parts can still be alike, and the pages can
 differ in quality.
@@ -587,9 +589,9 @@ You notice this only in that your answers are quick and cheap, because the long 
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-A new site is simpler. The chat leads the work itself. One helper gives the three homepages their
-starts. Then each page has a helper of its own that builds it. There is also one reader at the end,
-and a fresh helper for each page that needs mending.
+A new site is simpler. The chat leads the work itself. One helper writes the nine starts, of which
+three are used. Then each page has a helper of its own that builds it. There is also one reader at
+the end, and a fresh helper for each page that needs mending.
 
 ### What an app run looks at beyond pictures
 

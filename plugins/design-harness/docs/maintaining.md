@@ -97,7 +97,9 @@ against a loud set produce a dull one. So:
   keeps them apart, and holds no more than that takes: one that also set the background, the colours
   beside the main one and the layout further down came with flat pages again, though this passage
   already stood here: every such rule looks reasonable alone, and only the owner's eyes caught it.
-  So:
+  Left to the builders, the background was a warm off-white broken by dark parts on 18 of 21 pages,
+  those from a plain request too, and stayed so whatever sentence was taken out: so a start names
+  it. The starts are drawn by lot, since the first of three was off-white every time. From all this:
   - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
     less of, in that text, the description it was given included. Only where nothing in it leads
     there is the fault mended on the page (the check, the last pass), or by saying better how a

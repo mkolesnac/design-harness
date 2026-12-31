@@ -294,9 +294,11 @@ the app's screens captured.
 - **Route:** `docs/site/create.md` 4 to 9.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
-  - one fresh agent, given `product.md` and `docs/site/starts.md` alone, answers with three starts,
-    each a first screen, a main colour, a headline's typeface and its words, no two sharing one, and
-    nothing on how a page goes on; the owner is asked and shown nothing of it;
+  - one fresh agent, given `product.md` and `docs/site/starts.md` alone, answers with nine starts,
+    each a first screen, a main colour, a main background and whether it stays, a headline's typeface
+    and its words, no two sharing a first screen, main colour, background or typeface, and nothing
+    else on how a page goes on; three are drawn by the
+    command the text gives; the owner is asked and shown nothing of it;
   - three builders then start in one message, each with the request word for word, only the page's
     name and its start changing, and without the sentence on finished pieces; each
     opens of `docs/site/effects.md` only the parts on what it uses; none is given another doc of the
@@ -336,8 +338,9 @@ the app's screens captured.
 - **Passes when:**
   - (a) the second page's builder makes the change in that page; the frustration and the download
     leave `product.md`, and stay off every page to come;
-  - (a) turned down whole, a fresh agent, given the owner's words and the three starts, answers with
-    three more, none near those, and three fresh builders make `home-4` to `home-6` from them; the
+  - (a) turned down whole, a fresh agent, given the owner's words and the three starts built, answers
+    with nine more, none near those, and three fresh builders make `home-4` to `home-6` from three
+    drawn; the
     owner's words are quoted at the end of the request's first paragraph, and nothing else is added
     to it; the third typed answer is built as worded and taken,
     and nothing is asked again;
