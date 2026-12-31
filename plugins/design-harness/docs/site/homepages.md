@@ -48,8 +48,12 @@ feature is never made up.
   abstract, or the words stand alone. A thing everybody knows from life, where it is meant to look
   real, looks crude as soon as its shape, its surface or its movement is a little off: where code
   cannot bring it close to a photograph of it, it is a generated picture, with what moves drawn over
-  it, or the scene is another one. Where nothing shows a point well, words carry it, and type,
-  colour or movement the look.
+  it, or the scene is another one. Where nothing shows a point well, words carry it. The answer ends
+  with a line on whether there is much here that a stranger would look at with pleasure, or chiefly
+  facts: a time saved, a price, stages, names. A product that people use on a screen, or buy for a
+  thing it makes, such as an invoice, has more than facts to show, drawn or made up where no picture
+  of it was given; the papers that work done for a customer leaves behind, an audit or a filing, are
+  facts.
 - **Who are these people, and how do they choose?** Who buys it, and who else uses it or hears from
   it; what their work or day is, how much they know of the technique behind such a product, and
   which words, signs and pictures they read there without a thought, and which the least expert of
@@ -132,23 +136,25 @@ what they get is as plain to them. Each has:
   and with its line it tells them what they would get by it, what it does, what it asks of them or
   who is behind it: a feature's name, a customer's name or a slogan by itself does not. With the
   words covered a stranger still takes the point from what is seen, or else the words stand alone,
-  with a scene that only sets the mood, or with a photograph of the real person they speak of or who
-  says them. Where several examples are shown, in the first screen too, each one to be looked at
-  singly is described by itself, what it is and how it looks, and a crowd of them by what it holds
-  and how it varies; they differ as much as the real ones would. A list or a table is text: its two
-  or three most telling lines are mostly enough. Then how the part is composed: what the eye goes to
-  first, what is large and what is small, the words close to what they speak of, so that the visitor
-  is led down the page and not from side to side. Where one part ends and the next begins is plain,
-  even where two flow into each other. A part may do without a headline or a picture now and then;
-  busy parts and quiet ones make a rhythm.
+  with a scene that only sets the mood, with a photograph of the real person they speak of or who
+  says them, or with what fills „A page with little to show". Where several examples are shown, in
+  the first screen too, each one to be looked at singly is described by itself, what it is and how
+  it looks, and a crowd of them by what it holds and how it varies; they differ as much as the real
+  ones would. A list or a table is text: its two or three most telling lines are mostly enough. Then
+  how the part is composed: what the eye goes to first, what is large and what is small, the words
+  close to what they speak of, so that the visitor is led down the page and not from side to side.
+  Where one part ends and the next begins is plain, even where two flow into each other. A part may
+  do without a headline or a picture now and then; busy parts and quiet ones make a rhythm.
 - **What moves, and what can be used**, and what the visitor gets by it: nothing, with the reason,
-  one thing or most of the page. What can be clicked or filled in is the product or the page itself;
-  an example customer's screen is looked at, since nobody came to use that, unless using it is how
-  the product is understood. One way of showing, such as a before and after to drag, is used in one
-  part of a page, two at the most. Said here too is what answers the visitor's pointer, beyond the
-  buttons and links, and what it gives them there, such as more of what they look at, where it
-  leads, a closer look, or the feel of a product people choose by its feel. What answers only to
-  show that it can, as a card that lifts on any page, gives them nothing and does not.
+  one thing or most of the page. That these people are serious, or choose by trust, is no such
+  reason: movement can be as calm as they are. What can be clicked or filled in is the product or
+  the page itself; an example customer's screen is looked at, since nobody came to use that, unless
+  using it is how the product is understood. One way of showing, such as a before and after to drag,
+  is used in one part of a page, two at the most. Said here too is what answers the visitor's
+  pointer, beyond the buttons and links, and what it gives them there, such as more of what they
+  look at, where it leads, a closer look, or the feel of a product people choose by its feel. What
+  answers only to show that it can, as a card that lifts on any page, gives them nothing and does
+  not.
 
 A page can also have an illustration that moves, a gradient or a picture made of characters drawn
 live in code, sections that melt into one another, a first screen that opens into the next on
@@ -188,6 +194,31 @@ larger.
   unlike as they are, and stronger where the work has little colour of its own. Some of the work
   moves by itself, slowly, and goes where the visitor's hand takes it, so that more of it is seen;
   where all of it stands still, the direction says why.
+
+**A page with little to show.** Only where the second answer says that there are chiefly facts to
+show, as with many a service. A page that draws each of its facts is a report, clear and dry. So at
+most one of the three homepages is made mostly of charts, diagrams or drawings of them. In the
+others words tell the points, few and plainly said, and what fills the page is there to be looked
+at, because it is beautiful. This then holds before what is said above, but for what the owner
+fixed:
+
+- **What it is.** One kind of thing to look at, which runs through the page and is its own. It may
+  be light and colour in slow movement, a photograph so soft or so close that little more than its
+  light, its colour and a shape are left, a material, a landscape, a drawing in a manner of its own,
+  the type itself, set to be looked at, or real photographs of the people who do the work, made with
+  as much care: these are examples, and the direction finds the one for this product. Its subject,
+  its colours and its light come from the people who do the work, or from what the customers have
+  before their eyes in their work or their life, and the direction says from what, so that on the
+  page of another trade it would look out of place. With the headline beside it, nobody takes the
+  site for one about another subject.
+- **Where it is.** Where another product's page has its screens: large in the first screen, or in
+  what that opens into, and large again in about every second part below, each time a different one
+  of that kind, within the few grounds of the page. A soft glow behind the headline, with bare text
+  and lines under it, is not this.
+- **What moves.** Some of it, slowly and by itself, so that it is seen to move at the first look, in
+  the first screen and again further down; the scroll and the pointer may add to that. Where it
+  would lose by moving of itself, as a real face would, the direction says so and what moves
+  instead, if anything.
 
 ## Then each page drawn, once
 
