@@ -113,7 +113,7 @@ beside them.
   at 2, with no new package, and only while in view. What the visitor looks at is sharp: a bend, a
   blur or a tilt lies on what arrives, leaves or steps back for something else to be looked at; a
   thing whose surface, fall or depth is what is shown may bend, turn or tilt, by itself or with the
-  visitor's hand.
+  visitor's hand. A picture that the direction wants soft stays soft.
 - **What plays by itself** starts within half a second of coming into view. A step is led from one
   state to the next, eased, over 0.5 to 1.6 s, never switched; the next follows after 2 to 3 s, and
   a loop of steps is over in about ten seconds. A resting pointer may show more of it, but does not
