@@ -85,18 +85,31 @@ against a loud set produce a dull one. So:
   hand. Reading shows what stands in its way, never that a run would choose it: the answer says so.
   Either is answered before anything is changed. What is then agreed rewrites the passages that lose
   the idea; one more name on a list of forms mends none of them.
-- **The homepages' request takes no rule on how a page looks**, save its one sentence for a product
-  people choose by its finished pieces. On 2026-12-31 the owner compared whole homepages of three
+- **The homepages' text is locked.** What a new site's homepages are made from
+  (`docs/site/describe.md`, `docs/site/starts.md`, `docs/site/effects.md`,
+  `agents/page-builder.md`, and `docs/site/create.md` → its opening and 4) takes no rule on how a
+  page looks, save its one sentence for a product people choose by its finished pieces. On 2026-12-31 the owner compared whole homepages of three
   invented products, not knowing which was which: those from one plain sentence beat those planned by
   the plugin's rules on all three. Each rule had mended one fault; together they led every page to a
   flat, bare plan. With the planning gone and the ways to make what moves kept, the owner found the
-  pages better than the plain ones. So a fault on a homepage is mended on the page (the check, the
-  last pass), or by saying better how a thing is made (`docs/site/effects.md`). The same day, three
+  pages better than the plain ones. The same day, three
   builders given that request alone made three pages with one layout. A start (`docs/site/starts.md`)
   keeps them apart, and holds no more than that takes: one that also set the background, the colours
-  beside the main one and the layout further down came with flat pages again.
+  beside the main one and the layout further down came with flat pages again, though this passage
+  already stood here: every such rule looks reasonable alone, and only the owner's eyes caught it.
+  So:
+  - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
+    less of, in that text, the description it was given included. Only where nothing in it leads
+    there is the fault mended on the page (the check, the last pass), or by saying better how a
+    thing is made.
+  - **No change to it lands unjudged**, a small one, a trim or a passage moved in included.
+    `tests/homepage-lock.test.mjs` fails on any new wording until the lock is renewed, and it is
+    renewed only on the owner's word: a comparison (`look`, below) that the change passed, or their
+    answer that it lands without one. How they are asked: `.claude/commands/commit.md` → step 4 →
+    „The homepages' lock". The week's walk has nobody to ask, so it leaves this text as it is.
 - **What a change is checked by follows from what it does.** Every change passes the tests, a change
   to the procedure the rules check (1 below), and a design rule the test above. Beyond that:
+  - **The homepages' text** (above): the owner's judgement, and no showcase beside it.
   - **Something new to design**, or a new way to design something: a showcase (the next bullet),
     unless the owner has already judged the change in a comparison they asked for.
   - **Anything else** (speed, cost, a trim, wording, the order of the steps, a check or a reader, a
@@ -148,7 +161,7 @@ against a loud set produce a dull one. So:
   anything to, so it adds no design ability.
 - **A blind comparison is made only when the owner asks for one**, with
   `.claude/commands/trial.md`: a change to what a run draws against the text it replaces, the stage
-  run on both texts, on the same input, and the owner judging the two blind. It answers which of two texts
+  run on both texts, on the same input, and the owner judging them blind. It answers which of two texts
   draws better, where a showcase says only what one draws: two draws of the image
   model differ more than most changes do, and a generated picture's finish flatters any
   text. A change made for a consuming project's owner is compared on a clone of
@@ -163,7 +176,9 @@ against a loud set produce a dull one. So:
     branch's) and as the working tree has it at that moment, unstaged edits included, and makes the
     samples of each arm, the base and the change: two of each, or one for `look`, the costliest,
     whose one sample already shows each arm's text in three homepages (`--samples` sets another
-    number). An edit made after that reaches no sample: the trial is prepared again, in a new
+    number). `look` has a third arm, `plain`: three homepages from the same facts and one plain
+    request, by no text of the plugin's (`tests/trialLib.mjs` → `plainPrompt`). Where the owner picks
+    it, the change fails whatever its intent, and the next step is to take text out. An edit made after that reaches no sample: the trial is prepared again, in a new
     folder. Copies and samples have numbers for names, and no history beside them: the name of a
     worktree or a folder can tell a sample the rule under trial. Each sample is a scratch git
     repository holding a copy of `tests/fixtures/profile/`, set up by its arm's own
@@ -172,13 +187,13 @@ against a loud set produce a dull one. So:
   - **The intent** is stated before anything runs. A change meant to improve the output (`improves`)
     passes only when the owner picks its arm and calls it good enough to use as it is: the better of
     two bad arms has not solved the problem the change was for. A change that closes a gap and must
-    do no harm (`no-harm`) passes unless the owner picks the base, and where the better arm was
-    called only less bad the verdict says so. Both arms bad fails either.
+    do no harm (`no-harm`) passes unless the owner picks the base or the plain request, and where the better arm was
+    called only less bad the verdict says so. All arms bad fails either.
   - **One input.** What the stage takes from the stages before it is written once into the trial's
     `input/input.md` and handed whole to every sample, the files it names (captures, a built page)
     put beside it in `input/`, which is where a sample may read, and what the kind's entry leaves to
-    this trial (the sections to build) said in it too: for a new homepage, the product's
-    description; what the `page` entry has the input name; for `readme`, the README's new outline
+    this trial (the sections to build) said in it too: for new homepages, the product's
+    facts; what the `page` entry has the input name; for `readme`, the README's new outline
     and its first screen's words as step 4 would print them.
   - **No larger than its question.** A trial lasts as long as its slowest sample, and most of a
     sample's time goes into drawing: of six samples that each drew or redrew a homepage, in
@@ -206,7 +221,7 @@ against a loud set produce a dull one. So:
     starts only those that did not finish, each in a fresh session and a cleared folder, what the
     first left kept under `failed/`; one that fails twice ends the trial, and the owner is told why.
   - **The owner judges blind.** `trial.mjs blind <folder>` copies the arms' `sheet/` folders under
-    the labels X and Y in a random order and keeps the key in a file. A piece that moves (a motion
+    the labels X and Y (and Z, for `look`) in a random order and keeps the key in a file. A piece that moves (a motion
     built in the page, a clip, a video section's loop), in any kind, is judged playing, never from
     pictures of its frames: the sample puts it in its `sheet/` as a live page: the page its kind's
     entry names, where it names one, else a folder holding the `index.html` that plays it and every
@@ -216,20 +231,21 @@ against a loud set produce a dull one. So:
     width, the folder `blind/` served with `design-harness static-server`. In a cloud session, where
     neither a path nor a served address reaches the owner, the page is published as a private page
     and the sheets are attached to the message that asks (`.claude/commands/trial.md`, item 4). The
-    owner sees both and answers two questions: which is better („X is better", „Y is better", „No
-    difference" or „Both are bad"), and whether the better one is „Good enough" or „Only less bad",
-    an answer used only where they picked a side. `trial.mjs reveal <folder> --pick <X|Y> --bar
+    owner sees them all and answers two questions: which is better („X is better", „Y is better", „No
+    difference" or „Both are bad"; with three, which is best), and whether that one is „Good enough"
+    or „Only less bad", an answer used only where they picked a side. `trial.mjs reveal <folder> --pick <X|Y|Z> --bar
     <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then prints the key, the
     verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change to the product's description (`docs/site/describe.md`), to the
-      starts (`docs/site/starts.md`) or the request the three homepages are built from, to how what
-      moves on them is made
-      (`docs/site/effects.md`), or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three
-      homepages" alone, from the description to the three pages the owner would pick from,
-      and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the
-      recommended one first: the page as it stands built, live. The
-      question tells the owner which entries move.
+    - `look`, a change to the homepages' locked text (above), or to what is done to a homepage before
+      the owner sees it: `docs/site/describe.md`, then `docs/site/create.md` → „4 — Three homepages"
+      alone, from the product's facts, which the input holds, to the three pages the owner would
+      pick from, and no further: no pick, no second round. A sample has no plugin installed, so each
+      builder is a `general-purpose` agent whose prompt opens with the body of
+      `agents/page-builder.md`, and it builds `sheet/<n>/index.html` by relative paths, in place of the
+      site's code, its starter page and its address. The input's facts say what may not be made up, and how many pictures a
+      page may have, a number that takes the place of the request's. The `sheet/` holds one entry per
+      homepage: the page as it stands built, live. The question tells the owner which entries move.
     - `page`, a change to the request another page is built from, or to how the pages of a site are
       checked and mended (`docs/site/create.md` → 6, 7): one page, for the finished homepage and the
       `product.md` and `pages.md` the input holds, from the request to the page as its builder hands

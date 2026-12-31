@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 import { FIXTURE_PROFILE } from './helpers.mjs';
-import { assignLabels, BARS, commitLine, compareSheets, copyName, fixtureSets, KINDS, kindEntry, parseArgs, PICKS, readmeProductForTrial, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, trialFolder, UsageError, verdict } from './trialLib.mjs';
+import { armsFor, assignLabels, BARS, commitLine, compareSheets, copyName, fixtureSets, KINDS, kindEntry, parseArgs, PICKS, plainPrompt, readmeProductForTrial, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, misplacedTrial, scratchDir, trialFolder, UsageError, verdict } from './trialLib.mjs';
 
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'trial.mjs');
 
@@ -51,7 +51,7 @@ describe('parseArgs', () => {
     expect(() => parseArgs(['blind', 'd', '--model', 'm'])).toThrow(/blind takes no --model/);
     expect(parseArgs(['blind', 'd'])).toMatchObject({ command: 'blind', out: 'd' });
     expect(parseArgs(['reveal', 'd', '--pick', 'same'])).toMatchObject({ command: 'reveal', pick: 'same' });
-    expect(() => parseArgs(['reveal', 'd', '--pick', 'Z'])).toThrow(UsageError);
+    expect(() => parseArgs(['reveal', 'd', '--pick', 'W'])).toThrow(UsageError);
     expect(() => parseArgs(['run', '--model', 'm', '--effort', 'high'])).toThrow(UsageError);
     expect(() => parseArgs(['judge', 'd'])).toThrow(UsageError);
   });
@@ -178,11 +178,12 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
 
     expect(trial('run', out, '--model', 'm', '--effort', 'high').stderr).toContain('holds no input yet');
     writeFileSync(join(out, 'input', 'input.md'), 'The homepage.');
-    expect(trial('blind', out).stderr).toContain('s1, s2 did not finish');
+    expect(trial('blind', out).stderr).toContain('s1, s2, s3 did not finish');
     writeFileSync(join(dir, 'fail'), '');
     const first = trial('run', out, '--model', 'm', '--effort', 'high');
     expect(first.status).toBe(1);
-    expect(first.stdout.trim().split('\n')).toEqual(['s1\tdone\t0 min, $1.00', 's2\tfailed\t0 min, $1.00\tfailed: the hooks']);
+    expect(first.stdout.trim().split('\n')).toEqual(['s1\tdone\t0 min, $1.00', 's2\tfailed\t0 min, $1.00\tfailed: the hooks', 's3\tdone\t0 min, $1.00']);
+    expect(JSON.parse(readFileSync(join(out, 's3', 'seen.json'), 'utf8')).prompt).toBe(plainPrompt({ name: 's3', label: 't', dir: join(out, 's3'), project: join(out, 's3', 'project'), pluginRoot: join(out, 'plugin-2'), input: join(out, 'input', 'input.md') }));
     const seen = JSON.parse(readFileSync(join(out, 's1', 'seen.json'), 'utf8'));
     expect(seen.memory).toBe('1');
     expect(seen.args).toEqual(sessionArgs({ dir: join(out, 's1'), pluginRoot: join(out, 'plugin-1'), inputDir: join(out, 'input'), model: 'm', effort: 'high' }));
@@ -215,8 +216,8 @@ console.log(JSON.stringify({ is_error: false, result: fails ? 'failed: the hooks
     const prepared = spawnSync('node', [SCRIPT, 'prepare', '--kind', 'look', '--base', 'HEAD', '--intent', 'improves', '--project', project, '--out', out], { encoding: 'utf8' });
     expect(prepared.stderr).toBe('');
     expect(prepared.stdout).toContain('1 per arm');
-    expect(readdirSync(out).filter((f) => /^s\d+$/.test(f)).sort()).toEqual(['s1', 's2']);
-    for (const s of ['s1', 's2']) expect(readFileSync(join(out, s, 'project', 'README.md'), 'utf8')).toBe('A project.');
+    expect(readdirSync(out).filter((f) => /^s\d+$/.test(f)).sort()).toEqual(['s1', 's2', 's3']);
+    for (const s of ['s1', 's2', 's3']) expect(readFileSync(join(out, s, 'project', 'README.md'), 'utf8')).toBe('A project.');
 
     const bin = join(dir, 'bin');
     mkdirSync(bin);
@@ -230,7 +231,7 @@ console.log(JSON.stringify({ is_error: false, result: 'failed: the renders', tot
     expect(run().status).toBe(1);
     expect(run().status).toBe(1);
     expect(existsSync(join(out, 's1', 'project', 'left.txt'))).toBe(true);
-    expect(readdirSync(join(out, 'failed'))).toEqual(['s1', 's2']);
+    expect(readdirSync(join(out, 'failed'))).toEqual(['s1', 's2', 's3']);
     rmSync(dir, { recursive: true });
   });
 });
@@ -259,6 +260,24 @@ describe('the blind pick', () => {
   test('assignLabels gives each arm one label, either way round', () => {
     expect(assignLabels(0.1)).toEqual({ X: 'base', Y: 'change' });
     expect(assignLabels(0.9)).toEqual({ X: 'change', Y: 'base' });
+  });
+  test('homepages have a third arm, and every order of the three is as likely', () => {
+    expect(armsFor('page')).toEqual(['base', 'change']);
+    const orders = [0, 1, 2, 3, 4, 5].map((i) => Object.values(assignLabels((i + 0.5) / 6, armsFor('look'))).join());
+    expect(new Set(orders).size).toBe(6);
+    expect(Object.keys(assignLabels(0.5, armsFor('look')))).toEqual(['X', 'Y', 'Z']);
+  });
+  test('where the plain request is picked, the change fails for either intent', () => {
+    const three = { X: 'change', Y: 'plain', Z: 'base' };
+    for (const intent of ['improves', 'no-harm']) expect(verdict(intent, 'Y', three, 'good')).toMatchObject({ pass: false, why: expect.stringContaining('the plain request') });
+    expect(verdict('improves', 'X', three, 'good').pass).toBe(true);
+    const trial = { kind: 'look', intent: 'improves', base: 'HEAD', baseSha: 'abcdef1234567890', samples: [{ n: 1 }], pick: 'bad' };
+    expect(commitLine(trial, three, verdict('improves', 'bad', three))).toContain('judged the three blind and called all three bad (X the change, Y the plain, Z the base); failed, because the owner called all three arms bad.');
+  });
+  test('the plain sample is told of no text of the plugin, and that it is no trial of one', () => {
+    const prompt = plainPrompt({ name: 's3', label: 't', dir: '/t/s3', project: '/t/s3/project', pluginRoot: '/t/plugin-2', input: '/t/input/input.md' });
+    expect(prompt).toContain('/t/s3/sheet/<n>/index.html');
+    expect(prompt).not.toMatch(/undefined|docs\/|product\.md|effects/);
   });
   const key = { X: 'change', Y: 'base' };
   test('a change meant to improve passes only when the owner picks it and calls it good enough', () => {
@@ -293,7 +312,7 @@ describe('the blind pick', () => {
     expect(line('Y', 'less-bad')).toBe(`${start} picked Y blind and called it only less bad (X the change, Y the base); failed, because the owner picked the base blind.`);
     expect(line('same')).toBe(`${start} judged the two blind and saw no difference (X the change, Y the base); failed, because the owner saw no difference, and the change was meant to improve the output.`);
     expect(line('bad')).toBe(`${start} judged the two blind and called both bad (X the change, Y the base); failed, because the owner called both arms bad.`);
-    expect(PICKS).toEqual(['X', 'Y', 'same', 'bad']);
+    expect(PICKS).toEqual(['X', 'Y', 'Z', 'same', 'bad']);
   });
   test('reveal fails a change meant to improve that the owner picked and called only less bad, and keeps the first answer', () => {
     const dir = mkdtempSync(join(tmpdir(), 'trial-reveal-'));
@@ -371,6 +390,8 @@ describe('the page live pages are judged on', () => {
     expect(() => new Function(/<script>([\s\S]*)<\/script>/.exec(html)[1])).not.toThrow();
     expect(html.match(/data-n=/g)).toHaveLength(1);
     expect(html.match(/data-i=/g)).toHaveLength(2);
+    expect(html.match(/data-v=/g)).toHaveLength(2);
+    expect(compareSheets({ 'X-1': ['01.html'], 'Y-1': ['01.html'], 'Z-1': ['01.html'] }).match(/data-v=/g)).toHaveLength(3);
   });
   test('blind writes no page where the sheets hold pictures', () => {
     const { dir, printed } = blindTrial('hero.png');

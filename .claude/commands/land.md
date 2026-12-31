@@ -79,7 +79,9 @@ git rebase <main>
 
 `<main>` holds whatever another session or another maintainer merged. A conflict is almost always another session's edit to a file this branch also
 changed: read both sides before choosing, never take one side wholesale, and where the
-right merge is not clear, stop and ask. Resolve every other file first; then, if
+right merge is not clear, stop and ask. In `plugins/design-harness/tests/homepage-lock.json` the one side
+to take is `<main>`'s, never the two merged by hand: the owner has not judged the two changes
+together, and step 4 asks them. Resolve every other file first; then, if
 `plugins/design-harness/tests/dry-runs/passed.json` is in conflict:
 
 ```
@@ -120,6 +122,10 @@ Then the rules check, and beside it, where the diff changes a design rule, the d
 `/commit` step 4 → „The rules check", „The design-rule test", given `git diff <main>...HEAD`, their
 fixes committed. Where a fix would change the example, it is made and shown again.
 
+Then the homepages' lock, on the text as it now stands: `/commit` step 4 → „The homepages' lock". Until
+the owner has answered, step 3's `tests/homepage-lock.test.mjs` may be red, and step 5 waits, with
+`--into` too.
+
 The dry runs are not walked: the week's walk on `main` walks what this change moved
 (`.claude/commands/walk.md`). A branch that `/walk` made already holds its walk.
 
@@ -128,13 +134,13 @@ Then commit what this step changed, after `/commit`'s steps 2, 3 and 5 (the test
 - **No fix, only the showcase's line:** amend the branch's last commit
   (`git commit --amend -F <file in the scratchpad>`). Its message gets the line as a closing
   paragraph.
-- **Fixes:** stage them as one commit whose message says what the owner or the rules check
-  found and how it was fixed, and carries the showcase's line where there was one.
+- **Fixes, or a renewed lock:** stage them as one commit whose message says what the owner or the rules check
+  found and how it was fixed, and carries the showcase's and the lock's line where there was one.
 
 ## Step 5 — Onto main
 
 Without `--into`, `git fetch origin main` again. If `<main>` moved since step 2 (`git merge-base
---is-ancestor <main> HEAD` fails), bring it in: rebase as step 2 says and run step 3. The
+--is-ancestor <main> HEAD` fails), bring it in: rebase as step 2 says and run step 3, and step 4's question where the lock's test is red. The
 showcase is not made again unless a conflict's resolution changed the text it was made by.
 
 **Without `--into`: push and open the pull request.**
