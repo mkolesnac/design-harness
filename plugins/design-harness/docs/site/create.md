@@ -61,8 +61,9 @@ term of design or marketing. A question whose answer is typed says „Type it un
 - **Quotes from named people, or customers' names or logos, were found.** „Are the people quoted and
   the customers named in `<where>` real, and did they agree to be shown?" — „Yes, real and agreed",
   „No, leave them off".
-- **Real things the product made were found** (a finished document, a picture of a result). „May the
-  site show these: `<each, with where it is>`?" — „Yes, show them", „No".
+- **Real things the product made were found** (a finished document, a picture of a result), **or
+  photographs of the people behind it.** „May the site show these: `<each, with where it is>`?" —
+  „Yes, show them", „No".
 - **The project has an app with a sign-in**, and its records name no demo account whose variables
   are set. „May Claude photograph and record your app for the website? Visitors see whatever is in
   the account. In a demo account Claude may also add entries, to show the app at work: type its

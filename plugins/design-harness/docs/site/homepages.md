@@ -132,14 +132,15 @@ what they get is as plain to them. Each has:
   and with its line it tells them what they would get by it, what it does, what it asks of them or
   who is behind it: a feature's name, a customer's name or a slogan by itself does not. With the
   words covered a stranger still takes the point from what is seen, or else the words stand alone,
-  or with a scene that only sets the mood. Where several examples are shown, in the first screen
-  too, each one to be looked at singly is described by itself, what it is and how it looks, and a
-  crowd of them by what it holds and how it varies; they differ as much as the real ones would. A
-  list or a table is text: its two or three most telling lines are mostly enough. Then how the part
-  is composed: what the eye goes to first, what is large and what is small, the words close to what
-  they speak of, so that the visitor is led down the page and not from side to side. Where one part
-  ends and the next begins is plain, even where two flow into each other. A part may do without a
-  headline or a picture now and then; busy parts and quiet ones make a rhythm.
+  with a scene that only sets the mood, or with a photograph of the real person they speak of or who
+  says them. Where several examples are shown, in the first screen too, each one to be looked at
+  singly is described by itself, what it is and how it looks, and a crowd of them by what it holds
+  and how it varies; they differ as much as the real ones would. A list or a table is text: its two
+  or three most telling lines are mostly enough. Then how the part is composed: what the eye goes to
+  first, what is large and what is small, the words close to what they speak of, so that the visitor
+  is led down the page and not from side to side. Where one part ends and the next begins is plain,
+  even where two flow into each other. A part may do without a headline or a picture now and then;
+  busy parts and quiet ones make a rhythm.
 - **What moves, and what can be used**, and what the visitor gets by it: nothing, with the reason,
   one thing or most of the page. What can be clicked or filled in is the product or the page itself;
   an example customer's screen is looked at, since nobody came to use that, unless using it is how
