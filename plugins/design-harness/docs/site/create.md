@@ -94,8 +94,8 @@ Once the starter is committed, the site is served, in the same way, by `design-h
 <site>` instead: when its server has failed or stopped, and in a run gone on with. `--port <n>` keeps
 the port of `<url>` where that is free; else the address it prints is `<url>` from then on.
 
-**The product, described**, in `<work>/product.md`, written as `docs/site/describe.md` says: opened now,
-when the file is written, not before.
+**The product, described**, in `<work>/product.md`, written as `docs/site/describe.md` says, opened
+only now.
 
 **The app's captures** are taken first, unless the owner chose example pictures. An app the settings
 do not name yet is written to them (`docs/settings.md` → „Writing the settings"). The owner signs in
@@ -111,12 +111,13 @@ designs.
 
 ## 4 — Three homepages
 
-**One fresh `general-purpose` agent gives their starts**, once `product.md` is written: it reads that
+**One fresh `general-purpose` agent gives nine starts**, once `product.md` is written: it reads that
 and `docs/site/starts.md`, no other file, and is told the language; its answer goes in
-`<work>/starts.md`. **Then three builders, started in one message**, each a
-`design-harness:page-builder` agent. Each prompt is this text, filled in (`<effects>`: the path of
-`docs/site/effects.md`), and nothing more; they differ only in the page's name, `home-1`, `home-2`,
-`home-3`, and its start, word for word:
+`<work>/starts.md`. **Three are drawn by lot**, never picked, and noted there:
+`node -p 'n=[1,2,3,4,5,6,7,8,9];[1,2,3].map(()=>n.splice(Math.random()*n.length,1)[0])'`. **Then
+three builders, started in one message**, each a `design-harness:page-builder` agent. Each prompt is this
+text, filled in (`<effects>`: the path of `docs/site/effects.md`), and nothing more; they differ only
+in the page's name, `home-1`, `home-2`, `home-3`, and its start, word for word:
 
 ```
 Read <work>/product.md. Design and build the whole homepage for this product, from the
@@ -124,8 +125,8 @@ header to the footer, in <language>. Make it look professional, polished and bea
 site of a well-funded software company. It must work on a laptop, a large monitor and a phone.
 
 This page starts from this: <its start>. That is only where it begins. How it goes on, its other
-colours, its backgrounds and light, its effects and what moves are yours, and it should be as rich
-as this product deserves.
+colours, its light, its effects and what moves are yours, and it should be as rich as this product
+deserves.
 
 Besides pictures and photographs, you can make light, gradients or a whole scene drawn live in code,
 sections that flow into one another, a first screen that opens on scroll, or the product shown at
@@ -172,8 +173,8 @@ ones.
 
 - **A change, or two combined:** the builder of the page that is kept makes it, in that page, and the
   question is asked again.
-- **Three new ones:** a fresh agent gives three more starts, its prompt quoting the owner's words and
-  every start so far, which no new one may be near; the names count on. The request quotes those
+- **Three new ones:** a fresh agent gives nine more starts, its prompt quoting the owner's words and
+  every start built so far, which no new one may be near; three are drawn; the names count on. The request quotes those
   words, as said of earlier pages, at the end of its first paragraph, and nothing else changes. The
   step is saved with its round („, round 2").
 - It is asked three times at most; the third time, what they type is built and taken.
@@ -234,8 +235,7 @@ link to it, and the report names it. The pages are committed.
 All pages at once, for what is broken or untrue, never for how a page looks. `design-harness
 page-text --site <site> --base <url> --pages <every page> --out <work>/text` runs first, and the
 reader is started on it at once. Then the tools run side by side in one Bash call (`&` and `wait`,
-each one's output in a file), since calls sent together run one after another; the build and
-`load-speed` come after them, alone:
+each one's output in a file); the build and `load-speed` come after them, alone:
 
 - **The tools**, on every page: `design-harness link-check --site <site> --base <url> --start <every
   page>`; `design-harness measure --site <site> --base <url> --pages <every page> --overflow --sweep
@@ -254,8 +254,7 @@ each one's output in a file), since calls sent together run one after another; t
   and each certain slip of spelling or grammar. It names nothing it would merely word otherwise.
 
 **The marks go to one fresh `general-purpose` agent per page that has any** (pages of one kind are
-one agent's), all started in one message, never to its builder, whose whole context would be paid
-for again. Each gets its page's marks, address and files, `product.md`, and its page's part of
+one agent's), all started in one message, never to its builder. Each gets its page's marks, address and files, `product.md`, and its page's part of
 `pages.md`; the marks of the shared parts go to the homepage's, which alone changes those. It uses
 no skills, commits nothing, and neither starts nor stops the server. It mends exactly these: an
 untrue line, or one that calls an example made up, is made true or goes, an unclear one is said more
@@ -263,7 +262,7 @@ plainly and no longer, a pale text takes a deeper step of its colour, a heavy pi
 with `design-harness prepare-web --no-whiten`. Layout, pictures and colours stay. The tools that
 found something run once more on those pages; a part that is still broken is taken out.
 
-Meanwhile the session completes the site's `CLAUDE.md`, the one file that tells a later session of
+Meanwhile the session completes the site's `CLAUDE.md`, a later session's file on
 this site: before „Changing it", „## The pages" (each page's address, its file and what it is for),
 „## The product" (the facts the pages rest on, each price and limit, true on today's date, and what
 the owner asked for or ruled out) and „## Examples to replace" (each made-up one, by what it shows
