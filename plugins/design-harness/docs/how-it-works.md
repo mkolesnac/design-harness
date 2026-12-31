@@ -239,14 +239,14 @@ flowchart TD
   class setup,pick,review you
 ```
 
-**It starts with a few questions**, all at once, and only what your project can't answer: where
-to read about your product, what a visitor can do today, whether quotes, customers and examples
-it found may be shown, and whether it may photograph and record your app. If your app has a
-sign-in, you can name a demo account (Claude may then also add made-up entries, to record the app
-at work), sign in yourself in a window it opens, or have Claude make example pictures. Then
-Claude tells you in about five lines what it understood, which pages the site will have and what
-it guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work
-goes on.
+**It starts with a few questions**, all at once, and only what your project can't answer: where to
+read about your product, what a visitor can do today, whether quotes, customers, examples and photos
+of your team it found may be shown, and whether it may photograph and record your app. If your app
+has a sign-in, you can name a demo account (Claude may then also add made-up entries, to record the
+app at work), sign in yourself in a window it opens, or have Claude make example pictures. Then
+Claude tells you in about five lines what it understood, which pages the site will have and what it
+guessed. You confirm nothing. If a line is wrong, say so, and it is corrected while the work goes
+on.
 
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
 one. You get a link to each, to scroll and try in your browser. Each has its own text and its own

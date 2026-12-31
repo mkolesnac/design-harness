@@ -50,6 +50,10 @@ picture is to show or look like.
   made up;
 - the customers who may be named, each with its logo's file where there is one, or that no real one
   may be;
+- the people who do the work or answer for it, where buyers choose by who that is or a photograph of
+  them may be shown: each by name, with what they do there and what in their past makes a buyer
+  trust them, every figure as the source has it, and the file of a photograph that may be shown, or
+  that there is none and no face may be made up for them;
 - the parts of a product people have in place of several (above), all of them, each by its name and,
   in a few plain words, what people get by it;
 - the logo's file, and what the owner fixed or asked for, in their words;
