@@ -9,7 +9,7 @@ made (its `CLAUDE.md` opens with `<!-- design-harness:site -->`), its pages, not
 included, unless the owner's words name it as where to read.
 
 **How a page looks is decided for this product, never by a fixed choice of layout, colours or
-pictures.** A homepage is built from the facts and one short request; every other page from the
+pictures.** A homepage is built from the facts, one short request and a start; every other page from the
 facts, the request and the homepage. Nothing is added to a request below but what this doc names:
 what a page gets wrong is mended on it.
 
@@ -37,7 +37,7 @@ from there.
 4. **Saving starts:** `design-harness run start --command create-site --scratch <the session's
    scratchpad> --words-file <the owner's words, in a file>`. `run.md` opens with `## The request`,
    the owner's words verbatim. One line tells the owner what comes: a few questions now, three
-   homepages to choose from about twenty minutes later, the whole site within an hour or two,
+   homepages to choose from about half an hour later, the whole site within an hour or two,
    as rough lengths and no promise; and what the command's `awake:` line says.
 
 Words that ask for something else as well (a README, a change to the app) get one line with the
@@ -111,20 +111,26 @@ designs.
 
 ## 4 — Three homepages
 
-**Three builders, started in one message** once `product.md` is written, each a
+**One fresh `general-purpose` agent gives their starts**, once `product.md` is written: it reads that
+and `docs/site/starts.md`, no other file, and is told the language; its answer goes in
+`<work>/starts.md`. **Then three builders, started in one message**, each a
 `design-harness:page-builder` agent. Each prompt is this text, filled in (`<effects>`: the path of
-`docs/site/effects.md`), and nothing more; the three differ only in the page's name, `home-1`,
-`home-2`, `home-3`, and none is planned or drawn first:
+`docs/site/effects.md`), and nothing more; they differ only in the page's name, `home-1`, `home-2`,
+`home-3`, and its start, word for word:
 
 ```
 Read <work>/product.md. Design and build the whole homepage for this product, from the
 header to the footer, in <language>. Make it look professional, polished and beautiful, like the
 site of a well-funded software company. It must work on a laptop, a large monitor and a phone.
 
+This page starts from this: <its start>. That is only where it begins. How it goes on, its other
+colours, its backgrounds and light, its effects and what moves are yours, and it should be as rich
+as this product deserves.
+
 Besides pictures and photographs, you can make light, gradients or a whole scene drawn live in code,
-sections that flow into one another, a first screen that opens on scroll, a row to pull along, or
-the product shown at work. Use what makes this product's page better. <effects> says how to make
-each of them well: read there only the parts on what you use.
+sections that flow into one another, a first screen that opens on scroll, or the product shown at
+work. Use what makes this product's page better. <effects> says how to make each of them well: read
+there only the parts on what you use.
 
 An example the page shows may be made up, unless product.md rules that out. It stands there as a
 real one would: nothing calls it made up, a sample or a placeholder, save the data in something to
@@ -144,12 +150,10 @@ Use no skills, and read no file but these, those product.md names, and your own.
 When you are done, say in three sentences what you made.
 ```
 
-Without an image key, the sentence on images goes. Only where people choose the product chiefly by
-looking at finished pieces of what it makes, a site, a print, a restored photograph, one sentence is
-added to the request's first paragraph: „People choose this product by looking at finished pieces of
-what it makes: show as many as product.md allows, large, for customers unlike each other, all the way
-down the page, each as finished as a real one, and never so much of one customer's that the page
-seems to be about them." The owner gets the three links at once, to watch.
+Without an image key, the sentence on images goes. Where people choose the product by looking at what
+it makes, a site or a print, the first paragraph ends: „People choose this product by looking at
+finished pieces of what it makes: show many, for customers unlike each other, so that the page never
+seems to be about one of them." The owner gets the three links at once, to watch.
 
 **When all three are back**, only what is broken is looked for: `design-harness measure --site
 <site> --base <url> --pages /home-1,/home-2,/home-3 --viewports <a laptop, a large monitor, a phone>
@@ -168,11 +172,10 @@ ones.
 
 - **A change, or two combined:** the builder of the page that is kept makes it, in that page, and the
   question is asked again.
-- **Three new ones:** three fresh builders; the names count on. The request gets the owner's
-  words, quoted, at the end of its first paragraph, then „These were turned down. Make a page
-  plainly different from each, above all in what those words fault; it may show the same of the
-  product in another way:" and a line on each page turned down so far, its colours, its type and
-  what it showed. Nothing else changes. The step is saved with its round („, round 2").
+- **Three new ones:** a fresh agent gives three more starts, its prompt quoting the owner's words and
+  every start so far, which no new one may be near; the names count on. The request quotes those
+  words, as said of earlier pages, at the end of its first paragraph, and nothing else changes. The
+  step is saved with its round („, round 2").
 - It is asked three times at most; the third time, what they type is built and taken.
 
 What the owner corrects or strikes goes into `product.md`, and stays off every page.

@@ -68,7 +68,7 @@ against a loud set produce a dull one. So:
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
   whatever the age of a passage (for a website, `docs/site/describe.md`,
-  `docs/site/effects.md`, the two requests in `docs/site/create.md` and its check), with
+  `docs/site/starts.md`, `docs/site/effects.md`, the two requests in `docs/site/create.md` and its check), with
   these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
   - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
@@ -90,8 +90,11 @@ against a loud set produce a dull one. So:
   invented products, not knowing which was which: those from one plain sentence beat those planned by
   the plugin's rules on all three. Each rule had mended one fault; together they led every page to a
   flat, bare plan. With the planning gone and the ways to make what moves kept, the owner found the
-  pages better than the plain ones. So a fault on a homepage is mended on the page (the check, the last pass), or by saying
-  better how a thing is made (`docs/site/effects.md`).
+  pages better than the plain ones. So a fault on a homepage is mended on the page (the check, the
+  last pass), or by saying better how a thing is made (`docs/site/effects.md`). The same day, three
+  builders given that request alone made three pages with one layout. A start (`docs/site/starts.md`)
+  keeps them apart, and holds no more than that takes: one that also set the background, the colours
+  beside the main one and the layout further down came with flat pages again.
 - **What a change is checked by follows from what it does.** Every change passes the tests, a change
   to the procedure the rules check (1 below), and a design rule the test above. Beyond that:
   - **Something new to design**, or a new way to design something: a showcase (the next bullet),
@@ -220,7 +223,8 @@ against a loud set produce a dull one. So:
     verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
     - `look`, a change to the product's description (`docs/site/describe.md`), to the
-      request the three homepages are built from, to how what moves on them is made
+      starts (`docs/site/starts.md`) or the request the three homepages are built from, to how what
+      moves on them is made
       (`docs/site/effects.md`), or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three
       homepages" alone, from the description to the three pages the owner would pick from,
       and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the

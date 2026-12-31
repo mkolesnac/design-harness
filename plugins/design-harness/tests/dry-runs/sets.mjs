@@ -60,6 +60,7 @@ export const SETS = {
       'skills/create-site/SKILL.md',
       'docs/site/create.md',
       'docs/site/describe.md',
+      'docs/site/starts.md',
       'docs/site/effects.md',
       'agents/page-builder.md',
       'docs/engine/saved-run.md',
