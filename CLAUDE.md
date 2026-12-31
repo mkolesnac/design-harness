@@ -58,6 +58,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tests/placeholders.test.mjs       every placeholder in a doc that GitHub would read as an HTML tag (`<date>`, `<s>`) stands in code marks
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/trial.mjs                   the blind comparison the owner asks for with `/trial`: a change to what a run draws, run against its base on the same input (trialLib.mjs, its test)
+  tests/homepage-lock.mjs           holds the text new homepages are made from to what the owner last judged (homepage-lock.json, its test)
   tests/fixtures/profile/           the fixture project: a version-2 settings file, the records of its app and its README, and a website create-site made
   tests/fixtures/site/              the fixture's served pages
 ```
@@ -220,13 +221,17 @@ Changing a step, a stop or a fallback of the procedure (`docs/engine/`, `docs/si
 **One rule for one demand.** Before a rule is written, look for the one that already wants the same,
 in whatever words, and change that one (`maintaining.md` → „A change replaces text").
 
-**A new design ability is shown; nothing waits for a blind comparison.** A change that gives a run
+**A new design ability is shown, and the homepages' text is locked.** A change that gives a run
 something new to design, or a new way to design something, lands once the owner has seen one small
 example made by the new text and is happy with it; what they turn down is mended in the
 instructions, never in the example. Every other change lands on the tests, the rules check and,
 for a design rule, the test of it below. How whole sites come out is judged on the owner's own
 runs, and a blind comparison (`/trial`) is made only when the owner asks for one
-(`maintaining.md` → „What a change is checked by follows from what it does").
+(`maintaining.md` → „What a change is checked by follows from what it does"). The one exception is
+the text a new site's homepages are made from, where rules that each looked reasonable twice added
+up to flat pages: no change to it lands before the owner has judged it, in such a comparison with
+the old text and with a plain request, or has said that it lands without one, and a weak homepage is
+first a reason to take text out (`maintaining.md` → „The homepages' text is locked").
 
 **The owner's feedback is not copied into a rule.** An example they name stays an example, a sample
 they approve is one way to do it, and a flaw in a sample is no verdict on its kind. Nor does a rule

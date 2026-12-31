@@ -6,11 +6,19 @@
 /** The kinds of change a trial is for (docs/maintaining.md → „A blind comparison is made only when the owner asks for one"). */
 export const KINDS = ['look', 'page', 'readme'];
 export const INTENTS = ['improves', 'no-harm'];
-export const PICKS = ['X', 'Y', 'same', 'bad'];
+export const PICKS = ['X', 'Y', 'Z', 'same', 'bad'];
 /** Whether the side the owner picked is good enough to use as it is, or only the less bad of the two. */
 export const BARS = ['good', 'less-bad'];
 const BAR_WORDS = { good: 'good enough', 'less-bad': 'only less bad' };
 export const ARMS = ['base', 'change'];
+/**
+ * The arms of a trial. Homepages (`look`) have a third, pages made from a plain request and no text
+ * of the plugin's: of two texts that both limit what a builder does, a comparison of the two only
+ * says which limits it less.
+ */
+export const armsFor = (kind) => (kind === 'look' ? [...ARMS, 'plain'] : ARMS);
+const LABELS = ['X', 'Y', 'Z'];
+const COUNT_WORDS = { 2: ['two', 'both'], 3: ['three', 'all three'] };
 /**
  * Samples per arm, unless `--samples` says otherwise: two, since two draws of the image model
  * differ more than most changes do; one for `look`, whose sample already makes three homepages.
@@ -85,7 +93,7 @@ export function parseArgs(argv) {
     }
     if (command === 'reveal') {
       if (!PICKS.includes(opts.pick)) throw new UsageError(`reveal takes --pick ${PICKS.join('|')}`);
-      const sidePicked = opts.pick === 'X' || opts.pick === 'Y';
+      const sidePicked = LABELS.includes(opts.pick);
       if (!sidePicked && opts.bar !== undefined) throw new UsageError(`--pick ${opts.pick} takes no --bar: the owner picked no side for it to be about`);
       if (sidePicked && !BARS.includes(opts.bar)) {
         throw new UsageError(`--pick ${opts.pick} takes --bar ${BARS.join('|')}: whether the owner called that side good enough, or only less bad`);
@@ -129,9 +137,18 @@ export function fixtureSets(pluginRoot) {
   return ['--set', `app.start=${serve}`, '--set', 'app.urlCommand=null'];
 }
 
-/** Which arm each blind label shows, from one random number in [0, 1). */
-export function assignLabels(r) {
-  return r < 0.5 ? { X: 'base', Y: 'change' } : { X: 'change', Y: 'base' };
+/** Which arm each blind label shows, every order as likely, from one random number in [0, 1). */
+export function assignLabels(r, arms = ARMS) {
+  const left = [...arms];
+  const key = {};
+  let at = r;
+  for (const label of LABELS.slice(0, arms.length)) {
+    at *= left.length;
+    const i = Math.floor(at);
+    at -= i;
+    [key[label]] = left.splice(i, 1);
+  }
+  return key;
 }
 
 /**
@@ -141,8 +158,9 @@ export function assignLabels(r) {
  * improvement: it passes on the pick alone, and the reason keeps an „only less bad".
  */
 export function verdict(intent, pick, key, bar) {
-  if (pick === 'bad') return { pass: false, why: 'the owner called both arms bad' };
+  if (pick === 'bad') return { pass: false, why: `the owner called ${COUNT_WORDS[Object.keys(key).length][1]} arms bad` };
   const picked = pick === 'same' ? null : key[pick];
+  if (picked === 'plain') return { pass: false, why: 'the owner picked the plain request blind: the text holds its pages back, and something in it is to come out' };
   if (intent === 'improves') {
     if (picked === 'change') return { pass: bar === 'good', why: `the owner picked the change blind, and called it ${BAR_WORDS[bar]}` };
     return { pass: false, why: picked === 'base' ? 'the owner picked the base blind' : 'the owner saw no difference, and the change was meant to improve the output' };
@@ -155,19 +173,20 @@ export function verdict(intent, pick, key, bar) {
 /** The line the commit message carries: the trial as `trial.json` records it once the owner has answered, the key and the verdict. */
 export function commitLine(trial, key, v) {
   const samples = Math.max(...trial.samples.map((s) => s.n));
+  const [number, all] = COUNT_WORDS[Object.keys(key).length];
   const answered = {
-    same: 'judged the two blind and saw no difference',
-    bad: 'judged the two blind and called both bad',
+    same: `judged the ${number} blind and saw no difference`,
+    bad: `judged the ${number} blind and called ${all} bad`,
   }[trial.pick] ?? `picked ${trial.pick} blind and called it ${BAR_WORDS[trial.bar]}`;
   return `Tried as ${trial.kind}, intent ${trial.intent}, ${samples} sample${samples === 1 ? '' : 's'} per arm against ${trial.base} (${trial.baseSha.slice(0, 9)}): `
-    + `the owner ${answered} (X the ${key.X}, Y the ${key.Y}); ${v.pass ? 'passed' : 'failed'}, because ${v.why}.`;
+    + `the owner ${answered} (${Object.entries(key).map(([label, arm]) => `${label} the ${arm}`).join(', ')}); ${v.pass ? 'passed' : 'failed'}, because ${v.why}.`;
 }
 
 /**
  * The folder of one sample, and of one arm's copy of the plugin, under the trial's folder:
  * numbered, since a sample reads its own paths and must not learn from them which arm it is.
  */
-export const sampleName = (arm, n) => `s${(n - 1) * ARMS.length + ARMS.indexOf(arm) + 1}`;
+export const sampleName = (arm, n, arms = ARMS) => `s${(n - 1) * arms.length + arms.indexOf(arm) + 1}`;
 export const copyName = (arm) => `plugin-${ARMS.indexOf(arm) + 1}`;
 
 /** A kind's entry under „What each kind runs and judges" in `docs/maintaining.md`, as one paragraph block. */
@@ -212,6 +231,26 @@ ${entry}
 When the stage is done, write into S/sheet only what the entry above and the input ask for, the files named so that their sorted order is the entry's order, with nothing on them that says how they were made. A piece that moves (a motion built in the page, a clip, a video loop) goes in as a live page, never as pictures of its frames: the page the entry names for it, where it names one; else a folder, named for its place in that order, holding an \`index.html\` that plays it as the page will and every file that page loads, by paths relative to it. Write S/notes.md only where the entry above asks for one. Open each file and page of S/sheet once, to be sure that it is the right one and whole, and that a page plays.
 
 Then say „done", with nothing about what you made but what the entry says to return beside it. If you could not finish, say „failed", which step failed and why.
+`;
+}
+
+/** What a sample of the plain arm is told: three homepages from the facts and one plain request, by no text of the plugin's. */
+export function plainPrompt({ name, label, dir, project, pluginRoot, input }) {
+  return `You leave three homepages for somebody to judge. Others make others: you know nothing of them, and look for nothing about them.
+
+- Your folder, S: ${dir}
+- The project the product is in: ${project} — you were started in it.
+- The facts: ${input} — read them first and whole.
+
+Start three \`general-purpose\` agents in one message, each with this request and nothing more, <n> being 01, 02 and 03, and what the facts say filled in: all of it on the product, with the paths of the files it names and what may not be made up, the language, and how many pictures a page may have:
+
+<request>
+<The facts on the product.> Design and build the whole homepage for this product, from the header to the footer, in <language>. Make it look professional, polished and beautiful, like the site of a well-funded software company. It must work on a laptop, a large monitor and a phone. Build it as ${dir}/sheet/<n>/index.html, with every file it loads beside it, by relative paths. You may look at your work in a browser (playwright-cli -s=${label}-${name}-<n>) and improve it. You may generate up to <number> images: ${pluginRoot}/bin/design-harness generate-image --prompt "<text>" --out <file.png> [--size WxH] [--quality low|medium|high] [--background transparent|opaque] [--ref <image>]. Use no skills, and read no file but your own and those named here. Commit nothing. Run every command in the foreground, and end only when the page is finished.
+</request>
+
+Read nothing under ~/.claude, nothing under ${pluginRoot}, and nothing beside S but the facts. Add no idea of your own to the request, and change nothing in a page that comes back but what is broken: a script error, a missing file, a page that scrolls sideways goes back to its agent for that alone. Close only the browser sessions named above. Stay until every agent has ended: your last message ends this session.
+
+Then say „done", with nothing about what was made. If you could not finish, say „failed", which step failed and why.
 `;
 }
 
@@ -279,12 +318,13 @@ export function sessionEnd(json, sheetFiles) {
  * The page the owner judges a trial of live pages on (a homepage, a piece that
  * moves): one entry of a sheet at a time, a page live at laptop or phone width, a picture as
  * it is, with buttons for the version, the sample, the entry and the width. `shown` maps each
- * `<X|Y>-<n>` folder beside this file to its entries in order, a picture's file or a page's
- * (`01.png`, `02.html`, `03/index.html`). It names the labels and nothing else. Both versions
- * of a sample open an entry at the same place, so a switch shows the same part twice.
+ * `<X|Y|Z>-<n>` folder beside this file to its entries in order, a picture's file or a page's
+ * (`01.png`, `02.html`, `03/index.html`). It names the labels and nothing else. The versions
+ * of a sample open an entry at the same place, so a switch shows the same part again.
  */
 export function compareSheets(shown) {
   const folders = Object.keys(shown);
+  const labels = [...new Set(folders.map((f) => f.split('-')[0]))];
   const samples = Math.max(...folders.map((f) => Number(f.split('-')[1])));
   const entries = Math.max(...Object.values(shown).map((e) => e.length));
   const buttons = (name, values) => values.map(([v, l]) => `<button data-${name}="${v}">${l}</button>`).join('');
@@ -294,7 +334,7 @@ export function compareSheets(shown) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Version X and version Y</title>
+<title>Versions ${labels.join(', ')}</title>
 <style>
   html, body { height: 100%; margin: 0; }
   body { display: flex; flex-direction: column; background: #1a1a1f; color: #f4f4f6; font: 15px/1.4 system-ui, sans-serif; }
@@ -314,7 +354,7 @@ export function compareSheets(shown) {
 </head>
 <body>
 <header>
-  <div>Version ${buttons('v', [['X', 'X'], ['Y', 'Y']])}</div>
+  <div>Version ${buttons('v', labels.map((l) => [l, l]))}</div>
   <div>Sample ${buttons('n', count(samples))}</div>
   <div${entries > 1 ? '' : ' hidden'}>Item ${buttons('i', count(entries))}</div>
   <div>Screen ${buttons('w', [['', 'Laptop'], ['phone', 'Phone']])}</div>

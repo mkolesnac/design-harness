@@ -21,8 +21,10 @@ dropped), and nothing is offered; the follow-ups step 5's agent keeps are made; 
 (a follow-up that would need one, `/commit` step 4 → „The showcase", is dropped, and named in the
 pull request); a design rule that still fails „The design-rule test" after its two mends is put back
 as it was before the fix, and named in the pull request; an older passage that test finds shutting a
-design out is left as it is and named in the pull request, and is no reason to put the fix back; and
-where a step would stop for the owner (a red test the walk did not cause, a conflict whose right
+design out is left as it is and named in the pull request, and is no reason to put the fix back; the
+homepages' text stays as it is, and its lock is never renewed (`maintaining.md` → „The homepages'
+text is locked"): a failure or a follow-up that would change it is named in the pull request instead;
+and where a step would stop for the owner (a red test the walk did not cause, a conflict whose right
 merge is not clear), stop, push the branch, open its pull request without auto-merge, and say in its
 description what stopped and what was walked.
 

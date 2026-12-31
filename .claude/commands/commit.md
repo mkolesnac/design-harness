@@ -39,7 +39,9 @@ Every test passes. A failure in a file this session did not touch is still a fai
 the file again once — a failure that does not repeat is named in the report as flaky, with
 the test's name; one that repeats is fixed, or named as another session's
 (`git status --porcelain <path>`, `git log -3 -- <path>`) and the owner asked before
-committing past it. Never commit past a red test because it "looks unrelated".
+committing past it. Never commit past a red test because it "looks unrelated". One waits for step
+4: `tests/homepage-lock.test.mjs`, which only the owner's judgement turns green (→ „The homepages'
+lock"); in a worktree it stays red until `/land` has asked them.
 
 ## Step 3 — Project content
 
@@ -59,8 +61,8 @@ where one is needed, are done at landing, and names what the owner's next real r
 where the change bears on how whole sites come out. Then go on to the paragraph on tools at the end of
 this step.
 
-No commit makes a blind comparison: the owner asks for one where they want it
-(`.claude/commands/trial.md`).
+No commit makes a blind comparison unless the owner asks for one (`.claude/commands/trial.md`);
+only a change to the homepages' text has them asked (→ „The homepages' lock").
 
 ### The showcase
 
@@ -69,7 +71,7 @@ to the owner as one small example made by the new text, and lands once they are 
 `plugins/design-harness/docs/maintaining.md` → „A new design ability is shown before it lands"
 says which changes those are and how the example is made. Read the staged diff against that
 passage. A change the owner has already judged in a comparison they asked for (`/trial`), its
-text unchanged since, needs none.
+text unchanged since, needs none, and neither does one to the homepages' locked text (below).
 Where the change needs none, the report says why in a line. Where it bears on how whole sites
 come out, shown or not, the report and the commit's message name what the owner's next real run is
 to show.
@@ -132,6 +134,28 @@ the mended text, at most twice. What still fails then is put to the owner, both 
 words. A rule the plugin's owner asked for in so many words stands however narrow it is, its commit
 message quoting them; it is still named in the report. In a worktree the test waits for the landing,
 as the rules check does, and `/land` and `/walk` run it wherever they run that check.
+
+### The homepages' lock
+
+Once the two checks above have settled the text, `node
+plugins/design-harness/tests/homepage-lock.mjs status` names the passages new homepages are made from
+that changed since the owner last judged them (`plugins/design-harness/docs/maintaining.md` → „The
+homepages' text is locked"). Where it names none, go on. A change nobody meant to make there is put
+back. For the rest, ask one question, in words for someone who does not know the plugin's internals:
+what the homepages' instructions would now say that they did not, or no longer say, whether that adds
+a limit, how long a comparison would take and how many pictures it would make. Its options:
+
+- „Compare first (Recommended)": `/trial`, kind `look`, whose three versions the owner judges blind.
+  Passed, `homepage-lock.mjs renew --trial <its folder>`. Failed, they say what becomes of the change,
+  as `/trial` asks them.
+- „Land it without a comparison".
+- „Put the text back".
+
+Where they say that it lands without a comparison, or though it failed one, `homepage-lock.mjs renew
+--owner "<their words>"`, copied from their answer, never written for them. The renewed lock is
+committed with the change, the line it printed in the commit's message. It is renewed for no other
+reason: not for a wording that changes nothing, and not to turn a test green. An answer covers the
+text it was given for: changed again after it, the text is asked about again.
 
 The dry runs are not walked here, and `tests/dry-runs/passed.json` and
 `tests/dry-runs/walks/` are not changed: the week's walk on `main` walks every set the

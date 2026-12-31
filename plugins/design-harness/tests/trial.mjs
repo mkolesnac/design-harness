@@ -9,7 +9,7 @@
  *        --base <commit> --intent <improves|no-harm> [--out <new folder>] [--samples N] [--project <path>]
  *   node plugins/design-harness/tests/trial.mjs run <folder> --model <the model this session runs on> --effort <the effort it runs at>
  *   node plugins/design-harness/tests/trial.mjs blind <folder>
- *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>
+ *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <X|Y|Z> --bar <good|less-bad>
  *   node plugins/design-harness/tests/trial.mjs reveal <folder> --pick <same|bad>
  *
  * prepare: makes the trial's folder, `--out` where given, else a new one under the scratch folder,
@@ -17,7 +17,8 @@
  * never in or beside the repository: an `--out` there is refused), and prints it first. Then it copies the plugin twice, as the base commit has it to `<folder>/plugin-1` and as
  * this tree has it now, unstaged and untracked edits included, to `<folder>/plugin-2` (each
  * with this tree's `node_modules` where the lockfiles match, else `npm ci`), and makes one
- * scratch project per arm (`base`, `change`) and sample (2 by default, 1 for `look`), each in
+ * scratch project per arm (`base`, `change`, and for `look` `plain`, three homepages made from a
+ * plain request by no text of the plugin's) and sample (2 by default, 1 for `look`), each in
  * `<folder>/s<number>/project` with an empty `sheet/` and `work/` beside it. The names are
  * numbers, and neither copy holds its history: a sample must not learn which arm it is. A
  * scratch project is a git repository holding a copy of `tests/fixtures/profile/`, set up
@@ -37,7 +38,7 @@
  * finish, each afresh, what the first attempt left moved to `<folder>/failed/`; a sample that
  * failed twice is refused. Exit 1 while a sample is unfinished. `claude` comes from PATH.
  *
- * blind: copies each sample's `sheet/` to `<folder>/blind/<X|Y>-<n>/`, the arms given the
+ * blind: copies each sample's `sheet/` to `<folder>/blind/<X|Y|Z>-<n>/`, the arms given the
  * labels in a random order, the entries renamed 01, 02 … in their sorted order; the key goes
  * to `<folder>/.key.json`, which nobody reads before the owner has picked. Prints the folders.
  * An entry is a file, or a live page's folder: its `index.html` and the files it loads, copied
@@ -60,11 +61,11 @@ import { appendFileSync, constants, copyFileSync, cpSync, existsSync, mkdirSync,
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assignLabels, ARMS, commitLine, misplacedTrial, trialFolder, compareSheets, copyName, fixtureSets, kindEntry, parseArgs, readmeProductForTrial, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
+import { armsFor, assignLabels, commitLine, misplacedTrial, trialFolder, compareSheets, copyName, fixtureSets, kindEntry, parseArgs, plainPrompt, readmeProductForTrial, sampleName, samplePrompt, sessionArgs, sessionEnd, sessionEnv, UsageError, verdict } from './trialLib.mjs';
 
 const PLUGIN_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURE = join(PLUGIN_ROOT, 'tests', 'fixtures', 'profile');
-const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm [--out DIR] [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y --bar good|less-bad | reveal DIR --pick same|bad';
+const USAGE = 'usage: trial.mjs prepare --kind K --base COMMIT --intent improves|no-harm [--out DIR] [--samples N] [--project PATH] | run DIR --model ID --effort LEVEL | blind DIR | reveal DIR --pick X|Y|Z --bar good|less-bad | reveal DIR --pick same|bad';
 
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const git = (args, cwd) =>
@@ -107,10 +108,12 @@ function prepare(opts) {
   mkdirSync(out, { recursive: true });
   const baseSha = git(['rev-parse', '--verify', `${opts.base}^{commit}`], PLUGIN_ROOT);
   const roots = { base: copyPlugin(baseSha, join(out, copyName('base'))), change: copyPlugin(null, join(out, copyName('change'))) };
+  roots.plain = roots.change; // for its image tool alone: the plain request names no text of it
   const samples = [];
-  for (const arm of ARMS) {
+  const arms = armsFor(opts.kind);
+  for (const arm of arms) {
     for (let n = 1; n <= opts.samples; n++) {
-      const name = sampleName(arm, n);
+      const name = sampleName(arm, n, arms);
       const dir = join(out, name);
       const project = join(dir, 'project');
       for (const d of ['sheet', 'work']) mkdirSync(join(dir, d), { recursive: true });
@@ -183,7 +186,7 @@ async function runSamples(opts) {
   }
   await Promise.all(waiting.map((s) => new Promise((ended, broken) => {
     const at = (f) => join(s.dir, f);
-    writeFileSync(at('prompt.md'), samplePrompt({ ...s, label: basename(out), input: inputFile(out), entry }));
+    writeFileSync(at('prompt.md'), (s.arm === 'plain' ? plainPrompt : samplePrompt)({ ...s, label: basename(out), input: inputFile(out), entry }));
     const child = spawn('claude', sessionArgs({ ...s, inputDir: join(out, 'input'), model: opts.model, effort: opts.effort }), {
       cwd: s.project,
       env: sessionEnv(process.env, { onFixture: trial.project === 'the fixture' }),
@@ -213,12 +216,12 @@ function blind(opts) {
   if (existsSync(keyFile)) throw new UsageError('this trial is blinded already: its sheets went to the owner under that key');
   const unfinished = trial.samples.filter((s) => !endOf(s)?.done).map((s) => s.name);
   if (unfinished.length) throw new UsageError(`${unfinished.join(', ')} did not finish: every sample does before the trial is blinded (run)`);
-  const key = assignLabels(Math.random());
+  const key = assignLabels(Math.random(), armsFor(trial.kind));
   const sampleOf = (arm, i) => trial.samples.find((s) => s.arm === arm && s.n === i);
   const n = Math.max(...trial.samples.map((s) => s.n));
   const folders = [];
   const shown = {};
-  for (const label of ['X', 'Y']) {
+  for (const label of Object.keys(key)) {
     for (let i = 1; i <= n; i++) {
       const sample = sampleOf(key[label], i);
       const src = join(sample.dir, 'sheet');
@@ -261,7 +264,7 @@ function reveal(opts) {
   writeJson(trialFile, trial);
   const key = readJson(keyFile);
   const v = verdict(trial.intent, opts.pick, key, opts.bar);
-  console.log(`X was the ${key.X}, Y the ${key.Y}.`);
+  console.log(`${Object.entries(key).map(([label, arm], i) => `${label}${i ? '' : ' was'} the ${arm}`).join(', ')}.`);
   console.log(`${v.pass ? 'pass' : 'fail'}: ${v.why}.`);
   console.log(`Commit message: ${commitLine(trial, key, v)}`);
   if (!v.pass) process.exitCode = 3;

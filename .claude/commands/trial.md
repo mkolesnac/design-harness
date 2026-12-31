@@ -6,21 +6,21 @@ argument-hint: "[what to compare: the change in hand by default]"
 # Trial
 
 Run a change to what a run draws against the text it replaces, on the same input, and have the
-owner judge the two blind. **Only the owner starts one:** they type this command or ask for a
-comparison in so many words. No other command makes one, waits for one or proposes one as a
-condition of landing; a change is otherwise checked as
+owner judge the versions blind. **Only the owner starts one:** they type this command or ask for a
+comparison in so many words, or choose one where `/commit` asks them about a change to the
+homepages' text (step 4 → „The homepages' lock"). No other command makes one, waits for one or
+proposes one as a condition of landing; a change is otherwise checked as
 `plugins/design-harness/docs/maintaining.md` → „What a change is checked by follows from what it
 does" says. `$ARGUMENTS`, if present, says what to compare; without it, the change this session
 has in hand.
 
-How the two sides are made and what each kind runs and judges is in
+How the sides are made and what each kind runs and judges is in
 `plugins/design-harness/docs/maintaining.md` → „A blind comparison is made only when the owner
 asks for one". Before anything runs, tell the owner in one line about how long it will take (a
 sample that draws a page has taken 30 to 90 minutes, and the sides run at the same time).
 
 **Which kind the change is.** Read its diff against that passage's three kinds: `look` (the
-product's description, the starts and the request the three homepages are built from, how what moves on them is made,
-or what is done to one before the pick), `page` (what a new page must be or keep, or how one is laid out,
+homepages' locked text, or what is done to a homepage before the pick), `page` (what a new page must be or keep, or how one is laid out,
 built, checked and mended) and `readme` (what the two first screens of a README written whole or its
 pictures must be or keep, or how the one taken is chosen). Where it is none of them, say so: the
 script has nothing to run it on, and a showcase (`.claude/commands/commit.md` → „The showcase") is
@@ -63,7 +63,7 @@ what can be offered.
    It ends when every sample has, with a line for each, also kept in `<folder>/run.log`:
    send its output to no file of your own. Read none of their output. Where a
    sample failed, run the same command once more: it starts only that one, afresh.
-4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner the two labels side by
+4. Once every sample is done, run `trial.mjs blind <folder>`. Show the owner the labels side by
    side: where any sheet holds a live page (a homepage, or a piece that moves in any kind), the page
    `compare.html`, served (`design-harness static-server <folder>/blind`, in the background, running
    until the owner has picked, its output, where it is kept at all, in `<folder>/server.log`) and
@@ -93,18 +93,21 @@ what can be offered.
      on the private page one at a time with a button for each version) and the full path of what was
      opened, so the owner can open it again: in a cloud session, the private page's address, or that
      the sheets are attached above. Its options are „X is better", „Y is better", „No difference"
-     and „Both are bad".
+     and „Both are bad". For `look` there are three versions, one of them made from a plain request
+     and no text of the plugin's; the question says so, never which: „X is best", „Y is best", „Z is
+     best" and „No difference, or all are bad", and they are asked which of the last two it is.
    - The second asks whether the better one is good enough to use as it is, or only less bad
      than the other: „X is better" alone passes for „solved" where X is the better of two bad
      versions. Its options are „Good enough" and „Only less bad". It says that after „No
      difference" or „Both are bad" either answer will do, since it is then not used.
 
-5. Run `trial.mjs reveal <folder> --pick <X|Y> --bar <good|less-bad>`, or after „No difference" or
+5. Run `trial.mjs reveal <folder> --pick <X|Y|Z> --bar <good|less-bad>`, or after „No difference" or
    „Both are bad" `trial.mjs reveal <folder> --pick <same|bad>` with no `--bar`. Tell the owner the
    key and the verdict. Where the change fails, an `improves` change that won and was called only
    less bad included (the problem it was for is not solved), ask the owner what becomes of it:
    rework it, land it as it is, or drop it. A reworked change is compared again, in a new folder,
-   only where they ask for that too.
+   only where they ask for that too. Where the plain request was picked, what is offered first is to
+   take text out.
 
 The message of the commit the comparison was made for carries the line `reveal` printed (the kind, the
 intent, the samples, the owner's answers and the verdict); for a change already on `main`, the
