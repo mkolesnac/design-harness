@@ -13,7 +13,7 @@ const BAR_WORDS = { good: 'good enough', 'less-bad': 'only less bad' };
 export const ARMS = ['base', 'change'];
 /**
  * Samples per arm, unless `--samples` says otherwise: two, since two draws of the image model
- * differ more than most changes do; one for `look`, whose sample already draws three directions.
+ * differ more than most changes do; one for `look`, whose sample already makes three homepages.
  */
 export const SAMPLES = 2;
 export const SAMPLES_BY_KIND = { look: 1 };

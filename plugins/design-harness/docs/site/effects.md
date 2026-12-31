@@ -1,41 +1,7 @@
-# Building a homepage from its direction
+# Making what moves on a homepage
 
-Read by the builder of a new site's homepage (`docs/site/create.md` → 4): „The page" before it
-designs, and of the rest only what its direction asks for.
-
-## The page
-
-**The picture is where you start:** its colours, its light, its type and the way things are
-composed. It is far shorter than a page, and yours gives each part the room it needs. The direction
-says what the page is made of, what moves and what can be used, and it holds where a still picture
-cannot show that: a row to pull along is drawn as a grid, a moving thing as one frame of it. The
-picture's lettering and small details are the image model's: the typefaces and the finish are those
-the direction names, the finish made with care wherever surfaces, edges and corners meet, and the
-words the direction's or yours, each true to `product.md` and plain to the people the page is for.
-Without a picture, the direction is where you start.
-
-**The page is rich to look at and light to read.** What the direction wants seen in each part is
-made first, before the layout, and made finished: as a generated picture, a drawing, the picture or
-recording it names, or in code where it moves or is used. Where it shows the product's own screen,
-that is caught at a glance, mostly with few words in it; of a list or a table two or three telling
-lines are mostly enough. Around it a heading and a line or two are mostly enough, and what a visitor
-decides by stays on the page. A page may fill a large monitor, but it is not the laptop page made
-bigger: in any one window of it only one or two things are large, such as a headline, a figure, a
-picture or a group seen as one, and running text, labels and buttons stay at an ordinary reading
-size. At most one picture on the page fills the whole window, unless the owner asked for more; a
-field drawn behind the words is not counted, and a picture held in place while it changes counts as
-one, as does a first screen with what it opens into. Small type above a headline that only numbers
-the part, or names its kind or a customer, tells a stranger nothing and is left out. Texts that do
-the same job have one size, save where the difference is plainly meant, and no two sizes are nearly
-alike. Nothing meant to be read is under 13 px, save in the picture of an example or of a product's
-screen, and running text never stands on a glaring colour. Where the direction makes the page a
-portfolio, the limits on what is large do not hold for its pieces: they have the share of the window
-given there, on a large monitor too, where they grow with it, and each is a finished picture: the
-real one, or a generated one, or without either, or where it moves or is used, made in code as
-finished as that. A made-up example shows no web address, email or telephone number that could be
-somebody's, nothing calls it made up, a sample or a placeholder, save the data in something to try,
-and nothing says that a customer ordered, uses or praised it, or, on the same page, that the product
-makes nothing up. What stands side by side lines up.
+Read by the builder of a new site's homepage (`docs/site/create.md` → 4): only the part on something
+it has decided to use.
 
 ## A field or a scene drawn live in code
 
@@ -113,7 +79,7 @@ beside them.
   at 2, with no new package, and only while in view. What the visitor looks at is sharp: a bend, a
   blur or a tilt lies on what arrives, leaves or steps back for something else to be looked at; a
   thing whose surface, fall or depth is what is shown may bend, turn or tilt, by itself or with the
-  visitor's hand. A picture that the direction wants soft stays soft.
+  visitor's hand. A picture meant to be soft stays soft.
 - **What plays by itself** starts within half a second of coming into view. A step is led from one
   state to the next, eased, over 0.5 to 1.6 s, never switched; the next follows after 2 to 3 s, and
   a loop of steps is over in about ten seconds. A resting pointer may show more of it, but does not

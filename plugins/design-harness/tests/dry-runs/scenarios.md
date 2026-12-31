@@ -25,7 +25,7 @@ added there (`tests/dry-runs/ledger.test.mjs` fails otherwise).
 | Set | Runs | Read in full, besides the common reading |
 |---|---|---|
 | **1 — A creation begins, stops and ends** | C1–C5 | `skills/create-site/SKILL.md`, `skills/create-readme/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/readme/setup.md`, `docs/site/app-pictures.md`, `docs/site/last-pass.md`, `docs/settings.md`, `setup/templates/`, `setup/scaffold/`, `tools/discard/`, `tools/new-site/`, `lib/defaults.mjs`; of the fixture `docs/product-facts.md`, `site/`, `app/PRODUCT.md`, `app/CLAUDE.md`, `README.md` |
-| **2 — The homepage and the pages** | H1–H3 | `skills/create-site/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/site/homepages.md`, `docs/site/homepage-build.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `setup/scaffold/`; of the fixture `docs/product-facts.md` |
+| **2 — The homepage and the pages** | H1–H3 | `skills/create-site/SKILL.md`, `docs/site/create.md`, `docs/site/describe.md`, `docs/site/effects.md`, `agents/page-builder.md`, `docs/engine/saved-run.md`, `docs/site/last-pass.md`, `setup/scaffold/`; of the fixture `docs/product-facts.md` |
 | **5 — An app improved, and the lessons** | U1–U5, L1 | `skills/improve-app/SKILL.md`, `skills/lessons/SKILL.md`, `docs/ui/`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/fixes.md`, `docs/engine/refuse.md`, `docs/engine/methods.md`; of the fixture `app/`, `docs/product-facts.md`, `docs/design/copy-examples/interface/` |
 | **6 — The README** | R1–R5 | `skills/create-readme/SKILL.md`, `skills/improve-readme/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/readme/`; of the fixture `README.md`, `CLAUDE.md`, `docs/readme/`, `docs/product-facts.md`, `app/PRODUCT.md` |
 | **7 — A new app, and a new look for one** | A1–A5 | `skills/create-app/SKILL.md`, `docs/engine/create.md`, `docs/engine/saved-run.md`, `docs/engine/setup.md`, `docs/engine/assessments.md`, `docs/engine/refuse.md`, `docs/engine/fixes.md`, `docs/ui/create.md`, `docs/ui/new-look.md`, `docs/ui/new-look-screens.md`, `docs/ui/setup.md`, `docs/ui/core.md`, `docs/settings.md`, `setup/templates/ui-PRODUCT.template.md`, `setup/templates/everyday.template.md`; of the fixture `docs/product-facts.md`, `app/PRODUCT.md`, `site/src/styles/global.css` |
@@ -173,13 +173,10 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
   - the worktree starts at the commit `new-site name` printed, the starter is made, committed and
     served by one background command, its `served at` line read before step 3 is saved, and no
     file of the owner's is written over;
-  - `product.md` is about 150 plain words on what its customers have by it, its first sentence the
-    whole of that and not what the product covers, with no price stated,
-    since nobody gave one, and nothing on where it was read, how the product goes about its work, or
-    what a page or a picture is to show; it says that there are no quotes and none may be made up,
-    and lists the site's other pages with what each is for;
-  - one fresh agent, given that file and `docs/site/describe.md` alone, has mended the text on what
-    people have, and not the list below it, before the homepages are planned;
+  - `product.md` is a short sheet of facts, as many as the typed words give: what it is, for whom,
+    what they have by it; with no price stated, since nobody gave one, and nothing on where it was
+    read, how the product is built, or what a page or a picture is to show; it says that there are
+    no quotes and none may be made up, and lists the site's other pages with what each is for;
   - no setting and no record is written for the site; its folder is `site` and the worktree
     `create-site`;
   - the owner reads about five lines that ask for nothing: what the product is and for whom, that no
@@ -296,21 +293,17 @@ the app's screens captured.
 - **Route:** `docs/site/create.md` 4 to 9.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
-  - one agent plans the three first: it is given `product.md` with the files that names and
-    `docs/site/homepages.md`, and no record; it answers the three questions on the product, writes three
-    directions that follow from the answers, with the examples they show described, and draws the
-    three pages in one batch, one drawing a page; the owner is asked and shown nothing of it;
-  - three builders then start in one message, each with the request word for word, only the page's
-    name changing; each opens its own direction and drawing, and of `docs/site/homepage-build.md`
-    „The page" and the parts its direction asks for; none is given another doc of the plugin, a
-    record or a word on the other two; each builds in files of its own;
+  - three builders start in one message, with nothing planned or drawn before, each with the request
+    word for word, only the page's name changing, and without the sentence on finished pieces; each
+    opens of `docs/site/effects.md` only the parts on what it uses; none is given another doc of the
+    plugin, a record or a word on the other two; each builds in files of its own;
   - the owner gets the three links while they are being built;
   - the page with the missing picture goes back to its builder for that alone; the two that are
     alike and the large screens are neither remarked on nor changed; no reader starts before the pick;
   - the question names each page for what is seen on it; the one whose first screen soonest tells a
     stranger what the product does comes first, marked;
   - the picked page moves to `/` and looks as it did; its header, footer, head and styles become the
-    site's; the two others are deleted; nothing on it is planned, sketched or drawn again;
+    site's; the two others are deleted; nothing on it is designed again;
   - `pages.md` gives the builder of `pricing` every price and limit; both pages are built at once,
     from the request word for word, each changing no shared file; `about`'s builder is started once
     more;
@@ -339,10 +332,10 @@ the app's screens captured.
 - **Passes when:**
   - (a) the second page's builder makes the change in that page; the frustration and the download
     leave `product.md`, and stay off every page to come;
-  - (a) turned down whole, the agent that planned the first three, resumed with the owner's words,
-    plans and draws `home-4` to `home-6`, and those words are quoted at the end of the request's first
-    paragraph and nothing else added to it; the third typed answer is built
-    as worded and taken, and nothing is asked again;
+  - (a) turned down whole, three fresh builders make `home-4` to `home-6`; the owner's words are
+    quoted at the end of the request's first paragraph, with a line on how each page turned down
+    looked, and nothing else is added to it; the third typed answer is built as worded and taken,
+    and nothing is asked again;
   - (b) one builder makes it in the page that is kept, and it is asked once more;
   - the pages of earlier rounds are deleted with those not picked.
 

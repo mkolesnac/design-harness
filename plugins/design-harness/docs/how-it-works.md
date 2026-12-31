@@ -228,8 +228,7 @@ don't want.
 
 ```mermaid
 flowchart TD
-  setup(["You answer<br>a few questions"]) --> plan["Plans three homepages<br>and draws each once"]
-  plan --> prep["Builds the three<br>at the same time"]
+  setup(["You answer<br>a few questions"]) --> prep["Builds three homepages<br>at the same time"]
   prep --> pick(["You pick one<br>of the three"])
   pick --> pages["Builds every other page<br>at the same time,<br>in the look you picked"]
   pages --> check["Checks all pages once<br>and mends what is<br>broken or untrue"]
@@ -249,35 +248,23 @@ guessed. You confirm nothing. If a line is wrong, say so, and it is corrected wh
 on.
 
 **The big choice comes once.** Claude builds three whole homepages for your product, and you pick
-one. You get a link to each, to scroll and try in your browser. Each has its own text and its own
-look, so you pick a page and its look together.
+one. You get a link to each, to scroll and try in your browser. Each comes with its text and its
+look, so you pick both together.
 
-The three follow from your product. Claude first writes a short description of it: what a customer
-gets, what it costs, how to start, what it doesn't do and where to get help. One helper (another
-Claude in the background) reads it and takes out or rewords what tells how your product is used step
-by step, so that the homepages show what a customer has in the end. A second helper then works out
-what makes people want your product, what there is to show of it, who buys and uses it, how much
-they know about such things, and how they choose. From that it plans three different homepages: what
-the visitor goes through, the look, what is seen in each part, what moves and what answers the
-mouse. The look goes down to the small things, such as how edges and backgrounds are made. Each look
-has colours that go together, mostly several, and at most one of the three may be close to the looks
-Claude tends to give any product. Most of each page shows what a customer has in the end, and what
-needs explaining is kept short. Some products have little to look at, such as a service without an
-app. Then at most one of the three pages is made mainly of charts, and the others are filled with
-something beautiful from your customers' world, such as soft photographs or moving light, while the
-words make the points. The helper has each page drawn once, as one tall picture. You aren't shown
-the plans or the drawings.
+The three follow from your product. Claude first writes a short sheet of facts about it: what it is
+and who it is for, what customers have by it, what it costs, how to start, what it doesn't do and
+where to get help. Three helpers (other Claudes in the background) then build one homepage each, all
+at the same time. Each gets that sheet and the same short request: make the homepage look
+professional, polished and beautiful, like the site of a well-funded software company.
 
-Three more helpers then build one page each, all at the same time. Each gets the description, its
-own plan and drawing, and the same short request: make the homepage look professional, polished and
-beautiful. Nothing fixes in advance which colours, layout or pictures a page has, because what suits
-one product can be wrong for another. A few rules only keep each homepage easy on the eyes: it
-doesn't get a new background colour in every section, no text is tiny, and longer text never stands
-on a glaring colour. So that no page looks zoomed in on a large monitor, only one or two things are
-large at a time, and at most one picture fills the whole window, unless you asked for more. The
-exception is a page that works as a gallery of finished work, which is planned only when people
-choose your product by looking at what it makes. There the plan says how large and how many those
-pictures are. The three can still differ in quality.
+Nothing fixes in advance which colours, layout or pictures a page has, and no plan comes first,
+because pages made that freely came out better than pages made by detailed design rules. The request
+only names what a helper can make besides pictures and photographs, such as moving light, a scene
+drawn live, sections that flow into one another or your product shown at work, and where to read how
+each is made well. If Claude finds that people choose your product by looking at what it makes, such as
+prints or websites, the request also asks for many finished pieces, shown large.
+
+The three don't know of each other, so two of them can look alike, and they can differ in quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
 three new ones. The choice is asked at most three times, and the third time what you type is built
@@ -310,7 +297,7 @@ generated pictures.
 | When | How long | Are you needed? |
 |---|---|---|
 | The questions | the first minutes | yes |
-| Three homepages are planned, drawn and built | about twenty-five minutes | no |
+| Three homepages are built | about twenty minutes | no |
 | You pick one of the three | a few minutes | yes |
 | The other pages are built, checked and mended | about another hour, sometimes longer | no |
 | Small faults are mended on every page, once you have the site | about ten minutes | no |
@@ -594,9 +581,9 @@ You notice this only in that your answers are quick and cheap, because the long 
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-A new site is simpler. The chat leads the work itself. It starts one helper that plans the
-homepages, one for each page (three for the homepages you pick from), one reader at the end, and a
-fresh one for each page that needs mending.
+A new site is simpler. The chat leads the work itself. It starts one helper for each page
+(three for the homepages you pick from), one reader at the end, and a fresh helper for each page that
+needs mending.
 
 ### What an app run looks at beyond pictures
 
@@ -650,8 +637,8 @@ it attaches the picture to its message instead.
   name.
 - **Your README's text is sent to GitHub's own drawing service**, to see it as GitHub shows it.
   Nothing is added to your repository there.
-- **Paid pictures are limited.** Each generated picture is logged, and a new site has a limit: for
-  each of the three homepages one drawing and ten pictures, and four pictures for every other page.
+- **Paid pictures are limited.** Each generated picture is logged, and a new site has a limit:
+  ten pictures for each of the three homepages, and four for every other page.
 - **Working files stay on your computer**, in a `.design-harness/` folder that git ignores.
 
 ### For those who work on the plugin

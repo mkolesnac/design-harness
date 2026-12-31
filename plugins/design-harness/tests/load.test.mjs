@@ -38,6 +38,9 @@ const IMPROVE = {
  */
 const CREATE_SITE = 23_000;
 
+/** What a homepage's builder may read on what moves: how it is made, and no rule on a page's look. */
+const EFFECTS = 9_000;
+
 /** Every doc of the procedure and every skill, together. */
 const WHOLE = 540_000;
 
@@ -66,6 +69,10 @@ describe('what a job loads at its start stays under its limit', () => {
     const skill = text('skills', 'create-site', 'SKILL.md');
     expect([...skill.matchAll(/`(docs\/[\w/-]+\.md)`/g)].map((m) => m[1])).toEqual(['docs/site/create.md']);
     expect(skill.length + size(['site/create'])).toBeLessThanOrEqual(CREATE_SITE);
+  });
+
+  test("a homepage's builder", () => {
+    expect(size(['site/effects'])).toBeLessThanOrEqual(EFFECTS);
   });
 
   test('the whole procedure', () => {

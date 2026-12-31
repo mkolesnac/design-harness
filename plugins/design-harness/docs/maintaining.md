@@ -67,8 +67,8 @@ against a loud set produce a dull one. So:
   First the idea is taken from the example, as the bullets above say: what it does for its visitor,
   which parts make it, and how they are joined. The site itself is named in the answer, never in the
   repository or a commit message. Then every step that kind of design passes is read as it stands,
-  whatever the age of a passage (for a website, `docs/site/describe.md`, `docs/site/homepages.md`,
-  `docs/site/homepage-build.md`, the two requests in `docs/site/create.md` and its check), with
+  whatever the age of a passage (for a website, `docs/site/describe.md`,
+  `docs/site/effects.md`, the two requests in `docs/site/create.md` and its check), with
   these questions:
   - **Thought of?** Does anything lead a run that was told nothing to weigh such an idea?
   - **Shown as it is?** Does what is picked from show what makes it good, a motion moving and its
@@ -85,6 +85,13 @@ against a loud set produce a dull one. So:
   hand. Reading shows what stands in its way, never that a run would choose it: the answer says so.
   Either is answered before anything is changed. What is then agreed rewrites the passages that lose
   the idea; one more name on a list of forms mends none of them.
+- **The homepages' request takes no rule on how a page looks**, save its one sentence for a product
+  people choose by its finished pieces. On 2026-12-31 the owner compared whole homepages of three
+  invented products, not knowing which was which: those from one plain sentence beat those planned by
+  the plugin's rules on all three. Each rule had mended one fault; together they led every page to a
+  flat, bare plan. With the planning gone and the ways to make what moves kept, the owner found the
+  pages better than the plain ones. So a fault on a homepage is mended on the page (the check, the last pass), or by saying
+  better how a thing is made (`docs/site/effects.md`).
 - **What a change is checked by follows from what it does.** Every change passes the tests, a change
   to the procedure the rules check (1 below), and a design rule the test above. Beyond that:
   - **Something new to design**, or a new way to design something: a showcase (the next bullet),
@@ -152,7 +159,7 @@ against a loud set produce a dull one. So:
     as the base has it (`HEAD` for a change not yet committed, the commit it left `main` at for a
     branch's) and as the working tree has it at that moment, unstaged edits included, and makes the
     samples of each arm, the base and the change: two of each, or one for `look`, the costliest,
-    whose one sample already shows each arm's text on three directions (`--samples` sets another
+    whose one sample already shows each arm's text in three homepages (`--samples` sets another
     number). An edit made after that reaches no sample: the trial is prepared again, in a new
     folder. Copies and samples have numbers for names, and no history beside them: the name of a
     worktree or a folder can tell a sample the rule under trial. Each sample is a scratch git
@@ -212,9 +219,9 @@ against a loud set produce a dull one. So:
     <good|less-bad>`, or `--pick <same|bad>` alone, records the answers, then prints the key, the
     verdict and the line the commit message carries.
   - **What each kind runs and judges**, in the order a sample's `sheet/` holds it:
-    - `look`, a change to the product's description (`docs/site/describe.md`), to how the three
-      homepages are planned and drawn (`docs/site/homepages.md`), to the request they are built
-      from, or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three
+    - `look`, a change to the product's description (`docs/site/describe.md`), to the
+      request the three homepages are built from, to how what moves on them is made
+      (`docs/site/effects.md`), or to what is done to one before the owner sees it: `docs/site/create.md` → „4 — Three
       homepages" alone, from the description to the three pages the owner would pick from,
       and no further: no pick, no second round. Its `sheet/` holds one entry per homepage, the
       recommended one first: the page as it stands built, live. The
@@ -470,8 +477,7 @@ the plugin's to change like any other procedure text.
 are drawn, one of a site page's principles and `docs/ui/core.md` → „An app's screens", the rest left
 out, and the copies removed. The principles went on 2026-12-28, and so did the deal of a page's
 outline (`concept-seed`); the directions on 2026-12-29. A new page is designed from a short request
-(`docs/site/create.md`), a homepage also from a direction drawn up for its product
-(`docs/site/homepages.md`).
+(`docs/site/create.md`).
 
 **Impeccable's fix playbooks and its DESIGN.md guide are no longer vendored.** On 2026-12-18 the
 thirteen playbooks the builder followed (`clarify`, `layout`, `typeset`, `distill`, `quieter`,
