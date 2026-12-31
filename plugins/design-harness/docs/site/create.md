@@ -9,9 +9,9 @@ made (its `CLAUDE.md` opens with `<!-- design-harness:site -->`), its pages, not
 included, unless the owner's words name it as where to read.
 
 **How a page looks is decided for this product, never by a fixed choice of layout, colours or
-pictures.** A homepage is built from the facts, one short request and a direction drawn up for this
-product; every other page from the facts, the request and the homepage. Nothing is added to a request
-below: what a page gets wrong is mended on it.
+pictures.** A homepage is built from the facts and one short request; every other page from the
+facts, the request and the homepage. Nothing is added to a request below but what this doc names:
+what a page gets wrong is mended on it.
 
 `<work>` is the run's folder, which `design-harness run start` prints; `<site>` the site's folder;
 `<url>` its dev server. A site has no entry in the settings file: a tool is told of it with `--site
@@ -37,7 +37,7 @@ from there.
 4. **Saving starts:** `design-harness run start --command create-site --scratch <the session's
    scratchpad> --words-file <the owner's words, in a file>`. `run.md` opens with `## The request`,
    the owner's words verbatim. One line tells the owner what comes: a few questions now, three
-   homepages to choose from about twenty-five minutes later, the whole site within an hour or two,
+   homepages to choose from about twenty minutes later, the whole site within an hour or two,
    as rough lengths and no promise; and what the command's `awake:` line says.
 
 Words that ask for something else as well (a README, a change to the app) get one line with the
@@ -94,8 +94,8 @@ Once the starter is committed, the site is served, in the same way, by `design-h
 <site>` instead: when its server has failed or stopped, and in a run gone on with. `--port <n>` keeps
 the port of `<url>` where that is free; else the address it prints is `<url>` from then on.
 
-**The product, described**, in `<work>/product.md`, written and mended by `docs/site/describe.md`:
-opened now, when the file is written, not before.
+**The product, described**, in `<work>/product.md`, written as `docs/site/describe.md` says: opened now,
+when the file is written, not before.
 
 **The app's captures** are taken first, unless the owner chose example pictures. An app the settings
 do not name yet is written to them (`docs/settings.md` → „Writing the settings"). The owner signs in
@@ -111,23 +111,25 @@ designs.
 
 ## 4 — Three homepages
 
-**One `general-purpose` agent plans them**, once `product.md` is mended. Its prompt: read
-`<work>/product.md`, follow `docs/site/homepages.md` (its path given whole), read no other file but
-those the first names, use no skills; the folder `<work>`, the names `home-1`, `home-2`, `home-3`,
-`<language>`, and, without an image key, that no picture can be made. Saved as „4 — Three
-homepages: directions".
-
-**Then three builders, started in one message**, each a `design-harness:page-builder` agent. Each
-prompt is this text, filled in (`<build>`: the path of `docs/site/homepage-build.md`), and nothing
-more; the three differ only in the page's name:
+**Three builders, started in one message** once `product.md` is written, each a
+`design-harness:page-builder` agent. Each prompt is this text, filled in (`<effects>`: the path of
+`docs/site/effects.md`), and nothing more; the three differ only in the page's name, `home-1`,
+`home-2`, `home-3`, and none is planned or drawn first:
 
 ```
 Read <work>/product.md. Design and build the whole homepage for this product, from the
 header to the footer, in <language>. Make it look professional, polished and beautiful, like the
 site of a well-funded software company. It must work on a laptop, a large monitor and a phone.
 
-Your page has a direction, <work>/<name>.md, and a picture of it, <work>/<name>.png. Open both
-before you design, and read in <build> „The page" and the parts on what your direction asks for.
+Besides pictures and photographs, you can make light, gradients or a whole scene drawn live in code,
+sections that flow into one another, a first screen that opens on scroll, a row to pull along, or
+the product shown at work. Use what makes this product's page better. <effects> says how to make
+each of them well: read there only the parts on what you use.
+
+An example the page shows may be made up, unless product.md rules that out. It stands there as a
+real one would: nothing calls it made up, a sample or a placeholder, save the data in something to
+try; it has no web address, email or telephone number that could be somebody's, and nothing says
+that a customer ordered, uses or praised it.
 
 Build it in this site's own code (<framework>) as a page of its own at /<name>: <the page's file>,
 with its components, styles and pictures in folders called <name>, and its header, its footer and
@@ -143,8 +145,12 @@ Use no skills, and read no file but these, those product.md names, and your own.
 When you are done, say in three sentences what you made.
 ```
 
-Where there is no drawing, its mention goes; without an image key, the sentence on images too. The
-owner gets the three links at once, to watch.
+Without an image key, the sentence on images goes. Only where people choose the product chiefly by
+looking at finished pieces of what it makes, a site, a print, a restored photograph, one sentence is
+added to the request's first paragraph: „People choose this product by looking at finished pieces of
+what it makes: show as many as product.md allows, large, for customers unlike each other, all the way
+down the page, each as finished as a real one, and never so much of one customer's that the page
+seems to be about them." The owner gets the three links at once, to watch.
 
 **When all three are back**, only what is broken is looked for: `design-harness measure --site
 <site> --base <url> --pages /home-1,/home-2,/home-3 --viewports <a laptop, a large monitor, a phone>
@@ -163,10 +169,11 @@ ones.
 
 - **A change, or two combined:** the builder of the page that is kept makes it, in that page, and the
   question is asked again.
-- **Three new ones:** the agent that planned them, resumed with the owner's words (a fresh one also
-  reads the earlier directions), plans three more; the names count on. They are built with those
-  words quoted at the end of the request's first paragraph, nothing else changed. Both steps are
-  saved with their round („, round 2").
+- **Three new ones:** three fresh builders; the names count on. The request gets the owner's
+  words, quoted, at the end of its first paragraph, then „These were turned down. Make a page
+  plainly different from each, above all in what those words fault; it may show the same of the
+  product in another way:" and a line on each page turned down so far, its colours, its type and
+  what it showed. Nothing else changes. The step is saved with its round („, round 2").
 - It is asked three times at most; the third time, what they type is built and taken.
 
 What the owner corrects or strikes goes into `product.md`, and stays off every page.

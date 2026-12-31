@@ -19,8 +19,8 @@ asks for one". Before anything runs, tell the owner in one line about how long i
 sample that draws a page has taken 30 to 90 minutes, and the sides run at the same time).
 
 **Which kind the change is.** Read its diff against that passage's three kinds: `look` (the
-product's description, the directions and the request the three homepages are built from, or what is
-done to one before the pick), `page` (what a new page must be or keep, or how one is laid out,
+product's description, the request the three homepages are built from, how what moves on them is made,
+or what is done to one before the pick), `page` (what a new page must be or keep, or how one is laid out,
 built, checked and mended) and `readme` (what the two first screens of a README written whole or its
 pictures must be or keep, or how the one taken is chosen). Where it is none of them, say so: the
 script has nothing to run it on, and a showcase (`.claude/commands/commit.md` → „The showcase") is

@@ -27,7 +27,7 @@ it?" — no step numbers, no file names. Its options:
 
 - „Continue (Recommended)" — its description names the step it goes on at, in plain words →
   „Going on with a run", below;
-- „Start fresh" — its description says what goes: „Throws away its drawings" and, where it has a
+- „Start fresh" — its description says what goes: „Throws away what it made so far" and, where it has a
   branch of its own (`run list` says where it is not), „and its unfinished branch `<branch>`, with
   what is built on it", then „and starts this from the beginning." → `design-harness run discard
   <id>`, then the creation starts from its beginning, with the words typed now, or, with none, the

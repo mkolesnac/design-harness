@@ -212,7 +212,7 @@ export async function runDoctor({
   const where = (name) => (keysFrom[name] === 'keys file' ? `set in ${keysPath}` : 'set in the environment');
   const fill = (name) => `not set: paste it after \`${name}=\` in ${keysPath}`;
   if ((env.OPENAI_API_KEY || '').trim() !== '') add('OPENAI_API_KEY', 'ok', where('OPENAI_API_KEY'));
-  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no generated pictures: looks are chosen without comps, and a new homepage is planned without a drawing and has none');
+  else add('OPENAI_API_KEY', 'degraded', fill('OPENAI_API_KEY'), 'no generated pictures: looks are chosen without comps, and a new site has none');
 
   if (settings) {
     const fix = 'no app or README is known to a run until it is written: a run on one writes it at its start, and a website needs none';
