@@ -648,7 +648,7 @@ and headings below a step, the order of a run's work, its agents, its questions 
   `engine/improve`, `engine/methods`, `engine/refuse`, `engine/saved-run`, `engine/setup`,
   `engine/steps`, `how-it-works`, `maintaining`, `readme/core`, `readme/run`, `readme/setup`,
   `settings`, `site/app-pictures`, `site/create`, `site/describe`, `site/effects`,
-  `site/last-pass`, `ui/core`, `ui/create`, `ui/new-look`, `ui/new-look-screens`,
+  `site/last-pass`, `site/starts`, `ui/core`, `ui/create`, `ui/new-look`, `ui/new-look-screens`,
   `ui/run`, `ui/second-area`,
   `ui/setup`, `ui/whole-surface`. A heading or a step number inside the doc is not
   one of them.

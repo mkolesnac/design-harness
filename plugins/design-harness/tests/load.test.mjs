@@ -41,6 +41,9 @@ const CREATE_SITE = 23_000;
 /** What a homepage's builder may read on what moves: how it is made, and no rule on a page's look. */
 const EFFECTS = 9_000;
 
+/** What sets the three homepages apart: what more it fixed would limit the pages. */
+const STARTS = 2_000;
+
 /** Every doc of the procedure and every skill, together. */
 const WHOLE = 540_000;
 
@@ -73,6 +76,7 @@ describe('what a job loads at its start stays under its limit', () => {
 
   test("a homepage's builder", () => {
     expect(size(['site/effects'])).toBeLessThanOrEqual(EFFECTS);
+    expect(size(['site/starts'])).toBeLessThanOrEqual(STARTS);
   });
 
   test('the whole procedure', () => {

@@ -251,20 +251,26 @@ on.
 one. You get a link to each, to scroll and try in your browser. Each comes with its text and its
 look, so you pick both together.
 
-The three follow from your product. Claude first writes a short sheet of facts about it: what it is
-and who it is for, what customers have by it, what it costs, how to start, what it doesn't do and
-where to get help. Three helpers (other Claudes in the background) then build one homepage each, all
-at the same time. Each gets that sheet and the same short request: make the homepage look
-professional, polished and beautiful, like the site of a well-funded software company.
+The three follow from your product. Claude first writes a short sheet of facts about it: what
+customers have by it and who they are, what it costs, how to start, what it doesn't do and where to
+get help. A helper (another Claude in the background) then gives each homepage a start of its own, so
+that the three don't come out alike: what fills the first screen, one main colour, the headline and
+its typeface.
 
-Nothing fixes in advance which colours, layout or pictures a page has, and no plan comes first,
-because pages made that freely came out better than pages made by detailed design rules. The request
-only names what a helper can make besides pictures and photographs, such as moving light, a scene
-drawn live, sections that flow into one another or your product shown at work, and where to read how
-each is made well. If Claude finds that people choose your product by looking at what it makes, such as
-prints or websites, the request also asks for many finished pieces, shown large.
+Three more helpers then build one homepage each, all at the same time. Each gets the sheet, its start
+and the same short request: make the homepage look professional, polished and beautiful, like the
+site of a well-funded software company.
 
-The three don't know of each other, so two of them can look alike, and they can differ in quality.
+Everything beyond the start is the builder's to decide: the layout further down, the other colours,
+the backgrounds, the pictures and what moves. No plan fixes them in advance, because in our
+comparisons pages made that freely came out better than pages made by detailed design rules. The
+request also names what a helper can make besides pictures and photographs, such as moving light, a
+scene drawn live, sections that flow into one another or your product shown at work, and where to
+read how each is made well. If Claude finds that people choose your product by looking at what it
+makes, such as prints or websites, the request also asks for many finished pieces.
+
+The three builders don't see each other's pages, so some parts can still be alike, and the pages can
+differ in quality.
 
 Claude marks the one it recommends. Under "Other" you can ask for a change, combine two, or ask for
 three new ones. The choice is asked at most three times, and the third time what you type is built
@@ -297,7 +303,7 @@ generated pictures.
 | When | How long | Are you needed? |
 |---|---|---|
 | The questions | the first minutes | yes |
-| Three homepages are built | about twenty minutes | no |
+| Three homepages are built | about half an hour | no |
 | You pick one of the three | a few minutes | yes |
 | The other pages are built, checked and mended | about another hour, sometimes longer | no |
 | Small faults are mended on every page, once you have the site | about ten minutes | no |
@@ -581,9 +587,9 @@ You notice this only in that your answers are quick and cheap, because the long 
 not in your chat. Where helpers can't start helpers of their own, as in some cloud sessions, the
 chat does the work itself.
 
-A new site is simpler. The chat leads the work itself. It starts one helper for each page
-(three for the homepages you pick from), one reader at the end, and a fresh helper for each page that
-needs mending.
+A new site is simpler. The chat leads the work itself. One helper gives the three homepages their
+starts. Then each page has a helper of its own that builds it. There is also one reader at the end,
+and a fresh helper for each page that needs mending.
 
 ### What an app run looks at beyond pictures
 
