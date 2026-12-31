@@ -128,8 +128,7 @@ each of them well: read there only the parts on what you use.
 
 An example the page shows may be made up, unless product.md rules that out. It stands there as a
 real one would: nothing calls it made up, a sample or a placeholder, save the data in something to
-try; it has no web address, email or telephone number that could be somebody's, and nothing says
-that a customer ordered, uses or praised it.
+try, and nothing says that a customer ordered, uses or praised it.
 
 Build it in this site's own code (<framework>) as a page of its own at /<name>: <the page's file>,
 with its components, styles and pictures in folders called <name>, and its header, its footer and
