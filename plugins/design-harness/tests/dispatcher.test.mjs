@@ -100,6 +100,14 @@ describe('a tool\'s help', () => {
 });
 
 describe('the tool table', () => {
+  // `--help` prints a tool's header without running it, so it passes on a file that does not parse.
+  test('every node tool parses', () => {
+    for (const t of TOOLS.filter((tool) => tool.run === 'node')) {
+      const r = spawnSync(process.execPath, ['--check', join(PLUGIN_ROOT, t.path)], { encoding: 'utf8' });
+      expect(r.status, `${t.name}: ${r.stderr}`).toBe(0);
+    }
+  });
+
   test('rows are well formed, uniquely named and never a built-in name', () => {
     const names = TOOLS.map((t) => t.name);
     expect(new Set(names).size).toBe(names.length);
