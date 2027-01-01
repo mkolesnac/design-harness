@@ -322,10 +322,11 @@ can use it from then on.
 
 **One last look follows, without you.** Once you have the site, Claude goes over every page at the
 same time and mends small faults: a gap that is too wide, an edge that is slightly off, a label that
-is too small, text that covers a picture. The words, the pictures and the layout stay. The preview
-may reload by itself meanwhile. Then the fixes are merged too, and one message tells you what is
-better. If you ask for a change in the meantime, it is made right after, so your word is the last
-one. If you close Claude Code before that, you still have the whole site, only without these fixes.
+is too small, a picture partly hidden by accident. The words, the pictures and the layout stay. The
+preview may reload by itself meanwhile. Then the fixes are merged too, and one message tells you
+what is better. If you ask for a change in the meantime, it is made right after, so your word is the
+last one. If you close Claude Code before that, you still have the whole site, only without these
+fixes.
 
 **If the work is cut short**, or you say "leave the rest for now", nothing finished is lost.
 Claude saves each step and your answers as it goes. Type the same command again, and choose:
