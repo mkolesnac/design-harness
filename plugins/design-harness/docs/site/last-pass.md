@@ -47,10 +47,11 @@ unfinished in it, and fix that, once.
 **Stays exactly as it is:** the idea, the sections and their order, how each is laid out, what every
 picture shows, what moves, the words, the typefaces, how surfaces, borders and corners are made, and
 the colours of the look, save that a text colour too weak to read takes a deeper or paler step of
-itself, or the tint named below. Make no new picture, and add no section, effect, decoration or
-motion. A fault that only a change to one of these would solve is left, and named in your return.
+itself, or the tint named below, and that a picture and what hides part of it by accident are moved
+apart. Make no new picture, and add no section, effect, decoration or motion. A fault that only a
+change to one of these would solve is left, and named in your return.
 **What is meant is no fault**, though a line below would call it one: whatever a visitor would take
-as intended.
+as intended. What the page shows decides that, never a name or a remark in its code.
 
 **Look for** what slipped:
 
@@ -65,7 +66,10 @@ as intended.
   read is under 13 px, save in the picture of an example or of a product's screen; running text has
   at most 75 characters a line; no heading breaks badly or leaves a word alone by accident.
 - **Pictures** — what a picture is there to show can be made out at its size, and nothing a visitor
-  would want whole is cropped, covered, blurred or squeezed.
+  would want whole is cropped, covered, blurred or squeezed. Where something lies over part of a
+  picture and it looks like a slip, as when what stands next to a row of pictures runs over one of
+  them and not the others, the two are moved apart at every width; moving only a small part out from
+  under it leaves the fault.
 - **Small parts** — icons in one style and weight; buttons and links with a hover and a visible
   keyboard focus; nothing that runs over its edge or into its neighbour so that either is harder to
   read or use.
