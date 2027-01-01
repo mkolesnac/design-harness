@@ -153,8 +153,9 @@ When you are done, say in three sentences what you made.
 
 Without an image key, the sentence on images goes. Where people choose the product by looking at what
 it makes, a site or a print, the first paragraph ends: „People choose this product by looking at
-finished pieces of what it makes: show many, for customers unlike each other, so that the page never
-seems to be about one of them." The owner gets the three links at once, to watch.
+finished pieces of what it makes: show many, each one what a different customer, of those product.md
+describes, would really have it make, so that the page never seems to be about one of them." The
+owner gets the three links at once, to watch.
 
 **When all three are back**, only what is broken is looked for: `design-harness measure --site
 <site> --base <url> --pages /home-1,/home-2,/home-3 --viewports <a laptop, a large monitor, a phone>
@@ -228,7 +229,7 @@ When you are done, say in three sentences what you made.
 ```
 
 A builder that fails is started again once. A page that still does not stand is left out, with every
-link to it, and the report names it. The pages are committed.
+link to it. The pages are committed.
 
 ## 7 — One check, one round
 
@@ -262,11 +263,11 @@ plainly and no longer, a pale text takes a deeper step of its colour, a heavy pi
 with `design-harness prepare-web --no-whiten`. Layout, pictures and colours stay. The tools that
 found something run once more on those pages; a part that is still broken is taken out.
 
-Meanwhile the session completes the site's `CLAUDE.md`, a later session's file on
-this site: before „Changing it", „## The pages" (each page's address, its file and what it is for),
-„## The product" (the facts the pages rest on, each price and limit, true on today's date, and what
-the owner asked for or ruled out) and „## Examples to replace" (each made-up one, by what it shows
-and its file). It has at most sixty lines and no password or key. Everything is committed.
+Meanwhile the session completes the site's `CLAUDE.md`: before „Changing it", „## The pages" (each
+page's address, its file and what it is for), „## The product" (the facts the pages rest on, each
+price and limit, true on today's date, and what the owner asked for or ruled out) and „## Examples
+to replace" (each made-up one, by what it shows and its file). It has at most sixty lines and no
+password or key. Everything is committed.
 
 ## 8 — Report
 

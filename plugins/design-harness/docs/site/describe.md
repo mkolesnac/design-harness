@@ -9,9 +9,10 @@ becomes what they are about.
 About 100 to 150 plain words, less where less is known. Every line is true.
 
 - **The first sentence decides most.** It names the product and tells the whole of what people now
-  have or can do by it, finished where it is a thing, and who they are: „Wordbill bills a freelance
-  translator's every job the day it is done", and not „Wordbill counts words, fills templates and
-  sends e-mails". A list of what the product covers or consists of is no such sentence.
+  have or can do by it, finished where it is a thing, who they are, and what of theirs it is for, no
+  wider than is true: „Wordbill bills a freelance translator's every job the day it is done", and not
+  „Wordbill counts words, fills templates and sends e-mails". A list of what the product covers or
+  consists of is no such sentence.
 - **The rest says how good that is to have**, and what they no longer need for it. A single feature
   or safeguard gets no sentence of its own; the two or three that decide share one.
 - **It tells what they have, never how they come to have it.** What its user types, is asked, is
