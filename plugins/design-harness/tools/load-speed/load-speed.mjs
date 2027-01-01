@@ -49,7 +49,7 @@ function folderToMeasure(opts, found) {
     return null;
   }
   if (!found) {
-    console.error('load-speed: give --site <the site's folder>, or --dir <the folder its build writes>');
+    console.error("load-speed: give --site <the site's folder>, or --dir <the folder its build writes>");
     return null;
   }
   const { root, records } = found.surface;
