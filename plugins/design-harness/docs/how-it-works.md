@@ -286,11 +286,11 @@ asked anything, and there are no versions to choose from. If you want to decide 
 name them in the words after the command.
 
 **One check, one round of repairs.** Claude checks all pages together, for what is broken or untrue:
-links, errors, text too pale to read, a page that runs over the edge of a phone, slow loading.
-One reader who has seen nothing of the work compares every page with what is true of your product,
-and marks spelling mistakes and what a stranger wouldn't understand. A fresh helper for each
-page mends what is marked on it. A part that is still broken is taken out. No reviewer judges the
-design of any page, so if a page looks weaker to you than the homepage, say so.
+links, errors, text too pale to read or covered by accident, a page that runs over the edge of a
+phone, slow loading. One reader who has seen nothing of the work compares every page with what is
+true of your product, and marks spelling mistakes and what a stranger wouldn't understand. A fresh
+helper for each page mends what is marked on it. A part that is still broken is taken out. No
+reviewer judges the design of any page, so if a page looks weaker to you than the homepage, say so.
 
 The pictures may show made-up examples, such as the website of a business that doesn't exist. No
 quote is made up, and nobody is said to be a customer who isn't. The site doesn't say that they are

@@ -234,35 +234,37 @@ link to it. The pages are committed.
 
 ## 7 — One check, one round
 
-All pages at once, for what is broken or untrue, never for how a page looks. `design-harness
-page-text --site <site> --base <url> --pages <every page> --out <work>/text` runs first, and the
-reader is started on it at once. Then the tools run side by side in one Bash call (`&` and `wait`,
-each one's output in a file); the build and `load-speed` come after them, alone:
+All pages at once, for what is broken or untrue, never for looks. `design-harness page-text --site
+<site> --base <url> --pages <every page> --out <work>/text` runs first, and the reader starts on it
+at once. Then the tools run side by side in one Bash call (`&`, `wait`, an output file each); the
+build and `load-speed` come after, alone:
 
 - **The tools**, on every page: `design-harness link-check --site <site> --base <url> --start <every
   page>`; `design-harness measure --site <site> --base <url> --pages <every page> --overflow --sweep
   320-1920:8`; `design-harness detect-overlay --site <site> --base <url> --pages <every page>
-  --viewports <a laptop, a phone> --out <work>/contrast`, of which only text too pale to read
-  counts; each page's console and failed requests; the site's build (`npm --prefix <site> run
-  build`), and on what it wrote `design-harness load-speed --site <site> --pages <every page>`.
-- **One reader**, a fresh `general-purpose` agent: given the text of every page, `product.md` and
-  `pages.md`, and no page's code, it lists, line by line: what a page says
-  that these do not bear out, a made-up customer, quote or number first (a name in or by an example
-  the page shows is no mark, unless a line says that they ordered, use or praise it, or the owner
-  ruled examples out, and neither is what people have by the product put strongly, with no fact or
-  feature made up); a line that calls an example made up, a sample or a placeholder, save the data
-  in something to try, or says beside one that the product makes nothing up; where two pages
-  contradict each other; what one of the people the product is for, new to it, would not understand;
-  and each certain slip of spelling or grammar. It names nothing it would merely word otherwise.
+  --viewports <a laptop, a phone> --out <work>/contrast`, of which only text too pale to read or
+  covered by accident counts; each page's console and failed requests; the site's build (`npm
+  --prefix <site> run build`), and on what it wrote `design-harness load-speed --site <site> --pages
+  <every page>`.
+- **One reader**, a fresh `general-purpose` agent: given every page's text, `product.md` and
+  `pages.md`, and no code, it lists, line by line: what a page says that these do not bear out, a
+  made-up customer, quote or number first (a name in or by an example the page shows is no mark,
+  unless a line says they ordered, use or praise it, or the owner ruled examples out, and neither is
+  what people have by the product put strongly, with no fact or feature made up); a line that calls
+  an example made up, a sample or a placeholder, save the data in something to try, or says beside
+  one that the product makes nothing up; where two pages contradict each other; what one of the
+  people the product is for, new to it, would not understand; and each certain slip of spelling or
+  grammar. It names nothing it would merely word otherwise.
 
 **The marks go to one fresh `general-purpose` agent per page that has any** (pages of one kind are
-one agent's), all started in one message, never to its builder. Each gets its page's marks, address and files, `product.md`, and its page's part of
-`pages.md`; the marks of the shared parts go to the homepage's, which alone changes those. It uses
-no skills, commits nothing, and neither starts nor stops the server. It mends exactly these: an
-untrue line, or one that calls an example made up, is made true or goes, an unclear one is said more
-plainly and no longer, a pale text takes a deeper step of its colour, a heavy picture is prepared
-with `design-harness prepare-web --no-whiten`. Layout, pictures and colours stay. The tools that
-found something run once more on those pages; a part that is still broken is taken out.
+one agent's), started in one message, never to its builder. Each gets its marks, address and files,
+`product.md`, and its part of `pages.md`; the marks of the shared parts go to the homepage's, which
+alone changes those. It uses no skills, commits nothing and leaves the server alone. It mends
+exactly these: an untrue line, or one that calls an example made up, is made true or goes, an
+unclear one is said more plainly and no longer, a pale text takes a deeper step of its colour,
+covered text and what covers it move apart at every width, a heavy picture is prepared with
+`design-harness prepare-web --no-whiten`. Layout, pictures and colours otherwise stay. Tools that
+found something run once more on those pages; a part still broken is taken out.
 
 Meanwhile the session completes the site's `CLAUDE.md`: before „Changing it", „## The pages" (each
 page's address, its file and what it is for), „## The product" (the facts the pages rest on, each
