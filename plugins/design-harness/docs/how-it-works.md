@@ -254,10 +254,10 @@ look, so you pick both together.
 The three follow from your product. Claude first writes a short sheet of facts about it: what
 customers have by it and who they are, what it costs, how to start, what it doesn't do and where to
 get help. A helper (another Claude in the background) then writes nine different starts, each a few
-lines on how a homepage could begin: what fills the first screen, the main colour, the main
-background, the headline and its font. Three of the nine are picked at random, one for each
-homepage. Left to choose freely, Claude tends to the same few favourites, such as a cream
-background, and picking at random keeps them from coming back every time.
+lines on how a homepage could begin: what the first screen shows and what, if anything, happens in
+it, the main colour, the main background, the headline and its font. Three of the nine are picked at
+random, one for each homepage. Left to choose freely, Claude tends to the same few favourites, such
+as a cream background, and picking at random keeps them from coming back every time.
 
 Three more helpers then build one homepage each, all at the same time. Each gets the sheet, its start
 and the same short request: make the homepage look professional, polished and beautiful, like the
