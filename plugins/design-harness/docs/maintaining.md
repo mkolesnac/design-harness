@@ -86,23 +86,34 @@ against a loud set produce a dull one. So:
   Either is answered before anything is changed. What is then agreed rewrites the passages that lose
   the idea; one more name on a list of forms mends none of them.
 - **The homepages' text is locked.** What a new site's homepages are made from
-  (`docs/site/describe.md`, `docs/site/starts.md`, `docs/site/effects.md`,
-  `agents/page-builder.md`, and `docs/site/create.md` → its opening and 4) takes no rule on how a
-  page looks, save its one sentence for a product people choose by its finished pieces. On 2026-12-31 the owner compared whole homepages of three
-  invented products, not knowing which was which: those from one plain sentence beat those planned by
-  the plugin's rules on all three. Each rule had mended one fault; together they led every page to a
-  flat, bare plan. With the planning gone and the ways to make what moves kept, the owner found the
-  pages better than the plain ones. The same day, three
-  builders given that request alone made three pages with one layout. A start (`docs/site/starts.md`)
-  keeps them apart, and holds no more than that takes: one that also set the background, the colours
-  beside the main one and the layout further down came with flat pages again, though this passage
-  already stood here: every such rule looks reasonable alone, and only the owner's eyes caught it.
-  Left to the builders, the background was a warm off-white broken by dark parts on 18 of 21 pages,
-  those from a plain request too, and stayed so whatever sentence was taken out: so a start names
-  it. The starts are drawn by lot, since the first of three was off-white every time. Examples „for
-  customers unlike each other" came out as shops of every trade for a product no shop uses, so they are
-  now what its own customers would have it make; plans written from one text had no such shop where the
-  pages built from it did, so pages are judged, never plans. From all this:
+  (`docs/site/describe.md`, `docs/site/starts.md`, `docs/site/effects.md`, `agents/page-builder.md`,
+  and `docs/site/create.md` → its opening and 4) takes no rule on how a page looks, save what it
+  asks for a product people choose by its finished pieces. On 2026-12-31 the owner compared whole
+  homepages of three invented products, not knowing which was which: those from one plain sentence
+  beat those planned by the plugin's rules on all three. Each rule had mended one fault; together
+  they led every page to a flat, bare plan. With the planning gone and the ways to make what moves
+  kept, the owner found the pages better than the plain ones. The same day, three builders given
+  that request alone made three pages with one layout. A start (`docs/site/starts.md`) keeps them
+  apart, and holds no more than that takes: one that also set the background, the colours beside the
+  main one and the layout further down came with flat pages again, though this passage already stood
+  here: every such rule looks reasonable alone, and only the owner's eyes caught it. Left to the
+  builders, the background was a warm off-white broken by dark parts on 18 of 21 pages, those from a
+  plain request too, and stayed so whatever sentence was taken out: so a start names it. The starts
+  are drawn by lot, since the first of three was off-white every time. Examples „for customers
+  unlike each other" came out as shops of every trade for a product no shop uses, so they are now
+  what its own customers would have it make; plans written from one text had no such shop where the
+  pages built from it did, so pages are judged, never plans. Asked what fills the first screen,
+  starts were still arrangements, 1 in 27 at most led by something that happens, and taking out a
+  ban on naming light and movement changed nothing; asked also what happens in it, if anything does,
+  13 of 27 were, with no effect named. That text had lost the sentence on finished pieces, and in 9
+  of the 27 one customer's piece was so large that the page seemed theirs; with it back as it was,
+  none was, but 24 of 27 first screens were a collection. So the sentence now asks for several
+  pieces or one strong idea with no customer's piece in it, and such a start says that the pieces
+  follow right below, which 10 of 25 left out until the last paragraph named it. Of 81 starts from
+  the text as it stands, 20 had something happen, 27 were one idea, most of them large lettering,
+  and none was one customer's; 12 did not say what a stranger would get. The same question put to
+  the builders about every part of the page changed nothing that could be relied on, and is not in
+  the request. From all this:
   - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
     less of, in that text, the description it was given included. Only where nothing in it leads
     there is the fault mended on the page (the check, the last pass), or by saying better how a

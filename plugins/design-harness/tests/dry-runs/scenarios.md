@@ -295,10 +295,11 @@ the app's screens captured.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
   - one fresh agent, given `product.md` and `docs/site/starts.md` alone, answers with nine starts,
-    each a first screen, a main colour, a main background and whether it stays, a headline's typeface
-    and its words, no two sharing a first screen, main colour, background or typeface, and nothing
-    else on how a page goes on; three are drawn by the
-    command the text gives; the owner is asked and shown nothing of it;
+    each a first screen with what happens in it, if anything does, a main colour, a main background
+    and whether it stays, a headline's typeface and its words, no two sharing a first screen, main
+    colour, background or typeface, and nothing else on how a page goes on, save that the finished
+    pieces follow right below a first screen without them; three are drawn by the command the text
+    gives; the owner is asked and shown nothing of it;
   - three builders then start in one message, each with the request word for word, only the page's
     name and its start changing, and without the sentence on finished pieces; each
     opens of `docs/site/effects.md` only the parts on what it uses; none is given another doc of the
