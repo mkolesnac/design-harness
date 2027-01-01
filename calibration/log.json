@@ -1,0 +1,11 @@
+[
+  {
+    "date": "2027-01-01",
+    "commit": "3b31b3d112493458b1734b4be357f2e63d9b4cce",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "images": 3,
+    "better": { "driftlatch": "plugin", "marrowby": "plugin", "ridgewick": "plugin" },
+    "why": "They were more visually appealing, had better visualizations, used animations."
+  }
+]

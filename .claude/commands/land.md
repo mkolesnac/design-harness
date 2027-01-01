@@ -236,6 +236,14 @@ request once they do. After step 6, whether the branch and worktree were removed
 session, the report's last line suggests typing `/compact` first: every turn after a
 landing otherwise carries the landed change's whole context.
 
+Where this landing opened the pull request and its branch renewed the homepages' lock (`git diff --name-only <main>...HEAD`, taken before the
+merge, names `plugins/design-harness/tests/homepage-lock.json`), run `node
+plugins/design-harness/tests/calibrate.mjs due`. Where it says „due", this report offers
+`/calibrate`, to be started once the pull request has merged, in one line: how many changes the homepages' instructions took since the
+plugin was last compared with a plain sentence, and what a comparison takes, as that command says it.
+With `--into`, the landing that opens the pull request does this. Nothing starts before the owner says
+yes, and it is no follow-up: it is not judged below.
+
 Then the follow-ups: the rules check's notes (step 4) and anything else
 this session would propose doing
 next, judged first by `/commit`'s step 7 (one fresh agent, its bar) — the kept ones offered

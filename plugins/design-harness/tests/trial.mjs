@@ -57,7 +57,7 @@
  * The pure half is `trialLib.mjs`, tested by `trial.test.mjs`.
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { appendFileSync, constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { appendFileSync, constants, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -77,8 +77,8 @@ const INPUT_HEAD = '# The trial\'s input\n\nWritten once, before any sample runs
 const visible = (dir) => (existsSync(dir) ? readdirSync(dir).filter((f) => !f.startsWith('.')).sort() : []);
 const writeJson = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 2)}\n`);
 
-/** The plugin as `sha` has it, or as this tree has it now where `sha` is null, copied to `dest` without its history. */
-function copyPlugin(sha, dest) {
+/** The plugin as `sha` has it, or as this tree has it now where `sha` is null, copied to `dest` without its history. `calibrate.mjs` uses it too. */
+export function copyPlugin(sha, dest) {
   mkdirSync(dest);
   if (sha) {
     const tar = `${dest}.tar`;
@@ -270,15 +270,17 @@ function reveal(opts) {
   if (!v.pass) process.exitCode = 3;
 }
 
-try {
-  const argv = process.argv.slice(2);
-  if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
-    console.log(USAGE);
-  } else {
-    const opts = parseArgs(argv);
-    await ({ prepare, run: runSamples, blind, reveal })[opts.command](opts);
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    const argv = process.argv.slice(2);
+    if (argv.includes('--help') || argv.includes('-h') || !argv.length) {
+      console.log(USAGE);
+    } else {
+      const opts = parseArgs(argv);
+      await ({ prepare, run: runSamples, blind, reveal })[opts.command](opts);
+    }
+  } catch (e) {
+    console.error(e instanceof UsageError ? `trial: ${e.message}\n${USAGE}` : `trial: ${e.stderr?.toString().trim() || e.message}`);
+    process.exitCode = 1;
   }
-} catch (e) {
-  console.error(e instanceof UsageError ? `trial: ${e.message}\n${USAGE}` : `trial: ${e.stderr?.toString().trim() || e.message}`);
-  process.exitCode = 1;
 }
