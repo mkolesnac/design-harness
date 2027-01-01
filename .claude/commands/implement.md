@@ -196,8 +196,8 @@ meanwhile, pushes the branch and opens one pull request; its description lists t
 A short table: each lane, its items, who built it, what the owner said of its showcase (or none needed), its
 commits. Then the pull request's link, and whether auto-merge is on; the
 items held back as waiting, each with what it waits on and the `/implement` that builds it
-once that is in; and anything an agent found that the brief did not foresee. The report's
-last line is `/land`'s, on `/compact`.
+once that is in; and anything an agent found that the brief did not foresee. Where `/land`
+offered `/calibrate`, the report carries the offer. Its last line is `/land`'s, on `/compact`.
 
 Then the follow-ups: each landing's kept ones, and whatever the agents found that would be
 done next, judged here, together, by `/commit`'s step 7 (one fresh agent, its bar) — the

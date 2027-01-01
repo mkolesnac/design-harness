@@ -1,0 +1,83 @@
+name: Driftlatch
+description: Check Postgres migrations for statements that would lock a busy table.
+
+inputs:
+  version:
+    description: Driftlatch release to download, without the leading v.
+    default: "1.6.2"
+  paths:
+    description: Migration files or directories. Defaults to `migrations` in driftlatch.toml.
+    default: ""
+  since:
+    description: Only check files changed since this git ref. Needs actions/checkout with fetch-depth 0.
+    default: ""
+  config:
+    description: Path to the config file.
+    default: ""
+  comment:
+    description: Also post the result as a pull request comment. Team license required.
+    default: "false"
+  license-key:
+    description: Team license key, from a repository or organisation secret.
+    default: ""
+  github-token:
+    description: Token used to post the comment. Needs pull-requests write permission.
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install driftlatch
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        case "${RUNNER_OS}-${RUNNER_ARCH}" in
+          Linux-X64)   target=linux_amd64 ;;
+          Linux-ARM64) target=linux_arm64 ;;
+          macOS-X64)   target=darwin_amd64 ;;
+          macOS-ARM64) target=darwin_arm64 ;;
+          *) echo "::error::Driftlatch has no binary for ${RUNNER_OS}-${RUNNER_ARCH}"; exit 2 ;;
+        esac
+        base="https://github.com/driftlatch/driftlatch/releases/download/v${VERSION}"
+        file="driftlatch_${VERSION}_${target}.tar.gz"
+        dir="${RUNNER_TEMP}/driftlatch"
+        mkdir -p "$dir"
+        curl -fsSL -o "$dir/$file" "$base/$file"
+        curl -fsSL -o "$dir/SHA256SUMS" "$base/SHA256SUMS"
+        (cd "$dir" && grep " ${file}\$" SHA256SUMS | shasum -a 256 -c -)
+        tar -xzf "$dir/$file" -C "$dir" driftlatch
+        echo "$dir" >> "$GITHUB_PATH"
+
+    - name: Check migrations
+      shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        SINCE: ${{ inputs.since }}
+        CONFIG: ${{ inputs.config }}
+      run: |
+        set -uo pipefail
+        args=(--format github)
+        [ -n "$SINCE" ] && args+=(--since "$SINCE")
+        [ -n "$CONFIG" ] && args+=(--config "$CONFIG")
+        # shellcheck disable=SC2086 # PATHS is a space-separated list on purpose
+        driftlatch check "${args[@]}" $PATHS
+
+    - name: Comment on pull request
+      if: ${{ always() && inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        SINCE: ${{ inputs.since }}
+        CONFIG: ${{ inputs.config }}
+        DRIFTLATCH_LICENSE_KEY: ${{ inputs.license-key }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -uo pipefail
+        args=()
+        [ -n "$SINCE" ] && args+=(--since "$SINCE")
+        [ -n "$CONFIG" ] && args+=(--config "$CONFIG")
+        # The check step above decides pass or fail; a comment failure should not.
+        # shellcheck disable=SC2086
+        driftlatch comment "${args[@]}" $PATHS || [ $? -eq 1 ]

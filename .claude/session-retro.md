@@ -33,7 +33,8 @@
   the line `run` prints per sample (`s1	done	5 min, $1.32`). `run` is started in the background, so
   those lines land in the background task's output file, not in a call's result, and the
   profile's „Model calls outside the transcripts" lists nothing for them: add them up from
-  that file, or from the result of the call that read it. Compare walks with walks. The walks
+  that file, or from the result of the call that read it. `/calibrate` starts six such sessions
+  (`tests/calibrate.mjs run`) and prints what all of them cost together. Compare walks with walks. The walks
   and the samples exist by design (see `plugins/design-harness/docs/maintaining.md`). Each
   walker reads, in full, its set's reading (the common reading, its kind's reading and the
   set's additions, as `tests/dry-runs/sets.mjs` lists them), given as the parts

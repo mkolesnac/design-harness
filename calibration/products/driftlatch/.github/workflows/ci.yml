@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: make lint
+      - run: make test
+
+  # Tags build one binary per platform on a native runner, because
+  # pg_query_go needs cgo and cross-compiling C for four targets is more
+  # trouble than four runners. The release stays a draft until a maintainer
+  # has smoke-tested it (docs/releasing.md).
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    strategy:
+      matrix:
+        include:
+          - { runner: ubuntu-22.04, target: linux_amd64 }
+          - { runner: ubuntu-22.04-arm, target: linux_arm64 }
+          - { runner: macos-15-intel, target: darwin_amd64 }
+          - { runner: macos-15, target: darwin_arm64 }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "13.0"
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          make build VERSION="$version"
+          ./bin/driftlatch version
+          mkdir -p dist
+          tar -czf "dist/driftlatch_${version}_${{ matrix.target }}.tar.gz" LICENSE README.md -C bin driftlatch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: driftlatch_${{ matrix.target }}
+          path: dist/*.tar.gz
+
+  draft-release:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.tar.gz > SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' ../CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --notes-file notes.md ./*.tar.gz SHA256SUMS

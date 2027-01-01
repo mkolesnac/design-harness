@@ -289,6 +289,33 @@ against a loud set produce a dull one. So:
 
   The commit message carries the line `reveal` prints (the kind, the intent, the samples, the
   owner's answers and the verdict), or, for a change already on `main`, the report does.
+- **The plugin is compared with a plain sentence after a batch of changes** to the homepages' text,
+  with `.claude/commands/calibrate.md`. The lock asks about one change at a time; whether the whole
+  still earns its place is another question, and only such a comparison answers it: on 2026-12-31
+  homepages from one plain sentence were better on all three products, and on 2027-01-01, with the
+  planning gone and the starts there, the plugin's were.
+  - **When.** `/land` offers it, never a calendar: where the branch it lands renewed the homepages'
+    lock and `node tests/calibrate.mjs due` says „due", which is from five such changes since the
+    last comparison, or once more than a third of that text is new or gone. The owner says yes or
+    no. It is no condition of landing, and after a no it is offered again at the next landing that
+    changes that text, not before. They may ask for one at any time.
+  - **The same each time**, so that results compare: three invented products unlike one another, in
+    `calibration/products/` at the repository's root, outside the plugin, since no installed copy
+    needs them; the plugin's own steps 3 and 4 of `docs/site/create.md`, one of the three starts
+    built, against one sentence (`tests/calibrateLib.mjs` → `PLAIN_SENTENCE`), each in a clean
+    session in the same repository, with up to three pictures; the model and the effort of the last
+    comparison. A product is changed or added only where the owner asks: every earlier result then
+    stops being a measure for the next.
+  - **Blind.** Both pages are shown in one form that does not say what made them, and no side is A
+    for every product: on 2027-01-01 the plugin was, by chance, so a habit of preferring the first
+    page would have looked the same as a better plugin.
+  - **What follows.** Three pairs are few: of two sides just as good, one wins all three once in
+    four comparisons. So only a clear result counts, one side better on most products and the other
+    on none. Where it is the plain sentence, what to take out of the homepages' text is looked for
+    first („The homepages' text is locked" above). Where it is the plugin, the text is left alone;
+    a win is no reason to add to it. It renews no lock: it judges the whole, not the last change.
+
+  Each result is an entry in `calibration/log.json`, with the commit that was compared.
 - **The dry runs are walked once a week, on main.** No change is walked when it is
   committed or landed: `/commit` and `/land` run the tests, the rules check (1 below) and
   the showcase of a new design ability, and leave `tests/dry-runs/passed.json` and

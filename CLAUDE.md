@@ -10,6 +10,7 @@ marketplace. `README.md` says how it is installed, pinned, updated and developed
 .github/workflows/tag-version.yml   tags every push to main whose tests pass with the next version (.github/next-version.sh picks it)
 .github/workflows/test.yml          runs `npm test` on every pull request to main; main's ruleset requires it, and auto-merge waits for it
 .github/workflows/conflicts.yml     after each push to main, comments on every open pull request that no longer merges, naming `/land`
+calibration/                        three invented products' repositories, which `/calibrate` makes homepages for, and log.json, the result of each comparison; outside the plugin, so that no install holds them
 plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at install)
   LICENSE, LICENSE-APACHE, NOTICE   MIT for the plugin; Apache-2.0 and the notice for what was taken from Impeccable
   .claude-plugin/plugin.json        name only — no "version": the commit is the version; a project follows main or pins a tag or a commit
@@ -58,6 +59,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   tests/placeholders.test.mjs       every placeholder in a doc that GitHub would read as an HTML tag (`<date>`, `<s>`) stands in code marks
   tests/render-mermaid.mjs          renders a doc's Mermaid diagrams in both themes, for a maintainer to look at
   tests/trial.mjs                   the blind comparison the owner asks for with `/trial`: a change to what a run draws, run against its base on the same input (trialLib.mjs, its test)
+  tests/calibrate.mjs               the blind comparison of the whole plugin with one plain sentence, `/calibrate` (calibrateLib.mjs; standalonePage.mjs, a built page in one form; imageCap.mjs, the limit on its pictures; its test)
   tests/homepage-lock.mjs           holds the text new homepages are made from to what the owner last judged (homepage-lock.json, its test)
   tests/fixtures/profile/           the fixture project: a version-2 settings file, the records of its app and its README, and a website create-site made
   tests/fixtures/site/              the fixture's served pages
@@ -78,7 +80,7 @@ plugins/design-harness/             the plugin root (${CLAUDE_PLUGIN_ROOT} at in
   whole diff again before its pull request is opened to merge itself. Czech
   appears only in `lib/languages/cs.mjs` and that preset's test. Examples and fixtures
   use the invented English product in `tests/fixtures/profile/` (Wordbill, invoicing for
-  freelance translators). Project content belongs in the consuming project's records —
+  freelance translators); `calibration/products/` alone holds three more, as invented. Project content belongs in the consuming project's records —
   its „Design-run instructions" for how its runs must go — and a change made for one
   project is written here in terms that hold for any product's site or UI.
 - **No `${CLAUDE_PLUGIN_ROOT}` at run time.** It is not in the Bash tool's environment.
@@ -231,7 +233,9 @@ runs, and a blind comparison (`/trial`) is made only when the owner asks for one
 the text a new site's homepages are made from, where rules that each looked reasonable twice added
 up to flat pages: no change to it lands before the owner has judged it, in such a comparison with
 the old text and with a plain request, or has said that it lands without one, and a weak homepage is
-first a reason to take text out (`maintaining.md` → „The homepages' text is locked").
+first a reason to take text out (`maintaining.md` → „The homepages' text is locked"). After a batch
+of such changes, `/land` offers `/calibrate`, the whole plugin against one plain sentence; it runs
+only on the owner's yes (`maintaining.md` → „The plugin is compared with a plain sentence").
 
 **The owner's feedback is not copied into a rule.** An example they name stays an example, a sample
 they approve is one way to do it, and a flaw in a sample is no verdict on its kind. Nor does a rule
@@ -266,5 +270,5 @@ at all: nothing is saved to a list for later. Before follow-ups are proposed, at
 any piece of work and not only in `/commit`, `/land` and `/implement`, one fresh agent
 judges them against `.claude/commands/commit.md` → „Step 7 — The follow-ups". Only the
 kept ones are offered, to do now; the dropped ones get one line each with the reason, for
-the owner to bring back. The week's walk runs with nobody to offer them to: it makes the
+the owner to bring back. `/land`'s offer of `/calibrate` is no follow-up and is not judged. The week's walk runs with nobody to offer them to: it makes the
 kept ones in its own pull request (`.claude/commands/walk.md` step 5).

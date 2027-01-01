@@ -1,0 +1,51 @@
+{
+  "name": "ridgewick",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Turns the GPS recording of a run, ride or hike into a map poster to download or have printed.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11 <21"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file=.env src/server.ts",
+    "dev:worker": "tsx watch --env-file=.env src/jobs/render-worker.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/jobs/render-worker.js",
+    "db:migrate": "psql \"$DATABASE_URL\" -v ON_ERROR_STOP=1 -f src/db/schema.sql",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.721.0",
+    "@aws-sdk/s3-request-presigner": "^3.721.0",
+    "@fastify/formbody": "^8.0.2",
+    "@fastify/multipart": "^9.0.3",
+    "@mapbox/vector-tile": "^2.0.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^4.5.1",
+    "fastify": "^5.2.1",
+    "fit-file-parser": "^1.21.0",
+    "nodemailer": "^6.9.16",
+    "pbf": "^4.0.1",
+    "pdfkit": "^0.16.0",
+    "pg": "^8.13.1",
+    "pg-boss": "^10.1.6",
+    "pmtiles": "^4.2.1",
+    "stripe": "^18.5.0",
+    "svg-to-pdfkit": "^0.1.8",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pdfkit": "^0.13.8",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

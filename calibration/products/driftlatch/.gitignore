@@ -1,0 +1,7 @@
+/bin/
+/dist/
+*.test
+*.out
+.DS_Store
+# snapshots taken against a laptop database, not the one you deploy to
+/.driftlatch/stats.local.json
