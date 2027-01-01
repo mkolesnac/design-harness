@@ -88,7 +88,8 @@ against a loud set produce a dull one. So:
 - **The homepages' text is locked.** What a new site's homepages are made from
   (`docs/site/describe.md`, `docs/site/starts.md`, `docs/site/effects.md`, `agents/page-builder.md`,
   and `docs/site/create.md` → its opening and 4) takes no rule on how a page looks, save that it
-  never looks like a place or a thing from real life, and what it asks for a product people choose by
+  never looks like a place or a thing from real life, that a first screen's words never stand over
+  the edge of a picture there to be looked at, and what it asks for a product people choose by
   its finished pieces. On 2026-12-31 the owner compared whole
   homepages of three invented products, not knowing which was which: those from one plain sentence
   beat those planned by the plugin's rules on all three. Each rule had mended one fault; together
@@ -121,7 +122,10 @@ against a loud set produce a dull one. So:
   With that said in the starts and in the request, and the two colours chosen together and named as
   colours, none of 27 starts was staged and none of three built pages. The text, then shortened, gave
   27 more: none staged, 11 backgrounds dark, 8 pale tints, 5 white or light grey and 3 off-white,
-  though they may now be shared. From all this:
+  though they may now be shared. The same day one of three built pages had its headline half on, half
+  off the corner of a grid of pictures, in no good place at any width: its start had asked for it, and
+  the owner took it for a mistake. Since then the text names that one fault, and no place to use instead.
+  From all this:
   - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
     less of, in that text, the description it was given included. Only where nothing in it leads
     there is the fault mended on the page (the check, the last pass), or by saying better how a
