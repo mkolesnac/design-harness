@@ -1,8 +1,8 @@
 {
-  "judged": "Landed on the owner's word: „Yes, merge both rules\"",
+  "judged": "Landed on the owner's word: „yes\"",
   "passages": {
     "docs/site/describe.md": "7cdb0944b00a29c5",
-    "docs/site/starts.md": "d347b0e1f876ba65",
+    "docs/site/starts.md": "df6c336af172416f",
     "docs/site/effects.md": "61827bc5e6f0c0e4",
     "agents/page-builder.md": "a80c9027cf717186",
     "docs/site/create.md, its opening": "ecd9ff50cea93faa",
