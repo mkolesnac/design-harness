@@ -16,10 +16,11 @@ pages:
 
 They are what nine good design studios would each begin with for this client. Somebody who has never
 heard of the product sees at a glance, on every one, what they would get from it. Where people
-choose the product by looking at finished pieces of what it makes, they see many from the start, for
-customers unlike each other, and none is so large that the page seems to be that customer's. What the
-product's user types, is asked, picks or checks, and the steps it works in, are no start for a page,
-unless the doing is what people choose it by.
+choose the product by looking at finished pieces of what it makes, they see many from the start, each
+one what a different customer, of those `product.md` describes, would really have it make, and none is
+so large that the page seems to be that customer's. What the product's user types, is asked, picks or
+checks, and the steps it works in, are no start for a page, unless the doing is what people choose it
+by.
 
 Save what the owner fixed, no two share a first screen, a main colour, a typeface or a background,
 and at most one is close to what you would give almost any product.

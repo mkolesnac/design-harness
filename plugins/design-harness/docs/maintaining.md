@@ -99,7 +99,10 @@ against a loud set produce a dull one. So:
   already stood here: every such rule looks reasonable alone, and only the owner's eyes caught it.
   Left to the builders, the background was a warm off-white broken by dark parts on 18 of 21 pages,
   those from a plain request too, and stayed so whatever sentence was taken out: so a start names
-  it. The starts are drawn by lot, since the first of three was off-white every time. From all this:
+  it. The starts are drawn by lot, since the first of three was off-white every time. Examples „for
+  customers unlike each other" came out as shops of every trade for a product no shop uses, so they are
+  now what its own customers would have it make; plans written from one text had no such shop where the
+  pages built from it did, so pages are judged, never plans. From all this:
   - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
     less of, in that text, the description it was given included. Only where nothing in it leads
     there is the fault mended on the page (the check, the last pass), or by saying better how a
