@@ -1,11 +1,11 @@
 {
-  "judged": "Landed on the owner's word: „Yes, add the line and merge\"",
+  "judged": "Landed on the owner's word: „Yes, merge both rules\"",
   "passages": {
     "docs/site/describe.md": "7cdb0944b00a29c5",
-    "docs/site/starts.md": "0d2ccee702079e87",
+    "docs/site/starts.md": "d347b0e1f876ba65",
     "docs/site/effects.md": "61827bc5e6f0c0e4",
     "agents/page-builder.md": "a80c9027cf717186",
     "docs/site/create.md, its opening": "ecd9ff50cea93faa",
-    "docs/site/create.md, 4": "d033cc93eae65299"
+    "docs/site/create.md, 4": "f56559681d8542ca"
   }
 }

@@ -37,12 +37,12 @@ from there.
 4. **Saving starts:** `design-harness run start --command create-site --scratch <the session's
    scratchpad> --words-file <the owner's words, in a file>`. `run.md` opens with `## The request`,
    the owner's words verbatim. One line tells the owner what comes: a few questions now, three
-   homepages to choose from about half an hour later, the whole site within an hour or two,
-   as rough lengths and no promise; and what the command's `awake:` line says.
+   homepages to choose from roughly half an hour later, the whole site in roughly an hour or two; and
+   what the command's `awake:` line says.
 
 Words that ask for something else as well (a README, a change to the app) get one line with the
 command for it. Words that only ask for a change to a website there is end the command, before
-anything is saved, with one line: such a change is asked for in plain words, without a command.
+anything is saved, with one line: that takes plain words, no command.
 
 ## 1 — The questions
 
@@ -122,7 +122,8 @@ in the page's name, `home-1`, `home-2`, `home-3`, and its start, word for word:
 ```
 Read <work>/product.md. Design and build the whole homepage for this product, from the
 header to the footer, in <language>. Make it look professional, polished and beautiful, like the
-site of a well-funded software company. It must work on a laptop, a large monitor and a phone.
+site of a well-funded software company, and never like a place or a thing from real life. It must
+work on a laptop, a large monitor and a phone.
 
 This page starts from this: <its start>. That is only where it begins. How it goes on, its other
 colours, its light, its effects and what moves are yours, and it should be as rich as this product

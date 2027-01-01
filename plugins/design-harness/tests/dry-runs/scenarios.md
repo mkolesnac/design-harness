@@ -169,7 +169,7 @@ no conductor, no deputy and no `NEXT:` line. How its pages are made is set 2's.
     part a line there names;
   - the source is asked once; the typed words are the name, the description and whom it is for, which
     no later question asks for; no quote, customer, price, language or design is asked about;
-  - the owner is told once, at the start, about how long it takes, as no promise;
+  - the owner is told once, at the start, roughly how long it takes;
   - the worktree starts at the commit `new-site name` printed, the starter is made, committed and
     served by one background command, its `served at` line read before step 3 is saved, and no
     file of the owner's is written over;
@@ -295,11 +295,12 @@ the app's screens captured.
 - **Stops:** one question: „Which homepage should your site have?".
 - **Passes when:**
   - one fresh agent, given `product.md` and `docs/site/starts.md` alone, answers with nine starts,
-    each a first screen with what happens in it, if anything does, a main colour, a main background
-    and whether it stays, a headline's typeface and its words, no two sharing a first screen, main
-    colour, background or typeface, and nothing else on how a page goes on, save that the finished
-    pieces follow right below a first screen without them; three are drawn by the command the text
-    gives; the owner is asked and shown nothing of it;
+    each a first screen with what happens in it, if anything does, a main colour and a main
+    background named as colours and whether the background stays, a headline's typeface and its words,
+    none staged as a place or a thing from real life, no two sharing a first screen, main colour or
+    typeface, and nothing else on how a page goes on, save that the finished pieces follow right below
+    a first screen without them; three are drawn by the command the text gives; the owner is asked and
+    shown nothing of it;
   - three builders then start in one message, each with the request word for word, only the page's
     name and its start changing, and without the sentence on finished pieces; each
     opens of `docs/site/effects.md` only the parts on what it uses; none is given another doc of the

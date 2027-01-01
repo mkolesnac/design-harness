@@ -87,8 +87,9 @@ against a loud set produce a dull one. So:
   the idea; one more name on a list of forms mends none of them.
 - **The homepages' text is locked.** What a new site's homepages are made from
   (`docs/site/describe.md`, `docs/site/starts.md`, `docs/site/effects.md`, `agents/page-builder.md`,
-  and `docs/site/create.md` → its opening and 4) takes no rule on how a page looks, save what it
-  asks for a product people choose by its finished pieces. On 2026-12-31 the owner compared whole
+  and `docs/site/create.md` → its opening and 4) takes no rule on how a page looks, save that it
+  never looks like a place or a thing from real life, and what it asks for a product people choose by
+  its finished pieces. On 2026-12-31 the owner compared whole
   homepages of three invented products, not knowing which was which: those from one plain sentence
   beat those planned by the plugin's rules on all three. Each rule had mended one fault; together
   they led every page to a flat, bare plan. With the planning gone and the ways to make what moves
@@ -110,10 +111,17 @@ against a loud set produce a dull one. So:
   none was, but 24 of 27 first screens were a collection. So the sentence now asks for several
   pieces or one strong idea with no customer's piece in it, and such a start says that the pieces
   follow right below, which 10 of 25 left out until the last paragraph named it. Of 81 starts from
-  the text as it stands, 20 had something happen, 27 were one idea, most of them large lettering,
+  that text, 20 had something happen, 27 were one idea, most of them large lettering,
   and none was one customer's; 12 did not say what a stranger would get. The same question put to
   the builders about every part of the page changed nothing that could be relied on, and is not in
-  the request. From all this:
+  the request. That text also had 15 of 27 starts stage the page as something real (a gallery wall, a
+  table of proofs, a pinboard), which none of six pages from a plain request was, and set backgrounds no
+  two alike, which brought brown card and sand. On 2027-01-01 the owner turned down two pages built
+  from such starts: „Claude should never try to make a website look like something from real life".
+  With that said in the starts and in the request, and the two colours chosen together and named as
+  colours, none of 27 starts was staged and none of three built pages. The text, then shortened, gave
+  27 more: none staged, 11 backgrounds dark, 8 pale tints, 5 white or light grey and 3 off-white,
+  though they may now be shared. From all this:
   - **What the owner finds weak on a homepage starts a search for what to take out**, or to say
     less of, in that text, the description it was given included. Only where nothing in it leads
     there is the fault mended on the page (the check, the last pass), or by saying better how a
